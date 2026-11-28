@@ -75,6 +75,127 @@ describe('MCP 传输层', () => {
   });
 });
 
+// 1.59：MCP 协议修订 2026-07-28（无状态核心：没有 initialize 握手，每个请求在 params._meta 里带版本与客户端能力，
+// HTTP 上必须带 MCP-Protocol-Version / Mcp-Method / Mcp-Name 标准请求头）。2025 年的握手修订照旧服务。
+describe('MCP 2026-07-28（无状态核心）', () => {
+  const MODERN = '2026-07-28';
+  const ENVELOPE = {
+    'io.modelcontextprotocol/protocolVersion': MODERN,
+    'io.modelcontextprotocol/clientCapabilities': {},
+    'io.modelcontextprotocol/clientInfo': { name: 'vitest', version: '1' },
+  };
+  let rid = 1000;
+  /** 按规范组装一个 2026 请求；headers 里值为 null 的头会被去掉，meta 可整体替换。 */
+  async function modern(method: string, params: Record<string, unknown> = {}, o: { headers?: Record<string, string | null>; meta?: Record<string, unknown> | null } = {}) {
+    const auto: Record<string, string> = { accept: 'application/json, text/event-stream', 'mcp-protocol-version': MODERN, 'mcp-method': method };
+    if (method === 'tools/call' && typeof params.name === 'string') auto['mcp-name'] = params.name;
+    const merged: Record<string, string | null> = { ...auto, ...(o.headers ?? {}) };
+    const headers = Object.fromEntries(Object.entries(merged).filter(([, v]) => v !== null)) as Record<string, string>;
+    const meta = o.meta === undefined ? ENVELOPE : o.meta;
+    const body = { jsonrpc: '2.0', id: ++rid, method, params: meta === null ? params : { ...params, _meta: meta } };
+    const res = await call(env, '/mcp', { token: API_TOKEN, body, headers });
+    return { status: res.status, body: (await res.json()) as any };
+  }
+
+  it('server/discover：只列 2026 修订、能力、说明与缓存提示，_meta 里带 serverInfo', async () => {
+    const r = await modern('server/discover');
+    expect(r.status).toBe(200);
+    const res = r.body.result;
+    expect(res.resultType).toBe('complete');
+    expect(res.supportedVersions).toEqual([MODERN]);
+    expect(res.capabilities.tools).toBeDefined();
+    expect(typeof res.instructions).toBe('string');
+    expect(Number.isInteger(res.ttlMs) && res.ttlMs >= 0).toBe(true);
+    expect(res.cacheScope).toBe('private');
+    expect(res._meta['io.modelcontextprotocol/serverInfo'].name).toBe('winston-blog');
+  });
+
+  it('tools/list：resultType + ttlMs + cacheScope，工具与 2025 修订一致', async () => {
+    const r = await modern('tools/list');
+    expect(r.status).toBe(200);
+    const res = r.body.result;
+    expect(res.resultType).toBe('complete');
+    expect(Number.isInteger(res.ttlMs)).toBe(true);
+    expect(res.cacheScope).toBe('private');
+    expect((res.tools as any[]).map((t) => t.name).sort()).toEqual([...EXPECTED_TOOLS, ...OPEN_TOOLS.map((t) => t.name)].sort());
+    expect(res._meta['io.modelcontextprotocol/serverInfo'].name).toBe('winston-blog');
+  });
+
+  it('tools/call：正常调用；Mcp-Name 支持 =?base64?…?= 编码；未知工具 -32602（HTTP 200）', async () => {
+    const ok = await modern('tools/call', { name: 'get_profile', arguments: {} });
+    expect(ok.status).toBe(200);
+    expect(ok.body.result.resultType).toBe('complete');
+    expect(ok.body.result.isError).toBe(false);
+    expect(ok.body.result._meta['io.modelcontextprotocol/serverInfo'].name).toBe('winston-blog');
+    const b64 = await modern('tools/call', { name: 'get_profile', arguments: {} }, { headers: { 'mcp-name': `=?base64?${btoa('get_profile')}?=` } });
+    expect(b64.body.result.isError).toBe(false);
+    const unknown = await modern('tools/call', { name: 'nope', arguments: {} });
+    expect(unknown.status).toBe(200);
+    expect(unknown.body.error.code).toBe(-32602);
+  });
+
+  it('标准请求头缺失或与请求体不一致 → HTTP 400 + -32020（HeaderMismatch）', async () => {
+    const cases: [string, Record<string, unknown>, Record<string, string | null>][] = [
+      ['tools/list', {}, { 'mcp-protocol-version': null }],
+      ['tools/list', {}, { 'mcp-protocol-version': '2025-11-25' }],
+      ['tools/list', {}, { 'mcp-method': null }],
+      ['tools/list', {}, { 'mcp-method': 'tools/call' }],
+      ['tools/call', { name: 'get_profile', arguments: {} }, { 'mcp-name': null }],
+      ['tools/call', { name: 'get_profile', arguments: {} }, { 'mcp-name': 'get_settings' }],
+      ['tools/call', { name: 'get_profile', arguments: {} }, { 'mcp-name': '=?base64?not*base64?=' }],
+    ];
+    for (const [method, params, headers] of cases) {
+      const r = await modern(method, params, { headers });
+      expect(r.status, JSON.stringify(headers)).toBe(400);
+      expect(r.body.error.code, JSON.stringify(headers)).toBe(-32020);
+    }
+  });
+
+  it('不支持的修订 → 400 + -32022，data 列出 supported / requested', async () => {
+    const r = await modern('tools/list', {}, { headers: { 'mcp-protocol-version': '2099-01-01' }, meta: { ...ENVELOPE, 'io.modelcontextprotocol/protocolVersion': '2099-01-01' } });
+    expect(r.status).toBe(400);
+    expect(r.body.error.code).toBe(-32022);
+    expect(r.body.error.data.supported).toEqual([MODERN]);
+    expect(r.body.error.data.requested).toBe('2099-01-01');
+  });
+
+  it('信封不完整、只有 2026 请求头没有信封 → 400 + -32602', async () => {
+    const noCaps = await modern('tools/list', {}, { meta: { 'io.modelcontextprotocol/protocolVersion': MODERN } });
+    expect(noCaps.status).toBe(400);
+    expect(noCaps.body.error.code).toBe(-32602);
+    const headerOnly = await modern('tools/list', {}, { meta: null });
+    expect(headerOnly.status).toBe(400);
+    expect(headerOnly.body.error.code).toBe(-32602);
+  });
+
+  it('2026 修订里删掉的方法（initialize / ping）→ -32601；带 2026 请求头的 initialize → 400 + -32020', async () => {
+    expect((await modern('initialize', { protocolVersion: MODERN, capabilities: {}, clientInfo: { name: 't', version: '1' } })).body.error.code).toBe(-32601);
+    expect((await modern('ping')).body.error.code).toBe(-32601);
+    const r = await call(env, '/mcp', {
+      token: API_TOKEN,
+      body: { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 't', version: '1' } } },
+      headers: { 'mcp-protocol-version': MODERN },
+    });
+    expect(r.status).toBe(400);
+    expect(((await r.json()) as any).error.code).toBe(-32020);
+  });
+
+  it('批量里不能有 2026 请求（400 + -32600）；带信封的通知返回 202', async () => {
+    const batch = await call(env, '/mcp', { token: API_TOKEN, body: [{ jsonrpc: '2.0', id: 'a', method: 'tools/list', params: { _meta: ENVELOPE } }] });
+    expect(batch.status).toBe(400);
+    expect(((await batch.json()) as any).error.code).toBe(-32600);
+    const n = await call(env, '/mcp', { token: API_TOKEN, body: { jsonrpc: '2.0', method: 'notifications/cancelled', params: { requestId: 1, _meta: ENVELOPE } }, headers: { 'mcp-protocol-version': MODERN, 'mcp-method': 'notifications/cancelled' } });
+    expect(n.status).toBe(202);
+  });
+
+  it('2025 握手修订不受影响：initialize 仍只协商 2025 修订', async () => {
+    const r = await mcp(env, 'initialize', { protocolVersion: MODERN, capabilities: {}, clientInfo: { name: 't', version: '1' } });
+    expect(r.status).toBe(200);
+    expect(r.body.result.protocolVersion).toBe('2025-11-25');
+    expect(r.body.result.resultType).toBeUndefined();
+  });
+});
+
 describe('MCP 工具', () => {
   it('update_section：整体替换扩展栏目并校验；get_site_content 读回', async () => {
     const r = await tool(env, 'update_section', { key: 'now', items: [{ kind: 'learning', title: 'WebGPU', progress: 30 }] });
