@@ -2,6 +2,30 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.59.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.59.0) — 2026-11-28
+
+_L59 · 依赖升级与图标体系_
+
+### 新功能 Features
+
+- **icons:** 图标体系 — 35 个栏目图标、纯路径 App 图标、IconName 字面量类型 (4732292)
+- **mcp:** 支持 MCP 协议修订 2026-07-28（无状态核心），与 2025 握手修订并存 (feaaff3)
+
+### 测试 Tests
+
+- **icons:** 图标体系守卫 — 测试先行（fail-before） (9a4e2c4)
+- **mcp:** MCP 2026-07-28 无状态核心 — 测试先行（fail-before） (3872451)
+
+### 文档 Docs
+
+- L59 docs/icons.md、README 功能条目、ROADMAP 1.59.0 (0ed1de9)
+
+### 构建 Build
+
+- **gateway:** mcp-gateway v11 → v17（config schema v13，CI 用 Node 24 校验） (3cf559e)
+- **mcp:** e2e 改用官方 MCP 客户端 v2（@modelcontextprotocol/client 2.4.0） (25fa5c9)
+- **deps:** motionary 13.5.0 → 17.17.0 (5c5d7cc)
+
 ## [1.58.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.58.0) — 2026-11-09
 
 _L58 · 话题广场_
