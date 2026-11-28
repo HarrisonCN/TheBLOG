@@ -136,7 +136,7 @@ function headMeta(p, data, share) {
     };
     tags.push(`<script type="application/ld+json">${jsonForHtml(ld)}</script>`);
   }
-  tags.push(`<link rel="manifest" href="${BASE}manifest.webmanifest" />`, `<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)" />`, `<meta name="theme-color" content="#0b111c" media="(prefers-color-scheme: dark)" />`, `<link rel="apple-touch-icon" href="${BASE}icons/icon-192.png" />`);
+  tags.push(`<link rel="manifest" href="${BASE}manifest.webmanifest" />`, `<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)" />`, `<meta name="theme-color" content="#0b111c" media="(prefers-color-scheme: dark)" />`, `<link rel="apple-touch-icon" href="${BASE}icons/apple-touch-icon.png" />`);
   if (HAS_SITE_URL) tags.push(`<link rel="alternate" type="application/rss+xml" title="${esc(s.siteTitle)}" href="${BASE}rss.xml" />`, `<link rel="alternate" type="application/atom+xml" title="${esc(s.siteTitle)}（Atom）" href="${BASE}atom.xml" />`, `<link rel="alternate" type="application/feed+json" title="${esc(s.siteTitle)}（JSON Feed）" href="${BASE}feed.json" />`);
   return tags.filter(Boolean).join('\n    ');
 }

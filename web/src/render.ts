@@ -2032,7 +2032,7 @@ export function joinPage(site: SiteData): Page {
 <div class="join__otp js-join-otp" hidden><p>验证码已发送到 <b class="js-join-email"></b>，请输入 6 位数字<span class="js-demo-otp"></span>。</p><usa-otp length="6" label="邮箱验证码" class="js-otp"></usa-otp><p class="js-otp-msg muted" role="status"></p></div>
 <div class="join__done js-join-done" hidden><usa-check kind="success" size="64" label="已登录"></usa-check><h2 class="join__done-h">欢迎你，<span class="js-join-name"></span>！</h2><p class="js-join-badges join__badges"></p><div class="join__designs js-join-designs"></div><p>现在可以去 <a href="${url('/mailbox/')}">信箱</a> 给我传文件或留语音，或者去 <a href="${url('/guestbook/#wall')}">便签墙</a> 贴一张。</p><button class="btn btn--soft btn--sm js-logout" type="button">${icon('logout')}退出登录</button></div>
 <div class="join__google"><p class="muted">或者</p><button class="btn btn--soft js-passkey-login" type="button" hidden>${icon('lock')}用 Passkey 登录</button><button class="btn btn--ghost js-google" type="button">${icon('globe')}用 Google 登录（可选公开头像）</button><p class="muted small">只有你同意后才会读取 Google 名字和头像；演示站不会真的连接 Google。</p></div></div>`, { cls: 'join-main', rows: 2 })}
-${tile('third', `${kicker('award', '专属徽章')}<p class="muted">站长会给好朋友发徽章，编号刻在徽章上。拿到徽章后可以自己搭配样式：</p>${presetGallery('FRIEND-0001')}`, { cls: 'badge-tile' })}
+${tile('third', `${kicker('verified', '专属徽章')}<p class="muted">站长会给好朋友发徽章，编号刻在徽章上。拿到徽章后可以自己搭配样式：</p>${presetGallery('FRIEND-0001')}`, { cls: 'badge-tile' })}
 ${tile('third', `${kicker('eye', '隐私')}<p class="muted">邮箱不会公开。访客默认匿名，头像只在你同意后显示。</p>${more(url('/privacy/'), '隐私说明')}`)}`),
   });
 }

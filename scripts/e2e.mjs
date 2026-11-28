@@ -9,8 +9,7 @@ import { createHash, pbkdf2Sync, randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const workerDir = join(root, 'worker');
@@ -100,11 +99,22 @@ try {
   const tfaBody = await tfa.json();
   assert(tfa.status === 200 && tfaBody.enabled === false && Array.isArray(tfaBody.events), '二次验证状态：默认未开启，带后台安全记录');
 
-  step('MCP SDK 客户端（Streamable HTTP）');
+  step('MCP 客户端 v2（@modelcontextprotocol/client，Streamable HTTP）');
+  const mcpTransport = () => new StreamableHTTPClientTransport(new URL(`${BASE}/mcp`), { requestInit: { headers: { Authorization: `Bearer ${TOKEN}` } } });
+  // 2026-07-28 修订：固定版本（不回退），server/discover + 每个请求自带 _meta 信封与标准请求头
+  const modern = new Client({ name: 'blog-e2e-2026', version: '1.0.0' }, { versionNegotiation: { mode: { pin: '2026-07-28' } } });
+  await modern.connect(mcpTransport());
+  assert(modern.getProtocolEra() === 'modern' && modern.getNegotiatedProtocolVersion() === '2026-07-28', `2026-07-28 修订：server/discover 成功（${modern.getProtocolEra()} / ${modern.getNegotiatedProtocolVersion()}）`);
+  const modernTools = (await modern.listTools()).tools;
+  assert(modernTools.length === 45, `2026 修订 tools/list 返回 ${modernTools.length} 个工具`);
+  const prof = await modern.callTool({ name: 'get_profile', arguments: {} });
+  assert(!prof.isError && typeof prof.structuredContent === 'object', '2026 修订 tools/call（get_profile）');
+  await modern.close();
+
+  // 2025 握手修订：客户端默认（initialize），老客户端走这条路
   const client = new Client({ name: 'blog-e2e', version: '1.0.0' });
-  const transport = new StreamableHTTPClientTransport(new URL(`${BASE}/mcp`), { requestInit: { headers: { Authorization: `Bearer ${TOKEN}` } } });
-  await client.connect(transport);
-  assert(client.getServerVersion()?.name === 'winston-blog', `initialize 成功，协议 ${transport.protocolVersion ?? '(未知)'}`);
+  await client.connect(mcpTransport());
+  assert(client.getServerVersion()?.name === 'winston-blog' && client.getProtocolEra() === 'legacy', `initialize 成功，协议 ${client.getNegotiatedProtocolVersion() ?? '(未知)'}`);
   const { tools } = await client.listTools();
   // 站长令牌 = admin 作用域：29 个站长工具 + L20 的 16 个分级开放工具
   assert(tools.length === 45, `tools/list 返回 ${tools.length} 个工具（站长令牌 = 全部）`);

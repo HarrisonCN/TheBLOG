@@ -1,8 +1,15 @@
 /**
- * 极简但符合规范的 MCP 服务端（Streamable HTTP，无状态，JSON 响应）。
- * - POST /mcp：JSON-RPC 请求 / 通知 / 批量；请求返回 application/json，通知返回 202。
- * - GET /mcp：不提供服务端推送流，返回 405（规范允许）。
- * - 不分配 Mcp-Session-Id（规范允许无状态服务端）。
+ * 极简但符合规范的 MCP 服务端（Streamable HTTP，无状态，JSON 响应），同时服务两个协议时代：
+ * - 2026-07-28 修订（无状态核心）：没有 initialize 握手；每个请求在 params._meta 里带
+ *   io.modelcontextprotocol/protocolVersion 与 clientCapabilities，HTTP 上必须带 MCP-Protocol-Version、
+ *   Mcp-Method（tools/call 还要 Mcp-Name）；server/discover 列出支持的修订与能力；每个结果带
+ *   resultType: "complete" 与 _meta.serverInfo，tools/list / server/discover 带 ttlMs + cacheScope。
+ * - 2025 年的握手修订（2024-11-05 … 2025-11-25）：initialize → tools/list / tools/call，与以前一样。
+ * 按请求体分流（和官方 TypeScript SDK v2 的 createMcpHandler 同一套规则）：带 _meta 版本声明的请求走 2026，
+ * 其余走 2025。
+ * - POST /mcp：JSON-RPC 请求 / 通知 / 批量（批量只限 2025）；请求返回 application/json，通知返回 202。
+ * - GET /mcp：不提供服务端推送流，返回 405（2025 规范允许；2026 已删掉 GET 端点）。
+ * - 不分配 Mcp-Session-Id（2025 规范允许无状态服务端；2026 已删掉会话）。
  */
 import { z } from 'zod';
 import type { Env } from './env';
@@ -17,9 +24,23 @@ import { scopeAllows, toolScope, SCOPE_LABEL, type McpScope } from './open-core'
 import { auditMcp, type McpAuth } from './open';
 import { CONTENT_KEYS, SECTION_KEYS, albumSchema, favoriteSchema, friendSchema, guestbookModerateSchema, listQuerySchema, postCreateSchema, postUpdateSchema, profilePatchSchema, settingsPatchSchema, slugSchema } from './schema';
 
-export const SERVER_INFO = { name: 'winston-blog', title: 'Winston 的博客', version: '0.2.0' };
+export const SERVER_INFO = { name: 'winston-blog', title: 'Winston 的博客', version: '0.3.0' };
+/** 2025 年的握手修订：在 initialize 里协商。 */
 export const SUPPORTED_PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
+/** 2026-07-28 起的无状态修订：每个请求自带版本，server/discover 只列这些。 */
+export const MODERN_PROTOCOL_VERSIONS = ['2026-07-28'];
 const LATEST = SUPPORTED_PROTOCOL_VERSIONS[0]!;
+/** 修订号是 ISO 日期，按字符串比较即按时间先后。 */
+const isModernVersion = (v: string) => v >= '2026-07-28';
+const META_VERSION = 'io.modelcontextprotocol/protocolVersion';
+const META_CLIENT_CAPS = 'io.modelcontextprotocol/clientCapabilities';
+const META_CLIENT_INFO = 'io.modelcontextprotocol/clientInfo';
+const META_SERVER_INFO = 'io.modelcontextprotocol/serverInfo';
+/** 2026-07-28 新增的错误码（-32020…-32099 归规范保留）。 */
+export const HEADER_MISMATCH = -32020;
+export const UNSUPPORTED_PROTOCOL_VERSION = -32022;
+/** tools/list 与 server/discover 的缓存提示：内容随令牌作用域不同 → private；工具表只随部署变化。 */
+export const CACHE_HINT = { ttlMs: 300_000, cacheScope: 'private' as const };
 
 export interface ToolDef {
   name: string;
@@ -266,6 +287,142 @@ async function callTool(env: Env, params: any, ctx: McpCtx) {
   }
 }
 
+const SERVER_CAPABILITIES = { tools: { listChanged: false } };
+
+function instructionsFor(ctx: McpCtx): string {
+  return ctx.scope === 'admin'
+    ? '这是 Winston 个人博客的管理接口。文章用 slug 标识；create_post 默认存为草稿，确认后用 publish_post 发布。正文为 Markdown。'
+    : `这是 Winston 个人博客的 MCP 接口，当前令牌权限：${SCOPE_LABEL[ctx.scope]}（${ctx.scope}）。tools/list 只列出这个令牌能用的工具；作者工具只能操作令牌所属会员自己的作品，create_my_work 默认存为草稿。`;
+}
+
+/** 2026-07-28 修订的请求（已通过信封与标准请求头校验）。删掉的方法（initialize、ping…）按未知方法处理。 */
+async function handleModernRequest(env: Env, msg: RpcMessage, ctx: McpCtx): Promise<object> {
+  const id = msg.id as Id;
+  const complete = (result: Record<string, unknown>) => rpcResult(id, { resultType: 'complete', ...result, _meta: { [META_SERVER_INFO]: SERVER_INFO } });
+  switch (msg.method) {
+    case 'server/discover':
+      return complete({ supportedVersions: [...MODERN_PROTOCOL_VERSIONS], capabilities: SERVER_CAPABILITIES, instructions: instructionsFor(ctx), ...CACHE_HINT });
+    case 'tools/list':
+      return complete({ tools: listTools(ctx.scope), ...CACHE_HINT });
+    case 'tools/call': {
+      const r = await callTool(env, msg.params, ctx);
+      return 'error' in r && r.error ? rpcError(id, r.error.code, r.error.message) : complete(r.result as Record<string, unknown>);
+    }
+    default:
+      return rpcError(id, -32601, `Method not found: ${String(msg.method)}`);
+  }
+}
+
+const isPlainObject = (v: unknown): v is Record<string, any> => v !== null && typeof v === 'object' && !Array.isArray(v);
+const metaOf = (params: unknown): Record<string, unknown> | undefined => (isPlainObject(params) && isPlainObject(params._meta) ? params._meta : undefined);
+const hasClaim = (params: unknown) => {
+  const meta = metaOf(params);
+  return meta !== undefined && META_VERSION in meta;
+};
+
+/** 2026 信封必须有 protocolVersion（字符串）与 clientCapabilities（对象）；clientInfo 可选，给了就要是 {name, version}。 */
+function envelopeIssue(meta: Record<string, unknown>): { key: string; problem: string } | undefined {
+  if (typeof meta[META_VERSION] !== 'string') return { key: META_VERSION, problem: META_VERSION in meta ? 'expected a protocol version string' : 'missing' };
+  if (!(META_CLIENT_CAPS in meta)) return { key: META_CLIENT_CAPS, problem: 'missing' };
+  if (!isPlainObject(meta[META_CLIENT_CAPS])) return { key: META_CLIENT_CAPS, problem: 'expected an object' };
+  const info = meta[META_CLIENT_INFO];
+  if (info !== undefined && !(isPlainObject(info) && typeof info.name === 'string' && typeof info.version === 'string')) return { key: META_CLIENT_INFO, problem: 'expected {name, version}' };
+  return undefined;
+}
+
+const B64_CANONICAL = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/;
+/** Mcp-Name 等头可以用 =?base64?…?= 携带非 ASCII 值；编码不规范返回 undefined（必须拒绝）。 */
+export function decodeHeaderValue(value: string): string | undefined {
+  if (!(value.startsWith('=?base64?') && value.endsWith('?='))) return value;
+  const b64 = value.slice(9, -2);
+  if (!B64_CANONICAL.test(b64)) return undefined;
+  try {
+    return new TextDecoder('utf-8', { fatal: true, ignoreBOM: false }).decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)));
+  } catch {
+    return undefined;
+  }
+}
+
+/** 这些方法的 Mcp-Name 头要等于请求体里的对应字段（本服务端只有 tools/call）。 */
+const MCP_NAME_SOURCE: Record<string, string> = { 'tools/call': 'name', 'prompts/get': 'name', 'resources/read': 'uri' };
+
+interface Reject {
+  kind: 'reject';
+  status: number;
+  code: number;
+  message: string;
+  data?: unknown;
+}
+type Route = { kind: 'legacy' } | { kind: 'modern-request'; msg: RpcMessage } | { kind: 'modern-notification' } | Reject;
+const reject = (code: number, message: string, data?: unknown, status = 400): Reject => ({ kind: 'reject', status, code, message, data });
+const mismatch = (header: string, body: string) => reject(HEADER_MISMATCH, `Bad Request: the request headers and body disagree: ${body}`, { mismatch: { header, body } });
+
+interface StdHeaders {
+  version?: string;
+  method?: string;
+  name?: string;
+}
+
+/** 按请求体分流（请求体为主，请求头只做交叉校验），规则与官方 SDK v2 的 classifyInboundRequest 一致。 */
+export function classifyMcpBody(body: unknown, h: StdHeaders): Route {
+  const headerModern = h.version !== undefined && isModernVersion(h.version);
+  if (Array.isArray(body)) {
+    if (body.some((m) => isPlainObject(m) && hasClaim(m.params))) return reject(-32600, 'Bad Request: JSON-RPC batches may not contain requests for protocol revision 2026-07-28 or later');
+    return { kind: 'legacy' };
+  }
+  if (!isPlainObject(body) || typeof body.method !== 'string') return { kind: 'legacy' };
+  const method = body.method;
+  const params = body.params;
+  const isRequest = body.id !== undefined && body.id !== null;
+  const meta = metaOf(params);
+  const claim = meta !== undefined && META_VERSION in meta;
+
+  if (!isRequest) {
+    if (claim) {
+      const claimed = meta![META_VERSION];
+      if (typeof claimed !== 'string') return reject(-32602, `Invalid _meta envelope for protocol revision 2026-07-28: ${META_VERSION}: expected a protocol version string`, { envelope: { key: META_VERSION, problem: 'expected a protocol version string' } });
+      if (h.version !== undefined && h.version !== claimed) return mismatch(h.version, `the notification envelope names protocol version ${claimed} but the MCP-Protocol-Version header names ${h.version}`);
+      if (isModernVersion(claimed) && h.method !== undefined && h.method !== method) return mismatch(h.method, `the notification body names method ${method} but the Mcp-Method header names ${h.method}`);
+      return { kind: 'modern-notification' };
+    }
+    if (headerModern) {
+      if (h.method !== undefined && h.method !== method) return mismatch(h.method, `the notification body names method ${method} but the Mcp-Method header names ${h.method}`);
+      return { kind: 'modern-notification' };
+    }
+    return { kind: 'legacy' };
+  }
+
+  if (method === 'initialize' && !(claim && envelopeIssue(meta!) === undefined && isModernVersion(String(meta![META_VERSION])))) {
+    if (headerModern) return mismatch(h.version!, 'an initialize request (legacy handshake) was sent with a modern MCP-Protocol-Version header');
+    return { kind: 'legacy' };
+  }
+  if (claim) {
+    const issue = envelopeIssue(meta!);
+    if (issue) return reject(-32602, `Invalid _meta envelope for protocol revision 2026-07-28: ${issue.key}: ${issue.problem}`, { envelope: issue });
+    const claimed = meta![META_VERSION] as string;
+    if (h.version !== undefined && h.version !== claimed) return mismatch(h.version, `the body envelope names protocol version ${claimed} but the MCP-Protocol-Version header names ${h.version}`);
+    if (h.method !== undefined && h.method !== method) return mismatch(h.method, `the body names method ${method} but the Mcp-Method header names ${h.method}`);
+    if (!MODERN_PROTOCOL_VERSIONS.includes(claimed)) return reject(UNSUPPORTED_PROTOCOL_VERSION, `Unsupported protocol version: ${claimed}`, { supported: [...MODERN_PROTOCOL_VERSIONS], requested: claimed });
+    // 标准请求头必须齐全（SEP-2243）
+    if (h.version === undefined) return mismatch('(missing)', `the body envelope names protocol version ${claimed} but the required MCP-Protocol-Version header is absent`);
+    if (h.method === undefined) return mismatch('(missing)', `the body names method ${method} but the required Mcp-Method header is absent`);
+    const field = Object.hasOwn(MCP_NAME_SOURCE, method) ? MCP_NAME_SOURCE[method]! : undefined;
+    const bodyValue = field && isPlainObject(params) && typeof params[field] === 'string' ? (params[field] as string) : undefined;
+    if (field && bodyValue !== undefined) {
+      if (h.name === undefined) return mismatch('(missing)', `the body carries params.${field}="${bodyValue}" but the required Mcp-Name header is absent`);
+      const decoded = decodeHeaderValue(h.name);
+      if (decoded === undefined) return mismatch(h.name, 'the Mcp-Name header carries an invalid Base64 sentinel value');
+      if (decoded !== bodyValue) return mismatch(h.name, `the body carries params.${field}="${bodyValue}" but the Mcp-Name header names "${decoded}"`);
+    }
+    return { kind: 'modern-request', msg: body as RpcMessage };
+  }
+  if (headerModern) {
+    const missing = meta === undefined ? ['_meta'] : [META_VERSION, ...(META_CLIENT_CAPS in meta ? [] : [META_CLIENT_CAPS])];
+    return reject(-32602, `Invalid params: the MCP-Protocol-Version header names protocol revision ${h.version}, but the request is missing the required per-request envelope key(s): ${missing.join(', ')}`, { envelope: { missing } });
+  }
+  return { kind: 'legacy' };
+}
+
 async function handleMessage(env: Env, msg: RpcMessage, ctx: McpCtx): Promise<object | null> {
   const isRequest = msg && typeof msg === 'object' && 'id' in msg && msg.id !== undefined && msg.id !== null && typeof msg.method === 'string';
   const isNotification = msg && typeof msg === 'object' && typeof msg.method === 'string' && !('id' in msg && msg.id !== undefined);
@@ -282,12 +439,9 @@ async function handleMessage(env: Env, msg: RpcMessage, ctx: McpCtx): Promise<ob
       const protocolVersion = SUPPORTED_PROTOCOL_VERSIONS.includes(requested) ? requested : LATEST;
       return rpcResult(id, {
         protocolVersion,
-        capabilities: { tools: { listChanged: false } },
+        capabilities: SERVER_CAPABILITIES,
         serverInfo: SERVER_INFO,
-        instructions:
-          ctx.scope === 'admin'
-            ? '这是 Winston 个人博客的管理接口。文章用 slug 标识；create_post 默认存为草稿，确认后用 publish_post 发布。正文为 Markdown。'
-            : `这是 Winston 个人博客的 MCP 接口，当前令牌权限：${SCOPE_LABEL[ctx.scope]}（${ctx.scope}）。tools/list 只列出这个令牌能用的工具；作者工具只能操作令牌所属会员自己的作品，create_my_work 默认存为草稿。`,
+        instructions: instructionsFor(ctx),
       });
     }
     case 'ping':
@@ -312,10 +466,7 @@ export async function handleMcp(req: Request, env: Env, auth: McpAuth = { scope:
   }
   if (req.method !== 'POST') return new Response(null, { status: 405, headers: { ...headers, allow: 'POST' } });
 
-  const pv = req.headers.get('mcp-protocol-version');
-  if (pv && !SUPPORTED_PROTOCOL_VERSIONS.includes(pv)) {
-    return json(rpcError(null, -32600, `Unsupported MCP-Protocol-Version: ${pv}`), { status: 400, headers });
-  }
+  const pv = req.headers.get('mcp-protocol-version')?.trim() || undefined;
   const ct = (req.headers.get('content-type') ?? '').toLowerCase();
   if (!ct.includes('application/json')) {
     return json(rpcError(null, -32700, 'Content-Type 必须是 application/json'), { status: 415, headers });
@@ -329,6 +480,16 @@ export async function handleMcp(req: Request, env: Env, auth: McpAuth = { scope:
     return json(rpcError(null, -32700, 'Parse error'), { status: 400, headers });
   }
 
+  const route = classifyMcpBody(body, { version: pv, method: req.headers.get('mcp-method')?.trim() || undefined, name: req.headers.get('mcp-name')?.trim() || undefined });
+  const bodyId = isPlainObject(body) && (typeof body.id === 'string' || typeof body.id === 'number') ? (body.id as Id) : null;
+  if (route.kind === 'reject') return json(rpcError(bodyId, route.code, route.message, route.data), { status: route.status, headers });
+  if (route.kind === 'modern-notification') return new Response(null, { status: 202, headers });
+  if (route.kind === 'modern-request') return json(await handleModernRequest(env, route.msg, ctx), { headers });
+
+  // 2025 握手修订
+  if (pv && !SUPPORTED_PROTOCOL_VERSIONS.includes(pv)) {
+    return json(rpcError(null, -32600, `Unsupported MCP-Protocol-Version: ${pv}`), { status: 400, headers });
+  }
   if (Array.isArray(body)) {
     if (body.length === 0) return json(rpcError(null, -32600, 'Invalid Request'), { status: 400, headers });
     const out = (await Promise.all(body.map((m) => handleMessage(env, m as RpcMessage, ctx)))).filter(Boolean);

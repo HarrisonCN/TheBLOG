@@ -30,6 +30,7 @@ const fly: Motion = { frames: [{ translate: '0 0' }, { translate: '3px -3px' }, 
 const spin: Motion = { frames: [{ rotate: '0deg' }, { rotate: '360deg' }], duration: 700 };
 const swing: Motion = { frames: [{ rotate: '0deg' }, { rotate: '14deg' }, { rotate: '-10deg' }, { rotate: '5deg' }, { rotate: '0deg' }], duration: 700, origin: '30% 20%' };
 const redraw: Motion = { frames: [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], duration: 560, target: 'draw' };
+const slide: Motion = { frames: [{ translate: '0 0' }, { translate: '-2px 0' }, { translate: '2px 0' }, { translate: '0 0' }], duration: 560 };
 
 const TABLE: Record<string, Motion> = {
   // 与 Motionary ANIM_ICONS 同源
@@ -43,7 +44,16 @@ const TABLE: Record<string, Motion> = {
   arrowLeft: { ...nudgeRight, frames: [{ translate: '0 0' }, { translate: '-5px 0' }, { translate: '0 0' }] }, verified: redraw, copy: pop, edit: wiggle, plus: spin, home: nudgeUp, file: nudgeUp,
   folder: pop, book: pop, archive: nudgeUp, users: pop, user: pop, message: pop, chart: redraw, list: redraw, globe: spin, aperture: spin, code: wiggle, fork: redraw, lock: wiggle, eye: pop,
   calendar: pop, image: pop, box: pop, library: pop, briefcase: pop, music: wiggle, gamepad: wiggle, logout: nudgeRight, trash: wiggle, dashboard: pop, shuffle: redraw,
+  // 1.59 栏目图标：线条类重描，物件类弹一下 / 摆一下
+  swatch: swing, light: pop, split: slide, calendarPhoto: pop, magazine: swing, hall: pop, thirds: redraw, route: redraw, stack: nudgeUp, story: redraw,
+  question: wiggle, hash: redraw, critique: pop, note: swing, circles: spin, pulse: redraw, relay: redraw, ticket: wiggle, target: pop, bars: redraw, feed: nudgeUp,
+  bookOpen: pop, cap: nudgeUp, glossary: pop, mic: wiggle, quote: pop, exposure: redraw, depth: slide, film: redraw, clipboard: redraw, inspect: M('search'),
+  layers: nudgeUp, commit: redraw, signpost: swing, eyeOff: pop,
+  // 栏目 / 入口上一直用默认动作的几个，补上自己的
+  compass: spin, flag: swing, tool: wiggle, grid: pop, shield: pop, bell: M('bell'), userPlus: pop,
 };
+/** 有自己悬停动作的图标（其余用默认的 pop）；单测要求 site-map 用到的图标都在这里。 */
+export const hasIconMotion = (name: string): boolean => Object.hasOwn(TABLE, name);
 const DEFAULT: Motion = pop;
 
 let installed = false;
