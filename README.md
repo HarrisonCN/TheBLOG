@@ -59,7 +59,7 @@ web/                    前端（Vite + TypeScript，无框架）
   src/demo/             演示模式：mock-api.ts（localStorage 版 API）、seed.ts（示例文章）、client.ts（提示条 / 图片压缩）
   demo-assets/          演示用 SVG 封面与头像（原创，MIT）
   scripts/prerender.mjs 构建期从 API 拉数据，生成静态 HTML + JSON 快照 + Pages _headers（--demo：用种子数据，生成 404.html / admin/）
-gateway/gateway.config.yaml   mcp-gateway v11 示例配置
+gateway/gateway.config.yaml   mcp-gateway v17 示例配置（schema v13，Node ≥ 24）
 docs/mcp-clients.md     Claude / Cursor / 网关接入说明
 docs/ops.md             运维手册：密钥、备份 / 恢复、Time Travel、回滚、补偿迁移、监控
 docs/security.md        账号安全与隐私：会话、Passkey、安全记录、导出、注销清除策略、管理员二次验证
@@ -226,7 +226,7 @@ npm run dev:web        # 前端    http://localhost:5173 （/api、/mcp 代理�
 ```bash
 npm run typecheck
 npm test               # worker 514 个 + web 976 个单元测试（含 CI 里每次都跑的 D1 恢复演练）
-npm run e2e            # wrangler dev + 官方 MCP SDK 客户端建文、改文、发布 → 前端构建 → 检查生成的页面
+npm run e2e            # wrangler dev + 官方 MCP 客户端 v2（2026-07-28 与 2025 握手两个修订）建文、改文、发布 → 前端构建 → 检查生成的页面
 ```
 
 ## 部署到 Cloudflare
