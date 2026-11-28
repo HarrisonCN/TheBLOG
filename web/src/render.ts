@@ -39,60 +39,38 @@ import type { QuoteCard } from './reading-core';
 import { groupPage, groupsPage } from './groups-view';
 import { photoToolPage } from './photo-tools-view';
 import { guidePage } from './guide-view';
-import { issuePage, magazinePage } from './magazine-view';
-import { MAG_SLUG_RE, type Issue, type IssueSummary } from './magazine-core';
-import { avListPage, avPage } from './av-view';
-import { AV_SLUG_RE, type AvSummary, type AvWork } from './media-core';
-import { hallListPage, hallPage } from './hall-view';
-import { HALL_SLUG_RE, type Hall, type HallSummary } from './gallery-core';
-import { listPage as glossaryListPage, detailPage as glossaryDetailPage } from './glossary-view';
-import { SLUG_RE as Glossary_SLUG_RE, type Item as GlossaryItem, type Summary as GlossarySummary } from './glossary-core';
-import { listPage as retouchListPage, detailPage as retouchDetailPage } from './retouch-view';
-import { SLUG_RE as Retouch_SLUG_RE, type Item as RetouchItem, type Summary as RetouchSummary } from './retouch-core';
-import { listPage as checklistsListPage, detailPage as checklistsDetailPage } from './checklist-view';
-import { SLUG_RE as Checklists_SLUG_RE, type Item as ChecklistsItem, type Summary as ChecklistsSummary } from './checklist-core';
-import { listPage as calendarListPage, detailPage as calendarDetailPage } from './calendar-view';
-import { SLUG_RE as Calendar_SLUG_RE, type Item as CalendarItem, type Summary as CalendarSummary } from './calendar-core';
-import { listPage as coursesListPage, detailPage as coursesDetailPage } from './course-view';
-import { SLUG_RE as Courses_SLUG_RE, type Item as CoursesItem, type Summary as CoursesSummary } from './course-core';
-import { listPage as critiqueListPage, detailPage as critiqueDetailPage } from './critique-view';
-import { SLUG_RE as Critique_SLUG_RE, type Item as CritiqueItem, type Summary as CritiqueSummary } from './critique-core';
-import { listPage as walksListPage, detailPage as walksDetailPage } from './walk-view';
-import { SLUG_RE as Walks_SLUG_RE, type Item as WalksItem, type Summary as WalksSummary } from './walk-core';
-import { listPage as colorsListPage, detailPage as colorsDetailPage } from './color-view';
-import { SLUG_RE as Colors_SLUG_RE, type Item as ColorsItem, type Summary as ColorsSummary } from './color-core';
-import { listPage as interviewsListPage, detailPage as interviewsDetailPage } from './interview-view';
-import { SLUG_RE as Interviews_SLUG_RE, type Item as InterviewsItem, type Summary as InterviewsSummary } from './interview-core';
-import { listPage as challengesListPage, detailPage as challengesDetailPage } from './challenge-view';
-import { SLUG_RE as Challenges_SLUG_RE, type Item as ChallengesItem, type Summary as ChallengesSummary } from './challenge-core';
-import { listPage as filmListPage, detailPage as filmDetailPage } from './film-view';
-import { SLUG_RE as Film_SLUG_RE, type Item as FilmItem, type Summary as FilmSummary } from './film-core';
-import { listPage as compositionListPage, detailPage as compositionDetailPage } from './composition-view';
-import { SLUG_RE as Composition_SLUG_RE, type Item as CompositionItem, type Summary as CompositionSummary } from './composition-core';
-import { listPage as callsListPage, detailPage as callsDetailPage } from './call-view';
-import { SLUG_RE as Calls_SLUG_RE, type Item as CallsItem, type Summary as CallsSummary } from './call-core';
-import { listPage as behindListPage, detailPage as behindDetailPage } from './behind-view';
-import { SLUG_RE as Behind_SLUG_RE, type Item as BehindItem, type Summary as BehindSummary } from './behind-core';
-import { listPage as portfolioListPage, detailPage as portfolioDetailPage } from './portfolio-view';
-import { SLUG_RE as Portfolio_SLUG_RE, type Item as PortfolioItem, type Summary as PortfolioSummary } from './portfolio-core';
-import { listPage as circlesListPage, detailPage as circlesDetailPage } from './circles-view';
-import { SLUG_RE as Circles_SLUG_RE, type Item as CirclesItem, type Summary as CirclesSummary } from './circles-core';
-import { listPage as qaListPage, detailPage as qaDetailPage } from './qa-view';
-import { SLUG_RE as Qa_SLUG_RE, type Item as QaItem, type Summary as QaSummary } from './qa-core';
-import { listPage as pollsListPage, detailPage as pollsDetailPage } from './polls-view';
-import { SLUG_RE as Polls_SLUG_RE, type Item as PollsItem, type Summary as PollsSummary } from './polls-core';
-import { listPage as activityListPage, detailPage as activityDetailPage } from './activity-view';
-import { SLUG_RE as Activity_SLUG_RE, type Item as ActivityItem, type Summary as ActivitySummary } from './activity-core';
-import { listPage as relayListPage, detailPage as relayDetailPage } from './relay-view';
-import { SLUG_RE as Relay_SLUG_RE, type Item as RelayItem, type Summary as RelaySummary } from './relay-core';
-import { listPage as meetupsListPage, detailPage as meetupsDetailPage } from './meetups-view';
-import { SLUG_RE as Meetups_SLUG_RE, type Item as MeetupsItem, type Summary as MeetupsSummary } from './meetups-core';
-import { listPage as bookclubListPage, detailPage as bookclubDetailPage } from './bookclub-view';
-import { SLUG_RE as Bookclub_SLUG_RE, type Item as BookclubItem, type Summary as BookclubSummary } from './bookclub-core';
-import { listPage as threadsListPage, detailPage as threadsDetailPage } from './threads-view';
-import { SLUG_RE as Threads_SLUG_RE, type Item as ThreadsItem, type Summary as ThreadsSummary } from './threads-core';
+import type { Issue, IssueSummary } from './magazine-core';
+import type { AvSummary, AvWork } from './media-core';
+import type { Hall, HallSummary } from './gallery-core';
+import type { Item as GlossaryItem, Summary as GlossarySummary } from './glossary-core';
+import type { Item as RetouchItem, Summary as RetouchSummary } from './retouch-core';
+import type { Item as ChecklistsItem, Summary as ChecklistsSummary } from './checklist-core';
+import type { Item as CalendarItem, Summary as CalendarSummary } from './calendar-core';
+import type { Item as CoursesItem, Summary as CoursesSummary } from './course-core';
+import type { Item as CritiqueItem, Summary as CritiqueSummary } from './critique-core';
+import type { Item as WalksItem, Summary as WalksSummary } from './walk-core';
+import type { Item as ColorsItem, Summary as ColorsSummary } from './color-core';
+import type { Item as InterviewsItem, Summary as InterviewsSummary } from './interview-core';
+import type { Item as ChallengesItem, Summary as ChallengesSummary } from './challenge-core';
+import type { Item as FilmItem, Summary as FilmSummary } from './film-core';
+import type { Item as CompositionItem, Summary as CompositionSummary } from './composition-core';
+import type { Item as CallsItem, Summary as CallsSummary } from './call-core';
+import type { Item as BehindItem, Summary as BehindSummary } from './behind-core';
+import type { Item as PortfolioItem, Summary as PortfolioSummary } from './portfolio-core';
+import type { Item as CirclesItem, Summary as CirclesSummary } from './circles-core';
+import type { Item as QaItem, Summary as QaSummary } from './qa-core';
+import type { Item as PollsItem, Summary as PollsSummary } from './polls-core';
+import type { Item as ActivityItem, Summary as ActivitySummary } from './activity-core';
+import type { Item as RelayItem, Summary as RelaySummary } from './relay-core';
+import type { Item as MeetupsItem, Summary as MeetupsSummary } from './meetups-core';
+import type { Item as BookclubItem, Summary as BookclubSummary } from './bookclub-core';
+import type { Item as ThreadsItem, Summary as ThreadsSummary } from './threads-core';
 // @content:imports — L36+ 内容栏目挂载点（scaffold）
 import { GROUP_SLUG_RE } from './group-core';
+import { view } from './route-views';
+import { ROUTE_SLUG } from './route-slugs';
+/** 1.60：内容栏目视图按路由懒加载——渲染前先 await loadRouteView(route)（预渲染 / 单测：loadAllRouteViews()）。 */
+export { loadAllRouteViews, loadRouteView, routeViewReady } from './route-views';
 
 let md: (s: string) => string = renderMarkdown;
 export function setMarkdownRenderer(fn: (s: string) => string): void {
@@ -423,82 +401,82 @@ export function parseRoute(pathname: string): Route {
   if (m) return isMonthKey(m[1]!) ? { name: 'month', ym: m[1]! } : { name: 'notfound' };
   // L33：杂志期刊
   m = /^\/magazine\/([^/]+)$/.exec(p);
-  if (m) return MAG_SLUG_RE.test(m[1]!) ? { name: 'issue', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.magazine.test(m[1]!) ? { name: 'issue', slug: m[1]! } : { name: 'notfound' };
   // L34：视频与声音作品
   m = /^\/av\/([^/]+)$/.exec(p);
-  if (m) return AV_SLUG_RE.test(m[1]!) ? { name: 'av', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.av.test(m[1]!) ? { name: 'av', slug: m[1]! } : { name: 'notfound' };
   // L35：沉浸式展厅
   m = /^\/halls\/([^/]+)$/.exec(p);
-  if (m) return HALL_SLUG_RE.test(m[1]!) ? { name: 'hall', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.hall.test(m[1]!) ? { name: 'hall', slug: m[1]! } : { name: 'notfound' };
   // L36：摄影术语表
   m = /^\/glossary\/([^/]+)$/.exec(p);
-  if (m) return Glossary_SLUG_RE.test(m[1]!) ? { name: 'term', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.glossary.test(m[1]!) ? { name: 'term', slug: m[1]! } : { name: 'notfound' };
   // L37：修图前后对比
   m = /^\/retouch\/([^/]+)$/.exec(p);
-  if (m) return Retouch_SLUG_RE.test(m[1]!) ? { name: 'retouchcase', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.retouch.test(m[1]!) ? { name: 'retouchcase', slug: m[1]! } : { name: 'notfound' };
   // L38：拍摄清单
   m = /^\/checklists\/([^/]+)$/.exec(p);
-  if (m) return Checklists_SLUG_RE.test(m[1]!) ? { name: 'checklist', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.checklist.test(m[1]!) ? { name: 'checklist', slug: m[1]! } : { name: 'notfound' };
   // L39：照片日历
   m = /^\/calendar\/([^/]+)$/.exec(p);
-  if (m) return Calendar_SLUG_RE.test(m[1]!) ? { name: 'calendarmonth', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.calendar.test(m[1]!) ? { name: 'calendarmonth', slug: m[1]! } : { name: 'notfound' };
   // L40：课程笔记
   m = /^\/courses\/([^/]+)$/.exec(p);
-  if (m) return Courses_SLUG_RE.test(m[1]!) ? { name: 'course', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.course.test(m[1]!) ? { name: 'course', slug: m[1]! } : { name: 'notfound' };
   // L41：作品点评
   m = /^\/critique\/([^/]+)$/.exec(p);
-  if (m) return Critique_SLUG_RE.test(m[1]!) ? { name: 'critiquework', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.critique.test(m[1]!) ? { name: 'critiquework', slug: m[1]! } : { name: 'notfound' };
   // L42：扫街路线
   m = /^\/walks\/([^/]+)$/.exec(p);
-  if (m) return Walks_SLUG_RE.test(m[1]!) ? { name: 'walk', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.walk.test(m[1]!) ? { name: 'walk', slug: m[1]! } : { name: 'notfound' };
   // L43：色彩研究
   m = /^\/colors\/([^/]+)$/.exec(p);
-  if (m) return Colors_SLUG_RE.test(m[1]!) ? { name: 'colorstudy', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.color.test(m[1]!) ? { name: 'colorstudy', slug: m[1]! } : { name: 'notfound' };
   // L44：摄影人访谈
   m = /^\/interviews\/([^/]+)$/.exec(p);
-  if (m) return Interviews_SLUG_RE.test(m[1]!) ? { name: 'interview', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.interview.test(m[1]!) ? { name: 'interview', slug: m[1]! } : { name: 'notfound' };
   // L45：52 周挑战
   m = /^\/challenges\/([^/]+)$/.exec(p);
-  if (m) return Challenges_SLUG_RE.test(m[1]!) ? { name: 'challenge', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.challenge.test(m[1]!) ? { name: 'challenge', slug: m[1]! } : { name: 'notfound' };
   // L46：胶片记录
   m = /^\/film\/([^/]+)$/.exec(p);
-  if (m) return Film_SLUG_RE.test(m[1]!) ? { name: 'filmroll', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.film.test(m[1]!) ? { name: 'filmroll', slug: m[1]! } : { name: 'notfound' };
   // L47：构图辅助线
   m = /^\/composition\/([^/]+)$/.exec(p);
-  if (m) return Composition_SLUG_RE.test(m[1]!) ? { name: 'compositionstudy', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.composition.test(m[1]!) ? { name: 'compositionstudy', slug: m[1]! } : { name: 'notfound' };
   // L48：投稿与展览征集
   m = /^\/calls\/([^/]+)$/.exec(p);
-  if (m) return Calls_SLUG_RE.test(m[1]!) ? { name: 'call', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.call.test(m[1]!) ? { name: 'call', slug: m[1]! } : { name: 'notfound' };
   // L49：作品幕后
   m = /^\/behind\/([^/]+)$/.exec(p);
-  if (m) return Behind_SLUG_RE.test(m[1]!) ? { name: 'behindwork', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.behind.test(m[1]!) ? { name: 'behindwork', slug: m[1]! } : { name: 'notfound' };
   // L50：毕业作品集
   m = /^\/portfolio\/([^/]+)$/.exec(p);
-  if (m) return Portfolio_SLUG_RE.test(m[1]!) ? { name: 'portfolioset', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.portfolio.test(m[1]!) ? { name: 'portfolioset', slug: m[1]! } : { name: 'notfound' };
   // L51：兴趣圈子
   m = /^\/circles\/([^/]+)$/.exec(p);
-  if (m) return Circles_SLUG_RE.test(m[1]!) ? { name: 'circle', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.circles.test(m[1]!) ? { name: 'circle', slug: m[1]! } : { name: 'notfound' };
   // L52：问答区
   m = /^\/qa\/([^/]+)$/.exec(p);
-  if (m) return Qa_SLUG_RE.test(m[1]!) ? { name: 'question', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.qa.test(m[1]!) ? { name: 'question', slug: m[1]! } : { name: 'notfound' };
   // L53：投票与小测验
   m = /^\/polls\/([^/]+)$/.exec(p);
-  if (m) return Polls_SLUG_RE.test(m[1]!) ? { name: 'poll', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.polls.test(m[1]!) ? { name: 'poll', slug: m[1]! } : { name: 'notfound' };
   // L54：关注与动态流
   m = /^\/activity\/([^/]+)$/.exec(p);
-  if (m) return Activity_SLUG_RE.test(m[1]!) ? { name: 'stream', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.activity.test(m[1]!) ? { name: 'stream', slug: m[1]! } : { name: 'notfound' };
   // L55：接龙写作
   m = /^\/relay\/([^/]+)$/.exec(p);
-  if (m) return Relay_SLUG_RE.test(m[1]!) ? { name: 'relaystory', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.relay.test(m[1]!) ? { name: 'relaystory', slug: m[1]! } : { name: 'notfound' };
   // L56：活动与聚会
   m = /^\/meetups\/([^/]+)$/.exec(p);
-  if (m) return Meetups_SLUG_RE.test(m[1]!) ? { name: 'meetup', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.meetups.test(m[1]!) ? { name: 'meetup', slug: m[1]! } : { name: 'notfound' };
   // L57：读书会
   m = /^\/book-club\/([^/]+)$/.exec(p);
-  if (m) return Bookclub_SLUG_RE.test(m[1]!) ? { name: 'clubbook', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.bookclub.test(m[1]!) ? { name: 'clubbook', slug: m[1]! } : { name: 'notfound' };
   // L58：话题广场
   m = /^\/threads\/([^/]+)$/.exec(p);
-  if (m) return Threads_SLUG_RE.test(m[1]!) ? { name: 'thread', slug: m[1]! } : { name: 'notfound' };
+  if (m) return ROUTE_SLUG.threads.test(m[1]!) ? { name: 'thread', slug: m[1]! } : { name: 'notfound' };
   // L28：小组详情
   m = /^\/groups\/([^/]+)$/.exec(p);
   if (m) return GROUP_SLUG_RE.test(m[1]!) ? { name: 'group', slug: m[1]! } : { name: 'notfound' };
@@ -2166,109 +2144,109 @@ export function renderRoute(route: Route, site: SiteData, x: Extra = {}): Page {
     case 'guide':
       return guidePage(site, route);
     case 'magazine':
-      return magazinePage(site, route, x.issues ?? []);
+      return view('magazine').magazinePage(site, route, x.issues ?? []);
     case 'issue':
-      return x.issue ? issuePage(site, route, x.issue, x.issueNav ?? { prev: null, next: null }) : notFoundPage(site, route);
+      return x.issue ? view('magazine').issuePage(site, route, x.issue, x.issueNav ?? { prev: null, next: null }) : notFoundPage(site, route);
     case 'avlist':
-      return avListPage(site, route, x.avWorks ?? []);
+      return view('av').avListPage(site, route, x.avWorks ?? []);
     case 'av':
-      return x.avWork ? avPage(site, route, x.avWork) : notFoundPage(site, route);
+      return x.avWork ? view('av').avPage(site, route, x.avWork) : notFoundPage(site, route);
     case 'halls':
-      return hallListPage(site, route, x.halls ?? []);
+      return view('hall').hallListPage(site, route, x.halls ?? []);
     case 'hall':
-      return x.hall ? hallPage(site, route, x.hall) : notFoundPage(site, route);
+      return x.hall ? view('hall').hallPage(site, route, x.hall) : notFoundPage(site, route);
     case 'glossary':
-      return glossaryListPage(site, route, x.terms ?? []);
+      return view('glossary').listPage(site, route, x.terms ?? []);
     case 'term':
-      return x.term ? glossaryDetailPage(site, route, x.term) : notFoundPage(site, route);
+      return x.term ? view('glossary').detailPage(site, route, x.term) : notFoundPage(site, route);
     case 'retouch':
-      return retouchListPage(site, route, x.retouchCases ?? []);
+      return view('retouch').listPage(site, route, x.retouchCases ?? []);
     case 'retouchcase':
-      return x.retouchCase ? retouchDetailPage(site, route, x.retouchCase) : notFoundPage(site, route);
+      return x.retouchCase ? view('retouch').detailPage(site, route, x.retouchCase) : notFoundPage(site, route);
     case 'checklists':
-      return checklistsListPage(site, route, x.checklists ?? []);
+      return view('checklist').listPage(site, route, x.checklists ?? []);
     case 'checklist':
-      return x.checklist ? checklistsDetailPage(site, route, x.checklist) : notFoundPage(site, route);
+      return x.checklist ? view('checklist').detailPage(site, route, x.checklist) : notFoundPage(site, route);
     case 'calendar':
-      return calendarListPage(site, route, x.calMonths ?? []);
+      return view('calendar').listPage(site, route, x.calMonths ?? []);
     case 'calendarmonth':
-      return x.calMonth ? calendarDetailPage(site, route, x.calMonth) : notFoundPage(site, route);
+      return x.calMonth ? view('calendar').detailPage(site, route, x.calMonth) : notFoundPage(site, route);
     case 'courses':
-      return coursesListPage(site, route, x.courses ?? []);
+      return view('course').listPage(site, route, x.courses ?? []);
     case 'course':
-      return x.course ? coursesDetailPage(site, route, x.course) : notFoundPage(site, route);
+      return x.course ? view('course').detailPage(site, route, x.course) : notFoundPage(site, route);
     case 'critique':
-      return critiqueListPage(site, route, x.critiqueWorks ?? []);
+      return view('critique').listPage(site, route, x.critiqueWorks ?? []);
     case 'critiquework':
-      return x.critiqueWork ? critiqueDetailPage(site, route, x.critiqueWork) : notFoundPage(site, route);
+      return x.critiqueWork ? view('critique').detailPage(site, route, x.critiqueWork) : notFoundPage(site, route);
     case 'walks':
-      return walksListPage(site, route, x.walks ?? []);
+      return view('walk').listPage(site, route, x.walks ?? []);
     case 'walk':
-      return x.walk ? walksDetailPage(site, route, x.walk) : notFoundPage(site, route);
+      return x.walk ? view('walk').detailPage(site, route, x.walk) : notFoundPage(site, route);
     case 'colors':
-      return colorsListPage(site, route, x.colorStudies ?? []);
+      return view('color').listPage(site, route, x.colorStudies ?? []);
     case 'colorstudy':
-      return x.colorStudy ? colorsDetailPage(site, route, x.colorStudy) : notFoundPage(site, route);
+      return x.colorStudy ? view('color').detailPage(site, route, x.colorStudy) : notFoundPage(site, route);
     case 'interviews':
-      return interviewsListPage(site, route, x.interviews ?? []);
+      return view('interview').listPage(site, route, x.interviews ?? []);
     case 'interview':
-      return x.interview ? interviewsDetailPage(site, route, x.interview) : notFoundPage(site, route);
+      return x.interview ? view('interview').detailPage(site, route, x.interview) : notFoundPage(site, route);
     case 'challenges':
-      return challengesListPage(site, route, x.challenges ?? []);
+      return view('challenge').listPage(site, route, x.challenges ?? []);
     case 'challenge':
-      return x.challenge ? challengesDetailPage(site, route, x.challenge) : notFoundPage(site, route);
+      return x.challenge ? view('challenge').detailPage(site, route, x.challenge) : notFoundPage(site, route);
     case 'film':
-      return filmListPage(site, route, x.film ?? []);
+      return view('film').listPage(site, route, x.film ?? []);
     case 'filmroll':
-      return x.filmroll ? filmDetailPage(site, route, x.filmroll) : notFoundPage(site, route);
+      return x.filmroll ? view('film').detailPage(site, route, x.filmroll) : notFoundPage(site, route);
     case 'composition':
-      return compositionListPage(site, route, x.composition ?? []);
+      return view('composition').listPage(site, route, x.composition ?? []);
     case 'compositionstudy':
-      return x.compositionstudy ? compositionDetailPage(site, route, x.compositionstudy) : notFoundPage(site, route);
+      return x.compositionstudy ? view('composition').detailPage(site, route, x.compositionstudy) : notFoundPage(site, route);
     case 'calls':
-      return callsListPage(site, route, x.calls ?? []);
+      return view('call').listPage(site, route, x.calls ?? []);
     case 'call':
-      return x.call ? callsDetailPage(site, route, x.call) : notFoundPage(site, route);
+      return x.call ? view('call').detailPage(site, route, x.call) : notFoundPage(site, route);
     case 'behind':
-      return behindListPage(site, route, x.behind ?? []);
+      return view('behind').listPage(site, route, x.behind ?? []);
     case 'behindwork':
-      return x.behindwork ? behindDetailPage(site, route, x.behindwork) : notFoundPage(site, route);
+      return x.behindwork ? view('behind').detailPage(site, route, x.behindwork) : notFoundPage(site, route);
     case 'portfolio':
-      return portfolioListPage(site, route, x.portfolio ?? []);
+      return view('portfolio').listPage(site, route, x.portfolio ?? []);
     case 'portfolioset':
-      return x.portfolioset ? portfolioDetailPage(site, route, x.portfolioset) : notFoundPage(site, route);
+      return x.portfolioset ? view('portfolio').detailPage(site, route, x.portfolioset) : notFoundPage(site, route);
     case 'circles':
-      return circlesListPage(site, route, x.circles ?? []);
+      return view('circles').listPage(site, route, x.circles ?? []);
     case 'circle':
-      return x.circle ? circlesDetailPage(site, route, x.circle) : notFoundPage(site, route);
+      return x.circle ? view('circles').detailPage(site, route, x.circle) : notFoundPage(site, route);
     case 'qa':
-      return qaListPage(site, route, x.qa ?? []);
+      return view('qa').listPage(site, route, x.qa ?? []);
     case 'question':
-      return x.question ? qaDetailPage(site, route, x.question) : notFoundPage(site, route);
+      return x.question ? view('qa').detailPage(site, route, x.question) : notFoundPage(site, route);
     case 'polls':
-      return pollsListPage(site, route, x.polls ?? []);
+      return view('polls').listPage(site, route, x.polls ?? []);
     case 'poll':
-      return x.poll ? pollsDetailPage(site, route, x.poll) : notFoundPage(site, route);
+      return x.poll ? view('polls').detailPage(site, route, x.poll) : notFoundPage(site, route);
     case 'activity':
-      return activityListPage(site, route, x.activity ?? []);
+      return view('activity').listPage(site, route, x.activity ?? []);
     case 'stream':
-      return x.stream ? activityDetailPage(site, route, x.stream) : notFoundPage(site, route);
+      return x.stream ? view('activity').detailPage(site, route, x.stream) : notFoundPage(site, route);
     case 'relay':
-      return relayListPage(site, route, x.relay ?? []);
+      return view('relay').listPage(site, route, x.relay ?? []);
     case 'relaystory':
-      return x.relaystory ? relayDetailPage(site, route, x.relaystory) : notFoundPage(site, route);
+      return x.relaystory ? view('relay').detailPage(site, route, x.relaystory) : notFoundPage(site, route);
     case 'meetups':
-      return meetupsListPage(site, route, x.meetups ?? []);
+      return view('meetups').listPage(site, route, x.meetups ?? []);
     case 'meetup':
-      return x.meetup ? meetupsDetailPage(site, route, x.meetup) : notFoundPage(site, route);
+      return x.meetup ? view('meetups').detailPage(site, route, x.meetup) : notFoundPage(site, route);
     case 'bookclub':
-      return bookclubListPage(site, route, x.bookclub ?? []);
+      return view('bookclub').listPage(site, route, x.bookclub ?? []);
     case 'clubbook':
-      return x.clubbook ? bookclubDetailPage(site, route, x.clubbook) : notFoundPage(site, route);
+      return x.clubbook ? view('bookclub').detailPage(site, route, x.clubbook) : notFoundPage(site, route);
     case 'threads':
-      return threadsListPage(site, route, x.threads ?? []);
+      return view('threads').listPage(site, route, x.threads ?? []);
     case 'thread':
-      return x.thread ? threadsDetailPage(site, route, x.thread) : notFoundPage(site, route);
+      return x.thread ? view('threads').detailPage(site, route, x.thread) : notFoundPage(site, route);
     case 'group':
       return groupPage(site, route);
     case 'user':

@@ -24,7 +24,7 @@ import { rememberOrigin, veilNavigate } from './route-veil';
 import { pageInPlace } from './list-pager';
 import { upgradeToastIcon } from './result-icon';
 import {
-  appHtml, backdrop, drawer, errorMain, navIndex, festivalBanner, loadingMain, navbar, needs, pageRegion, parseRoute as parsePath, renderRoute, setBasePath, setMarkdownRenderer,
+  appHtml, backdrop, drawer, errorMain, navIndex, festivalBanner, loadingMain, loadRouteView, navbar, needs, pageRegion, parseRoute as parsePath, renderRoute, routeViewReady, setBasePath, setMarkdownRenderer,
   stripBase, url, postPath, tagPath, categoryPath, latestParts, SOCIAL_ROUTES, type Extra, type Page, type Route,
 } from './render';
 import { DEFAULT_PROFILE, DEFAULT_SETTINGS, normalizeSettings, type Post, type PostSummary, type SearchDoc, type SiteData } from './types';
@@ -552,7 +552,8 @@ function updateNavCurrent(route: Route): void {
 }
 
 async function pageFor(route: Route): Promise<Page> {
-  const x = await loadExtra(route);
+  // 1.60：内容栏目的视图按路由懒加载，和取数据并行
+  const [x] = await Promise.all([loadExtra(route), loadRouteView(route)]);
   return renderRoute(route, site, x);
 }
 
@@ -1190,7 +1191,10 @@ async function boot(): Promise<void> {
   const route = parseRoute(location.pathname);
   const prerendered = !!document.getElementById('rt') && !DEMO;
   if (prerendered && snapshot.settings) {
-    current = renderRoute(route, site, { ...extra });
+    await loadRouteView(route).catch(() => undefined);
+    if (routeViewReady(route)) current = renderRoute(route, site, { ...extra });
+  }
+  if (current) {
     afterPaint(current, true);
   } else if (!document.getElementById('rt')) {
     app.innerHTML = `${backdrop()}${navbar(site, route)}<usa-route-transition id="rt" class="rt">${pageRegion({ ...renderRoute({ name: 'notfound' }, site), main: loadingMain(), route })}</usa-route-transition>`;
@@ -1206,7 +1210,8 @@ async function boot(): Promise<void> {
     syncSocialChrome(false);
     void refreshAdmin();
   } catch (e) {
-    if (!current) {
+    // 预渲染的页面已经在屏幕上（例如离线时，这个栏目的视图块还没缓存过）：保留它，不要换成错误页
+    if (!current && !prerendered) {
       firstPaint({ ...renderRoute({ name: 'notfound' }, site), route, main: errorMain((e as Error).message), title: `加载失败 · ${site.settings.siteTitle}` });
       mountChrome(true);
     } else console.warn('刷新数据失败，继续使用构建时快照', e);

@@ -34,6 +34,8 @@ export default defineConfig(({ mode }) => {
     },
     test: {
       include: ['test/**/*.test.ts'],
+      // 1.60：内容栏目视图按路由懒加载，单测开始前一次加载全部
+      setupFiles: ['test/setup-route-views.ts'],
     },
   } as never;
 });
