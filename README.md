@@ -45,19 +45,21 @@ npm run preview:demo -w web # 本地预览：http://localhost:4173/TheBLOG/
 worker/                 Cloudflare Worker（TypeScript）
   src/index.ts          路由：公开 API、登录、后台 API、/mcp
   src/service.ts        文章 / 资料 / 设置的数据访问（REST 与 MCP 共用）
-  src/mcp.ts            MCP（Streamable HTTP，无状态）与 11 个工具
+  src/mcp.ts            MCP（Streamable HTTP，无状态）与工具表（站长令牌 49 个）
+  src/content-registry.ts  26 个内容栏目的站长接口表（index.ts 的站长路由与 MCP 内容工具共用，1.63 起）
   src/auth.ts           PBKDF2 密码、JWT 会话 Cookie、CSRF、登录限流、Bearer token
   src/images.ts         R2 图片上传（文件头校验，拒绝 SVG）
   migrations/           D1 迁移（0002 是种子：欢迎文章 + 占位资料 + 默认设置）
   scripts/hash-secret.mjs  生成密码哈希 / API token / JWT 密钥
   test/                 vitest：API、鉴权、MCP（真实本地 D1/R2，经 wrangler getPlatformProxy）
-packages/core/          @blog/core：web 与 worker 共用的纯函数核心（50 个模块：各栏目的校验 / 排序 / 格式化、content-kit、exif…），只有一份源码，
+packages/core/          @blog/core：web 与 worker 共用的纯函数核心（51 个模块：各栏目的校验 / 排序 / 格式化、content-kit、exif…），只有一份源码，
                         两边都从 @blog/core/<模块> 导入；零依赖，按 Workers 运行时做类型检查（1.61 起；以前 web/src 与 worker/src 各一份副本）
 web/                    前端（Vite + TypeScript，无框架）
   src/render.ts         纯函数视图（浏览器与构建期预渲染共用）；内容栏目的视图按路由懒加载（src/route-views.ts）
   src/markdown.ts       安全 Markdown 渲染（原始 HTML 转义、URL 白名单）+ 浏览器端 DOMPurify
   src/motion.ts         Motionary：core.reveal / runtime/text.splitText / runtime/scroll.scrollScene
   src/admin.ts          /admin 后台
+  src/admin-content.ts  后台「内容栏目」：26 个内容栏目的通用表单 / JSON 编辑、实时校验、预览、导入导出（content-form.ts、content-web.ts）
   src/demo/             演示模式：mock-api.ts（localStorage 版 API）、seed.ts（示例文章）、client.ts（提示条 / 图片压缩）
   demo-assets/          演示用 SVG 封面与头像（原创，MIT）
   scripts/prerender.mjs 构建期从 API 拉数据，生成静态 HTML + JSON 快照 + Pages _headers（--demo：用种子数据，生成 404.html / admin/）
@@ -66,6 +68,7 @@ docs/mcp-clients.md     Claude / Cursor / 网关接入说明
 docs/ops.md             运维手册：密钥、备份 / 恢复、Time Travel、回滚、补偿迁移、监控
 docs/security.md        账号安全与隐私：会话、Passkey、安全记录、导出、注销清除策略、管理员二次验证
 docs/sections.md        栏目地图：9 个栏目、每个功能属于哪个栏目、身份可见性、新增功能怎么挂栏目
+docs/content-admin.md   通用内容后台与 MCP 内容工具（1.63）
 scripts/ops/            部署后冒烟、D1 备份 / 恢复、回滚脚本（backup.yml / rollback.yml / deploy.yml 调用）
 scripts/e2e.mjs         端到端测试
 ```
@@ -146,6 +149,7 @@ scripts/e2e.mjs         端到端测试
 - **内容栏目按路由懒加载（L60 · 1.60.0）**：1.33–1.58 的 26 个内容栏目（视觉杂志、术语表、问答区、话题广场……）的页面视图不再打进首屏，进入栏目时才按需加载，和取数据并行。演示站首屏 JS 从 227.1 KB 降到 **184.7 KB**，性能预算降回 195 KB。离线打开从没访问过的栏目时保留预渲染内容。见 [docs/architecture-followups.md](docs/architecture-followups.md)、[docs/quality.md](docs/quality.md)。
 - **共享核心包（L61 · 1.61.0）**：web 与 worker 共用的 50 个纯函数模块（各栏目的 `*-core.ts`、`content-kit`、`exif`、`note-style`、`badge-design`）以前在 `web/src` 与 `worker/src` 各存一份、靠 47 处「逐字相同」断言守着，现在搬进 npm workspace 包 **`packages/core`（`@blog/core`）**，只有一份；两边（含测试、演示 mock）都从 `@blog/core/<模块>` 导入。新单测守住：不再出现同名副本、不再用相对路径引用、包内零依赖、版本与根一致。行为与产物不变。见 [docs/architecture-followups.md](docs/architecture-followups.md)。
 - **工具链（L62 · 1.62.0）**：浏览器验收的 Playwright 从 1.47.2 升到 1.65.1、axe-core 到 4.14.1，CI 的 browser 任务回到 `ubuntu-latest`（之前为 webkit 依赖固定在 Ubuntu 24.04）；vite、wrangler、workers-types、zod、marked、dompurify 升到最新的小版本。vitest 5、happy-dom 21、TypeScript 7 三个大版本单独排期。见 [docs/quality.md](docs/quality.md)、[docs/architecture-followups.md](docs/architecture-followups.md)。
+- **通用内容后台（L63 · 1.63.0）**：1.33–1.58 的 26 个内容栏目以前只有站长接口、没有后台界面，现在后台多了 **内容栏目**：按栏目列出条目（含草稿），表单或 JSON 两种方式编辑——有 content-kit 字段表的栏目按字段表生成下拉 / 日期 / 数值范围 / 开关，其余按数据结构生成，数组项可增删、上下移；每次输入都用该栏目自己的校验（`@blog/core` 里与 Worker 同一份）实时检查，问题逐条定位到输入框；预览用前台同一个视图渲染详情页（草稿也能看）；复制、删除、导出 / 导入 JSON。MCP 多了 `list_content` / `get_content` / `upsert_content` / `delete_content` 四个站长工具（按 `section` 选栏目，与 HTTP 接口同一份校验与存储）。26 个栏目登记在一张表（`packages/core/src/content-sections.ts`），Worker 的 26 段站长路由改成遍历这张表。不需要数据库迁移。见 [docs/content-admin.md](docs/content-admin.md)。
 - **MCP**：`/mcp`，工具 `list_posts` `get_post` `create_post` `update_post` `delete_post` `publish_post` `get_profile` `update_profile` `get_settings` `update_settings` `upload_image` 以及社区工具 `list_members` `grant_badge` `revoke_badge` `list_sticky_notes` `moderate_sticky_note` `list_inbox` `moderate_inbox` `get_festivals` `set_festivals` `set_projects`，以及 `update_section`（整体替换一个扩展栏目；`get_site_content` 可读取全部栏目）；L20 起还有按令牌作用域分级的开放工具 `whoami` `search_public_works` `get_public_work` `list_public_posts` `get_public_profile` `list_topics`（只读公开）、`list_my_works` `get_my_work` `create_my_work` `update_my_work` `publish_my_work` `delete_my_work`（作者）、`list_moderation_queue` `moderate_content` `list_webmentions` `moderate_webmention`（审核员）。详见 [docs/mcp-clients.md](docs/mcp-clients.md)。
 
 ## API
@@ -231,7 +235,7 @@ npm run dev:web        # 前端    http://localhost:5173 （/api、/mcp 代理�
 
 ```bash
 npm run typecheck
-npm test               # worker 491 个 + web 992 个单元测试（含 CI 里每次都跑的 D1 恢复演练）
+npm test               # worker 498 个 + web 1011 个单元测试（含 CI 里每次都跑的 D1 恢复演练）
 npm run e2e            # wrangler dev + 官方 MCP 客户端 v2（2026-07-28 与 2025 握手两个修订）建文、改文、发布 → 前端构建 → 检查生成的页面
 ```
 
