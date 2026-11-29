@@ -17,32 +17,33 @@ import { routeAdminDiscovery } from './discovery';
 import { routeAdminStudio } from './studio';
 import { routeAdminDm } from './dm';
 import { routeAdminOpen, routeOpen, routeOpenSocial, scheduledOpen, verifyMcpToken } from './open';
-import { routeAdminMagazine, routeMagazinePublic } from './magazine';
-import { routeAdminAv, routeAvPublic } from './av';
-import { routeAdminHalls, routeHallsPublic } from './halls';
-import { routeAdmin as routeAdminGlossary, routePublic as routePublicGlossary } from './glossary';
-import { routeAdmin as routeAdminRetouch, routePublic as routePublicRetouch } from './retouch';
-import { routeAdmin as routeAdminChecklists, routePublic as routePublicChecklists } from './checklists';
-import { routeAdmin as routeAdminCalendar, routePublic as routePublicCalendar } from './calendar';
-import { routeAdmin as routeAdminCourses, routePublic as routePublicCourses } from './courses';
-import { routeAdmin as routeAdminCritique, routePublic as routePublicCritique } from './critique';
-import { routeAdmin as routeAdminWalks, routePublic as routePublicWalks } from './walks';
-import { routeAdmin as routeAdminColors, routePublic as routePublicColors } from './colors';
-import { routeAdmin as routeAdminInterviews, routePublic as routePublicInterviews } from './interviews';
-import { routeAdmin as routeAdminChallenges, routePublic as routePublicChallenges } from './challenges';
-import { routeAdmin as routeAdminFilm, routePublic as routePublicFilm } from './film';
-import { routeAdmin as routeAdminComposition, routePublic as routePublicComposition } from './composition';
-import { routeAdmin as routeAdminCalls, routePublic as routePublicCalls } from './calls';
-import { routeAdmin as routeAdminBehind, routePublic as routePublicBehind } from './behind';
-import { routeAdmin as routeAdminPortfolio, routePublic as routePublicPortfolio } from './portfolio';
-import { routeAdmin as routeAdminCircles, routePublic as routePublicCircles } from './circles';
-import { routeAdmin as routeAdminQa, routePublic as routePublicQa } from './qa';
-import { routeAdmin as routeAdminPolls, routePublic as routePublicPolls } from './polls';
-import { routeAdmin as routeAdminActivity, routePublic as routePublicActivity } from './activity';
-import { routeAdmin as routeAdminRelay, routePublic as routePublicRelay } from './relay';
-import { routeAdmin as routeAdminMeetups, routePublic as routePublicMeetups } from './meetups';
-import { routeAdmin as routeAdminBookclub, routePublic as routePublicBookclub } from './bookclub';
-import { routeAdmin as routeAdminThreads, routePublic as routePublicThreads } from './threads';
+import { routeMagazinePublic } from './magazine';
+import { routeAvPublic } from './av';
+import { routeHallsPublic } from './halls';
+import { routePublic as routePublicGlossary } from './glossary';
+import { routePublic as routePublicRetouch } from './retouch';
+import { routePublic as routePublicChecklists } from './checklists';
+import { routePublic as routePublicCalendar } from './calendar';
+import { routePublic as routePublicCourses } from './courses';
+import { routePublic as routePublicCritique } from './critique';
+import { routePublic as routePublicWalks } from './walks';
+import { routePublic as routePublicColors } from './colors';
+import { routePublic as routePublicInterviews } from './interviews';
+import { routePublic as routePublicChallenges } from './challenges';
+import { routePublic as routePublicFilm } from './film';
+import { routePublic as routePublicComposition } from './composition';
+import { routePublic as routePublicCalls } from './calls';
+import { routePublic as routePublicBehind } from './behind';
+import { routePublic as routePublicPortfolio } from './portfolio';
+import { routePublic as routePublicCircles } from './circles';
+import { routePublic as routePublicQa } from './qa';
+import { routePublic as routePublicPolls } from './polls';
+import { routePublic as routePublicActivity } from './activity';
+import { routePublic as routePublicRelay } from './relay';
+import { routePublic as routePublicMeetups } from './meetups';
+import { routePublic as routePublicBookclub } from './bookclub';
+import { routePublic as routePublicThreads } from './threads';
+import { CONTENT_ADMIN } from './content-registry';
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
 import { rateLimit } from './community';
@@ -365,84 +366,11 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
     // L20 Webmention 审核 / 外发、站点角色、AI 开关
     const aiAdmin = await routeAiStudioAdmin(req, env, sub, () => readJson(req, 8 * 1024));
     if (aiAdmin) return aiAdmin;
-    // L33 视觉杂志（整期 JSON 最多 64 KB）
-    const magAdmin = await routeAdminMagazine(req, env, sub, () => readJson(req, 64 * 1024));
-    if (magAdmin) return magAdmin;
-    // L34 视频与声音（字幕最多 2000 条，整份 JSON 最多 256 KB）
-    const avAdmin = await routeAdminAv(req, env, sub, () => readJson(req, 256 * 1024));
-    if (avAdmin) return avAdmin;
-    // L35 沉浸式展厅（最多 24 件展品，整份 JSON 最多 64 KB）
-    const hallAdmin = await routeAdminHalls(req, env, sub, () => readJson(req, 64 * 1024));
-    if (hallAdmin) return hallAdmin;
-    // L36 摄影术语表（整份 JSON 最多 64 KB）
-    const a36 = await routeAdminGlossary(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a36) return a36;
-    // L37 修图前后对比（整份 JSON 最多 64 KB）
-    const a37 = await routeAdminRetouch(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a37) return a37;
-    // L38 拍摄清单（整份 JSON 最多 64 KB）
-    const a38 = await routeAdminChecklists(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a38) return a38;
-    // L39 照片日历（整份 JSON 最多 64 KB）
-    const a39 = await routeAdminCalendar(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a39) return a39;
-    // L40 课程笔记（整份 JSON 最多 64 KB）
-    const a40 = await routeAdminCourses(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a40) return a40;
-    // L41 作品点评（整份 JSON 最多 64 KB）
-    const a41 = await routeAdminCritique(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a41) return a41;
-    // L42 扫街路线（整份 JSON 最多 64 KB）
-    const a42 = await routeAdminWalks(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a42) return a42;
-    // L43 色彩研究（整份 JSON 最多 64 KB）
-    const a43 = await routeAdminColors(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a43) return a43;
-    // L44 摄影人访谈（整份 JSON 最多 64 KB）
-    const a44 = await routeAdminInterviews(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a44) return a44;
-    // L45 52 周挑战（整份 JSON 最多 64 KB）
-    const a45 = await routeAdminChallenges(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a45) return a45;
-    // L46 胶片记录（整份 JSON 最多 64 KB）
-    const a46 = await routeAdminFilm(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a46) return a46;
-    // L47 构图辅助线（整份 JSON 最多 64 KB）
-    const a47 = await routeAdminComposition(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a47) return a47;
-    // L48 投稿与展览征集（整份 JSON 最多 64 KB）
-    const a48 = await routeAdminCalls(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a48) return a48;
-    // L49 作品幕后（整份 JSON 最多 64 KB）
-    const a49 = await routeAdminBehind(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a49) return a49;
-    // L50 毕业作品集（整份 JSON 最多 64 KB）
-    const a50 = await routeAdminPortfolio(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a50) return a50;
-    // L51 兴趣圈子（整份 JSON 最多 64 KB）
-    const a51 = await routeAdminCircles(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a51) return a51;
-    // L52 问答区（整份 JSON 最多 64 KB）
-    const a52 = await routeAdminQa(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a52) return a52;
-    // L53 投票与小测验（整份 JSON 最多 64 KB）
-    const a53 = await routeAdminPolls(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a53) return a53;
-    // L54 关注与动态流（整份 JSON 最多 64 KB）
-    const a54 = await routeAdminActivity(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a54) return a54;
-    // L55 接龙写作（整份 JSON 最多 64 KB）
-    const a55 = await routeAdminRelay(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a55) return a55;
-    // L56 活动与聚会（整份 JSON 最多 64 KB）
-    const a56 = await routeAdminMeetups(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a56) return a56;
-    // L57 读书会（整份 JSON 最多 64 KB）
-    const a57 = await routeAdminBookclub(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a57) return a57;
-    // L58 话题广场（整份 JSON 最多 64 KB）
-    const a58 = await routeAdminThreads(req, env, sub, () => readJson(req, 64 * 1024));
-    if (a58) return a58;
+    // L33–L58 内容栏目（1.63：按 content-registry 表分发；请求体上限见 @blog/core/content-sections 的 kb）
+    for (const c of CONTENT_ADMIN) {
+      const r = await c.route(req, env, sub, () => readJson(req, c.kb * 1024));
+      if (r) return r;
+    }
     // @content:wk-admin — L36+ 内容栏目挂载点（scaffold）
     const openAdmin = await routeAdminOpen(req, env, sub, url, () => readJson(req, 8 * 1024), ctx);
     if (openAdmin) return openAdmin;

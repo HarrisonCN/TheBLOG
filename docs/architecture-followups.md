@@ -37,3 +37,6 @@
 - 小版本 / 补丁：vite 8.3.4 → 8.4.0、wrangler 4.149.0 → 4.169.0、@cloudflare/workers-types → 5.20261129.1、zod 4.6.5 → 4.6.7、marked 18.1.0 → 18.3.0、dompurify 3.4.16 → 3.5.0。
 - **没做的大版本**（各自单独一版，先读迁移说明）：vitest 4 → 5、happy-dom 20 → 21、TypeScript 5.9 → 7（Go 实现，编译器 API / 插件生态变化最大）；@types/node 保持 22（与 Node 22 运行时一致）。
 
+## 1.63.0 通用内容后台（已完成）与后续
+- 26 个内容栏目登记在 `packages/core/src/content-sections.ts`（键、site-map 入口、接口路径、响应键、大小上限）；`worker/src/content-registry.ts` 接上各栏目的 `routeAdmin`，`index.ts` 的 26 段站长路由改成遍历，MCP 内容工具（`worker/src/content-mcp.ts`）也走同一张表。web 侧 `content-web.ts` 登记详情路由、校验函数与字段表（按需加载），`admin-content.ts` 是后台界面。见 [content-admin.md](content-admin.md)。
+- 后续：① 预览改在 iframe 里加载前台样式表渲染（现在沿用后台的基础样式，个别栏目专用样式缺失，看起来比前台朴素）；② 导入改为服务端批量接口（现在逐条 PUT，不是事务）；③ 1.33–1.50 的 18 个栏目没有 content-kit 字段表（1.51 起的 8 个才有），表单按数据结构生成，没有字数上限提示和枚举下拉（校验照常）；给它们补字段表后表单会自动用上。

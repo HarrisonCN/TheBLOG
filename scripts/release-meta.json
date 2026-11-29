@@ -1,7 +1,8 @@
 {
   "$comment": "SemVer ↔ 里程碑：Lnn = 1.nn.0，修补版本 = 1.nn.x。scripts/changelog.mjs 读这里生成 CHANGELOG.md；已发布版本的段落一旦写入就冻结（squash 合并后提交明细会丢失）。",
   "releases": [
-    { "version": "1.62.0", "milestone": "L62", "from": "c70ff40", "date": "2026-11-29", "title": "工具链" },
+    { "version": "1.63.0", "milestone": "L63", "from": "7ce0d83", "date": "2026-11-29", "title": "通用内容后台" },
+    { "version": "1.62.0", "milestone": "L62", "sha": "0be1b75", "from": "c70ff40", "date": "2026-11-29", "title": "工具链" },
     { "version": "1.61.0", "milestone": "L61", "sha": "41827fa", "from": "e33e450", "date": "2026-11-29", "title": "共享核心包" },
     { "version": "1.60.0", "milestone": "L60", "sha": "9d4e5ff", "from": "35194f2", "date": "2026-11-28", "title": "内容栏目按路由懒加载" },
     { "version": "1.59.0", "milestone": "L59", "sha": "b177399", "from": "74adffb", "date": "2026-11-28", "title": "依赖升级与图标体系" },

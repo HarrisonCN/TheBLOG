@@ -112,7 +112,7 @@
 .adm-post { display: flex; align-items: center; gap: 0.75rem; min-width: 220px; }
 .adm-post img, .adm-post__ph { flex: none; width: 54px; height: 40px; border-radius: 9px; object-fit: cover; }
 .adm-post__ph { display: grid; place-items: center; background: var(--soft); color: var(--muted); }
-.chip--pub, .chip--approved { background: rgb(34 197 94 / 0.14); color: #15803d; }
+.chip--pub, .chip--approved { background: rgb(34 197 94 / 0.14); color: #166534; }
 .chip--draft, .chip--pending { background: rgb(245 158 11 / 0.15); color: #92400e; }
 .chip--hidden, .chip--rejected { background: var(--soft); color: var(--muted); }
 .chip--alert { background: rgb(239 68 68 / 0.14); color: #dc2626; }
@@ -386,3 +386,47 @@
 .adm-hook__url { overflow-wrap: anywhere; min-width: 0; }
 .adm-hook__secret { display: inline-block; max-width: 100%; overflow-wrap: anywhere; padding: 0.1rem 0.35rem; border-radius: 6px; background: var(--soft, rgba(127,127,127,.12)); }
 .adm-hook__log ul { margin: 0.3rem 0 0; }
+
+/* ---------- 1.63 内容栏目（通用内容后台） ---------- */
+.cadm-h { display: flex; align-items: center; gap: 0.45rem; font-size: 0.95rem; margin: 1.1rem 0 0.5rem; color: var(--heading); }
+.cadm-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.6rem; }
+.cadm-card { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 3.4rem; padding: 0.6rem 0.8rem; text-align: left; font: inherit; color: var(--fg); background: var(--soft); border: 1px solid var(--hairline); border-radius: 14px; cursor: pointer; transition: border-color 0.2s, background-color 0.2s; }
+.cadm-card:hover, .cadm-card:focus-visible { border-color: var(--accent); background: var(--tile-strong); }
+.cadm-card__ic { display: grid; place-items: center; flex: none; width: 2.2rem; height: 2.2rem; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-size: 1.15rem; }
+.cadm-card__t { display: grid; gap: 0.1rem; min-width: 0; }
+.cadm-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 0.4rem 0 0.9rem; }
+.cadm-bar--end { margin: 1rem 0 0; padding-top: 0.8rem; border-top: 1px solid var(--hairline); }
+.cadm-import { cursor: pointer; }
+.cadm-import:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cadm-table th[scope="row"] { font-size: 0.92rem; font-weight: 600; color: var(--heading); letter-spacing: 0; }
+.cadm-acts { white-space: nowrap; }
+.cadm-acts .btn + .btn { margin-left: 0.25rem; }
+.cadm-tabs { margin: 0 0 0.8rem; }
+.cadm-issues { margin: 0.4rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; font-size: 0.88rem; }
+.cadm-issues .link { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.cadm-ok { color: #15803d; font-weight: 600; }
+:root[data-theme="dark"] .cadm-ok { color: #5fd3a2; }
+.cadm-preview { border: 1px dashed var(--hairline); border-radius: 14px; padding: 0.8rem; overflow-x: auto; }
+.cadm-preview__page { pointer-events: none; }
+.cf { display: grid; gap: 0.1rem; }
+.cf-field { display: grid; gap: 0.3rem; margin-bottom: 0.7rem; min-width: 0; }
+.cf-field > label { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+.cf-field--check { display: flex; align-items: center; gap: 0.5rem; }
+.cf-field--check input { width: 1.05rem; height: 1.05rem; accent-color: var(--accent); flex: none; }
+.cf-key { font-weight: 400; font-size: 0.78rem; color: var(--muted); }
+.cf-key code { font-size: 0.76rem; }
+.cf-group { border: 1px solid var(--hairline); border-radius: 14px; padding: 0.6rem 0.8rem 0.3rem; margin: 0 0 0.8rem; min-width: 0; }
+.cf-group > legend { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem; font-size: 0.85rem; font-weight: 600; color: var(--heading); padding: 0 0.3rem; }
+.cf-item { background: var(--soft); }
+.cf-row { display: flex; gap: 0.4rem; align-items: flex-start; margin-bottom: 0.5rem; }
+.cf-row > input, .cf-row > textarea { flex: 1 1 auto; }
+.cf-tools { display: inline-flex; gap: 0.2rem; margin-left: auto; }
+.cf-tools .btn { min-width: 2rem; }
+.cf-json { font-family: var(--mono); font-size: 0.85rem !important; min-height: 22rem; }
+.cf-err { color: #dc2626; font-size: 0.88rem; margin: 0.3rem 0; }
+:root[data-theme="dark"] .cf-err { color: #f87171; }
+.admin [aria-invalid="true"] { border-color: #dc2626 !important; box-shadow: 0 0 0 3px rgb(220 38 38 / 0.14); }
+@media (max-width: 720px) {
+  .cf-row { flex-wrap: wrap; }
+  .cf-tools { margin-left: 0; }
+}

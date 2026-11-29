@@ -33,6 +33,8 @@
 | `get_profile` / `update_profile` | 「关于」资料 | 局部更新 |
 | `get_settings` / `update_settings` | 展示设置 | 主题、区块、精选、动效强度 |
 | `upload_image` | 上传图片到 R2 | base64，≤ 5 MB，PNG/JPEG/WebP/GIF/AVIF；返回可插入正文的 Markdown |
+| `list_content` / `get_content` | 内容栏目（1.33–1.58 的 26 个）的条目列表 / 完整 JSON | 1.63 起；`section` 选栏目（`glossary`、`threads`…），含草稿 |
+| `upsert_content` / `delete_content` | 整份写入 / 删除一个内容栏目条目 | 与站长后台、`/api/admin` 同一份校验；失败返回逐项问题。见 [content-admin.md](content-admin.md) |
 
 ## 方式一：客户端直连 Worker
 

@@ -106,7 +106,7 @@ try {
   await modern.connect(mcpTransport());
   assert(modern.getProtocolEra() === 'modern' && modern.getNegotiatedProtocolVersion() === '2026-07-28', `2026-07-28 修订：server/discover 成功（${modern.getProtocolEra()} / ${modern.getNegotiatedProtocolVersion()}）`);
   const modernTools = (await modern.listTools()).tools;
-  assert(modernTools.length === 45, `2026 修订 tools/list 返回 ${modernTools.length} 个工具`);
+  assert(modernTools.length === 49, `2026 修订 tools/list 返回 ${modernTools.length} 个工具`);
   const prof = await modern.callTool({ name: 'get_profile', arguments: {} });
   assert(!prof.isError && typeof prof.structuredContent === 'object', '2026 修订 tools/call（get_profile）');
   await modern.close();
@@ -116,8 +116,8 @@ try {
   await client.connect(mcpTransport());
   assert(client.getServerVersion()?.name === 'winston-blog' && client.getProtocolEra() === 'legacy', `initialize 成功，协议 ${client.getNegotiatedProtocolVersion() ?? '(未知)'}`);
   const { tools } = await client.listTools();
-  // 站长令牌 = admin 作用域：29 个站长工具 + L20 的 16 个分级开放工具
-  assert(tools.length === 45, `tools/list 返回 ${tools.length} 个工具（站长令牌 = 全部）`);
+  // 站长令牌 = admin 作用域：29 个站长工具 + L20 的 16 个分级开放工具 + 1.63 的 4 个内容栏目工具
+  assert(tools.length === 49, `tools/list 返回 ${tools.length} 个工具（站长令牌 = 全部）`);
 
   const slug = 'e2e-hello-mcp';
   let r = await client.callTool({ name: 'create_post', arguments: { title: 'E2E 初稿', slug, contentMd: '初稿内容', tags: ['e2e'] } });
@@ -133,6 +133,19 @@ try {
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
   r = await client.callTool({ name: 'upload_image', arguments: { dataBase64: png.toString('base64'), contentType: 'image/png', alt: 'pixel' } });
   assert(!r.isError && (await fetch(BASE + r.structuredContent.url)).status === 200, 'upload_image 写入 R2 并可读取');
+  // 1.63 内容栏目工具：用 MCP 写一条术语 → 公开接口读得到 → 校验不过的被拒 → 删除
+  const term = { slug: 'e2e-term', title: 'E2E 术语', en: 'E2E term', reading: 'e2e', aliases: [], category: 'post', summary: '通过 MCP 写入的术语。', body: [], related: [], date: '2026-11-29', status: 'published' };
+  r = await client.callTool({ name: 'upsert_content', arguments: { section: 'glossary', item: term } });
+  assert(!r.isError && r.structuredContent.item?.slug === 'e2e-term', 'upsert_content 写入术语表');
+  assert((await fetch(`${BASE}/api/glossary/e2e-term`)).status === 200, '公开接口读到 MCP 写入的术语');
+  r = await client.callTool({ name: 'list_content', arguments: { section: 'glossary', status: 'published' } });
+  assert(!r.isError && r.structuredContent.items.some((t) => t.slug === 'e2e-term'), 'list_content 列出术语');
+  r = await client.callTool({ name: 'upsert_content', arguments: { section: 'glossary', item: { ...term, title: '' } } });
+  assert(r.isError, 'upsert_content 校验不过的条目被拒');
+  r = await client.callTool({ name: 'delete_content', arguments: { section: 'glossary', slug: 'e2e-term' } });
+  assert(!r.isError && r.structuredContent.deleted === true, 'delete_content 删除术语');
+  r = await client.callTool({ name: 'get_content', arguments: { section: 'glossary', slug: 'e2e-term' } });
+  assert(r.isError, '删除后 get_content 读不到');
   await client.close();
 
   step('后台 REST：密码登录 → Cookie 会话 + CSRF');

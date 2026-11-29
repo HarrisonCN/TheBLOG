@@ -20,6 +20,7 @@ import * as svc from './service';
 import { decodeCursor } from '@blog/core/post-page-core';
 import { COMMUNITY_TOOLS } from './community-mcp';
 import { OPEN_TOOLS } from './open-mcp';
+import { CONTENT_TOOLS } from './content-mcp';
 import { scopeAllows, toolScope, SCOPE_LABEL, type McpScope } from '@blog/core/open-core';
 import { auditMcp, type McpAuth } from './open';
 import { CONTENT_KEYS, SECTION_KEYS, albumSchema, favoriteSchema, friendSchema, guestbookModerateSchema, listQuerySchema, postCreateSchema, postUpdateSchema, profilePatchSchema, settingsPatchSchema, slugSchema } from './schema';
@@ -233,6 +234,8 @@ export const TOOLS: ToolDef[] = [
   },
   ...COMMUNITY_TOOLS,
   ...OPEN_TOOLS,
+  // 1.63：26 个内容栏目共用的四个工具（站长）
+  ...CONTENT_TOOLS,
 ];
 
 function inputSchemaOf(t: ToolDef): Record<string, unknown> {
