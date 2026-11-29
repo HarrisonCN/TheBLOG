@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { validatePlaylist, type PlaylistItem } from './music-core';
+import { validatePlaylist, type PlaylistItem } from '@blog/core/music-core';
 
 const SAFE_URL = /^(https?:\/\/[^\s<>"']+|\/[^\s<>"']*)$/i;
 const LINK_URL = /^(https?:\/\/[^\s<>"']+|mailto:[^\s<>"']+|\/[^\s<>"']*)$/i;

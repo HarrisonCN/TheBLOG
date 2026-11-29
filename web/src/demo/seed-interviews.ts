@@ -2,7 +2,7 @@
  * L44 / v1.44.0 摄影人访谈演示数据：受访者、问题和回答全部虚构（不对应真实人物）；
  * 配图是站内已有的示例照片（Wikimedia Commons 开放授权，署名见 demo-assets/photos/credits.json），不是受访者肖像。
  */
-import type { Item } from '../interview-core';
+import type { Item } from '@blog/core/interview-core';
 import type { State } from './mock-interviews';
 
 export function seed(base = '/'): State {

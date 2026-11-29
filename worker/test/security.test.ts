@@ -4,7 +4,7 @@ import { ADMIN_PASSWORD, call, disposeEnv, login, setupEnv } from './helpers';
 import { testOutbox } from '../src/community';
 import type { Env } from '../src/env';
 import { mediaManifest, scheduledSecurity } from '../src/security';
-import { base32Decode, hotp } from '../src/security-core';
+import { base32Decode, hotp } from '@blog/core/security-core';
 import { assertion, attest, softAuthenticator, type SoftAuthenticator } from './webauthn-helpers';
 
 let env: Env;

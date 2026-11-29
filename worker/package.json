@@ -14,6 +14,7 @@
     "hash-token": "node scripts/hash-secret.mjs token"
   },
   "dependencies": {
+    "@blog/core": "*",
     "zod": "4.6.5"
   },
   "devDependencies": {

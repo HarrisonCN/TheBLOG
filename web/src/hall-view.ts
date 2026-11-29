@@ -8,7 +8,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, pageHead, shell, tile, url, type Page, type Route } from './render';
-import { WALL_LABEL, tourOrder, type Hall, type HallSummary } from './gallery-core';
+import { WALL_LABEL, tourOrder, type Hall, type HallSummary } from '@blog/core/gallery-core';
 import type { SiteData } from './types';
 
 const dateCn = (d: string) => {

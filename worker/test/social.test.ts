@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { call, disposeEnv, login, setupEnv } from './helpers';
 import { testOutbox } from '../src/community';
 import type { Env } from '../src/env';
-import { checkProfile, checkUsername, decodeCursor, encodeCursor, extractMentions, mergeBookmarkInputs, notificationKey, canViewProfile } from '../src/social-core';
+import { checkProfile, checkUsername, decodeCursor, encodeCursor, extractMentions, mergeBookmarkInputs, notificationKey, canViewProfile } from '@blog/core/social-core';
 
 let env: Env;
 let admin: { cookie: string; csrf: string };

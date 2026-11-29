@@ -4,7 +4,7 @@
  *
  *   node scripts/changelog.mjs --write   由 conventional commits 生成 CHANGELOG.md 中缺少的版本段落（已有段落冻结），
  *                                        并重写 README 里 <!-- versions:start --> … <!-- versions:end --> 之间的版本徽章
- *   node scripts/changelog.mjs --check   CI：三个 package.json、package-lock、CHANGELOG 顶部版本、release-meta、README 徽章必须一致
+ *   node scripts/changelog.mjs --check   CI：四个 package.json（根 / web / worker / packages/core）、package-lock、CHANGELOG 顶部版本、release-meta、README 徽章必须一致
  *
  * 版本来源：根 package.json 的 version；依赖版本（Motionary 等）来自 package-lock.json 实际解析的版本。
  * 里程碑映射：Lnn = 1.nn.0（见 scripts/release-meta.json）。
@@ -82,15 +82,18 @@ export function collectVersions() {
   const rootPkg = readJson('package.json');
   const web = readJson('web/package.json');
   const worker = readJson('worker/package.json');
+  const core = readJson('packages/core/package.json');
   const lock = readJson('package-lock.json');
   return {
     root: rootPkg.version,
     web: web.version,
     worker: worker.version,
+    core: core.version,
     lockRoot: lock.version,
     lockRootPkg: lock.packages?.['']?.version,
     lockWeb: lock.packages?.web?.version,
     lockWorker: lock.packages?.worker?.version,
+    lockCore: lock.packages?.['packages/core']?.version,
     motionary: lock.packages?.['node_modules/motionary']?.version,
     motionaryRange: web.dependencies?.motionary,
     node: rootPkg.engines?.node,
@@ -118,7 +121,7 @@ export function check() {
   const v = collectVersions();
   const meta = readJson('scripts/release-meta.json');
   const problems = [];
-  for (const [k, val] of Object.entries({ web: v.web, worker: v.worker, lockRoot: v.lockRoot, lockRootPkg: v.lockRootPkg, lockWeb: v.lockWeb, lockWorker: v.lockWorker })) {
+  for (const [k, val] of Object.entries({ web: v.web, worker: v.worker, core: v.core, lockRoot: v.lockRoot, lockRootPkg: v.lockRootPkg, lockWeb: v.lockWeb, lockWorker: v.lockWorker, lockCore: v.lockCore })) {
     if (val !== v.root) problems.push(`${k} 版本 ${val} ≠ 根 package.json ${v.root}`);
   }
   if (!/^\d+\.\d+\.\d+$/.test(v.root)) problems.push(`根版本 ${v.root} 不是 SemVer`);

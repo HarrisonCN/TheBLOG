@@ -2,7 +2,7 @@
  * L41 / v1.41.0 作品点评的「先自己打分」（按需加载）：打开预渲染时隐藏的表单，提交时在本页比较自评和平均分，
  * 结果写进 role=status 列表。不上传、不存储、没有网络请求。
  */
-import { DIMS, compareSelf, compareText, type Review, type Scores } from './critique-core';
+import { DIMS, compareSelf, compareText, type Review, type Scores } from '@blog/core/critique-core';
 
 export function bind(root: ParentNode, reviewsOf: (slug: string) => Review[] | undefined = () => undefined): void {
   for (const box of root.querySelectorAll<HTMLElement>('[data-critique]')) {

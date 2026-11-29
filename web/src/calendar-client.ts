@@ -1,7 +1,7 @@
 /**
  * L39 / v1.39.0 照片日历：把「今天」（Asia/Shanghai）的月历格子标成 aria-current="date"（按需加载，只在打开页面时算一次，没有计时器）。
  */
-import { TZ, todayIn } from './calendar-core';
+import { TZ, todayIn } from '@blog/core/calendar-core';
 
 export function bind(root: ParentNode, now: Date = new Date()): void {
   const today = todayIn(now, TZ);

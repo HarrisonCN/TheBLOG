@@ -2,7 +2,7 @@
  * L38 / v1.38.0 拍摄清单的本机勾选（按需加载）：从 localStorage 恢复勾选（丢掉未知编号），勾选变化立刻保存，
  * 进度条 + role=status 文字；「清空勾选」第一次点击要求再点一次确认；「打印清单」调用浏览器打印。没有网络请求，没有计时器。
  */
-import { allIds, parseStored, progress, progressText, storageKey } from './checklist-core';
+import { allIds, parseStored, progress, progressText, storageKey } from '@blog/core/checklist-core';
 
 const store = {
   get(k: string): string | null {

@@ -29,7 +29,7 @@ import {
   visibleShares,
   type JoinPolicy,
   type Standing,
-} from './group-core';
+} from '@blog/core/group-core';
 
 type Resolve = (username: string) => Promise<number>;
 interface GroupRow { id: number; slug: string; name: string; intro: string; join_policy: JoinPolicy; notice: string; owner_id: number; created_at: string; updated_at: string }

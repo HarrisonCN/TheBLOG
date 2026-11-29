@@ -2,7 +2,7 @@
  * L39 / v1.39.0 照片日历演示数据：虚构的「每天一张」练习，用站内已有的示例照片
  * （Wikimedia Commons 开放授权，署名见 demo-assets/photos/credits.json）。日期是示例，不代表真实的拍摄日期。
  */
-import type { Item } from '../calendar-core';
+import type { Item } from '@blog/core/calendar-core';
 import type { State } from './mock-calendar';
 
 const P: Record<string, [number, string]> = {

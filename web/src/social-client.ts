@@ -12,7 +12,7 @@ import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { memberBadge, postPath, url, userPath } from './render';
 import { bookmarks as localBookmarks } from './home-client';
-import type { NotificationFilter } from './social-core';
+import type { NotificationFilter } from '@blog/core/social-core';
 
 type Notify = (msg: string, type?: 'success' | 'error' | 'info' | 'warning') => Promise<void> | void;
 export interface SocialCtx { notify: Notify; navigate?: (href: string) => void }

@@ -43,7 +43,7 @@ import {
   type MemberRole,
   type WmTarget,
   type WmType,
-} from '../open-core';
+} from '@blog/core/open-core';
 import type { Post } from '../types';
 import { SocialError, type MockSocial } from './mock-social';
 import type { DemoWork, MockUgc } from './mock-ugc';

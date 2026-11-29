@@ -20,9 +20,7 @@ async function adminLogin(): Promise<Record<string, string>> {
 }
 
 describe('L21 ops-core 共享 / 迁移', () => {
-  it('web 与 worker 的 ops-core.ts 内容一致；迁移 0018 只做加法', () => {
-    const w = readFileSync(fileURLToPath(new URL('../../worker/src/ops-core.ts', import.meta.url)), 'utf8');
-    expect(readFileSync(fileURLToPath(new URL('../src/ops-core.ts', import.meta.url)), 'utf8')).toBe(w);
+  it('迁移 0018 只做加法', () => {
     const sql = readFileSync(fileURLToPath(new URL('../../worker/migrations/0018_ops.sql', import.meta.url)), 'utf8').replace(/--.*$/gm, '');
     expect(sql).not.toMatch(/\b(DROP|ALTER|DELETE|UPDATE)\b/i);
   });

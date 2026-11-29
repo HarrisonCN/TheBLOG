@@ -6,7 +6,7 @@
  * - 新路由 /behind/（摄影 › 作品幕后）与 /behind/:slug/：布光 SVG role=img + title/desc、figcaption 同文、光源角度、器材 → /gear/、术语 → /glossary/:slug/。
  */
 import { describe, expect, it } from 'vitest';
-import { angleText, exifText, lightAngle, positionName, sortItems, summarize, validateItem, type Item } from '../src/behind-core';
+import { angleText, exifText, lightAngle, positionName, sortItems, summarize, validateItem, type Item } from '@blog/core/behind-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

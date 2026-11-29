@@ -9,7 +9,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { bindHall, HALL_PREF_KEY } from '../src/hall-client';
 import { renderRoute } from '../src/render';
-import { validateHall, type Hall } from '../src/gallery-core';
+import { validateHall, type Hall } from '@blog/core/gallery-core';
 
 const img = (n: string) => ({ src: `/demo/photos/${n}-1280.webp`, alt: `示例照片 ${n}`, w: 1280, h: 853 });
 const hall: Hall = validateHall({

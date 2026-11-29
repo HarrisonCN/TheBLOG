@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { API_TOKEN, call, disposeEnv, login, setupEnv } from './helpers';
 import type { Env } from '../src/env';
-import { hasGps, readExif } from '../src/exif';
+import { hasGps, readExif } from '@blog/core/exif';
 import { sectionSchemas } from '../src/schema';
 
 const fx = (n: string) => new Uint8Array(readFileSync(new URL(`../../web/test/fixtures/exif/${n}`, import.meta.url)));

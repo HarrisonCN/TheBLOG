@@ -13,7 +13,7 @@ import { HttpError, json } from './http';
 import { rateLimit, requireMember, optionalMember } from './community';
 import { card, notify, type UserCard } from './social';
 import { accessOf, getRules, loadWork, requirePoster, standing, toWorks, type Work, type WorkRow } from './ugc';
-import { needsReview } from './ugc-core';
+import { needsReview } from '@blog/core/ugc-core';
 import { VISIBLE_SQL } from './ugc-sql';
 import {
   checkExifQuery,
@@ -51,7 +51,7 @@ import {
   type RevSnapshot,
   type StatKind,
   type WorkRight,
-} from './studio-core';
+} from '@blog/core/studio-core';
 
 const NO_STORE = { 'cache-control': 'no-store' };
 const nowIso = () => new Date().toISOString();

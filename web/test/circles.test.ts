@@ -5,8 +5,8 @@
  * - 新路由 /circles/（社区 › 兴趣圈子）与 /circles/:slug/：列表卡片、详情正文、转义、404。
  */
 import { describe, expect, it } from 'vitest';
-import * as C from '../src/circles-core';
-import { sortItems, summarize, validateItem, type Item } from '../src/circles-core';
+import * as C from '@blog/core/circles-core';
+import { sortItems, summarize, validateItem, type Item } from '@blog/core/circles-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

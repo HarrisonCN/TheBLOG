@@ -6,7 +6,7 @@
  */
 import type { Env } from './env';
 import { HttpError, json } from './http';
-import { avSummary, toVtt, validateAvWork, type AvWork } from './media-core';
+import { avSummary, toVtt, validateAvWork, type AvWork } from '@blog/core/media-core';
 
 const PUBLIC_CACHE = { 'cache-control': 'public, max-age=30, s-maxage=60' };
 const NO_STORE = { 'cache-control': 'no-store' };

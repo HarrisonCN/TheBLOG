@@ -2,7 +2,7 @@
  * L30 演示 mock：跨设备同步（阅读进度 + 稍后读），与 worker/src/sync.ts 同规则。
  * 演示站的「另一台设备」= 同一个浏览器里用同一个账号登录的另一个标签页 / 另一个浏览器配置。
  */
-import { checkSyncDoc, emptySyncDoc, mergeSync, type SyncDoc } from '../sync-core';
+import { checkSyncDoc, emptySyncDoc, mergeSync, type SyncDoc } from '@blog/core/sync-core';
 import { SocialError } from './mock-social';
 import type { Member } from './community-types';
 

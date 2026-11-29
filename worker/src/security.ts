@@ -47,7 +47,7 @@ import {
   totpVerify,
   verifyAssertion,
   verifyClientData,
-} from './security-core';
+} from '@blog/core/security-core';
 
 const NO_STORE = { 'cache-control': 'no-store' };
 const nowSec = () => Math.floor(Date.now() / 1000);

@@ -1,7 +1,7 @@
 /**
  * L46 / v1.46.0 胶片记录（按需加载）：互易律补偿计算器 —— 输入任意测光时间（秒），<output> 立即显示补偿后的时间。没有网络请求。
  */
-import { reciprocity, secondsText } from './film-core';
+import { reciprocity, secondsText } from '@blog/core/film-core';
 
 export function bind(root: ParentNode): void {
   for (const form of root.querySelectorAll<HTMLFormElement>('form[data-fm-calc]')) {

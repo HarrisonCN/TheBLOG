@@ -16,7 +16,7 @@ import { rateLimit, requireMember, optionalMember, type Member } from './communi
 import { card, notify, relation, type UserCard } from './social';
 import { accessOf, loadWork, requirePoster, standing, toWorks, type Work, type WorkRow } from './ugc';
 import { HIDE_RELATED_SQL, VISIBLE_SQL } from './ugc-sql';
-import { excerptOf } from './ugc-core';
+import { excerptOf } from '@blog/core/ugc-core';
 import {
   checkCollection,
   checkCollectionItem,
@@ -42,7 +42,7 @@ import {
   type EventInput,
   type EventPhase,
   type TopicSort,
-} from './discovery-core';
+} from '@blog/core/discovery-core';
 
 const NO_STORE = { 'cache-control': 'no-store' };
 const nowIso = () => new Date().toISOString();

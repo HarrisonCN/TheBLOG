@@ -5,7 +5,7 @@
  */
 import { api, request } from './api';
 import { escapeHtml as e } from './markdown';
-import { buildIndex, facets, highlightRanges, parseSearchParams, search, searchParamsOf, snippetOf, suggest, SEARCH_KIND_LABEL, type SearchDoc, type SearchIndex, type SearchKind, type SearchState } from './search-core';
+import { buildIndex, facets, highlightRanges, parseSearchParams, search, searchParamsOf, snippetOf, suggest, SEARCH_KIND_LABEL, type SearchDoc, type SearchIndex, type SearchKind, type SearchState } from '@blog/core/search-core';
 import { albumDocs, memberDocs, postDocs, topicDocs, workDocs } from './search-docs';
 import type { PostSummary, SearchDoc as PostIdx } from './types';
 

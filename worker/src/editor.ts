@@ -23,7 +23,7 @@ import {
   type DraftSnapshot,
   type MediaAsset,
   type UpcomingPost,
-} from './editor-core';
+} from '@blog/core/editor-core';
 
 const NO_STORE = { 'cache-control': 'no-store' };
 const SHORT_CACHE = { 'cache-control': 'public, max-age=60' };

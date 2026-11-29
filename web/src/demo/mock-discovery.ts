@@ -27,8 +27,8 @@ import {
   type CommunityBadge,
   type EventKind,
   type TopicSort,
-} from '../discovery-core';
-import { excerptOf } from '../ugc-core';
+} from '@blog/core/discovery-core';
+import { excerptOf } from '@blog/core/ugc-core';
 import type { Post } from '../types';
 import { SocialError, type MockSocial } from './mock-social';
 import type { DemoWork, DiscoveryHooks, MockUgc } from './mock-ugc';

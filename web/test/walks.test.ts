@@ -6,7 +6,7 @@
  * - 新路由 /walks/（摄影 › 扫街路线）与 /walks/:slug/：SVG 示意图（role=img + 文字说明）+ 站点列表 + GPX 下载，没有 JS、没有地图瓦片。
  */
 import { describe, expect, it } from 'vitest';
-import { estimateMinutes, formatDistance, formatDuration, haversine, legs, project, sortItems, summarize, toGpx, totalMeters, validateItem, type Item } from '../src/walk-core';
+import { estimateMinutes, formatDistance, formatDuration, haversine, legs, project, sortItems, summarize, toGpx, totalMeters, validateItem, type Item } from '@blog/core/walk-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

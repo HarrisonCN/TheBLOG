@@ -3,7 +3,7 @@
  * GET /api/relay（已发布摘要）· GET /api/relay/:slug（已发布全文）· GET /api/admin/relay（含草稿）· GET / PUT / DELETE /api/admin/relay/:slug（校验后写入）。
  * 示例内容全部是虚构的演示数据。
  */
-import { sortItems, summarize, validateItem, type Item } from '../relay-core';
+import { sortItems, summarize, validateItem, type Item } from '@blog/core/relay-core';
 import { SocialError } from './mock-social';
 
 export interface State {

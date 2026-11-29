@@ -21,7 +21,7 @@ import {
   suggest,
   tokenize,
   type SearchDoc,
-} from '../src/search-core';
+} from '@blog/core/search-core';
 import { albumDocs, memberDocs, postDocs, topicDocs, workDocs } from '../src/search-docs';
 import { relatedPosts } from '../src/post-extras';
 import { renderRoute } from '../src/render';

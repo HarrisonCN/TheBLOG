@@ -4,7 +4,7 @@
  */
 import './photo-tools.css';
 import { escapeHtml as e } from './markdown';
-import { readExif, stripMetadata } from './exif';
+import { readExif, stripMetadata } from '@blog/core/exif';
 import {
   CITIES, SENSORS, coarse, cocFor, cropFactor, dof, equivalents, evAt, exifReport, exposureQuery, fmtAperture, fmtDistance, fmtEv,
   fmtShutterT, fmtTime, localYmd, ndShutter, parseAperture, parseExposureQuery, parseIso, parseShutter, phoneRealFocal, sceneFor,

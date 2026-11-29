@@ -10,12 +10,12 @@ import { HttpError, json } from './http';
 import { rateLimit, requireMember } from './community';
 import { remoteSuggest, siteTopics, aiEnabled } from './open';
 import * as svc from './service';
-import { AI2_KINDS, AI_BUDGET_DEFAULT, aiMonth, budgetState, checkAi2Input, checkAiConfig, localSuggest2 } from './ai-core';
-import { AI_LIMITS } from './open-core';
+import { AI2_KINDS, AI_BUDGET_DEFAULT, aiMonth, budgetState, checkAi2Input, checkAiConfig, localSuggest2 } from '@blog/core/ai-core';
+import { AI_LIMITS } from '@blog/core/open-core';
 import {
   WEBHOOK_LIMITS, WEBHOOK_SIG_HEADER, checkWebhookInput, isRetryableStatus, newWebhookSecret, nextRetryAt, signatureHeader, webhookPayload, type WebhookEvent,
-} from './webhook-core';
-import { AP_CONTENT_TYPE, apActor, apOutbox, webfinger, type ApSite } from './ap-core';
+} from '@blog/core/webhook-core';
+import { AP_CONTENT_TYPE, apActor, apOutbox, webfinger, type ApSite } from '@blog/core/ap-core';
 
 const NO_STORE = { 'cache-control': 'no-store' };
 const nowIso = () => new Date().toISOString();

@@ -1,7 +1,7 @@
 /**
  * L48 / v1.48.0 投稿与展览征集演示数据：主办方、要求和链接全部虚构（链接指向 example.org 保留域名），请勿投稿。
  */
-import type { Item } from '../call-core';
+import type { Item } from '@blog/core/call-core';
 import type { State } from './mock-calls';
 
 export function seed(_base = '/'): State {

@@ -12,7 +12,7 @@ import { card } from './social';
 import { adminAction, adminQueue, createWork, deleteWork, loadWork, myWorks, publishWork, toWorks, updateWork } from './ugc';
 import * as svc from './service';
 import { adminMentions, moderateMention, publicProfile, publicWorkRows, siteBase, toOpenWork, topicBySlug, PUBLIC_SQL } from './open';
-import { decodeOpenCursor, SCOPE_LABEL } from './open-core';
+import { decodeOpenCursor, SCOPE_LABEL } from '@blog/core/open-core';
 
 const needMember = (ctx: McpCtx): number => {
   if (ctx.memberId === null) throw new HttpError(400, 'member_token_required', '这个工具需要会员的 MCP 令牌（在 /me/ 设置里创建），站长环境令牌没有对应的会员身份');

@@ -9,8 +9,8 @@ import { clientIp, getCookie } from './auth';
 import { randomToken, sha256Hex, timingSafeEqual } from './crypto';
 import { sniffImageType } from './images';
 import { validate } from './service';
-import { isDefaultStyle, validateNoteStyle, type NoteStyle } from './note-style';
-import { legacyDesign, normalizeBadgeDesign, validateBadgeDesign, type BadgeDesign } from './badge-design';
+import { isDefaultStyle, validateNoteStyle, type NoteStyle } from '@blog/core/note-style';
+import { legacyDesign, normalizeBadgeDesign, validateBadgeDesign, type BadgeDesign } from '@blog/core/badge-design';
 import { recordLogin } from './security';
 
 const nowIso = () => new Date().toISOString();

@@ -33,7 +33,7 @@ import {
   type Visibility,
   EVENT_TYPES,
   storedType,
-} from './social-core';
+} from '@blog/core/social-core';
 
 const NO_STORE = { 'cache-control': 'no-store' };
 const nowIso = () => new Date().toISOString();

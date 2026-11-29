@@ -6,7 +6,7 @@
  *    浏览器解码不了 HEIC 时给出明确提示。超过上传上限的大图按长边 4096 缩小后重新编码。
  * 3. 位置默认不公开：「在地图上显示（约10公里精度）」勾选后才把坐标粗化到 0.1° 交给表单；原始坐标永远不发给 Worker。
  */
-import { exifToFields, imageKind, orientedSize, readExif, stripMetadata, type ExifData, type ExifFields } from './exif';
+import { exifToFields, imageKind, orientedSize, readExif, stripMetadata, type ExifData, type ExifFields } from '@blog/core/exif';
 import { coarseCoord } from './sections';
 
 export interface PreparedPhoto {

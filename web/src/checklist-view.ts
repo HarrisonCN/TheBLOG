@@ -7,7 +7,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, pageHead, shell, tile, url, type Page, type Route } from './render';
-import { KIND_LABEL, allIds, progressText, type Item, type Summary } from './checklist-core';
+import { KIND_LABEL, allIds, progressText, type Item, type Summary } from '@blog/core/checklist-core';
 import type { SiteData } from './types';
 
 export function detailPage(site: SiteData, route: Extract<Route, { name: 'checklist' }>, c: Item): Page {

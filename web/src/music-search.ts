@@ -4,7 +4,7 @@
  * - 试听（辅）：iTunes Search API，只有 30 秒预览，附 Apple Music 链接。
  * 不使用网易云 / QQ / 酷狗等非官方接口。
  */
-import { isHttpsUrl, sanitizeTrack, type Track } from './music-core';
+import { isHttpsUrl, sanitizeTrack, type Track } from '@blog/core/music-core';
 
 export const OPENVERSE_API = 'https://api.openverse.org/v1/audio/';
 export const ARCHIVE_SEARCH = 'https://archive.org/advancedsearch.php';

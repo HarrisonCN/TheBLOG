@@ -19,7 +19,7 @@ import {
   referrerDomain,
   snapshotDiff,
   workCan,
-} from '../src/studio-core';
+} from '@blog/core/studio-core';
 
 let env: Env;
 let admin: { cookie: string; csrf: string };

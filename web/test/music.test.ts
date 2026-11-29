@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   checkAudioUpload, dequeue, enqueue, EMPTY_QUEUE, formatTime, isHttpsUrl, MAX_AUDIO_BYTES, parseQueue, playlistToTrack, sanitizeTrack, serializeQueue, sniffAudioType, stepIndex,
   validatePlaylist, validatePlaylistItem, type QueueState, type Track,
-} from '../src/music-core';
+} from '@blog/core/music-core';
 import {
   archiveSearchUrl, ccLabelFromUrl, cleanQuery, itunesUrl, licenseLabel, mergeResults, openverseUrl, parseArchiveItem, parseArchiveSearch, parseItunes, parseLength, parseOpenverse, searchFull,
   searchPreview,
@@ -41,10 +41,6 @@ const IA_META = {
 const IT = { resultCount: 2, results: [{ kind: 'song', trackId: 1469577741, trackName: 'Upside Down', artistName: 'Jack Johnson', collectionName: 'Curious George', previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/x.m4a', artworkUrl100: 'https://is1-ssl.mzstatic.com/image/thumb/a/100x100bb.jpg', trackViewUrl: 'https://music.apple.com/us/album/upside-down/1469577723?i=1469577741' }, { kind: 'music-video', trackId: 2, trackName: 'v', previewUrl: 'https://x.apple.com/v.m4v' }] };
 
 const good = { id: 'swing-low', title: 'Swing Low', artist: 'Cocolixe', album: 'Another Day', src: 'https://archive.org/download/NS050/03.mp3', cover: '', duration: 200, license: 'CC BY-NC-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/', link: 'https://archive.org/details/NS050' };
-
-describe('music-core：web 与 worker 两份完全相同', () => {
-  it('music-core.ts', () => expect(read('../src/music-core.ts')).toBe(read('../../worker/src/music-core.ts')));
-});
 
 describe('isHttpsUrl', () => {
   it('只收严格的 https 链接', () => {

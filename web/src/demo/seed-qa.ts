@@ -1,7 +1,7 @@
 /**
  * L52 / v1.52.0 问答区演示数据：人物、内容和数字全部虚构。
  */
-import type { Item } from '../qa-core';
+import type { Item } from '@blog/core/qa-core';
 import type { State } from './mock-qa';
 
 export function seed(_base = '/'): State {

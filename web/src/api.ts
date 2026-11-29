@@ -1,6 +1,6 @@
-import type { NoteStyle } from './note-style';
-import type { BadgeDesign } from './badge-design';
-import type { CommentStatus, PostComment } from './comment-core';
+import type { NoteStyle } from '@blog/core/note-style';
+import type { BadgeDesign } from '@blog/core/badge-design';
+import type { CommentStatus, PostComment } from '@blog/core/comment-core';
 import type { Festival, Project, PublicMember, StickyNote, Viewer } from './demo/community-types';
 import type { CategoryCount, ContentKey, ContentMap, GuestbookEntry, Post, PostSummary, Profile, SearchDoc, Settings, TagCount } from './types';
 
@@ -64,83 +64,83 @@ export const api = {
   settings: () => request<Settings>('/api/settings'),
   categories: () => request<{ categories: CategoryCount[] }>('/api/categories'),
   searchIndex: () => request<{ posts: SearchDoc[] }>('/api/search-index'),
-  quotes: () => request<{ quotes: import('./reading-core').QuoteCard[] }>('/api/quotes'),
-  magazine: () => request<{ issues: import('./magazine-core').IssueSummary[] }>('/api/magazine'),
-  avWorks: () => request<{ works: import('./media-core').AvSummary[] }>('/api/av'),
-  avWork: (slug: string) => request<{ work: import('./media-core').AvWork }>(`/api/av/${encodeURIComponent(slug)}`),
-  halls: () => request<{ halls: import('./gallery-core').HallSummary[] }>('/api/halls'),
-  hall: (slug: string) => request<{ hall: import('./gallery-core').Hall }>(`/api/halls/${encodeURIComponent(slug)}`),
+  quotes: () => request<{ quotes: import('@blog/core/reading-core').QuoteCard[] }>('/api/quotes'),
+  magazine: () => request<{ issues: import('@blog/core/magazine-core').IssueSummary[] }>('/api/magazine'),
+  avWorks: () => request<{ works: import('@blog/core/media-core').AvSummary[] }>('/api/av'),
+  avWork: (slug: string) => request<{ work: import('@blog/core/media-core').AvWork }>(`/api/av/${encodeURIComponent(slug)}`),
+  halls: () => request<{ halls: import('@blog/core/gallery-core').HallSummary[] }>('/api/halls'),
+  hall: (slug: string) => request<{ hall: import('@blog/core/gallery-core').Hall }>(`/api/halls/${encodeURIComponent(slug)}`),
   // L36 摄影术语表
-  terms: () => request<{ terms: import('./glossary-core').Summary[] }>('/api/glossary'),
-  term: (slug: string) => request<{ term: import('./glossary-core').Item }>(`/api/glossary/${encodeURIComponent(slug)}`),
+  terms: () => request<{ terms: import('@blog/core/glossary-core').Summary[] }>('/api/glossary'),
+  term: (slug: string) => request<{ term: import('@blog/core/glossary-core').Item }>(`/api/glossary/${encodeURIComponent(slug)}`),
   // L37 修图前后对比
-  retouchCases: () => request<{ cases: import('./retouch-core').Summary[] }>('/api/retouch'),
-  retouchCase: (slug: string) => request<{ case: import('./retouch-core').Item }>(`/api/retouch/${encodeURIComponent(slug)}`),
+  retouchCases: () => request<{ cases: import('@blog/core/retouch-core').Summary[] }>('/api/retouch'),
+  retouchCase: (slug: string) => request<{ case: import('@blog/core/retouch-core').Item }>(`/api/retouch/${encodeURIComponent(slug)}`),
   // L38 拍摄清单
-  checklists: () => request<{ checklists: import('./checklist-core').Summary[] }>('/api/checklists'),
-  checklist: (slug: string) => request<{ checklist: import('./checklist-core').Item }>(`/api/checklists/${encodeURIComponent(slug)}`),
+  checklists: () => request<{ checklists: import('@blog/core/checklist-core').Summary[] }>('/api/checklists'),
+  checklist: (slug: string) => request<{ checklist: import('@blog/core/checklist-core').Item }>(`/api/checklists/${encodeURIComponent(slug)}`),
   // L39 照片日历
-  calMonths: () => request<{ months: import('./calendar-core').Summary[] }>('/api/calendar'),
-  calMonth: (slug: string) => request<{ month: import('./calendar-core').Item }>(`/api/calendar/${encodeURIComponent(slug)}`),
+  calMonths: () => request<{ months: import('@blog/core/calendar-core').Summary[] }>('/api/calendar'),
+  calMonth: (slug: string) => request<{ month: import('@blog/core/calendar-core').Item }>(`/api/calendar/${encodeURIComponent(slug)}`),
   // L40 课程笔记
-  courses: () => request<{ courses: import('./course-core').Summary[] }>('/api/courses'),
-  course: (slug: string) => request<{ course: import('./course-core').Item }>(`/api/courses/${encodeURIComponent(slug)}`),
+  courses: () => request<{ courses: import('@blog/core/course-core').Summary[] }>('/api/courses'),
+  course: (slug: string) => request<{ course: import('@blog/core/course-core').Item }>(`/api/courses/${encodeURIComponent(slug)}`),
   // L41 作品点评
-  critiqueWorks: () => request<{ works: import('./critique-core').Summary[] }>('/api/critique'),
-  critiqueWork: (slug: string) => request<{ work: import('./critique-core').Item }>(`/api/critique/${encodeURIComponent(slug)}`),
+  critiqueWorks: () => request<{ works: import('@blog/core/critique-core').Summary[] }>('/api/critique'),
+  critiqueWork: (slug: string) => request<{ work: import('@blog/core/critique-core').Item }>(`/api/critique/${encodeURIComponent(slug)}`),
   // L42 扫街路线
-  walks: () => request<{ walks: import('./walk-core').Summary[] }>('/api/walks'),
-  walk: (slug: string) => request<{ walk: import('./walk-core').Item }>(`/api/walks/${encodeURIComponent(slug)}`),
+  walks: () => request<{ walks: import('@blog/core/walk-core').Summary[] }>('/api/walks'),
+  walk: (slug: string) => request<{ walk: import('@blog/core/walk-core').Item }>(`/api/walks/${encodeURIComponent(slug)}`),
   // L43 色彩研究
-  colorStudies: () => request<{ studies: import('./color-core').Summary[] }>('/api/colors'),
-  colorStudy: (slug: string) => request<{ study: import('./color-core').Item }>(`/api/colors/${encodeURIComponent(slug)}`),
+  colorStudies: () => request<{ studies: import('@blog/core/color-core').Summary[] }>('/api/colors'),
+  colorStudy: (slug: string) => request<{ study: import('@blog/core/color-core').Item }>(`/api/colors/${encodeURIComponent(slug)}`),
   // L44 摄影人访谈
-  interviews: () => request<{ interviews: import('./interview-core').Summary[] }>('/api/interviews'),
-  interview: (slug: string) => request<{ interview: import('./interview-core').Item }>(`/api/interviews/${encodeURIComponent(slug)}`),
+  interviews: () => request<{ interviews: import('@blog/core/interview-core').Summary[] }>('/api/interviews'),
+  interview: (slug: string) => request<{ interview: import('@blog/core/interview-core').Item }>(`/api/interviews/${encodeURIComponent(slug)}`),
   // L45 52 周挑战
-  challenges: () => request<{ challenges: import('./challenge-core').Summary[] }>('/api/challenges'),
-  challenge: (slug: string) => request<{ challenge: import('./challenge-core').Item }>(`/api/challenges/${encodeURIComponent(slug)}`),
+  challenges: () => request<{ challenges: import('@blog/core/challenge-core').Summary[] }>('/api/challenges'),
+  challenge: (slug: string) => request<{ challenge: import('@blog/core/challenge-core').Item }>(`/api/challenges/${encodeURIComponent(slug)}`),
   // L46 胶片记录
-  film: () => request<{ film: import('./film-core').Summary[] }>('/api/film'),
-  filmroll: (slug: string) => request<{ roll: import('./film-core').Item }>(`/api/film/${encodeURIComponent(slug)}`),
+  film: () => request<{ film: import('@blog/core/film-core').Summary[] }>('/api/film'),
+  filmroll: (slug: string) => request<{ roll: import('@blog/core/film-core').Item }>(`/api/film/${encodeURIComponent(slug)}`),
   // L47 构图辅助线
-  composition: () => request<{ composition: import('./composition-core').Summary[] }>('/api/composition'),
-  compositionstudy: (slug: string) => request<{ study: import('./composition-core').Item }>(`/api/composition/${encodeURIComponent(slug)}`),
+  composition: () => request<{ composition: import('@blog/core/composition-core').Summary[] }>('/api/composition'),
+  compositionstudy: (slug: string) => request<{ study: import('@blog/core/composition-core').Item }>(`/api/composition/${encodeURIComponent(slug)}`),
   // L48 投稿与展览征集
-  calls: () => request<{ calls: import('./call-core').Summary[] }>('/api/calls'),
-  call: (slug: string) => request<{ call: import('./call-core').Item }>(`/api/calls/${encodeURIComponent(slug)}`),
+  calls: () => request<{ calls: import('@blog/core/call-core').Summary[] }>('/api/calls'),
+  call: (slug: string) => request<{ call: import('@blog/core/call-core').Item }>(`/api/calls/${encodeURIComponent(slug)}`),
   // L49 作品幕后
-  behind: () => request<{ behind: import('./behind-core').Summary[] }>('/api/behind'),
-  behindwork: (slug: string) => request<{ work: import('./behind-core').Item }>(`/api/behind/${encodeURIComponent(slug)}`),
+  behind: () => request<{ behind: import('@blog/core/behind-core').Summary[] }>('/api/behind'),
+  behindwork: (slug: string) => request<{ work: import('@blog/core/behind-core').Item }>(`/api/behind/${encodeURIComponent(slug)}`),
   // L50 毕业作品集
-  portfolio: () => request<{ portfolio: import('./portfolio-core').Summary[] }>('/api/portfolio'),
-  portfolioset: (slug: string) => request<{ set: import('./portfolio-core').Item }>(`/api/portfolio/${encodeURIComponent(slug)}`),
+  portfolio: () => request<{ portfolio: import('@blog/core/portfolio-core').Summary[] }>('/api/portfolio'),
+  portfolioset: (slug: string) => request<{ set: import('@blog/core/portfolio-core').Item }>(`/api/portfolio/${encodeURIComponent(slug)}`),
   // L51 兴趣圈子
-  circles: () => request<{ circles: import('./circles-core').Summary[] }>('/api/circles'),
-  circle: (slug: string) => request<{ circle: import('./circles-core').Item }>(`/api/circles/${encodeURIComponent(slug)}`),
+  circles: () => request<{ circles: import('@blog/core/circles-core').Summary[] }>('/api/circles'),
+  circle: (slug: string) => request<{ circle: import('@blog/core/circles-core').Item }>(`/api/circles/${encodeURIComponent(slug)}`),
   // L52 问答区
-  qa: () => request<{ questions: import('./qa-core').Summary[] }>('/api/qa'),
-  question: (slug: string) => request<{ question: import('./qa-core').Item }>(`/api/qa/${encodeURIComponent(slug)}`),
+  qa: () => request<{ questions: import('@blog/core/qa-core').Summary[] }>('/api/qa'),
+  question: (slug: string) => request<{ question: import('@blog/core/qa-core').Item }>(`/api/qa/${encodeURIComponent(slug)}`),
   // L53 投票与小测验
-  polls: () => request<{ polls: import('./polls-core').Summary[] }>('/api/polls'),
-  poll: (slug: string) => request<{ poll: import('./polls-core').Item }>(`/api/polls/${encodeURIComponent(slug)}`),
+  polls: () => request<{ polls: import('@blog/core/polls-core').Summary[] }>('/api/polls'),
+  poll: (slug: string) => request<{ poll: import('@blog/core/polls-core').Item }>(`/api/polls/${encodeURIComponent(slug)}`),
   // L54 关注与动态流
-  activity: () => request<{ streams: import('./activity-core').Summary[] }>('/api/activity'),
-  stream: (slug: string) => request<{ stream: import('./activity-core').Item }>(`/api/activity/${encodeURIComponent(slug)}`),
+  activity: () => request<{ streams: import('@blog/core/activity-core').Summary[] }>('/api/activity'),
+  stream: (slug: string) => request<{ stream: import('@blog/core/activity-core').Item }>(`/api/activity/${encodeURIComponent(slug)}`),
   // L55 接龙写作
-  relay: () => request<{ stories: import('./relay-core').Summary[] }>('/api/relay'),
-  relaystory: (slug: string) => request<{ story: import('./relay-core').Item }>(`/api/relay/${encodeURIComponent(slug)}`),
+  relay: () => request<{ stories: import('@blog/core/relay-core').Summary[] }>('/api/relay'),
+  relaystory: (slug: string) => request<{ story: import('@blog/core/relay-core').Item }>(`/api/relay/${encodeURIComponent(slug)}`),
   // L56 活动与聚会
-  meetups: () => request<{ meetups: import('./meetups-core').Summary[] }>('/api/meetups'),
-  meetup: (slug: string) => request<{ meetup: import('./meetups-core').Item }>(`/api/meetups/${encodeURIComponent(slug)}`),
+  meetups: () => request<{ meetups: import('@blog/core/meetups-core').Summary[] }>('/api/meetups'),
+  meetup: (slug: string) => request<{ meetup: import('@blog/core/meetups-core').Item }>(`/api/meetups/${encodeURIComponent(slug)}`),
   // L57 读书会
-  bookclub: () => request<{ books: import('./bookclub-core').Summary[] }>('/api/book-club'),
-  clubbook: (slug: string) => request<{ book: import('./bookclub-core').Item }>(`/api/book-club/${encodeURIComponent(slug)}`),
+  bookclub: () => request<{ books: import('@blog/core/bookclub-core').Summary[] }>('/api/book-club'),
+  clubbook: (slug: string) => request<{ book: import('@blog/core/bookclub-core').Item }>(`/api/book-club/${encodeURIComponent(slug)}`),
   // L58 话题广场
-  threads: () => request<{ threads: import('./threads-core').Summary[] }>('/api/threads'),
-  thread: (slug: string) => request<{ thread: import('./threads-core').Item }>(`/api/threads/${encodeURIComponent(slug)}`),
+  threads: () => request<{ threads: import('@blog/core/threads-core').Summary[] }>('/api/threads'),
+  thread: (slug: string) => request<{ thread: import('@blog/core/threads-core').Item }>(`/api/threads/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
-  issue: (slug: string) => request<{ issue: import('./magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
+  issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),
   reactions: (slug: string) => request<{ counts: Record<string, number> }>(`/api/posts/${encodeURIComponent(slug)}/reactions`),
   react: (slug: string, emoji: string, on: boolean) =>

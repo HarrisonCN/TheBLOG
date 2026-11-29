@@ -28,12 +28,6 @@ const mo = (slug: string, status = 'published') => ({
 const J = async (r: Response) => (await r.json()) as any;
 const put = (slug: string, body: unknown, auth = true) => call(env, `/api/admin/calendar/${slug}`, { method: 'PUT', body, ...(auth ? { cookie: admin.cookie, csrf: admin.csrf } : {}) });
 
-describe('calendar-core 共享', () => {
-  it('Worker 与前端的 calendar-core.ts 逐字相同', () => {
-    expect(readFileSync(pjoin(__dirname, '../src/calendar-core.ts'), 'utf8')).toBe(readFileSync(pjoin(__dirname, '../../web/src/calendar-core.ts'), 'utf8'));
-  });
-});
-
 describe('/api/calendar', () => {
   it('空库：列表为空，详情 404', async () => {
     expect((await J(await call(env, '/api/calendar'))).months).toEqual([]);

@@ -10,7 +10,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   MAX_EXHIBITS, MAX_PER_WALL, WALLS, announce, decideMode, hallSummary, keyAction, sortHalls, stepTour, tourOrder, turnTo, validateHall, wallAngle, type Hall,
-} from '../src/gallery-core';
+} from '@blog/core/gallery-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

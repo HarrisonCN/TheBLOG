@@ -6,7 +6,7 @@
  */
 import type { Env } from './env';
 import { HttpError, json } from './http';
-import { hallSummary, validateHall, type Hall } from './gallery-core';
+import { hallSummary, validateHall, type Hall } from '@blog/core/gallery-core';
 
 const PUBLIC_CACHE = { 'cache-control': 'public, max-age=30, s-maxage=60' };
 const NO_STORE = { 'cache-control': 'no-store' };

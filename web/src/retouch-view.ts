@@ -7,7 +7,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, pageHead, shell, tile, url, type Page, type Route } from './render';
-import { PRESETS, STEP_LABEL, valueText, type Img, type Item, type Summary } from './retouch-core';
+import { PRESETS, STEP_LABEL, valueText, type Img, type Item, type Summary } from '@blog/core/retouch-core';
 import type { SiteData } from './types';
 
 const dateCn = (d: string) => {

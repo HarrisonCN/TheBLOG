@@ -32,12 +32,6 @@ const term = (slug: string, reading: string, status = 'published', related: { sl
 const J = async (r: Response) => (await r.json()) as any;
 const put = (slug: string, body: unknown, auth = true) => call(env, `/api/admin/glossary/${slug}`, { method: 'PUT', body, ...(auth ? { cookie: admin.cookie, csrf: admin.csrf } : {}) });
 
-describe('glossary-core 共享', () => {
-  it('Worker 与前端的 glossary-core.ts 逐字相同', () => {
-    expect(readFileSync(pjoin(__dirname, '../src/glossary-core.ts'), 'utf8')).toBe(readFileSync(pjoin(__dirname, '../../web/src/glossary-core.ts'), 'utf8'));
-  });
-});
-
 describe('/api/glossary', () => {
   it('空库：列表为空，详情 404', async () => {
     expect((await J(await call(env, '/api/glossary'))).terms).toEqual([]);

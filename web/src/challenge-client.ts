@@ -2,7 +2,7 @@
  * L45 / v1.45.0 52 周挑战（按需加载）：显示本机完成勾选（localStorage，丢掉未知周次）、进度条 + role=status 文字；
  * 按 Asia/Shanghai 的今天标出「本周」（aria-current="true"，只在打开页面时算一次，没有计时器）；「清空记录」要点两次。没有网络请求。
  */
-import { currentWeek, parseStored, progressText, storageKey, todayIn, TZ } from './challenge-core';
+import { currentWeek, parseStored, progressText, storageKey, todayIn, TZ } from '@blog/core/challenge-core';
 
 const store = {
   get(k: string): string | null {

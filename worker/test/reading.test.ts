@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { API_TOKEN, call, disposeEnv, setupEnv } from './helpers';
 import type { Env } from '../src/env';
-import { quoteAnchor } from '../src/reading-core';
+import { quoteAnchor } from '@blog/core/reading-core';
 import { shelfItemSchema } from '../src/schema';
 
 let env: Env;
@@ -25,14 +25,6 @@ beforeAll(async () => {
 });
 afterAll(async () => {
   await disposeEnv();
-});
-
-describe('reading-core 共享', () => {
-  it('Worker 与前端的 reading-core.ts 逐字相同', () => {
-    const w = readFileSync(join(__dirname, '../src/reading-core.ts'), 'utf8');
-    const f = readFileSync(join(__dirname, '../../web/src/reading-core.ts'), 'utf8');
-    expect(w).toBe(f);
-  });
 });
 
 describe('GET /api/quotes', () => {

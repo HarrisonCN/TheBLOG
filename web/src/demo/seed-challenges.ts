@@ -2,7 +2,7 @@
  * L45 / v1.45.0 52 周挑战演示数据：主题与提示均为虚构示例；配图是站内已有的示例照片
  * （Wikimedia Commons 开放授权，署名见 demo-assets/photos/credits.json）。
  */
-import type { Item } from '../challenge-core';
+import type { Item } from '@blog/core/challenge-core';
 import type { State } from './mock-challenges';
 
 export function seed(base = '/'): State {

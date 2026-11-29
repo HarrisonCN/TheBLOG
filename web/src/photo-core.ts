@@ -5,7 +5,7 @@
  * - 太阳：NOAA 太阳位置算法，按日期 + 经纬度离线算日出日落、黄金时刻（−4°→+6°）与蓝调时刻（−6°→−4°）；
  * - EXIF 报告：把 exif.ts 读出的参数整理成查看器表格（GPS 只给提示，坐标绝不出现在表格里）。
  */
-import { cameraName, type ExifData } from './exif';
+import { cameraName, type ExifData } from '@blog/core/exif';
 
 // ---------------------------------------------------------------- 刻度
 /** 1/3 档光圈 */

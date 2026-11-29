@@ -29,12 +29,6 @@ const cq = (slug: string, date: string, status = 'published') => ({
 const J = async (r: Response) => (await r.json()) as any;
 const put = (slug: string, body: unknown, auth = true) => call(env, `/api/admin/critique/${slug}`, { method: 'PUT', body, ...(auth ? { cookie: admin.cookie, csrf: admin.csrf } : {}) });
 
-describe('critique-core 共享', () => {
-  it('Worker 与前端的 critique-core.ts 逐字相同', () => {
-    expect(readFileSync(pjoin(__dirname, '../src/critique-core.ts'), 'utf8')).toBe(readFileSync(pjoin(__dirname, '../../web/src/critique-core.ts'), 'utf8'));
-  });
-});
-
 describe('/api/critique', () => {
   it('空库：列表为空，详情 404', async () => {
     expect((await J(await call(env, '/api/critique'))).works).toEqual([]);

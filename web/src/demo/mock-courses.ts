@@ -3,7 +3,7 @@
  * GET /api/courses（已发布摘要）· GET /api/courses/:slug（已发布全文）· GET /api/admin/courses（含草稿）· GET / PUT / DELETE /api/admin/courses/:slug（校验后写入）。
  * 示例内容全部是虚构的演示数据。
  */
-import { sortItems, summarize, validateItem, type Item } from '../course-core';
+import { sortItems, summarize, validateItem, type Item } from '@blog/core/course-core';
 import { SocialError } from './mock-social';
 
 export interface State {

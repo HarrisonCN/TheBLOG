@@ -3,7 +3,7 @@
  * 只在 VITE_DEMO=1 的构建里被（动态）引入，正式构建不会打包这部分代码。
  */
 import { DB_KEY, DemoBackend, memoryAudioStore, memoryKV, type AudioStore, type KV, type MockResponse } from './mock-api';
-import type { DmEvent } from '../dm-core';
+import type { DmEvent } from '@blog/core/dm-core';
 import { DEMO_PASSWORD } from './seed';
 import './demo.css';
 

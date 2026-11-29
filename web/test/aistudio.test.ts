@@ -12,17 +12,16 @@ import { DemoBackend, memoryKV, type KV } from '../src/demo/mock-api';
 import { DEMO_OTP, DEMO_PASSWORD } from '../src/demo/seed';
 import {
   AI2_KINDS, AI_BUDGET_DEFAULT, aiMonth, applyFixes, budgetState, checkAi2Input, checkAiConfig, proofread, suggestAlt, suggestTitles,
-} from '../src/ai-core';
+} from '@blog/core/ai-core';
 import {
   WEBHOOK_EVENTS, WEBHOOK_MAX_ATTEMPTS, checkWebhookInput, isRetryableStatus, nextRetryAt, signatureHeader, verifySignature,
-} from '../src/webhook-core';
-import { AP_CONTENT_TYPE, apActor, apOutbox, webfinger } from '../src/ap-core';
+} from '@blog/core/webhook-core';
+import { AP_CONTENT_TYPE, apActor, apOutbox, webfinger } from '@blog/core/ap-core';
 
 const read = (p: string) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
 
 describe('共享代码与迁移', () => {
-  it('web 与 worker 的 ai-core / webhook-core / ap-core 一致；迁移 0023 只做加法', () => {
-    for (const f of ['ai-core.ts', 'webhook-core.ts', 'ap-core.ts']) expect(read(`../src/${f}`)).toBe(read(`../../worker/src/${f}`));
+  it('迁移 0023 只做加法', () => {
     const sql = read('../../worker/migrations/0023_aistudio.sql').replace(/--.*$/gm, '');
     expect(sql).not.toMatch(/^\s*(DROP|UPDATE|DELETE)\b|ALTER TABLE \w+ (DROP|RENAME)/im);
     for (const t of ['ai_usage', 'webhooks', 'webhook_deliveries']) expect(sql).toMatch(new RegExp(`CREATE TABLE IF NOT EXISTS ${t}\\b`));

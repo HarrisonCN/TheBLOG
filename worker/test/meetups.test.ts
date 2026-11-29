@@ -53,12 +53,6 @@ const mk = (slug: string, date: string, status = 'published') => ({ ...structure
 const J = async (r: Response) => (await r.json()) as any;
 const put = (slug: string, body: unknown, auth = true) => call(env, `/api/admin/meetups/${slug}`, { method: 'PUT', body, ...(auth ? { cookie: admin.cookie, csrf: admin.csrf } : {}) });
 
-describe('meetups-core 共享', () => {
-  it('Worker 与前端的 meetups-core.ts、content-kit.ts 逐字相同', () => {
-    for (const f of ['meetups-core.ts', 'content-kit.ts']) expect(readFileSync(pjoin(__dirname, '../src', f), 'utf8'), f).toBe(readFileSync(pjoin(__dirname, '../../web/src', f), 'utf8'));
-  });
-});
-
 describe('/api/meetups', () => {
   it('空库：列表为空，详情 404', async () => {
     expect((await J(await call(env, '/api/meetups'))).meetups).toEqual([]);

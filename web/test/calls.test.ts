@@ -6,7 +6,7 @@
  * - 新路由 /calls/（社区 › 投稿与展览征集）与 /calls/:slug/：开放中 / 已截止（归档）、状态徽标、data: .ics 下载链接。
  */
 import { describe, expect, it } from 'vitest';
-import { deadlineMs, deadlineState, deadlineText, foldIcs, icsHref, partition, sortItems, stateText, summarize, toIcs, validateItem, type Item } from '../src/call-core';
+import { deadlineMs, deadlineState, deadlineText, foldIcs, icsHref, partition, sortItems, stateText, summarize, toIcs, validateItem, type Item } from '@blog/core/call-core';
 import { detailPage, listPage } from '../src/call-view';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';

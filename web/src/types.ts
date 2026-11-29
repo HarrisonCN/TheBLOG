@@ -1,5 +1,5 @@
 import type { SectionKey, SectionMap } from './sections';
-import type { Essay, PostKind, ShotNote } from './essay-core';
+import type { Essay, PostKind, ShotNote } from '@blog/core/essay-core';
 export interface PostSummary {
   id: number;
   slug: string;
@@ -121,7 +121,7 @@ export interface ContentMap extends SectionMap {
   friends: Friend[];
   gallery: Album[];
   favorites: Favorite[];
-  playlist: import('./music-core').PlaylistItem[];
+  playlist: import('@blog/core/music-core').PlaylistItem[];
 }
 export interface GuestbookEntry {
   id: number;

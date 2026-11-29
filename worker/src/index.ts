@@ -5,7 +5,7 @@ import { handleMcp } from './mcp';
 import { serveImage, uploadFromRequest } from './images';
 import { serveAudio, uploadAudioFromRequest } from './audio';
 import { CONTENT_KEYS, listQuerySchema, type ContentKey, type ListQuery } from './schema';
-import { parsePageQuery, type PageCursor } from './post-page-core';
+import { parsePageQuery, type PageCursor } from '@blog/core/post-page-core';
 import type { z } from 'zod';
 import * as svc from './service';
 import { routeAdmin as communityAdmin, routePublic as communityPublic } from './community';
@@ -46,7 +46,7 @@ import { routeAdmin as routeAdminThreads, routePublic as routePublicThreads } fr
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
 import { rateLimit } from './community';
-import { MCP_LIMITS } from './open-core';
+import { MCP_LIMITS } from '@blog/core/open-core';
 import { reportUnhandled, routeAdminOps, routeOps, scheduledOps } from './ops';
 import { routeAdminEditor, routeEditorPublic, scheduledEditor } from './editor';
 import { adminAudit, adminTotpEnabled, handleSecondFactor, routeAdminSecurity, routeSecurity, scheduledSecurity } from './security';

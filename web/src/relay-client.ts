@@ -3,7 +3,7 @@
  * （不能空、不超过 300 字、不能和上一段同一个作者），通过后作为「你的续写（仅本机）」显示在最后，可删除。只存在 localStorage，没有网络请求。
  */
 import { readMap, writeMap } from './ck-store';
-import { checkTurn, countText, DRAFT_KEY } from './relay-core';
+import { checkTurn, countText, DRAFT_KEY } from '@blog/core/relay-core';
 
 export function bind(root: ParentNode): void {
   for (const box of root.querySelectorAll<HTMLElement>('[data-relay]')) {

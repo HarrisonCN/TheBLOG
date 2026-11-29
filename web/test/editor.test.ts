@@ -37,7 +37,7 @@ import {
   validateMedia,
   validateSchedule,
   type Block,
-} from '../src/editor-core';
+} from '@blog/core/editor-core';
 import { renderMarkdown } from '../src/markdown';
 import { createSeed, DEMO_PASSWORD } from '../src/demo/seed';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   ANIMATED_EFFECTS, DEFAULT_NOTE_STYLE, guardInk, INK_PRESETS, inkContrast, isDefaultStyle, NOTE_EFFECTS, NOTE_FONTS, NOTE_PAPERS, normalizeNoteStyle, validateNoteStyle,
-} from '../src/note-style';
+} from '@blog/core/note-style';
 import { noteClasses, noteTextHtml } from '../src/note-style-view';
 import { icon } from '../src/icons';
 import { latestParts, homePage, navbar, noteComposer, setBasePath } from '../src/render';
@@ -17,9 +17,6 @@ import { DEFAULT_PROFILE, DEFAULT_SETTINGS, type PostSummary, type SiteData } fr
 const read = (p: string) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
 
 describe('便签样式校验器（web 与 worker 同一份）', () => {
-  it('两份 note-style.ts 完全相同', () => {
-    expect(read('../src/note-style.ts')).toBe(read('../../worker/src/note-style.ts'));
-  });
   it('白名单：字体 / 特效 / 预设颜色都合法，且预设墨水在四种纸上 ≥ 4.5:1', () => {
     for (const font of NOTE_FONTS) for (const effect of NOTE_EFFECTS) expect(validateNoteStyle({ font, effect }).ok).toBe(true);
     for (const c of INK_PRESETS) for (const p of NOTE_PAPERS) expect(inkContrast(c.hex, p)).toBeGreaterThanOrEqual(4.5);

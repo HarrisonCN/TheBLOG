@@ -7,7 +7,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, pageHead, shell, tile, url, type Page, type Route } from './render';
-import { deadlineState, deadlineText, icsHref, KIND_LABEL, partition, stateText, toIcs, type Item, type Summary } from './call-core';
+import { deadlineState, deadlineText, icsHref, KIND_LABEL, partition, stateText, toIcs, type Item, type Summary } from '@blog/core/call-core';
 import type { SiteData } from './types';
 
 const badge = (deadline: string, now: Date) => {

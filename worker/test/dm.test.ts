@@ -19,7 +19,7 @@ import {
   RECALL_WINDOW_MS,
   REQUEST_PENDING_MAX,
   roomMessageVisible,
-} from '../src/dm-core';
+} from '@blog/core/dm-core';
 
 // 假的 DM_HUB 命名空间：记录 Worker 推给每个 hub 的事件
 const pushed: { key: string; events: any[] }[] = [];

@@ -2,7 +2,7 @@
  * 1.60：内容栏目视图按路由懒加载（web/src/route-views.ts、route-slugs.ts）。
  * - 没加载时 view() 报错、routeViewReady 为 false；loadRouteView 之后可同步渲染；
  * - ROUTE_VIEW 覆盖 26 个栏目的列表页与详情页，每个视图模块都能加载；
- * - route-slugs 的正则与各 *-core.ts 的 SLUG_RE 逐一相同（render.ts 不再为了正则导入 core）；
+ * - route-slugs 的正则与 @blog/core 各 core 的 SLUG_RE 逐一相同（render.ts 不再为了正则导入 core）；
  * - render.ts 不再静态导入这些视图与 core（只允许 import type）。
  */
 import { readFileSync } from 'node:fs';
@@ -61,7 +61,7 @@ describe('内容栏目视图按路由懒加载（1.60）', () => {
   it('route-slugs 的正则与各 core 的 SLUG_RE 逐一相同', async () => {
     for (const k of KEYS) {
       const [file, name] = CORE_OF[k];
-      const core = (await import(`../src/${file}.ts`)) as Record<string, RegExp>;
+      const core = (await import(`@blog/core/${file}`)) as Record<string, RegExp>;
       expect(core[name], `${file}.${name}`).toBeInstanceOf(RegExp);
       expect(ROUTE_SLUG[k].source, `${k} ↔ ${file}.${name}`).toBe(core[name]!.source);
       expect(ROUTE_SLUG[k].flags, k).toBe(core[name]!.flags);

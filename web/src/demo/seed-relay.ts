@@ -1,7 +1,7 @@
 /**
  * L55 / v1.55.0 接龙写作演示数据：人物、内容和数字全部虚构。
  */
-import type { Item } from '../relay-core';
+import type { Item } from '@blog/core/relay-core';
 import type { State } from './mock-relay';
 
 export function seed(_base = '/'): State {

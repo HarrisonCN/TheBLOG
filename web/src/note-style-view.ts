@@ -1,5 +1,5 @@
 /** 便签文字样式 → 安全的 HTML：只输出白名单类名 + 一个已校验的 #rrggbb 颜色变量，文字全部转义。 */
-import { ANIMATED_EFFECTS, normalizeNoteStyle, type NotePaper, type NoteStyle } from './note-style';
+import { ANIMATED_EFFECTS, normalizeNoteStyle, type NotePaper, type NoteStyle } from '@blog/core/note-style';
 
 import { escapeHtml as esc } from './markdown';
 

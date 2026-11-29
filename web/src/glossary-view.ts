@@ -7,7 +7,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, pageHead, shell, tile, url, type Page, type Route } from './render';
-import { CATEGORY_LABEL, groupByInitial, initialOf, resultText, type Item, type Summary } from './glossary-core';
+import { CATEGORY_LABEL, groupByInitial, initialOf, resultText, type Item, type Summary } from '@blog/core/glossary-core';
 import type { SiteData } from './types';
 
 function row(t: Summary): string {

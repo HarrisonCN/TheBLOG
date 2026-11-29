@@ -5,8 +5,8 @@
  * - 新路由 /book-club/（专题 › 读书会）与 /book-club/:slug/：列表卡片、详情正文、转义、404。
  */
 import { describe, expect, it } from 'vitest';
-import * as C from '../src/bookclub-core';
-import { sortItems, summarize, validateItem, type Item } from '../src/bookclub-core';
+import * as C from '@blog/core/bookclub-core';
+import { sortItems, summarize, validateItem, type Item } from '@blog/core/bookclub-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

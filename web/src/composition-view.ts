@@ -7,7 +7,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, pageHead, shell, tile, url, type Page, type Route } from './render';
-import { GUIDE_LABEL, GUIDES, guideLines, pointText, type Item, type Summary } from './composition-core';
+import { GUIDE_LABEL, GUIDES, guideLines, pointText, type Item, type Summary } from '@blog/core/composition-core';
 import type { SiteData } from './types';
 
 export function detailPage(site: SiteData, route: Extract<Route, { name: 'compositionstudy' }>, it: Item): Page {

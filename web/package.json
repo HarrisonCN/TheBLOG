@@ -13,6 +13,7 @@
     "preview:demo": "vite preview --mode demo"
   },
   "dependencies": {
+    "@blog/core": "*",
     "dompurify": "3.4.16",
     "marked": "18.1.0",
     "motionary": "^17.17.0",

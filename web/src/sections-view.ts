@@ -7,8 +7,8 @@ import { escapeHtml as e, safeHref } from './markdown';
 import { icon } from './icons';
 import { bento, formatDate, hashHue, img, kicker, more, pageHead, postPath, shell, tagCloud, tile, url, type Extra, type Page } from './render';
 import type { PostSummary, SiteData } from './types';
-import { SEARCH_KIND_LABEL, SEARCH_KINDS } from './search-core';
-import { shelfYears } from './reading-core';
+import { SEARCH_KIND_LABEL, SEARCH_KINDS } from '@blog/core/search-core';
+import { shelfYears } from '@blog/core/reading-core';
 import { exploreTile } from './site-map-view';
 import {
   activityHeatmap, CHANGE_TYPE, GEAR_CATEGORIES, NOW_KIND, REPO_STATUS, SHELF_KIND, SHELF_STATUS, shelfStatusLabel, sortByDateDesc, TIMELINE_KIND,

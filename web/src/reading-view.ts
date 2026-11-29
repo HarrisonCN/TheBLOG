@@ -7,7 +7,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, kicker, pageHead, shell, tile, url, type Page, type Route } from './render';
-import { mergeQuotes, shelfQuotes, shelfYears, yearReport, type QuoteCard } from './reading-core';
+import { mergeQuotes, shelfQuotes, shelfYears, yearReport, type QuoteCard } from '@blog/core/reading-core';
 import { SHELF_KIND, shelfStatusLabel, type ShelfItem } from './sections';
 import type { SiteData } from './types';
 

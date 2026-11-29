@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { call, disposeEnv, login, setupEnv } from './helpers';
 import { testOutbox } from '../src/community';
-import { hasGps } from '../src/exif';
+import { hasGps } from '@blog/core/exif';
 import type { Env } from '../src/env';
-import { checkModAction, checkWork, contentFingerprint, countLinks, needsReview, workAccess } from '../src/ugc-core';
+import { checkModAction, checkWork, contentFingerprint, countLinks, needsReview, workAccess } from '@blog/core/ugc-core';
 
 const fx = (n: string) => new Uint8Array(readFileSync(new URL(`../../web/test/fixtures/exif/${n}`, import.meta.url)));
 const PNG = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0, 0x1f, 0x15, 0xc4, 0x89]);

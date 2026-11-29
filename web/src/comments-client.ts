@@ -5,7 +5,7 @@
 import { api, ApiError } from './api';
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
-import { COMMENT_HONEYPOT, renderCommentHtml, threadComments, type CommentThread, type PostComment } from './comment-core';
+import { COMMENT_HONEYPOT, renderCommentHtml, threadComments, type CommentThread, type PostComment } from '@blog/core/comment-core';
 import { currentMember } from './community';
 
 type Notify = (m: string, t?: 'success' | 'error' | 'info' | 'warning') => void;

@@ -12,8 +12,8 @@ import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { postPath, url, userPath } from './render';
 import { ago, avatar, card, errMsg, gate, img, type UgcCtx, type Work } from './ugc-client';
-import { PARAM_KEYS, PARAM_LABEL } from './ugc-core';
-import { COLLECTION_KIND_LABEL, EVENT_KIND_LABEL, EVENT_PHASE_LABEL, TOPIC_SORT_LABEL, type CollectionKind, type EventKind, type EventPhase, type HotScope, type TopicSort } from './discovery-core';
+import { PARAM_KEYS, PARAM_LABEL } from '@blog/core/ugc-core';
+import { COLLECTION_KIND_LABEL, EVENT_KIND_LABEL, EVENT_PHASE_LABEL, TOPIC_SORT_LABEL, type CollectionKind, type EventKind, type EventPhase, type HotScope, type TopicSort } from '@blog/core/discovery-core';
 
 interface Card { username: string; nickname: string; avatarUrl: string; bio: string }
 interface Topic { slug: string; name: string; intro: string; counts: { works: number; subscribers: number }; subscribed: boolean }

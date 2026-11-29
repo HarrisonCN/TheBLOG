@@ -6,7 +6,7 @@ import { api, API_BASE, ApiError, DEMO } from './api';
 import { defineUsed, loadFx } from './usa';
 import type { PublicMember, Viewer } from './demo/community-types';
 import { memberBadge } from './render';
-import { DEFAULT_NOTE_STYLE, guardInk, isDefaultStyle, NOTE_PAPERS, validateNoteStyle, type NotePaper, type NoteStyle } from './note-style';
+import { DEFAULT_NOTE_STYLE, guardInk, isDefaultStyle, NOTE_PAPERS, validateNoteStyle, type NotePaper, type NoteStyle } from '@blog/core/note-style';
 import { noteTextHtml } from './note-style-view';
 import { badgeBuilderHtml, bindBadgeBuilder } from './badge-view';
 import { escapeHtml } from './markdown';

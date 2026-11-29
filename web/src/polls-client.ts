@@ -3,7 +3,7 @@
  * 测验提交后才标出对错、显示解析，全部答完显示得分。选择只存在 localStorage，没有网络请求。
  */
 import { readMap, writeMap } from './ck-store';
-import { ANSWER_KEY, scoreText, tally } from './polls-core';
+import { ANSWER_KEY, scoreText, tally } from '@blog/core/polls-core';
 
 export function bind(root: ParentNode): void {
   for (const box of root.querySelectorAll<HTMLElement>('[data-poll]')) {

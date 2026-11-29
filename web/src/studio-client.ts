@@ -11,7 +11,7 @@ import { currentMember } from './community';
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { postPath, url, userPath } from './render';
-import { renderCommentHtml } from './comment-core';
+import { renderCommentHtml } from '@blog/core/comment-core';
 import { ago, avatar, card, confirmMediaRemoval, errMsg, gate, img, recordView, type UgcCtx, type Work } from './ugc-client';
 import {
   APERTURE_BUCKETS,
@@ -31,7 +31,7 @@ import {
   type FeatureBlock,
   type LogKind,
   type ProjectStatus,
-} from './studio-core';
+} from '@blog/core/studio-core';
 
 interface Card { username: string; nickname: string; avatarUrl: string; bio: string }
 interface ProjectCard { slug: string; title: string; tagline: string; status: ProjectStatus; coverUrl: string; visibility: 'public' | 'private'; owner: Card; repo: { url: string; owner: string; name: string } | null; latestRelease: { version: string; at: string } | null; counts: { logs: number; links: number }; updatedAt: string }

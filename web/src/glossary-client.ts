@@ -2,7 +2,7 @@
  * L36 / v1.36.0 摄影术语表的即时搜索（按需加载）：打开预渲染时隐藏的搜索框，在本页按名称 / 英文 / 别名 / 拼音 / 拼音首字母筛选；
  * 空分组一起隐藏；结果数写进 role=status；Esc 清空；?q= 预填。没有网络请求，没有计时器。
  */
-import { matchScore, resultText } from './glossary-core';
+import { matchScore, resultText } from '@blog/core/glossary-core';
 
 export function bind(root: ParentNode): void {
   const box = root.querySelector<HTMLElement>('[data-glossary]');

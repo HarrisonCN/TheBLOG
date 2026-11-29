@@ -7,7 +7,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, pageHead, shell, tile, url, type Page, type Route } from './render';
-import { rangeText, weekRange, weeksInYear, type Item, type Summary } from './challenge-core';
+import { rangeText, weekRange, weeksInYear, type Item, type Summary } from '@blog/core/challenge-core';
 import type { SiteData } from './types';
 
 export function detailPage(site: SiteData, route: Extract<Route, { name: 'challenge' }>, it: Item): Page {

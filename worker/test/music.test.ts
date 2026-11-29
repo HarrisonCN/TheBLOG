@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { call, disposeEnv, login, setupEnv } from './helpers';
 import type { Env } from '../src/env';
-import { validatePlaylist } from '../src/music-core';
+import { validatePlaylist } from '@blog/core/music-core';
 
 let env: Env;
 let admin: { cookie: string; csrf: string };

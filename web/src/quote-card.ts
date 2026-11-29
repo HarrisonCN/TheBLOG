@@ -3,7 +3,7 @@
  * 预览在对话框里，可以下载 PNG、调用系统分享（支持文件分享的浏览器）或复制文字。不用任何外部服务。
  */
 import { icon } from './icons';
-import { wrapText } from './essay-core';
+import { wrapText } from '@blog/core/essay-core';
 
 export interface QuoteCardOpts {
   text: string;

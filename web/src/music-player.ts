@@ -13,7 +13,7 @@ import { defineUsed } from './usa';
 import { claimMedia, onMediaClaim } from './media-bus';
 import {
   dequeue, enqueue, formatTime, OPEN_KEY, parseQueue, playlistToTrack, QUEUE_KEY, serializeQueue, stepIndex, UPLOADED_AUDIO, validatePlaylist, type QueueState, type Track,
-} from './music-core';
+} from '@blog/core/music-core';
 import { searchFull, searchPreview, type SearchOutcome } from './music-search';
 import type { MusicPlayerHandle } from './music-tab';
 

@@ -5,8 +5,8 @@
  * - 新路由 /relay/（社区 › 接龙写作）与 /relay/:slug/：列表卡片、详情正文、转义、404。
  */
 import { describe, expect, it } from 'vitest';
-import * as C from '../src/relay-core';
-import { sortItems, summarize, validateItem, type Item } from '../src/relay-core';
+import * as C from '@blog/core/relay-core';
+import { sortItems, summarize, validateItem, type Item } from '@blog/core/relay-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

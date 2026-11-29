@@ -29,12 +29,6 @@ const ck = (slug: string, kind: string, status = 'published') => ({
 const J = async (r: Response) => (await r.json()) as any;
 const put = (slug: string, body: unknown, auth = true) => call(env, `/api/admin/checklists/${slug}`, { method: 'PUT', body, ...(auth ? { cookie: admin.cookie, csrf: admin.csrf } : {}) });
 
-describe('checklist-core 共享', () => {
-  it('Worker 与前端的 checklist-core.ts 逐字相同', () => {
-    expect(readFileSync(pjoin(__dirname, '../src/checklist-core.ts'), 'utf8')).toBe(readFileSync(pjoin(__dirname, '../../web/src/checklist-core.ts'), 'utf8'));
-  });
-});
-
 describe('/api/checklists', () => {
   it('空库：列表为空，详情 404', async () => {
     expect((await J(await call(env, '/api/checklists'))).checklists).toEqual([]);

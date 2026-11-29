@@ -4,7 +4,7 @@
  * GET /api/admin/magazine（含草稿）· PUT /api/admin/magazine/:slug（校验后整期写入）· DELETE /api/admin/magazine/:slug。
  * 示例期刊用演示站自带的 Wikimedia Commons 照片（署名随图），文字是为演示写的，标题都标「示例」。
  */
-import { issueSummary, sortIssues, validateIssue, type Issue, type MagImage } from '../magazine-core';
+import { issueSummary, sortIssues, validateIssue, type Issue, type MagImage } from '@blog/core/magazine-core';
 import { SocialError } from './mock-social';
 import { PHOTO_CREDITS } from './seed';
 

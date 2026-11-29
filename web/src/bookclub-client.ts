@@ -3,7 +3,7 @@
  * （aria-current，只在打开页面时算一次，没有计时器）。进度只存在 localStorage，丢掉未知周次，没有网络请求。
  */
 import { readMap, writeMap } from './ck-store';
-import { currentWeek, PROGRESS_KEY, progressText, todayIn } from './bookclub-core';
+import { currentWeek, PROGRESS_KEY, progressText, todayIn } from '@blog/core/bookclub-core';
 
 export function bind(root: ParentNode, now: Date = new Date()): void {
   for (const box of root.querySelectorAll<HTMLElement>('[data-bookclub]')) {

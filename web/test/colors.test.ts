@@ -7,7 +7,7 @@
  * - 新路由 /colors/（摄影 › 色彩研究）与 /colors/:slug/：色卡（名字 + HEX + HSL + 用途）、对比度矩阵表格（数值 + 等级）；复制按钮默认隐藏。
  */
 import { describe, expect, it } from 'vitest';
-import { contrast, hexToRgb, hslText, inkFor, luminance, matrix, rgbToHsl, sortItems, summarize, validateItem, wcagLevel, type Item } from '../src/color-core';
+import { contrast, hexToRgb, hslText, inkFor, luminance, matrix, rgbToHsl, sortItems, summarize, validateItem, wcagLevel, type Item } from '@blog/core/color-core';
 import { bind } from '../src/color-client';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';

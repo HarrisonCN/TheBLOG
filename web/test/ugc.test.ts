@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { DemoBackend, memoryKV, type KV } from '../src/demo/mock-api';
 import { DEMO_OTP, DEMO_PASSWORD } from '../src/demo/seed';
-import { checkWork, TYPE_RULES } from '../src/ugc-core';
+import { checkWork, TYPE_RULES } from '@blog/core/ugc-core';
 
 let kv: KV;
 let api: DemoBackend;
@@ -30,10 +30,6 @@ const tick = () => (clock += 1000);
 const IMG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
 
 describe('L16 ugc-core 共享', () => {
-  it('web 与 worker 的 ugc-core.ts 内容一致', () => {
-    const read = (p: string) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
-    expect(read('../src/ugc-core.ts')).toBe(read('../../worker/src/ugc-core.ts'));
-  });
   it('编辑器模式与类型规则一致：摄影作品正好 1 张图、影集 2–30 张、短动态无标题', () => {
     expect(TYPE_RULES.photo.media).toEqual([1, 1]);
     expect(TYPE_RULES.album.media).toEqual([2, 30]);

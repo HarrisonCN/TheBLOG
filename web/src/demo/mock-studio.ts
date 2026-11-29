@@ -36,9 +36,9 @@ import {
   type RevSnapshot,
   type StatKind,
   type WorkRight,
-} from '../studio-core';
+} from '@blog/core/studio-core';
 import type { Post } from '../types';
-import { needsReview } from '../ugc-core';
+import { needsReview } from '@blog/core/ugc-core';
 import { SocialError, type MockSocial } from './mock-social';
 import type { DemoWork, MockUgc, StudioHooks } from './mock-ugc';
 import type { Member } from './community-types';

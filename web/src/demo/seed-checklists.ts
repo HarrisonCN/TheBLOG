@@ -1,7 +1,7 @@
 /**
  * L38 / v1.38.0 拍摄清单演示数据（虚构的示例清单，写给摄影专业学生）。
  */
-import type { Item } from '../checklist-core';
+import type { Item } from '@blog/core/checklist-core';
 import type { State } from './mock-checklists';
 
 const g = (title: string, items: [string, string, string?][]) => ({ title, items: items.map(([id, label, note]) => ({ id, label, ...(note ? { note } : {}) })) });

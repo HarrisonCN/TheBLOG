@@ -5,8 +5,8 @@
  * - 新路由 /meetups/（社区 › 活动与聚会）与 /meetups/:slug/：列表卡片、详情正文、转义、404。
  */
 import { describe, expect, it } from 'vitest';
-import * as C from '../src/meetups-core';
-import { sortItems, summarize, validateItem, type Item } from '../src/meetups-core';
+import * as C from '@blog/core/meetups-core';
+import { sortItems, summarize, validateItem, type Item } from '@blog/core/meetups-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

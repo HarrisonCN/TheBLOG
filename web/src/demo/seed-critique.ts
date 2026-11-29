@@ -2,7 +2,7 @@
  * L41 / v1.41.0 作品点评演示数据：点评人和点评内容都是虚构的示例；作品图是站内已有的示例照片
  * （Wikimedia Commons 开放授权，署名见 demo-assets/photos/credits.json）。
  */
-import type { Item } from '../critique-core';
+import type { Item } from '@blog/core/critique-core';
 import type { State } from './mock-critique';
 
 export function seed(base = '/'): State {

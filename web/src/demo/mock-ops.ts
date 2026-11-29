@@ -15,7 +15,7 @@ import {
   uptimeOf,
   type ComponentState,
   type HealthRow,
-} from '../ops-core';
+} from '@blog/core/ops-core';
 import { SocialError, type MockSocial } from './mock-social';
 
 export interface DemoErrorEvent { id: number; source: 'worker' | 'client'; level: string; kind: string; message: string; stack: string; route: string; release: string; status: number; fingerprint: string; count: number; first_seen: string; last_seen: string; forwarded: number }

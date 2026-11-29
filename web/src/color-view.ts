@@ -7,7 +7,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, pageHead, shell, tile, url, type Page, type Route } from './render';
-import { hslText, inkFor, matrix, wcagLevel, type Item, type Summary } from './color-core';
+import { hslText, inkFor, matrix, wcagLevel, type Item, type Summary } from '@blog/core/color-core';
 import type { SiteData } from './types';
 
 export function detailPage(site: SiteData, route: Extract<Route, { name: 'colorstudy' }>, c: Item): Page {

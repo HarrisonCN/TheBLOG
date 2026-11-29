@@ -6,7 +6,7 @@
  * - 新路由 /checklists/（工具 › 拍摄清单）与 /checklists/:slug/：真正的复选框 + fieldset/legend（没有 JS 也能勾和打印），进度条默认隐藏。
  */
 import { describe, expect, it } from 'vitest';
-import { KIND_LABEL, MAX_ITEMS, allIds, parseStored, progress, progressText, sortItems, storageKey, summarize, validateItem, type Item } from '../src/checklist-core';
+import { KIND_LABEL, MAX_ITEMS, allIds, parseStored, progress, progressText, sortItems, storageKey, summarize, validateItem, type Item } from '@blog/core/checklist-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

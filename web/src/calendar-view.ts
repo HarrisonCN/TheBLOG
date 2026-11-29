@@ -7,7 +7,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, pageHead, shell, tile, url, type Page, type Route } from './render';
-import { WEEKDAYS, monthGrid, monthLabel, weekdayOf, ym, type Item, type Summary } from './calendar-core';
+import { WEEKDAYS, monthGrid, monthLabel, weekdayOf, ym, type Item, type Summary } from '@blog/core/calendar-core';
 import type { SiteData } from './types';
 
 export function detailPage(site: SiteData, route: Extract<Route, { name: 'calendarmonth' }>, it: Item): Page {

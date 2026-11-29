@@ -3,7 +3,7 @@
  * GET /api/film（已发布摘要）· GET /api/film/:slug（已发布全文）· GET /api/admin/film（含草稿）· GET / PUT / DELETE /api/admin/film/:slug（校验后写入）。
  * 示例内容全部是虚构的演示数据。
  */
-import { sortItems, summarize, validateItem, type Item } from '../film-core';
+import { sortItems, summarize, validateItem, type Item } from '@blog/core/film-core';
 import { SocialError } from './mock-social';
 
 export interface State {

@@ -23,7 +23,7 @@ import {
   type JoinPolicy,
   type Role,
   type Standing,
-} from '../group-core';
+} from '@blog/core/group-core';
 import { SocialError, type MockSocial } from './mock-social';
 import type { MockUgc } from './mock-ugc';
 import type { Member } from './community-types';

@@ -7,7 +7,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, pageHead, shell, tile, url, type Page, type Route } from './render';
-import { HUB, seqText, workLine, type Item, type Summary } from './portfolio-core';
+import { HUB, seqText, workLine, type Item, type Summary } from '@blog/core/portfolio-core';
 import type { SiteData } from './types';
 
 export function detailPage(site: SiteData, route: Extract<Route, { name: 'portfolioset' }>, it: Item): Page {

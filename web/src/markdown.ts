@@ -7,9 +7,9 @@
  */
 import { Marked, type Tokens } from 'marked';
 import { highlight, langLabel } from './highlight';
-import { parseAudioBlock, parseMapBlock, parseNotesBlock, parseQuoteSource } from './essay-core';
+import { parseAudioBlock, parseMapBlock, parseNotesBlock, parseQuoteSource } from '@blog/core/essay-core';
 import { shotNotesHtml } from './essay-view';
-import { quoteAnchor } from './reading-core';
+import { quoteAnchor } from '@blog/core/reading-core';
 
 export function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');

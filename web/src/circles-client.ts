@@ -3,7 +3,7 @@
  * 列表页给已加入的圈子加「已加入」标记，并提供「只看我加入的」筛选。状态只存在 localStorage，没有网络请求。
  */
 import { readList, writeList } from './ck-store';
-import { JOIN_KEY, memberText } from './circles-core';
+import { JOIN_KEY, memberText } from '@blog/core/circles-core';
 
 export function bind(root: ParentNode): void {
   for (const box of root.querySelectorAll<HTMLElement>('[data-circle]')) {

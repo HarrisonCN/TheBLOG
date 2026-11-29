@@ -5,9 +5,9 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import {
   BADGE_COLOR_PRESETS, BADGE_GRADIENTS, BADGE_PRESETS, BADGE_TEXTURES, DEFAULT_BADGE_DESIGN, badgeClasses, badgeColors, badgeContrast, legacyDesign, matchPreset, normalizeBadgeDesign,
   sanitizeBadgeLabel, validateBadgeDesign, type BadgeDesign,
-} from '../src/badge-design';
+} from '@blog/core/badge-design';
 import { badgeBuilderHtml, badgeHtml, presetGallery, readBuilder } from '../src/badge-view';
-import { renderCommentHtml, resolveParent, threadComments, validateComment, type PostComment } from '../src/comment-core';
+import { renderCommentHtml, resolveParent, threadComments, validateComment, type PostComment } from '@blog/core/comment-core';
 import { archiveCalendar, relatedPosts, seriesOf } from '../src/post-extras';
 import { dailyIndex, dailyWork, isLand, mapPoints, project } from '../src/photo-map';
 import { coarseCoord, validateSection, type Work } from '../src/sections';
@@ -22,13 +22,6 @@ import { DEFAULT_PROFILE, DEFAULT_SETTINGS, type Post, type PostSummary, type Si
 
 const read = (p: string) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
 const HEX = /^#[0-9a-f]{6}$/;
-
-describe('共享模块：web 与 worker 两份完全相同', () => {
-  it('badge-design.ts / comment-core.ts', () => {
-    expect(read('../src/badge-design.ts')).toBe(read('../../worker/src/badge-design.ts'));
-    expect(read('../src/comment-core.ts')).toBe(read('../../worker/src/comment-core.ts'));
-  });
-});
 
 // ============================================================ 徽章 DIY
 describe('徽章设计校验器', () => {

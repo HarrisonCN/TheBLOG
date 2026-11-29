@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DemoBackend, memoryKV, type KV } from '../src/demo/mock-api';
 import { DEMO_OTP, DEMO_PASSWORD } from '../src/demo/seed';
-import type { DmEvent } from '../src/dm-core';
+import type { DmEvent } from '@blog/core/dm-core';
 
 let kv: KV;
 let api: DemoBackend;
@@ -41,9 +41,8 @@ const del = (p: string, u: U) => api.handle('DELETE', p, undefined, as(u.token))
 const follow = (a: U, b: U) => post(`/api/social/follows/${b.username}`, a);
 
 describe('L19 dm-core 共享', () => {
-  it('web 与 worker 的 dm-core.ts 内容一致；迁移 0016 只做加法', () => {
+  it('迁移 0016 只做加法', () => {
     const read = (p: string) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
-    expect(read('../src/dm-core.ts')).toBe(read('../../worker/src/dm-core.ts'));
     const sql = read('../../worker/migrations/0016_dm.sql').replace(/--.*$/gm, '');
     expect(sql).not.toMatch(/^\s*(DROP|UPDATE|DELETE)\b|ALTER TABLE \w+ (DROP|RENAME)/im);
     expect(sql).toMatch(/ALTER TABLE presence ADD COLUMN member_id INTEGER/);

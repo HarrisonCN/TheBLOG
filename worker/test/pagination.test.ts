@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { call, disposeEnv, login, setupEnv } from './helpers';
 import type { Env } from '../src/env';
-import { compareOrder, decodeCursor, encodeCursor, PAGE_LIMIT_MAX } from '../src/post-page-core';
+import { compareOrder, decodeCursor, encodeCursor, PAGE_LIMIT_MAX } from '@blog/core/post-page-core';
 
 /** 250+ 篇夹具文章：证明第 101 篇以后的文章能被分页 / 索引拿到（以前的上限是 100）。 */
 const N = 260;
@@ -52,10 +52,6 @@ afterAll(async () => {
 });
 
 describe('post-page-core（Worker 份与 web 份相同）', () => {
-  it('两份文件逐字节相同', () => {
-    const read = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8');
-    expect(read('../src/post-page-core.ts')).toBe(read('../../web/src/post-page-core.ts'));
-  });
   it('游标往返', () => {
     const c = { p: 1 as const, t: '2026-10-11T00:00:00.000Z', i: 42 };
     expect(decodeCursor(encodeCursor(c))).toEqual(c);

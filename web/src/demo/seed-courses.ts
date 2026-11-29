@@ -1,7 +1,7 @@
 /**
  * L40 / v1.40.0 课程笔记演示数据：虚构的摄影专业课（课程、作业、评分都是示例，不对应任何真实学校或老师）。
  */
-import type { Item } from '../course-core';
+import type { Item } from '@blog/core/course-core';
 import type { State } from './mock-courses';
 
 export function seed(_base = '/'): State {

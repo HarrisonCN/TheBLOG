@@ -6,7 +6,7 @@
  * - 新路由 /retouch/（摄影 › 修图前后）与 /retouch/:slug/：预渲染是并排两张图 + 步骤（没有 JS 也完整），对比滑块默认隐藏。
  */
 import { describe, expect, it } from 'vitest';
-import { PRESETS, STEP_LABEL, aspectMatch, clampPos, clipFor, sortItems, summarize, validateItem, valueText, type Item } from '../src/retouch-core';
+import { PRESETS, STEP_LABEL, aspectMatch, clampPos, clipFor, sortItems, summarize, validateItem, valueText, type Item } from '@blog/core/retouch-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

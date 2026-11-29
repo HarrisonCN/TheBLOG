@@ -8,7 +8,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, img, pageHead, shell, tile, url, type Page, type Route } from './render';
-import { PIECE_LABEL, galleryRows, pageMap, planSpread, type Issue, type IssueSummary, type MagImage, type Piece } from './magazine-core';
+import { PIECE_LABEL, galleryRows, pageMap, planSpread, type Issue, type IssueSummary, type MagImage, type Piece } from '@blog/core/magazine-core';
 import type { SiteData } from './types';
 
 type Nav = { prev: Pick<IssueSummary, 'slug' | 'no' | 'title'> | null; next: Pick<IssueSummary, 'slug' | 'no' | 'title'> | null };

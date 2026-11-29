@@ -3,7 +3,7 @@
  * 列表页提供「只看我关注的」：时间线和成员卡片都只留关注的人。关注列表只存在 localStorage，没有网络请求，也不会通知任何人。
  */
 import { readList, writeList } from './ck-store';
-import { FOLLOW_KEY, followerText } from './activity-core';
+import { FOLLOW_KEY, followerText } from '@blog/core/activity-core';
 
 export function bind(root: ParentNode): void {
   for (const box of root.querySelectorAll<HTMLElement>('[data-stream]')) {
