@@ -145,6 +145,7 @@ scripts/e2e.mjs         端到端测试
 - **依赖升级与图标体系（L59 · 1.59.0）**：**Motionary 升到 17**（14–17 的移除项本站都没用到，`motionary doctor --v17` 无发现，首屏体积不变；`<usa-*>` 标签名在 17.x 仍受支持，继续使用）。**MCP 支持协议修订 2026-07-28**（无状态核心：`server/discover`、每个请求自带 `_meta` 信封、`MCP-Protocol-Version` / `Mcp-Method` / `Mcp-Name` 标准请求头、`resultType`、缓存提示），与 2025 握手修订并存，老客户端不用改；e2e 改用官方 MCP 客户端 v2（`@modelcontextprotocol/client`），两个修订都跑。**mcp-gateway 示例配置升到 v17**（config schema v13，Node ≥ 24）。**图标体系**：35 个新栏目图标，同一栏目里不再有两个入口长得一样；App 图标改成纯路径的「W」，favicon / PWA / 苹果触控图标从同一份几何导出，新增 `favicon.ico`；单测守住图标存在、不重复、有悬停动作。见 [docs/icons.md](docs/icons.md)、[docs/mcp-clients.md](docs/mcp-clients.md)。
 - **内容栏目按路由懒加载（L60 · 1.60.0）**：1.33–1.58 的 26 个内容栏目（视觉杂志、术语表、问答区、话题广场……）的页面视图不再打进首屏，进入栏目时才按需加载，和取数据并行。演示站首屏 JS 从 227.1 KB 降到 **184.7 KB**，性能预算降回 195 KB。离线打开从没访问过的栏目时保留预渲染内容。见 [docs/architecture-followups.md](docs/architecture-followups.md)、[docs/quality.md](docs/quality.md)。
 - **共享核心包（L61 · 1.61.0）**：web 与 worker 共用的 50 个纯函数模块（各栏目的 `*-core.ts`、`content-kit`、`exif`、`note-style`、`badge-design`）以前在 `web/src` 与 `worker/src` 各存一份、靠 47 处「逐字相同」断言守着，现在搬进 npm workspace 包 **`packages/core`（`@blog/core`）**，只有一份；两边（含测试、演示 mock）都从 `@blog/core/<模块>` 导入。新单测守住：不再出现同名副本、不再用相对路径引用、包内零依赖、版本与根一致。行为与产物不变。见 [docs/architecture-followups.md](docs/architecture-followups.md)。
+- **工具链（L62 · 1.62.0）**：浏览器验收的 Playwright 从 1.47.2 升到 1.65.1、axe-core 到 4.14.1，CI 的 browser 任务回到 `ubuntu-latest`（之前为 webkit 依赖固定在 Ubuntu 24.04）；vite、wrangler、workers-types、zod、marked、dompurify 升到最新的小版本。vitest 5、happy-dom 21、TypeScript 7 三个大版本单独排期。见 [docs/quality.md](docs/quality.md)、[docs/architecture-followups.md](docs/architecture-followups.md)。
 - **MCP**：`/mcp`，工具 `list_posts` `get_post` `create_post` `update_post` `delete_post` `publish_post` `get_profile` `update_profile` `get_settings` `update_settings` `upload_image` 以及社区工具 `list_members` `grant_badge` `revoke_badge` `list_sticky_notes` `moderate_sticky_note` `list_inbox` `moderate_inbox` `get_festivals` `set_festivals` `set_projects`，以及 `update_section`（整体替换一个扩展栏目；`get_site_content` 可读取全部栏目）；L20 起还有按令牌作用域分级的开放工具 `whoami` `search_public_works` `get_public_work` `list_public_posts` `get_public_profile` `list_topics`（只读公开）、`list_my_works` `get_my_work` `create_my_work` `update_my_work` `publish_my_work` `delete_my_work`（作者）、`list_moderation_queue` `moderate_content` `list_webmentions` `moderate_webmention`（审核员）。详见 [docs/mcp-clients.md](docs/mcp-clients.md)。
 
 ## API
@@ -230,7 +231,7 @@ npm run dev:web        # 前端    http://localhost:5173 （/api、/mcp 代理�
 
 ```bash
 npm run typecheck
-npm test               # worker 491 个 + web 990 个单元测试（含 CI 里每次都跑的 D1 恢复演练）
+npm test               # worker 491 个 + web 992 个单元测试（含 CI 里每次都跑的 D1 恢复演练）
 npm run e2e            # wrangler dev + 官方 MCP 客户端 v2（2026-07-28 与 2025 握手两个修订）建文、改文、发布 → 前端构建 → 检查生成的页面
 ```
 
