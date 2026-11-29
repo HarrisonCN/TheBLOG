@@ -26,3 +26,9 @@
 - 原后续 ②「`validateItem` 拆到 `*-validate.ts`」不再需要：core 已经不在首屏。③「演示 mock 按栏目拆分懒加载块」没做：mock 只在演示站加载，最大懒加载块 131.7 / 150 KB。
 - 仍可做：同一栏目的视图与页面脚本合成一块能把 JS 总量降约 12 KB，但 rolldown 的分组默认把依赖一并拉进去，需要 `includeDependenciesRecursively: false` 配合 `strictExecutionOrder`，等有把握时再做。
 
+## 1.61.0 共享核心包（已完成）
+- web 与 worker 共用的 50 个纯函数模块（47 个 `*-core.ts` + `content-kit`、`exif`、`note-style`、`badge-design`）从 `web/src` 与 `worker/src` 的两份副本合并成 npm workspace 包 `packages/core`（`@blog/core`，`exports: { "./*": "./src/*.ts" }`，直接以 TypeScript 源码被 Vite / wrangler / vitest 解析；预渲染的 SSR 构建把链接的 workspace 包一起打包）。
+- `git mv` 保留了 worker 那份的历史；web 那份删除。web、worker、测试与演示 mock 的 412 处相对导入改为 `@blog/core/<模块>`；47 处「两份逐字相同」断言删除（其中 8 处同块里的迁移检查保留），换成 `web/test/core-package.test.ts` 守住：不再有同名副本、不再用相对路径引用、包内只引包内文件、版本与根一致。
+- 包自己的 `tsconfig` 按 Cloudflare Workers 的类型检查（比浏览器 DOM 更严）；`npm run typecheck` 先查 `@blog/core` 再查 worker / web；`scripts/changelog.mjs --check` 把 `packages/core` 的版本与锁文件一并核对。
+- 各功能文档里「web 与 worker 逐字相同」的说法是写那一版时的情况，没有逐篇改；以 README 与本文件为准。
+
