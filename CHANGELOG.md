@@ -2,6 +2,22 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.62.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.62.0) — 2026-11-29
+
+_L62 · 工具链_
+
+### 测试 Tests
+
+- **ci:** 工具链守卫 — 测试先行（fail-before） (9b6e2c0)
+
+### 文档 Docs
+
+- L62 工具链说明（docs/quality.md CI 运行环境、架构后续与大版本排期）、README、ROADMAP 1.62.0 (97c5241)
+
+### 构建 Build
+
+- **ci:** Playwright 1.65.1 + axe-core 4.14.1，browser 任务回到 ubuntu-latest；依赖小版本升级 (062e999)
+
 ## [1.61.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.61.0) — 2026-11-29
 
 _L61 · 共享核心包_

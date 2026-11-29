@@ -32,3 +32,8 @@
 - 包自己的 `tsconfig` 按 Cloudflare Workers 的类型检查（比浏览器 DOM 更严）；`npm run typecheck` 先查 `@blog/core` 再查 worker / web；`scripts/changelog.mjs --check` 把 `packages/core` 的版本与锁文件一并核对。
 - 各功能文档里「web 与 worker 逐字相同」的说法是写那一版时的情况，没有逐篇改；以 README 与本文件为准。
 
+## 1.62.0 工具链（已完成）与后续
+- CI browser 任务：Playwright 1.47.2 → 1.65.1、axe-core 4.14.0 → 4.14.1，回到 `ubuntu-latest`（2026-11-09 起为 webkit 依赖固定在 24.04）。
+- 小版本 / 补丁：vite 8.3.4 → 8.4.0、wrangler 4.149.0 → 4.169.0、@cloudflare/workers-types → 5.20261129.1、zod 4.6.5 → 4.6.7、marked 18.1.0 → 18.3.0、dompurify 3.4.16 → 3.5.0。
+- **没做的大版本**（各自单独一版，先读迁移说明）：vitest 4 → 5、happy-dom 20 → 21、TypeScript 5.9 → 7（Go 实现，编译器 API / 插件生态变化最大）；@types/node 保持 22（与 Node 22 运行时一致）。
+
