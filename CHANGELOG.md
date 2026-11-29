@@ -2,6 +2,22 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.61.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.61.0) — 2026-11-29
+
+_L61 · 共享核心包_
+
+### 重构 Refactoring
+
+- **core:** web 与 worker 的 50 个共用模块合并为 packages/core（@blog/core） (1d42fa8)
+
+### 测试 Tests
+
+- **core:** 共享核心包守卫 — 测试先行（fail-before） (f07f21c)
+
+### 文档 Docs
+
+- L61 README（目录、功能条目、单测数）、架构后续完成项、ROADMAP 1.61.0 (a5a3751)
+
 ## [1.60.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.60.0) — 2026-11-28
 
 _L60 · 内容栏目按路由懒加载_
