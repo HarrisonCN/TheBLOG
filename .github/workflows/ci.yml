@@ -53,9 +53,9 @@ jobs:
 
   # L32 平台质量基线：演示站在三种浏览器引擎里逐页验收（1280 浅色 + 390 深色：axe 0、无横向溢出、无报错、跳到正文、单一 h1）
   browser:
-    # 固定 ubuntu-24.04：ubuntu-latest 已指向 26.04，playwright 1.47.2 `install --with-deps webkit` 需要的
-    # libicu74 / libxml2 / libvpx9 / libx264-164 在 26.04 上没有（v1.54.0 main CI 2026-11-09）。升级 Playwright 后再放开。
-    runs-on: ubuntu-24.04
+    # 1.62：Playwright 升到 1.65（官方支持 Ubuntu 26.04），回到 ubuntu-latest。
+    # （2026-11-09 起曾固定 ubuntu-24.04：playwright 1.47.2 在 26.04 上装不了 webkit 依赖。）
+    runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -73,6 +73,6 @@ jobs:
           PRERENDER_STRICT: '1'
         run: npm run build:demo
       - name: Install Playwright + axe-core (not in the lockfile)
-        run: npm i --no-save --no-package-lock playwright@1.47.2 axe-core@4.14.0 && npx playwright install --with-deps ${{ matrix.browser }}
+        run: npm i --no-save --no-package-lock playwright@1.65.1 axe-core@4.14.1 && npx playwright install --with-deps ${{ matrix.browser }}
       - name: Browser E2E (${{ matrix.browser }})
         run: node scripts/browser-e2e.mjs --browser ${{ matrix.browser }} --dist web/dist

@@ -14,15 +14,15 @@
   },
   "dependencies": {
     "@blog/core": "*",
-    "dompurify": "3.4.16",
-    "marked": "18.1.0",
+    "dompurify": "3.5.0",
+    "marked": "18.3.0",
     "motionary": "^17.17.0",
     "uqr": "0.1.3"
   },
   "devDependencies": {
     "happy-dom": "20.14.6",
     "typescript": "5.9.3",
-    "vite": "^8.3.4",
+    "vite": "^8.4.0",
     "vitest": "4.1.11"
   }
 }
