@@ -25,7 +25,7 @@ import { shotNotesHtml } from './essay-view';
 import { badgeBuilderHtml, bindBadgeBuilder } from './badge-view';
 import { renderCommentHtml, type CommentStatus, type PostComment } from '@blog/core/comment-core';
 import { toggleTheme } from './theme';
-import type { Album, ContentKey, ContentMap, Favorite, Friend, GuestbookEntry, Post, PostSummary, Profile, Settings, SocialIcon } from './types';
+import type { Album, ContentKey, ContentMap, Favorite, Friend, GuestbookEntry, Post, PostSummary, Profile, Settings, SiteData, SocialIcon } from './types';
 import { normalizeSettings } from './types';
 import { WEBHOOK_EVENTS, WEBHOOK_EVENT_LABEL } from '@blog/core/webhook-core';
 import type { Festival, Member, Project, StickyNote, UploadedFile, VoiceMessage } from './demo/community-types';
@@ -38,7 +38,7 @@ const SITE_HOME = import.meta.env.BASE_URL || '/';
 const SOCIAL_KEYS: SocialIcon[] = ['github', 'wechat', 'xiaohongshu', 'weibo', 'bilibili', 'zhihu', 'instagram', 'x', 'youtube', 'email', 'rss', 'link'];
 
 // ============================================================ 状态与请求
-type View = 'dash' | 'posts' | 'editor' | 'categories' | 'settings' | 'profile' | 'friends' | 'gallery' | 'favorites' | 'projects' | 'playlist' | 'guestbook' | 'notes' | 'festivals' | 'members' | 'inbox' | 'comments' | 'ugc' | 'discovery' | 'ops' | 'security' | SectionKey;
+type View = 'dash' | 'posts' | 'editor' | 'categories' | 'content' | 'settings' | 'profile' | 'friends' | 'gallery' | 'favorites' | 'projects' | 'playlist' | 'guestbook' | 'notes' | 'festivals' | 'members' | 'inbox' | 'comments' | 'ugc' | 'discovery' | 'ops' | 'security' | SectionKey;
 const root = document.getElementById('admin')!;
 let csrf = '';
 let view: View = 'dash';
@@ -47,7 +47,7 @@ let postFilter = { q: '', status: 'all', category: '' };
 
 const NAV: { group: string; items: [View, string, string][] }[] = [
   { group: '概览', items: [['dash', 'dashboard', '仪表盘']] },
-  { group: '内容', items: [['posts', 'file', '文章'], ['editor', 'edit', '写文章'], ['categories', 'folder', '分类']] },
+  { group: '内容', items: [['posts', 'file', '文章'], ['editor', 'edit', '写文章'], ['categories', 'folder', '分类'], ['content', 'grid', '内容栏目']] },
   { group: '站点', items: [['settings', 'settings', '展示设置'], ['profile', 'user', '个人资料'], ['friends', 'link', '友链'], ['gallery', 'image', '画廊'], ['favorites', 'star', '收藏'], ['projects', 'box', '项目'], ['playlist', 'music', '音乐歌单']] },
   { group: '栏目', items: SECTION_KEYS.map((k) => [k, SECTION_SPECS[k].icon, SECTION_SPECS[k].label] as [View, string, string]) },
   { group: '社区', items: [['ugc', 'flag', '社区审核'], ['discovery', 'camera', '发现与活动'], ['comments', 'message', '评论审核'], ['guestbook', 'message', '留言审核'], ['notes', 'pin', '便利贴'], ['festivals', 'sparkles', '节日'], ['members', 'users', '好朋友与徽章'], ['inbox', 'mail', '上传与语音']] },
@@ -227,6 +227,7 @@ async function go(next?: View): Promise<void> {
       case 'posts': return await renderPosts();
       case 'editor': return await renderEditor();
       case 'categories': return await renderCategories();
+      case 'content': return await renderContentSections();
       case 'settings': return await renderSettings();
       case 'profile': return await renderProfile();
       case 'friends': case 'favorites': case 'gallery': return await renderContent(view);
@@ -262,6 +263,20 @@ async function optional<T>(p: Promise<T>, fallback: T): Promise<T> {
 /** 后台：全部文章（含草稿）的摘要，按游标逐页拉取，不再有 100 篇上限 */
 function adminPostsAll(): Promise<{ posts: PostSummary[]; total: number }> {
   return walkPages((cursor) => adminFetch<{ posts: PostSummary[]; total: number; nextCursor?: string | null }>(`/api/admin/posts?status=all&limit=${PAGE_LIMIT_MAX}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`));
+}
+
+// ============================================================ 内容栏目（1.63：26 个内容栏目的通用后台，按需加载）
+let previewSite: Promise<SiteData> | null = null;
+/** 预览用的站点数据：设置与资料（公开接口），只取一次。 */
+function siteForPreview(): Promise<SiteData> {
+  previewSite ??= Promise.all([request<Settings>('/api/settings'), request<Profile>('/api/profile')]).then(([settings, profile]) => ({ settings: normalizeSettings(settings), profile, posts: [], total: 0, tags: [], categories: [] }));
+  return previewSite;
+}
+async function renderContentSections(): Promise<void> {
+  const m = await import('./admin-content');
+  // 从导航进来：回到栏目一览（栏目内部的跳转不经过这里）
+  m.resetContentView();
+  await m.renderContentAdmin({ root, mount, tile, head, fetch: adminFetch, put, msg, errText, siteHome: SITE_HOME, site: siteForPreview });
 }
 
 // ============================================================ 仪表盘

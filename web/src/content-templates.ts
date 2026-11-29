@@ -1,0 +1,800 @@
+/**
+ * 1.63 通用内容后台：新建条目的结构模板（只有键与空值，不含任何内容）。
+ * 由 web/test/content-templates.test.ts 从演示种子推导生成，不要手改：
+ *   UPDATE_CONTENT_TEMPLATES=1 npx vitest run test/content-templates.test.ts
+ * optional：不是每条种子都有的字段（点号路径，数组元素写成 []），留空时保存前去掉。
+ */
+import type { ContentSectionKey } from '@blog/core/content-sections';
+
+export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string, unknown>; optional: string[] }> = {
+  "magazine": {
+    "shape": {
+      "slug": "",
+      "no": 0,
+      "title": "",
+      "date": "",
+      "status": "",
+      "cover": {
+        "src": "",
+        "alt": "",
+        "w": 0,
+        "h": 0,
+        "credit": ""
+      },
+      "editorNote": "",
+      "pieces": [
+        {
+          "kind": "",
+          "title": "",
+          "dek": "",
+          "ref": "",
+          "images": [
+            {
+              "src": "",
+              "alt": "",
+              "w": 0,
+              "h": 0,
+              "credit": ""
+            }
+          ],
+          "text": "",
+          "by": ""
+        }
+      ]
+    },
+    "optional": [
+      "pieces[].title",
+      "pieces[].dek",
+      "pieces[].ref",
+      "pieces[].images",
+      "pieces[].text",
+      "pieces[].by"
+    ]
+  },
+  "av": {
+    "shape": {
+      "slug": "",
+      "kind": "",
+      "title": "",
+      "summary": "",
+      "date": "",
+      "status": "",
+      "duration": 0,
+      "width": 0,
+      "height": 0,
+      "credit": "",
+      "poster": {
+        "src": "",
+        "alt": "",
+        "w": 0,
+        "h": 0
+      },
+      "sources": [
+        {
+          "src": "",
+          "type": ""
+        }
+      ],
+      "chapters": [
+        {
+          "t": 0,
+          "title": ""
+        }
+      ],
+      "cues": [
+        {
+          "start": 0,
+          "end": 0,
+          "text": ""
+        }
+      ]
+    },
+    "optional": [
+      "width",
+      "height",
+      "poster"
+    ]
+  },
+  "hall": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "intro": "",
+      "date": "",
+      "status": "",
+      "exhibits": [
+        {
+          "id": "",
+          "title": "",
+          "wall": "",
+          "image": {
+            "src": "",
+            "alt": "",
+            "w": 0,
+            "h": 0
+          },
+          "caption": "",
+          "credit": ""
+        }
+      ]
+    },
+    "optional": [
+      "intro"
+    ]
+  },
+  "glossary": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "en": "",
+      "reading": "",
+      "aliases": [],
+      "category": "",
+      "summary": "",
+      "body": [],
+      "related": [
+        {
+          "slug": "",
+          "title": ""
+        }
+      ],
+      "date": "",
+      "status": "",
+      "image": {
+        "src": "",
+        "alt": "",
+        "w": 0,
+        "h": 0
+      }
+    },
+    "optional": [
+      "image"
+    ]
+  },
+  "retouch": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "before": {
+        "src": "",
+        "alt": "",
+        "w": 0,
+        "h": 0
+      },
+      "after": {
+        "src": "",
+        "alt": "",
+        "w": 0,
+        "h": 0
+      },
+      "steps": [
+        {
+          "kind": "",
+          "label": "",
+          "detail": ""
+        }
+      ],
+      "start": 0,
+      "credit": "",
+      "date": "",
+      "status": ""
+    },
+    "optional": [
+      "steps[].detail",
+      "credit"
+    ]
+  },
+  "checklist": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "kind": "",
+      "groups": [
+        {
+          "title": "",
+          "items": [
+            {
+              "id": "",
+              "label": "",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "date": "",
+      "status": ""
+    },
+    "optional": [
+      "groups[].items[].note"
+    ]
+  },
+  "calendar": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "date": "",
+      "status": "",
+      "days": [
+        {
+          "day": 0,
+          "title": "",
+          "image": {
+            "src": "",
+            "alt": "",
+            "w": 0,
+            "h": 0
+          },
+          "note": ""
+        }
+      ]
+    },
+    "optional": [
+      "summary",
+      "days[].note"
+    ]
+  },
+  "course": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "term": "",
+      "summary": "",
+      "date": "",
+      "status": "",
+      "lessons": [
+        {
+          "no": 0,
+          "title": "",
+          "notes": [],
+          "assignment": {
+            "title": "",
+            "due": "",
+            "brief": "",
+            "rubric": [
+              {
+                "name": "",
+                "weight": 0,
+                "score": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "optional": [
+      "lessons[].assignment",
+      "lessons[].assignment.rubric[].score"
+    ]
+  },
+  "critique": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "image": {
+        "src": "",
+        "alt": "",
+        "w": 0,
+        "h": 0
+      },
+      "ask": "",
+      "date": "",
+      "status": "",
+      "reviews": [
+        {
+          "by": "",
+          "scores": {
+            "composition": 0,
+            "light": 0,
+            "color": 0,
+            "story": 0
+          },
+          "comment": ""
+        }
+      ]
+    },
+    "optional": [
+      "ask"
+    ]
+  },
+  "walk": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "area": "",
+      "pace": 0,
+      "stopMinutes": 0,
+      "date": "",
+      "status": "",
+      "stops": [
+        {
+          "id": "",
+          "name": "",
+          "lat": 0,
+          "lng": 0,
+          "tip": "",
+          "image": {
+            "src": "",
+            "alt": "",
+            "w": 0,
+            "h": 0
+          }
+        }
+      ]
+    },
+    "optional": [
+      "stops[].tip",
+      "stops[].image"
+    ]
+  },
+  "color": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "image": {
+        "src": "",
+        "alt": "",
+        "w": 0,
+        "h": 0
+      },
+      "swatches": [
+        {
+          "hex": "",
+          "name": "",
+          "role": ""
+        }
+      ],
+      "notes": [],
+      "date": "",
+      "status": ""
+    },
+    "optional": [
+      "swatches[].role"
+    ]
+  },
+  "interview": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "person": {
+        "name": "",
+        "role": "",
+        "bio": "",
+        "fictional": false
+      },
+      "cover": {
+        "src": "",
+        "alt": "",
+        "w": 0,
+        "h": 0
+      },
+      "qa": [
+        {
+          "id": "",
+          "q": "",
+          "a": []
+        }
+      ],
+      "quotes": [],
+      "date": "",
+      "status": ""
+    },
+    "optional": [
+      "cover"
+    ]
+  },
+  "challenge": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "year": 0,
+      "cover": {
+        "src": "",
+        "alt": "",
+        "w": 0,
+        "h": 0
+      },
+      "weeks": [
+        {
+          "week": 0,
+          "theme": "",
+          "tip": "",
+          "link": {
+            "href": "",
+            "text": ""
+          }
+        }
+      ],
+      "date": "",
+      "status": ""
+    },
+    "optional": [
+      "cover",
+      "weeks[].tip",
+      "weeks[].link"
+    ]
+  },
+  "film": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "stock": {
+        "name": "",
+        "iso": 0,
+        "format": "",
+        "p": 0
+      },
+      "ei": 0,
+      "process": "",
+      "developer": "",
+      "baseMinutes": 0,
+      "cover": {
+        "src": "",
+        "alt": "",
+        "w": 0,
+        "h": 0
+      },
+      "frames": [
+        {
+          "n": 0,
+          "subject": "",
+          "shutter": "",
+          "aperture": 0,
+          "note": ""
+        }
+      ],
+      "date": "",
+      "status": ""
+    },
+    "optional": [
+      "stock.p",
+      "cover",
+      "frames[].note"
+    ]
+  },
+  "composition": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "photo": {
+        "src": "",
+        "alt": "",
+        "w": 0,
+        "h": 0
+      },
+      "guides": [],
+      "points": [
+        {
+          "x": 0,
+          "y": 0,
+          "label": ""
+        }
+      ],
+      "notes": [],
+      "date": "",
+      "status": ""
+    },
+    "optional": []
+  },
+  "call": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "organizer": "",
+      "fictional": false,
+      "kind": "",
+      "summary": "",
+      "deadline": "",
+      "fee": 0,
+      "url": "",
+      "rules": [],
+      "date": "",
+      "status": ""
+    },
+    "optional": [
+      "url"
+    ]
+  },
+  "behind": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "photo": {
+        "src": "",
+        "alt": "",
+        "w": 0,
+        "h": 0
+      },
+      "exif": {
+        "camera": "",
+        "lens": "",
+        "focal": 0,
+        "aperture": 0,
+        "shutter": "",
+        "iso": 0
+      },
+      "setup": {
+        "camera": {
+          "x": 0,
+          "y": 0
+        },
+        "subject": {
+          "x": 0,
+          "y": 0
+        },
+        "lights": [
+          {
+            "id": "",
+            "kind": "",
+            "label": "",
+            "x": 0,
+            "y": 0
+          }
+        ]
+      },
+      "lightingText": "",
+      "steps": [],
+      "gear": [],
+      "terms": [
+        {
+          "slug": "",
+          "label": ""
+        }
+      ],
+      "date": "",
+      "status": ""
+    },
+    "optional": []
+  },
+  "portfolio": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "author": "",
+      "fictional": false,
+      "year": 0,
+      "statement": [],
+      "works": [
+        {
+          "n": 0,
+          "title": "",
+          "year": 0,
+          "medium": "",
+          "size": "",
+          "photo": {
+            "src": "",
+            "alt": "",
+            "w": 0,
+            "h": 0
+          },
+          "note": ""
+        }
+      ],
+      "date": "",
+      "status": ""
+    },
+    "optional": [
+      "works[].size",
+      "works[].note"
+    ]
+  },
+  "circles": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "tags": [],
+      "members": 0,
+      "rules": [],
+      "hosts": [
+        {
+          "name": "",
+          "role": ""
+        }
+      ],
+      "posts": [
+        {
+          "id": "",
+          "author": "",
+          "date": "",
+          "text": "",
+          "replies": 0
+        }
+      ]
+    },
+    "optional": []
+  },
+  "qa": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "asker": "",
+      "tags": [],
+      "body": [],
+      "answers": [
+        {
+          "id": "",
+          "author": "",
+          "date": "",
+          "text": "",
+          "votes": 0
+        }
+      ],
+      "accepted": ""
+    },
+    "optional": [
+      "accepted"
+    ]
+  },
+  "polls": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "kind": "",
+      "host": "",
+      "questions": [
+        {
+          "id": "",
+          "text": "",
+          "options": [
+            {
+              "id": "",
+              "text": "",
+              "votes": 0,
+              "correct": false
+            }
+          ],
+          "explain": ""
+        }
+      ]
+    },
+    "optional": [
+      "questions[].options[].correct",
+      "questions[].explain"
+    ]
+  },
+  "activity": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "member": "",
+      "bio": "",
+      "interests": [],
+      "followers": 0,
+      "entries": [
+        {
+          "id": "",
+          "at": "",
+          "verb": "",
+          "text": ""
+        }
+      ]
+    },
+    "optional": []
+  },
+  "relay": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "starter": "",
+      "prompt": "",
+      "maxTurns": 0,
+      "paragraphs": [
+        {
+          "n": 0,
+          "author": "",
+          "text": ""
+        }
+      ]
+    },
+    "optional": []
+  },
+  "meetups": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "host": "",
+      "start": "",
+      "end": "",
+      "place": "",
+      "online": false,
+      "capacity": 0,
+      "going": 0,
+      "agenda": [
+        {
+          "time": "",
+          "text": ""
+        }
+      ],
+      "tags": []
+    },
+    "optional": []
+  },
+  "bookclub": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "author": "",
+      "host": "",
+      "pages": 0,
+      "weeks": [
+        {
+          "week": 0,
+          "from": "",
+          "chapters": "",
+          "posts": [
+            {
+              "id": "",
+              "author": "",
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    "optional": []
+  },
+  "threads": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "author": "",
+      "tags": [],
+      "body": [],
+      "pinned": false,
+      "views": 0,
+      "replies": [
+        {
+          "id": "",
+          "author": "",
+          "date": "",
+          "text": "",
+          "likes": 0
+        }
+      ]
+    },
+    "optional": []
+  }
+};
