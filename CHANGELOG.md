@@ -2,6 +2,23 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.63.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.63.0) — 2026-11-29
+
+_L63 · 通用内容后台_
+
+### 新功能 Features
+
+- **admin:** 通用内容后台 — 26 个内容栏目的表单 / JSON 编辑、实时校验、预览、导入导出 (96f8917)
+- **worker:** 内容栏目登记表 + MCP 内容工具 (426b66b)
+
+### 测试 Tests
+
+- **content:** 通用内容后台与 MCP 内容工具 — 测试先行（fail-before） (71080d0)
+
+### 文档 Docs
+
+- L63 通用内容后台（docs/content-admin.md）、MCP 内容工具、性能预算记录、架构后续、README、ROADMAP 1.63.0 (f3c52fb)
+
 ## [1.62.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.62.0) — 2026-11-29
 
 _L62 · 工具链_
