@@ -26,8 +26,8 @@ const coreModules = readdirSync(CORE)
   .map((f) => f.replace(/\.ts$/, ''));
 
 describe('共享核心包 @blog/core（1.61）', () => {
-  it('packages/core/src 有全部 50 个共用模块', () => {
-    expect(coreModules.length).toBe(50);
+  it("packages/core/src 有全部共用模块（1.61 的 50 个 + 1.63 的 content-sections）", () => {
+    expect(coreModules.length).toBe(51); // 1.63 起多了 content-sections（26 个内容栏目的站长接口表）
     for (const m of ['content-kit', 'glossary-core', 'security-core', 'exif', 'note-style', 'badge-design']) expect(coreModules).toContain(m);
   });
 
