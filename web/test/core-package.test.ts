@@ -1,0 +1,62 @@
+/**
+ * 1.61：web 与 worker 共用的纯函数核心只有一份——packages/core（@blog/core）。
+ * 以前 50 个文件在 web/src 与 worker/src 各存一份，靠 47 处「逐字相同」断言守着；现在守住的是：
+ * - web/src、worker/src 里不再出现与 packages/core/src 同名的副本；
+ * - web、worker（含测试与演示 mock）只通过 @blog/core/<模块> 引用这些文件，不再写相对路径；
+ * - packages/core 只引用包内文件（不引第三方包、不跳出包目录），保持零依赖、两边都能跑；
+ * - @blog/core 的版本与根 package.json 一致（scripts/changelog.mjs --check 也查）。
+ */
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const ROOT = join(__dirname, '../..');
+const CORE = join(ROOT, 'packages/core/src');
+
+function tsFiles(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
+    const p = join(dir, d.name);
+    if (d.isDirectory()) return d.name === 'node_modules' ? [] : tsFiles(p);
+    return /\.(ts|mjs)$/.test(d.name) ? [p] : [];
+  });
+}
+
+const coreModules = readdirSync(CORE)
+  .filter((f) => f.endsWith('.ts'))
+  .map((f) => f.replace(/\.ts$/, ''));
+
+describe('共享核心包 @blog/core（1.61）', () => {
+  it('packages/core/src 有全部 50 个共用模块', () => {
+    expect(coreModules.length).toBe(50);
+    for (const m of ['content-kit', 'glossary-core', 'security-core', 'exif', 'note-style', 'badge-design']) expect(coreModules).toContain(m);
+  });
+
+  it('web/src、worker/src 里没有与 packages/core 同名的副本', () => {
+    const dupes = ['web/src', 'worker/src']
+      .flatMap((d) => tsFiles(join(ROOT, d)))
+      .filter((f) => coreModules.includes(f.split('/').pop()!.replace(/\.ts$/, '')))
+      .map((f) => relative(ROOT, f));
+    expect(dupes).toEqual([]);
+  });
+
+  it('web、worker（源码、测试、演示 mock、脚本）只通过 @blog/core/<模块> 引用这些文件', () => {
+    const alt = coreModules.map((m) => m.replace(/[-]/g, '\\-')).join('|');
+    const rel = new RegExp(`(?:from\\s+|import\\s*\\(\\s*|import\\s+)['"\`]\\.{1,2}/(?:[\\w.-]+/)*(?:${alt})(?:\\.ts|\\.js)?['"\`]`);
+    const bad = ['web/src', 'web/test', 'web/scripts', 'worker/src', 'worker/test', 'scripts']
+      .flatMap((d) => tsFiles(join(ROOT, d)))
+      .flatMap((f) => readFileSync(f, 'utf8').split('\n').flatMap((l, i) => (rel.test(l) ? [`${relative(ROOT, f)}:${i + 1}`] : [])));
+    expect(bad).toEqual([]);
+  });
+
+  it('packages/core 只引用包内文件（零依赖，不跳出包目录）', () => {
+    const bad = tsFiles(CORE).flatMap((f) =>
+      [...readFileSync(f, 'utf8').matchAll(/(?:from\s+|import\s*\(\s*)['"]([^'"]+)['"]/g)].map((m) => m[1]!).filter((s) => !/^\.\/[\w.-]+$/.test(s)).map((s) => `${relative(ROOT, f)}: ${s}`),
+    );
+    expect(bad).toEqual([]);
+  });
+
+  it('@blog/core 的版本与根 package.json 一致', () => {
+    const v = (p: string) => (JSON.parse(readFileSync(join(ROOT, p), 'utf8')) as { version: string }).version;
+    expect(v('packages/core/package.json')).toBe(v('package.json'));
+  });
+});
