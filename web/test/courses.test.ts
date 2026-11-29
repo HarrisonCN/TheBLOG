@@ -6,7 +6,7 @@
  * - 新路由 /courses/（专题 › 课程笔记）与 /courses/:slug/：课时目录（锚点）+ 笔记 + 作业评分量表表格，没有 JS 也完整。
  */
 import { describe, expect, it } from 'vitest';
-import { doneLessons, gradeOf, rubricScore, sortItems, summarize, termLabel, validateItem, type Item } from '../src/course-core';
+import { doneLessons, gradeOf, rubricScore, sortItems, summarize, termLabel, validateItem, type Item } from '@blog/core/course-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

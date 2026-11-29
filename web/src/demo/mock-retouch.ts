@@ -3,7 +3,7 @@
  * GET /api/retouch（已发布摘要）· GET /api/retouch/:slug（已发布全文）· GET /api/admin/retouch（含草稿）· GET / PUT / DELETE /api/admin/retouch/:slug（校验后写入）。
  * 示例内容全部是虚构的演示数据。
  */
-import { sortItems, summarize, validateItem, type Item } from '../retouch-core';
+import { sortItems, summarize, validateItem, type Item } from '@blog/core/retouch-core';
 import { SocialError } from './mock-social';
 
 export interface State {

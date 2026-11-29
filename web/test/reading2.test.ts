@@ -6,7 +6,7 @@
  * - 新路由 /quotes/（专题 › 书摘）、/shelf/:year/（年度书影音，进 sitemap）、/reading-list/（工具 › 稍后读，不进索引）。
  */
 import { describe, expect, it } from 'vitest';
-import { addLater, extractQuotes, hasLater, laterMarkdown, laterRows, LATER_MAX, mergeQuotes, parseLater, quoteAnchor, removeLater, shelfQuotes, shelfYears, yearReport } from '../src/reading-core';
+import { addLater, extractQuotes, hasLater, laterMarkdown, laterRows, LATER_MAX, mergeQuotes, parseLater, quoteAnchor, removeLater, shelfQuotes, shelfYears, yearReport } from '@blog/core/reading-core';
 import { renderMarkdown } from '../src/markdown';
 import { parseRoute, renderRoute, routePath, needs } from '../src/render';
 import { sitemapRoutes, sectionOf } from '../src/site-map';

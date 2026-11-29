@@ -5,8 +5,8 @@
  * - 新路由 /activity/（社区 › 关注与动态流）与 /activity/:slug/：列表卡片、详情正文、转义、404。
  */
 import { describe, expect, it } from 'vitest';
-import * as C from '../src/activity-core';
-import { sortItems, summarize, validateItem, type Item } from '../src/activity-core';
+import * as C from '@blog/core/activity-core';
+import { sortItems, summarize, validateItem, type Item } from '@blog/core/activity-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

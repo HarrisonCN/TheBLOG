@@ -26,7 +26,7 @@ import {
   suggestTopics,
   targetOf,
   toolScope,
-} from '../src/open-core';
+} from '@blog/core/open-core';
 import { TOOLS } from '../src/mcp';
 
 let env: Env;

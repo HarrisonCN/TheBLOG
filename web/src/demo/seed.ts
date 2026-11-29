@@ -7,11 +7,11 @@
  * 不包含任何真实账号、密钥或个人隐私信息。
  */
 import type { SectionMap } from '../sections';
-import type { PlaylistItem } from '../music-core';
+import type { PlaylistItem } from '@blog/core/music-core';
 import { createSectionSeed } from './sections-seed';
 import type { Album, Favorite, Friend, Post, Profile, Settings } from '../types';
 import credits from '../../demo-assets/photos/credits.json';
-import type { EssayExif, EssayPhoto, ShotNote } from '../essay-core';
+import type { EssayExif, EssayPhoto, ShotNote } from '@blog/core/essay-core';
 import type { Festival, Project, Member, StickyNote, GuestbookItem } from './community-types';
 
 export interface DemoDb {
@@ -44,7 +44,7 @@ export interface DemoDb {
   /** 演示站只有「本机」一个访客：记录本机点过的 slug|emoji */
   reactionVotes?: string[];
   /** 文章评论（旧的本地数据没有这个字段） */
-  comments?: import('../comment-core').PostComment[];
+  comments?: import('@blog/core/comment-core').PostComment[];
   /** L15 社交（用户名 / 关注 / 收藏 / 通知）；旧的本地数据没有这个字段时用种子补齐 */
   social?: import('./mock-social').SocialState;
   /** L16 用户投稿 / 评论 / 回应 / 举报 / 审核日志；旧的本地数据没有这个字段时用种子补齐 */

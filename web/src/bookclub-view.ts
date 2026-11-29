@@ -5,7 +5,7 @@ import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { url, type Page, type Route } from './render';
 import { chips, ckDetail, ckList } from './ck-view';
-import { progressText, type Item, type Summary } from './bookclub-core';
+import { progressText, type Item, type Summary } from '@blog/core/bookclub-core';
 import type { SiteData } from './types';
 void icon; void url; void chips; void e;
 

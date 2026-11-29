@@ -2,9 +2,9 @@
  * L31 / v1.31.0 演示 mock：AI 创作台 2.0（预算）+ Webhook 管理。规则与 Worker 相同（共用 ai-core / webhook-core）。
  * 演示站不会真正投递 Webhook：测试投递只生成带签名的请求体，状态记为 demo。
  */
-import { AI2_KINDS, AI_BUDGET_DEFAULT, aiMonth, budgetState, checkAi2Input, checkAiConfig, localSuggest2 } from '../ai-core';
-import { AI_LIMITS, type AiTopic } from '../open-core';
-import { WEBHOOK_LIMITS, checkWebhookInput, newWebhookSecret, signatureHeader, webhookPayload, type WebhookEvent } from '../webhook-core';
+import { AI2_KINDS, AI_BUDGET_DEFAULT, aiMonth, budgetState, checkAi2Input, checkAiConfig, localSuggest2 } from '@blog/core/ai-core';
+import { AI_LIMITS, type AiTopic } from '@blog/core/open-core';
+import { WEBHOOK_LIMITS, checkWebhookInput, newWebhookSecret, signatureHeader, webhookPayload, type WebhookEvent } from '@blog/core/webhook-core';
 import { SocialError, type MockSocial } from './mock-social';
 import type { Member } from './community-types';
 

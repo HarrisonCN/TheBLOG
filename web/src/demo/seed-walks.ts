@@ -2,7 +2,7 @@
  * L42 / v1.42.0 扫街路线演示数据：路线、站点名和提示都是虚构的示例（坐标只用来演示距离计算和示意图，不对应真实地点推荐）；
  * 配图是站内已有的示例照片（Wikimedia Commons 开放授权，署名见 demo-assets/photos/credits.json）。
  */
-import type { Item } from '../walk-core';
+import type { Item } from '@blog/core/walk-core';
 import type { State } from './mock-walks';
 
 export function seed(base = '/'): State {

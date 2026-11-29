@@ -16,7 +16,7 @@ import { toWorks, type WorkRow, type Work } from './ugc';
 import { VISIBLE_SQL } from './ugc-sql';
 import { sha256Hex, randomToken } from './crypto';
 import * as svc from './service';
-import { parsePageQuery } from './post-page-core';
+import { parsePageQuery } from '@blog/core/post-page-core';
 import {
   AI_LIMITS,
   buildFeed,
@@ -58,7 +58,7 @@ import {
   type MemberRole,
   type OpenCursor,
   type WmTarget,
-} from './open-core';
+} from '@blog/core/open-core';
 
 const NO_STORE = { 'cache-control': 'no-store' };
 const FEED_CACHE = { 'cache-control': 'public, max-age=300, s-maxage=600' };

@@ -8,7 +8,7 @@
  *   calendar-client 只把今天的格子标成 aria-current="date"。
  */
 import { describe, expect, it } from 'vitest';
-import { adjacent, daysInMonth, monthGrid, monthLabel, sortItems, summarize, todayIn, validateItem, weekdayOf, type Item } from '../src/calendar-core';
+import { adjacent, daysInMonth, monthGrid, monthLabel, sortItems, summarize, todayIn, validateItem, weekdayOf, type Item } from '@blog/core/calendar-core';
 import { bind } from '../src/calendar-client';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';

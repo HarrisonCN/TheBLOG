@@ -2,7 +2,7 @@
  * L46 / v1.46.0 胶片记录演示数据：拍摄内容与备注均为虚构示例；片种参数仅作演示（冲洗请以厂商资料为准）。
  * 配图是站内已有的示例照片（Wikimedia Commons 开放授权，署名见 demo-assets/photos/credits.json），不是这卷胶片的扫描。
  */
-import type { Item } from '../film-core';
+import type { Item } from '@blog/core/film-core';
 import type { State } from './mock-film';
 
 export function seed(base = '/'): State {

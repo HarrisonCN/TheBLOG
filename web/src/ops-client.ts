@@ -7,7 +7,7 @@ import { DEMO, request } from './api';
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { url } from './render';
-import { STATE_LABEL, formatUptime, type ComponentState, type DayBar, type Uptime } from './ops-core';
+import { STATE_LABEL, formatUptime, type ComponentState, type DayBar, type Uptime } from '@blog/core/ops-core';
 
 interface StatusBody {
   overall: 'ok' | 'degraded' | 'down';

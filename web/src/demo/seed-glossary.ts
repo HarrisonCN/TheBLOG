@@ -2,7 +2,7 @@
  * L36 / v1.36.0 摄影术语表演示数据：写给摄影专业学生的常用术语（释义为通用摄影知识的简写，不引用任何人的文字）。
  * 配图用站内已有的示例照片（Wikimedia Commons 开放授权，署名见 demo-assets/photos/credits.json）。
  */
-import type { Item } from '../glossary-core';
+import type { Item } from '@blog/core/glossary-core';
 import type { State } from './mock-glossary';
 
 type T = Omit<Item, 'date' | 'status' | 'body' | 'aliases' | 'related'> & { body?: string[]; aliases?: string[]; related?: [string, string][]; date?: string; status?: Item['status'] };

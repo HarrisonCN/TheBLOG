@@ -27,7 +27,7 @@ import {
   shouldRecord,
   uptimeOf,
   type HealthRow,
-} from '../src/ops-core';
+} from '@blog/core/ops-core';
 
 let env: Env;
 let admin: { cookie: string; csrf: string };
@@ -179,8 +179,7 @@ describe('ops-core：可用率 / 状态 / 发布校验 / 回滚 / 备份保留',
     expect(keep.size).toBeLessThan(7 + 4 + 3 + 1);
     expect(keep.has('d1/20')).toBe(false);
   });
-  it('Worker 与前端的 ops-core 逐字相同；版本号来自 package.json；EXPECTED_MIGRATION = 最新迁移文件', () => {
-    expect(readFileSync(join(__dirname, '../src/ops-core.ts'), 'utf8')).toBe(readFileSync(join(__dirname, '../../web/src/ops-core.ts'), 'utf8'));
+  it('版本号来自 package.json；EXPECTED_MIGRATION = 最新迁移文件', () => {
     expect(APP_VERSION).toBe(JSON.parse(readFileSync(join(__dirname, '../package.json'), 'utf8')).version);
     const files = readdirSync(join(__dirname, '../migrations')).filter((f) => /^\d{4}_.*\.sql$/.test(f)).sort();
     expect(`${files.at(-1)!.replace(/\.sql$/, '')}`).toBe(EXPECTED_MIGRATION);

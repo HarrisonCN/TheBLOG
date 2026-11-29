@@ -9,7 +9,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   MAX_PIECES, adjacentIssues, galleryRows, issueSummary, pageMap, pieceAnchor, planSpread, sortIssues, validateIssue, type Issue,
-} from '../src/magazine-core';
+} from '@blog/core/magazine-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

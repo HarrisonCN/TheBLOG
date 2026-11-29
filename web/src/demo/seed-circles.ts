@@ -1,7 +1,7 @@
 /**
  * L51 / v1.51.0 兴趣圈子演示数据：人物、内容和数字全部虚构。
  */
-import type { Item } from '../circles-core';
+import type { Item } from '@blog/core/circles-core';
 import type { State } from './mock-circles';
 
 export function seed(_base = '/'): State {

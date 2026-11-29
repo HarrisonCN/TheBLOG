@@ -5,7 +5,7 @@ import { DemoBackend, memoryKV, type KV } from '../src/demo/mock-api';
 import { DEMO_OTP, DEMO_PASSWORD } from '../src/demo/seed';
 import { DEMO_RP, mediaManifest } from '../src/demo/mock-security';
 import { parseRoute, routePath, SOCIAL_ROUTES } from '../src/render';
-import { base32Decode, hotp } from '../src/security-core';
+import { base32Decode, hotp } from '@blog/core/security-core';
 import { EVENT_LABEL, SEC_TABS, b64uToBytes, bytesToB64u, centerHtml, credentialJson, eventText, toCreationOptions, toRequestOptions } from '../src/security-client';
 import { assertion, attest, softAuthenticator } from '../../worker/test/webauthn-helpers';
 

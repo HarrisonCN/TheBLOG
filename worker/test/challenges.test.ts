@@ -34,12 +34,6 @@ const ch = (slug: string, date: string, status = 'published', year = 2026) => ({
 const J = async (r: Response) => (await r.json()) as any;
 const put = (slug: string, body: unknown, auth = true) => call(env, `/api/admin/challenges/${slug}`, { method: 'PUT', body, ...(auth ? { cookie: admin.cookie, csrf: admin.csrf } : {}) });
 
-describe('challenge-core 共享', () => {
-  it('Worker 与前端的 challenge-core.ts 逐字相同', () => {
-    expect(readFileSync(pjoin(__dirname, '../src/challenge-core.ts'), 'utf8')).toBe(readFileSync(pjoin(__dirname, '../../web/src/challenge-core.ts'), 'utf8'));
-  });
-});
-
 describe('/api/challenges', () => {
   it('空库：列表为空，详情 404', async () => {
     expect((await J(await call(env, '/api/challenges'))).challenges).toEqual([]);

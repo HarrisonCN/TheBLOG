@@ -6,7 +6,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, pageHead, shell, tile, url, type Page, type Route } from './render';
-import { placeQuotes, readingMinutes, toc, type Item, type Summary } from './interview-core';
+import { placeQuotes, readingMinutes, toc, type Item, type Summary } from '@blog/core/interview-core';
 import type { SiteData } from './types';
 
 export function detailPage(site: SiteData, route: Extract<Route, { name: 'interview' }>, it: Item): Page {

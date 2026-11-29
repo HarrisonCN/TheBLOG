@@ -19,7 +19,7 @@ import {
   type NotificationType,
   type SocialLink,
   type Visibility,
-} from '../social-core';
+} from '@blog/core/social-core';
 import type { Member } from './community-types';
 
 export interface DemoProfile { memberId: number; username: string; coverUrl: string; links: SocialLink[]; visibility: Visibility; showFollows: boolean; discoverable: boolean }

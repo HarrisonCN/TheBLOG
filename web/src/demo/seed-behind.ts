@@ -2,7 +2,7 @@
  * L49 / v1.49.0 作品幕后演示数据：拍摄过程、器材和布光均为虚构示例；照片是站内已有的示例照片
  * （Wikimedia Commons 开放授权，署名见 demo-assets/photos/credits.json），参数并非原图的真实 EXIF。
  */
-import type { Item } from '../behind-core';
+import type { Item } from '@blog/core/behind-core';
 import type { State } from './mock-behind';
 
 export function seed(base = '/'): State {

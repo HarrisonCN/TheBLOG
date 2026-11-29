@@ -6,7 +6,7 @@ import type { Env } from './env';
 import { HttpError, json } from './http';
 import { ipKey, optionalMember, rateLimit } from './community';
 import { onCommentPublished } from './social';
-import { isCommentAction, resolveParent, validateComment, type CommentStatus, type PostComment } from './comment-core';
+import { isCommentAction, resolveParent, validateComment, type CommentStatus, type PostComment } from '@blog/core/comment-core';
 
 const NO_STORE = { 'cache-control': 'no-store' };
 interface CommentRow { id: number; slug: string; parent_id: number | null; reply_to: string; name: string; content: string; member_id: number | null; status: CommentStatus; created_at: string }

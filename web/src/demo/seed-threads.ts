@@ -1,7 +1,7 @@
 /**
  * L58 / v1.58.0 话题广场演示数据：人物、内容和数字全部虚构。
  */
-import type { Item } from '../threads-core';
+import type { Item } from '@blog/core/threads-core';
 import type { State } from './mock-threads';
 
 export function seed(_base = '/'): State {

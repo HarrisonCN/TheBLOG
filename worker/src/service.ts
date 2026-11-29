@@ -1,5 +1,5 @@
-import { buildIndex, MAX_QUERY, search as coreSearch, suggest, type SearchDoc } from './search-core';
-import { extractQuotes, type QuoteCard } from './reading-core';
+import { buildIndex, MAX_QUERY, search as coreSearch, suggest, type SearchDoc } from '@blog/core/search-core';
+import { extractQuotes, type QuoteCard } from '@blog/core/reading-core';
 import type { Env } from './env';
 import { HttpError } from './http';
 import {
@@ -22,8 +22,8 @@ import {
   type Settings,
 } from './schema';
 import type { z } from 'zod';
-import { validateEssay, validatePostMedia, validateShotNote, type Essay, type PostKind, type ShotNote } from './essay-core';
-import { encodeCursor, cursorOf, type PageCursor } from './post-page-core';
+import { validateEssay, validatePostMedia, validateShotNote, type Essay, type PostKind, type ShotNote } from '@blog/core/essay-core';
+import { encodeCursor, cursorOf, type PageCursor } from '@blog/core/post-page-core';
 
 export interface PostRow {
   id: number;

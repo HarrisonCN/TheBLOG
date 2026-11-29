@@ -3,7 +3,7 @@
  * 状态放在 DemoDb.ugc（localStorage，随「重置演示数据」一起清空）；校验 / 可见范围 / 反垃圾 / 通知键用共享的 ugc-core.ts。
  * 种子内容全部由虚构的示例用户（小林 @xiaolin、Momo @momo）发布，示例图来自 Wikimedia Commons（署名见图注）。
  */
-import { encodeCursor, extractMentions } from '../social-core';
+import { encodeCursor, extractMentions } from '@blog/core/social-core';
 import {
   checkFeedQuery,
   checkModAction,
@@ -32,11 +32,11 @@ import {
   type WorkStatus,
   type WorkType,
   type WorkVisibility,
-} from '../ugc-core';
+} from '@blog/core/ugc-core';
 import { SocialError, type MockSocial } from './mock-social';
 import type { Member } from './community-types';
 import { PHOTO_CREDITS } from './seed';
-import { checkAiPublish } from '../open-core';
+import { checkAiPublish } from '@blog/core/open-core';
 
 export interface DemoWork {
   id: number;

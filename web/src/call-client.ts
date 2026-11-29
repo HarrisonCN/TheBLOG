@@ -2,7 +2,7 @@
  * L48 / v1.48.0 投稿与展览征集（按需加载）：页面打开时按当前时间重新计算每个截止徽标（预渲染 HTML 里的是构建时的状态），
  * 列表页把这期间已经截止的征集移到「已截止（归档）」最前面。只算一次，没有计时器，没有网络请求。
  */
-import { deadlineState, stateText } from './call-core';
+import { deadlineState, stateText } from '@blog/core/call-core';
 
 export function bind(root: ParentNode, now: Date = new Date()): void {
   for (const box of root.querySelectorAll<HTMLElement>('[data-calls]')) {

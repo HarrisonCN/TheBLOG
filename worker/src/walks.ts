@@ -6,7 +6,7 @@
  */
 import type { Env } from './env';
 import { HttpError, json } from './http';
-import { sortItems, summarize, validateItem, type Item } from './walk-core';
+import { sortItems, summarize, validateItem, type Item } from '@blog/core/walk-core';
 
 const PUBLIC_CACHE = { 'cache-control': 'public, max-age=30, s-maxage=60' };
 const NO_STORE = { 'cache-control': 'no-store' };

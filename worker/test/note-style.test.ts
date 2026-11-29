@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { call, disposeEnv, login, setupEnv } from './helpers';
 import type { Env } from '../src/env';
-import { DEFAULT_NOTE_STYLE, guardInk, INK_PRESETS, inkContrast, NOTE_PAPERS, normalizeNoteStyle, validateNoteStyle } from '../src/note-style';
+import { DEFAULT_NOTE_STYLE, guardInk, INK_PRESETS, inkContrast, NOTE_PAPERS, normalizeNoteStyle, validateNoteStyle } from '@blog/core/note-style';
 
 let env: Env;
 let admin: { cookie: string; csrf: string };

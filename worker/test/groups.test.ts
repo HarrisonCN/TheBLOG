@@ -36,9 +36,6 @@ const del = (path: string, token: string) => call(env, path, { method: 'DELETE',
 const patch = (path: string, token: string, body: unknown) => call(env, path, { method: 'PATCH', token, body });
 
 describe('group-core 共享', () => {
-  it('Worker 与前端的 group-core.ts 逐字相同', () => {
-    expect(readFileSync(pjoin(__dirname, '../src/group-core.ts'), 'utf8')).toBe(readFileSync(pjoin(__dirname, '../../web/src/group-core.ts'), 'utf8'));
-  });
   it('迁移 0021 只做加法（CREATE TABLE / INDEX）', () => {
     const sql = readFileSync(pjoin(__dirname, '../migrations/0021_groups.sql'), 'utf8').replace(/--.*$/gm, '');
     expect(sql).toMatch(/CREATE TABLE IF NOT EXISTS groups/);

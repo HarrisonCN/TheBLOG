@@ -3,7 +3,7 @@
  * 文章（/api/search-index + 文章摘要里的发布时间 / 系列）、作品（/works/ 锚点）、影集（/gallery/:slug/）、
  * 创作者（/u/:username/）、话题（/t/:slug/）。
  */
-import type { SearchDoc } from './search-core';
+import type { SearchDoc } from '@blog/core/search-core';
 
 interface PostIdx { slug: string; title: string; summary: string; tags: string[]; category: string | null; text?: string }
 interface PostMeta { slug: string; publishedAt?: string | null; updatedAt?: string | null; series?: string | null }

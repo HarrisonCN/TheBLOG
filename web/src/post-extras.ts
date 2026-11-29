@@ -2,7 +2,7 @@
  * 文章末尾的「系列连载」与「相关文章」、归档日历：纯函数，浏览器 / 预渲染 / 测试共用。
  */
 import type { PostSummary } from './types';
-import { related } from './search-core';
+import { related } from '@blog/core/search-core';
 
 const pub = (p: PostSummary) => p.publishedAt ?? p.createdAt;
 

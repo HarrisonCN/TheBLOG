@@ -1,7 +1,7 @@
 /**
  * L56 / v1.56.0 活动与聚会演示数据：人物、内容和数字全部虚构。
  */
-import type { Item } from '../meetups-core';
+import type { Item } from '@blog/core/meetups-core';
 import type { State } from './mock-meetups';
 
 export function seed(_base = '/'): State {

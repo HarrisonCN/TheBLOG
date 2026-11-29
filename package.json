@@ -1,14 +1,14 @@
 {
   "name": "winston-blog",
   "private": true,
-  "version": "1.60.0",
+  "version": "1.61.0",
   "description": "Winston 的个人博客：Cloudflare Pages + Worker (D1/R2) + MCP",
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=22" },
-  "workspaces": ["worker", "web"],
+  "workspaces": ["packages/core", "worker", "web"],
   "scripts": {
-    "typecheck": "npm run typecheck -w worker && npm run typecheck -w web",
+    "typecheck": "npm run typecheck -w @blog/core && npm run typecheck -w worker && npm run typecheck -w web",
     "test": "npm test -w worker && npm test -w web",
     "build": "npm run build -w web",
     "build:demo": "npm run build:demo -w web",

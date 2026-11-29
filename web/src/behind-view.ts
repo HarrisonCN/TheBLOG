@@ -7,7 +7,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, pageHead, shell, tile, url, type Page, type Route } from './render';
-import { angleText, exifText, KIND_LABEL, lightAngle, type Item, type Summary } from './behind-core';
+import { angleText, exifText, KIND_LABEL, lightAngle, type Item, type Summary } from '@blog/core/behind-core';
 import type { SiteData } from './types';
 
 function diagram(it: Item): string {

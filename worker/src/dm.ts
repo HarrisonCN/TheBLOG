@@ -13,7 +13,7 @@ import { card, relation, setRelation } from './social';
 import { requirePoster, standing } from './ugc';
 import { b64urlDecode, b64urlEncode, timingSafeEqual, toHex } from './crypto';
 import { sniffImageType } from './images';
-import { stripMetadata } from './exif';
+import { stripMetadata } from '@blog/core/exif';
 import {
   announceText,
   canRecall,
@@ -53,7 +53,7 @@ import {
   type DmSettings,
   type DmUser,
   type RoomRetention,
-} from './dm-core';
+} from '@blog/core/dm-core';
 
 void announceText;
 const NO_STORE = { 'cache-control': 'no-store' };

@@ -4,7 +4,7 @@
  *  - /scheduled/：从 /api/scheduled 读即将发布的文章。
  */
 import { request } from './api';
-import { parsePreview, PREVIEW_KEY, type UpcomingPost } from './editor-core';
+import { parsePreview, PREVIEW_KEY, type UpcomingPost } from '@blog/core/editor-core';
 import { previewBody, previewEmpty, upcomingList } from './editor-view';
 
 let stopStorage: (() => void) | null = null;

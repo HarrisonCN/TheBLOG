@@ -6,7 +6,7 @@
  * - 新路由 /film/（工具 › 胶片记录）与 /film/:slug/：冲洗参数 dl、互易律补偿表、逐张记录表（caption、th scope）、计算器默认隐藏。
  */
 import { describe, expect, it } from 'vitest';
-import { devMinutes, mmss, pushStops, reciprocity, secondsText, shutterSeconds, sortItems, stopsText, summarize, validateItem, type Item } from '../src/film-core';
+import { devMinutes, mmss, pushStops, reciprocity, secondsText, shutterSeconds, sortItems, stopsText, summarize, validateItem, type Item } from '@blog/core/film-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

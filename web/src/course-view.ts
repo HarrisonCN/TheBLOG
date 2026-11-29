@@ -6,7 +6,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, pageHead, shell, tile, url, type Page, type Route } from './render';
-import { SCORE_MAX, doneLessons, gradeOf, rubricScore, sortItems, termLabel, type Assignment, type Item, type Summary } from './course-core';
+import { SCORE_MAX, doneLessons, gradeOf, rubricScore, sortItems, termLabel, type Assignment, type Item, type Summary } from '@blog/core/course-core';
 import type { SiteData } from './types';
 
 const dateCn = (d: string) => {

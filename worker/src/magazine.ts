@@ -6,7 +6,7 @@
  */
 import type { Env } from './env';
 import { HttpError, json } from './http';
-import { issueSummary, validateIssue, type Issue } from './magazine-core';
+import { issueSummary, validateIssue, type Issue } from '@blog/core/magazine-core';
 
 const PUBLIC_CACHE = { 'cache-control': 'public, max-age=30, s-maxage=60' };
 const NO_STORE = { 'cache-control': 'no-store' };

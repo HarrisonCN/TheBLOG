@@ -6,7 +6,7 @@ import { join as pjoin } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { call, disposeEnv, login, setupEnv } from './helpers';
 import type { Env } from '../src/env';
-import { parseVtt } from '../src/media-core';
+import { parseVtt } from '@blog/core/media-core';
 
 let env: Env;
 let admin: { cookie: string; csrf: string };
@@ -33,12 +33,6 @@ const work = (slug: string, date: string, status = 'published', kind: 'video' | 
 });
 const J = async (r: Response) => (await r.json()) as any;
 const put = (slug: string, body: unknown, auth = true) => call(env, `/api/admin/av/${slug}`, { method: 'PUT', body, ...(auth ? { cookie: admin.cookie, csrf: admin.csrf } : {}) });
-
-describe('media-core 共享', () => {
-  it('Worker 与前端的 media-core.ts 逐字相同', () => {
-    expect(readFileSync(pjoin(__dirname, '../src/media-core.ts'), 'utf8')).toBe(readFileSync(pjoin(__dirname, '../../web/src/media-core.ts'), 'utf8'));
-  });
-});
 
 describe('/api/av', () => {
   it('空库：列表为空，详情 404', async () => {

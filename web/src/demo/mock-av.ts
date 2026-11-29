@@ -4,7 +4,7 @@
  * GET /api/admin/av（含草稿）· PUT /api/admin/av/:slug（校验后写入）· DELETE /api/admin/av/:slug。
  * 示例媒体是用 ffmpeg 合成的（渐变色块画面、棕噪声「海浪」），不是任何真实拍摄或录音；标题都标「示例」。
  */
-import { avSummary, sortAvWorks, toVtt, validateAvWork, type AvWork } from '../media-core';
+import { avSummary, sortAvWorks, toVtt, validateAvWork, type AvWork } from '@blog/core/media-core';
 import { SocialError } from './mock-social';
 
 export interface AvState {

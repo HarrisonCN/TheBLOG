@@ -6,7 +6,7 @@
  * - 新路由 /challenges/（社区 › 52 周挑战）与 /challenges/:slug/：每周 h2 + <time> 范围；勾选与进度默认隐藏（需要 JS）。
  */
 import { describe, expect, it } from 'vitest';
-import { currentWeek, isoWeek, parseStored, progressText, rangeText, sortItems, storageKey, summarize, todayIn, validateItem, weekRange, weeksInYear, type Item } from '../src/challenge-core';
+import { currentWeek, isoWeek, parseStored, progressText, rangeText, sortItems, storageKey, summarize, todayIn, validateItem, weekRange, weeksInYear, type Item } from '@blog/core/challenge-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

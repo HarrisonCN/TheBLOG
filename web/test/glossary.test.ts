@@ -8,7 +8,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   CATEGORY_LABEL, deadLinks, groupByInitial, initialOf, matchScore, resultText, searchTerms, sortItems, summarize, validateItem, type Item, type Summary,
-} from '../src/glossary-core';
+} from '@blog/core/glossary-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

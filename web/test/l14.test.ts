@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   coarsen, exifLine, parseAudioBlock, parseMapBlock, parseNotesBlock, parseQuoteSource, safeAudioSrc, safeImageSrc, validateEssay, validateShotNote, wrapText,
-} from '../src/essay-core';
+} from '@blog/core/essay-core';
 import { renderMarkdown } from '../src/markdown';
 import { renderSafe } from '../src/sanitize';
 import { essaySection, postPage, postCard } from '../src/render';
@@ -21,10 +21,6 @@ import { beforeEach } from 'vitest';
 
 const read = (p: string) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
 const photo = (o: Record<string, unknown> = {}) => ({ src: '/api/images/2026/09/0b1c2d3e-0000-4000-8000-000000000001.webp', alt: '漓江', caption: '雾里的山', ...o });
-
-describe('essay-core：web 与 worker 两份完全相同', () => {
-  it('essay-core.ts', () => expect(read('../src/essay-core.ts')).toBe(read('../../worker/src/essay-core.ts')));
-});
 
 describe('validateEssay', () => {
   it('null → 普通文章', () => expect(validateEssay(null)).toEqual({ essay: null, issues: [] }));

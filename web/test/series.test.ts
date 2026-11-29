@@ -19,7 +19,7 @@ import {
   SERIES_FINISHED_TAG,
   seriesProgress,
 } from '../src/series-core';
-import { validateEssay } from '../src/essay-core';
+import { validateEssay } from '@blog/core/essay-core';
 import { parseRoute, renderRoute, routePath, setBasePath, essaySection, needs } from '../src/render';
 import { sitemapRoutes, sectionOf } from '../src/site-map';
 import { createSeed } from '../src/demo/seed';

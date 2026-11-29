@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { cameraName, exifToFields, formatShutter, hasGps, imageKind, orientedSize, readExif, stripMetadata } from '../src/exif';
+import { cameraName, exifToFields, formatShutter, hasGps, imageKind, orientedSize, readExif, stripMetadata } from '@blog/core/exif';
 import { coarseCoord, validateSection } from '../src/sections';
 import { gpsForSave } from '../src/photo-upload';
 

@@ -7,7 +7,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, pageHead, shell, tile, url, type Page, type Route } from './render';
-import { devMinutes, METERED, mmss, pushStops, reciprocity, secondsText, shutterSeconds, stopsText, type Item, type Summary } from './film-core';
+import { devMinutes, METERED, mmss, pushStops, reciprocity, secondsText, shutterSeconds, stopsText, type Item, type Summary } from '@blog/core/film-core';
 import type { SiteData } from './types';
 
 export function detailPage(site: SiteData, route: Extract<Route, { name: 'filmroll' }>, it: Item): Page {

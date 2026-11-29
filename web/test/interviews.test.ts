@@ -6,7 +6,7 @@
  * - 新路由 /interviews/（专题 › 摄影人访谈）与 /interviews/:slug/：虚构声明、目录、问答 h2、引语卡；没有 JS 也完整。
  */
 import { describe, expect, it } from 'vitest';
-import { placeQuotes, readingMinutes, sortItems, summarize, toc, validateItem, type Item } from '../src/interview-core';
+import { placeQuotes, readingMinutes, sortItems, summarize, toc, validateItem, type Item } from '@blog/core/interview-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

@@ -6,9 +6,9 @@
  */
 import { request } from './api';
 import { currentMember } from './community';
-import { LATER_KEY, parseLater } from './reading-core';
+import { LATER_KEY, parseLater } from '@blog/core/reading-core';
 import { READ_KEY, parseHistory } from './reading';
-import { emptySyncDoc, laterTombstones, mergeSync, type SyncDoc } from './sync-core';
+import { emptySyncDoc, laterTombstones, mergeSync, type SyncDoc } from '@blog/core/sync-core';
 
 const SYNCED_KEY = 'blog-later-synced';
 const TOMB_KEY = 'blog-later-removed';

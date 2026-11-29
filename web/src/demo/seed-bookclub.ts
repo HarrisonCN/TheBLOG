@@ -1,7 +1,7 @@
 /**
  * L57 / v1.57.0 读书会演示数据：人物、内容和数字全部虚构。
  */
-import type { Item } from '../bookclub-core';
+import type { Item } from '@blog/core/bookclub-core';
 import type { State } from './mock-bookclub';
 
 export function seed(_base = '/'): State {

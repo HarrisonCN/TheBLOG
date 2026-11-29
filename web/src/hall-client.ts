@@ -7,7 +7,7 @@
  * - 手动选择立体视图但系统要求减少动态效果：打开但不做过渡动画（no-motion）；
  * - 不使用任何计时器：没有自动播放、没有自动旋转。
  */
-import { WALLS, WALL_LABEL, announce, decideMode, keyAction, stepTour, tourOrder, turnTo, type Exhibit, type HallPref, type Wall } from './gallery-core';
+import { WALLS, WALL_LABEL, announce, decideMode, keyAction, stepTour, tourOrder, turnTo, type Exhibit, type HallPref, type Wall } from '@blog/core/gallery-core';
 
 export const HALL_PREF_KEY = 'blog:hall-view';
 

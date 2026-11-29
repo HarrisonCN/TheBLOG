@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { DemoBackend, memoryKV, type KV } from '../src/demo/mock-api';
 import { DEMO_OTP, DEMO_PASSWORD } from '../src/demo/seed';
-import { feedPath, parseMf2 } from '../src/open-core';
+import { feedPath, parseMf2 } from '@blog/core/open-core';
 
 let kv: KV;
 let api: DemoBackend;
@@ -42,9 +42,8 @@ async function rules0() {
 const rpc = async (token: string, method: string, params?: unknown) => B(await api.handle('POST', '/mcp', { jsonrpc: '2.0', id: 1, method, params }, { authorization: `Bearer ${token}` }));
 
 describe('L20 open-core 共享', () => {
-  it('web 与 worker 的 open-core.ts 内容一致；迁移 0017 只做加法', () => {
+  it('迁移 0017 只做加法', () => {
     const read = (p: string) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
-    expect(read('../src/open-core.ts')).toBe(read('../../worker/src/open-core.ts'));
     const sql = read('../../worker/migrations/0017_open.sql').replace(/--.*$/gm, '');
     expect(sql).not.toMatch(/^\s*(DROP|UPDATE|DELETE)\b|ALTER TABLE \w+ (DROP|RENAME)/im);
     expect(sql).toMatch(/ALTER TABLE user_posts ADD COLUMN ai_assisted INTEGER NOT NULL DEFAULT 0/);

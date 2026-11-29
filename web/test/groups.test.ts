@@ -6,7 +6,7 @@
  * - 新路由 /groups/（社区 › 小组）与 /groups/:slug/。
  */
 import { describe, expect, it } from 'vitest';
-import { can, canActOn, canRemoveShare, checkGroup, checkGroupPatch, checkMemberAction, joinBlocked, joinResult, memberActionError, visibleShares, type Action, type Standing } from '../src/group-core';
+import { can, canActOn, canRemoveShare, checkGroup, checkGroupPatch, checkMemberAction, joinBlocked, joinResult, memberActionError, visibleShares, type Action, type Standing } from '@blog/core/group-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

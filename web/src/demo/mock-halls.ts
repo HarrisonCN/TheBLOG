@@ -4,7 +4,7 @@
  * GET /api/admin/halls（含草稿）· GET / PUT / DELETE /api/admin/halls/:slug（校验后写入）。
  * 示例展厅用的是站内已有的示例照片（Wikimedia Commons 开放授权，署名见 demo-assets/photos/credits.json）；展厅本身和文字都是虚构的示例。
  */
-import { hallSummary, sortHalls, validateHall, type Exhibit, type Hall, type Wall } from '../gallery-core';
+import { hallSummary, sortHalls, validateHall, type Exhibit, type Hall, type Wall } from '@blog/core/gallery-core';
 import { SocialError } from './mock-social';
 
 export interface HallsState {

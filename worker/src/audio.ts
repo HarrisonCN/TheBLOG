@@ -1,6 +1,6 @@
 import type { Env } from './env';
 import { HttpError } from './http';
-import { checkAudioUpload, MAX_AUDIO_BYTES } from './music-core';
+import { checkAudioUpload, MAX_AUDIO_BYTES } from '@blog/core/music-core';
 
 /** 站长上传的整首音频（站长歌单用）：只收音频，按文件头确认类型，≤ 20 MB，放在公开桶的 audio/ 前缀下。 */
 export interface AudioUploadResult {

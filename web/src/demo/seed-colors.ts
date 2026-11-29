@@ -2,7 +2,7 @@
  * L43 / v1.43.0 色彩研究演示数据：颜色是用 ImageMagick 对站内示例照片做 6 色量化后取出的（-resize 200x -colors 6），
  * 名字和说明是虚构的示例文字；照片来自 Wikimedia Commons（开放授权，署名见 demo-assets/photos/credits.json）。
  */
-import type { Item } from '../color-core';
+import type { Item } from '@blog/core/color-core';
 import type { State } from './mock-colors';
 
 export function seed(base = '/'): State {

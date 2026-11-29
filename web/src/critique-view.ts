@@ -7,7 +7,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, pageHead, shell, tile, url, type Page, type Route } from './render';
-import { DIMS, DIM_LABEL, averages, distribution, overall, type Item, type Summary } from './critique-core';
+import { DIMS, DIM_LABEL, averages, distribution, overall, type Item, type Summary } from '@blog/core/critique-core';
 import type { SiteData } from './types';
 
 const dateCn = (d: string) => {

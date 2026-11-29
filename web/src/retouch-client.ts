@@ -2,7 +2,7 @@
  * L37 / v1.37.0 修图前后对比滑块（按需加载）：打开预渲染时隐藏的对比区和原生 range 滑块（键盘与读屏由浏览器原生提供，
  * aria-valuetext 跟着更新）；快捷位置按钮；在对比图上拖动指针也能移动分界线。并排两张图在打开滑块后隐藏（打印时恢复）。
  */
-import { clampPos, clipFor, valueText } from './retouch-core';
+import { clampPos, clipFor, valueText } from '@blog/core/retouch-core';
 
 export function bind(root: ParentNode): void {
   for (const box of root.querySelectorAll<HTMLElement>('[data-retouch]')) {

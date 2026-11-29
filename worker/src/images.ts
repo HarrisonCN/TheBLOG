@@ -1,6 +1,6 @@
 import type { Env } from './env';
 import { HttpError } from './http';
-import { stripMetadata } from './exif';
+import { stripMetadata } from '@blog/core/exif';
 
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 

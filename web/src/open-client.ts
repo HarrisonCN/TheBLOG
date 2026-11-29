@@ -12,8 +12,8 @@ import { currentMember } from './community';
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { url } from './render';
-import { AI2_KIND_LABEL, applyFixes, type Ai2Kind, type ProofIssue } from './ai-core';
-import { AI_NOTE, FEED_LABEL, FREQ_LABEL, MCP_SCOPES, SCOPE_LABEL, SCOPE_NOTE, ROLE_LABEL, TOKEN_TTLS, feedPath, type FeedFormat, type FeedScope, type McpScope, type MemberRole } from './open-core';
+import { AI2_KIND_LABEL, applyFixes, type Ai2Kind, type ProofIssue } from '@blog/core/ai-core';
+import { AI_NOTE, FEED_LABEL, FREQ_LABEL, MCP_SCOPES, SCOPE_LABEL, SCOPE_NOTE, ROLE_LABEL, TOKEN_TTLS, feedPath, type FeedFormat, type FeedScope, type McpScope, type MemberRole } from '@blog/core/open-core';
 
 type Notify = (msg: string, type?: 'success' | 'error' | 'info' | 'warning') => void;
 export interface OpenCtx { notify: Notify }

@@ -38,7 +38,7 @@ import {
   type DmSettings,
   type DmUser,
   type RoomRetention,
-} from '../dm-core';
+} from '@blog/core/dm-core';
 import { SocialError, type MockSocial } from './mock-social';
 import type { MockUgc } from './mock-ugc';
 import type { Member } from './community-types';

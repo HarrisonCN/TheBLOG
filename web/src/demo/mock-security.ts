@@ -22,7 +22,7 @@ import {
   totpVerify,
   verifyAssertion,
   verifyClientData,
-} from '../security-core';
+} from '@blog/core/security-core';
 import { SocialError, type MockSocial } from './mock-social';
 import type { MockDm } from './mock-dm';
 

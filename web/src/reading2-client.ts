@@ -5,7 +5,7 @@
  * - /quotes/ 按来源筛选。
  */
 import { escapeHtml as e } from './markdown';
-import { addLater, hasLater, LATER_KEY, laterMarkdown, laterRows, parseLater, removeLater, type LaterItem } from './reading-core';
+import { addLater, hasLater, LATER_KEY, laterMarkdown, laterRows, parseLater, removeLater, type LaterItem } from '@blog/core/reading-core';
 import { loadHistory } from './reading';
 
 export interface Reading2Ctx {

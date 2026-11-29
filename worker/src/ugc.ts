@@ -13,12 +13,12 @@ import { HttpError, json } from './http';
 import { getMember, rateLimit, requireMember, optionalMember, type Member } from './community';
 import { uploadFromRequest } from './images';
 import { card, notify, pageArgs, relation, type UserCard } from './social';
-import { encodeCursor, extractMentions } from './social-core';
+import { encodeCursor, extractMentions } from '@blog/core/social-core';
 import { onWorkPublished, resolveWorkTopics, setWorkTopicsStmts, workTopics, type TopicRef } from './discovery';
-import { TOPIC_SLUG_RE } from './discovery-core';
+import { TOPIC_SLUG_RE } from '@blog/core/discovery-core';
 import { HIDE_RELATED_SQL, VISIBLE_SQL } from './ugc-sql';
 import { coauthorCanSee, collabFor, ensureBaseRevision, exifStmts, feedExifFilter, guardMedia, recordRevision, workRoleOf, type Coauthor } from './studio';
-import { workCan, type WorkRight } from './studio-core';
+import { workCan, type WorkRight } from '@blog/core/studio-core';
 export { HIDE_RELATED_SQL, VISIBLE_SQL };
 import {
   checkFeedQuery,
@@ -45,8 +45,8 @@ import {
   type WorkStatus,
   type WorkType,
   type WorkVisibility,
-} from './ugc-core';
-import { checkAiPublish } from './open-core';
+} from '@blog/core/ugc-core';
+import { checkAiPublish } from '@blog/core/open-core';
 import { dispatchEvent } from './aistudio';
 
 const NO_STORE = { 'cache-control': 'no-store' };

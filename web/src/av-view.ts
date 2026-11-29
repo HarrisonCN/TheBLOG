@@ -7,7 +7,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, pageHead, shell, tile, url, type Page, type Route } from './render';
-import { AV_KIND_LABEL, formatClock, type AvSummary, type AvWork } from './media-core';
+import { AV_KIND_LABEL, formatClock, type AvSummary, type AvWork } from '@blog/core/media-core';
 import type { SiteData } from './types';
 
 const dateCn = (d: string) => {

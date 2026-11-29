@@ -8,7 +8,7 @@ vi.mock('../src/api', () => ({ api: { content: () => content() }, API_BASE: '', 
 
 import { musicTabHtml } from '../src/music-tab';
 import { createPlayer, creditHtml, playerHtml } from '../src/music-player';
-import { OPEN_KEY, QUEUE_KEY, serializeQueue, type Track } from '../src/music-core';
+import { OPEN_KEY, QUEUE_KEY, serializeQueue, type Track } from '@blog/core/music-core';
 import { claimMedia } from '../src/media-bus';
 
 const T = (id: string, extra: Partial<Track> = {}): Track => ({ id, title: id, artist: 'Artist', album: '', src: `https://cdn.example.com/${id}.mp3`, cover: '', duration: 120, source: 'openverse', preview: false, license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', link: 'https://www.jamendo.com/track/1', provider: 'Jamendo', ...extra });

@@ -3,17 +3,17 @@
  * 与 Worker 的 REST 接口保持相同的路径、状态码和返回结构，数据存在 localStorage，
  * 每位访客的改动只留在自己的浏览器里。没有服务器、没有真实账号、没有密钥。
  */
-import { stripMetadata } from '../exif';
+import { stripMetadata } from '@blog/core/exif';
 import type { Album, CategoryCount, ContentKey, Favorite, Friend, Post, PostSummary, Profile, SearchDoc, Settings, SocialIcon, TagCount } from '../types';
 import { createSeed, demoPlaylist, withFixturePosts, DEMO_OTP, DEMO_PASSWORD, type DemoDb } from './seed';
-import { compareOrder, pageOf, parsePageQuery } from '../post-page-core';
-import { checkAudioUpload, validatePlaylist } from '../music-core';
-import { validatePostMedia } from '../essay-core';
+import { compareOrder, pageOf, parsePageQuery } from '@blog/core/post-page-core';
+import { checkAudioUpload, validatePlaylist } from '@blog/core/music-core';
+import { validatePostMedia } from '@blog/core/essay-core';
 import { isReaction, REACTION_SET } from '../reactions-core';
 import { isSectionKey, SECTION_KEYS, validateSection } from '../sections';
-import { isDefaultStyle, validateNoteStyle } from '../note-style';
-import { legacyDesign, normalizeBadgeDesign, validateBadgeDesign } from '../badge-design';
-import { isCommentAction, resolveParent, validateComment, type CommentStatus, type PostComment } from '../comment-core';
+import { isDefaultStyle, validateNoteStyle } from '@blog/core/note-style';
+import { legacyDesign, normalizeBadgeDesign, validateBadgeDesign } from '@blog/core/badge-design';
+import { isCommentAction, resolveParent, validateComment, type CommentStatus, type PostComment } from '@blog/core/comment-core';
 import type { Badge, Festival, Member, PublicMember, StickyNote, Viewer } from './community-types';
 import { MockSocial, SocialError, socialSeed, type SocialState } from './mock-social';
 import { MockUgc, ugcSeed } from './mock-ugc';
@@ -77,9 +77,9 @@ import { MockAiStudio, aiStudioSeed } from './mock-aistudio';
 import { MockOps, opsSeed } from './mock-ops';
 import { EditorError, MockEditor, editorSeed } from './mock-editor';
 import { MockSecurity, securitySeed } from './mock-security';
-import { buildIndex, MAX_QUERY, search as coreSearch, suggest } from '../search-core';
-import { extractQuotes } from '../reading-core';
-import type { DmEvent } from '../dm-core';
+import { buildIndex, MAX_QUERY, search as coreSearch, suggest } from '@blog/core/search-core';
+import { extractQuotes } from '@blog/core/reading-core';
+import type { DmEvent } from '@blog/core/dm-core';
 
 export interface KV {
   getItem(key: string): string | null;

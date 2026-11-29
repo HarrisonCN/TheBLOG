@@ -2,7 +2,7 @@
  * L50 / v1.50.0 毕业作品集演示数据：作者、作品名和自述全部虚构；照片是站内已有的示例照片
  * （Wikimedia Commons 开放授权，署名见 demo-assets/photos/credits.json），并非作者本人作品。
  */
-import type { Item } from '../portfolio-core';
+import type { Item } from '@blog/core/portfolio-core';
 import type { State } from './mock-portfolio';
 
 export function seed(base = '/'): State {

@@ -9,7 +9,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   MAX_CUES, activeCue, avSummary, chapterAt, formatClock, parseStart, parseVtt, searchCues, sortAvWorks, toVtt, validateAvWork, type AvWork,
-} from '../src/media-core';
+} from '@blog/core/media-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

@@ -3,7 +3,7 @@
  * GET /api/book-club（已发布摘要）· GET /api/book-club/:slug（已发布全文）· GET /api/admin/book-club（含草稿）· GET / PUT / DELETE /api/admin/book-club/:slug（校验后写入）。
  * 示例内容全部是虚构的演示数据。
  */
-import { sortItems, summarize, validateItem, type Item } from '../bookclub-core';
+import { sortItems, summarize, validateItem, type Item } from '@blog/core/bookclub-core';
 import { SocialError } from './mock-social';
 
 export interface State {

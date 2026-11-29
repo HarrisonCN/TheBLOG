@@ -7,7 +7,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, pageHead, shell, tile, url, type Page, type Route } from './render';
-import { estimateMinutes, formatDistance, formatDuration, legs, project, toGpx, totalMeters, type Item, type Summary } from './walk-core';
+import { estimateMinutes, formatDistance, formatDuration, legs, project, toGpx, totalMeters, type Item, type Summary } from '@blog/core/walk-core';
 import type { SiteData } from './types';
 
 const W = 640;

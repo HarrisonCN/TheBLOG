@@ -3,7 +3,7 @@ import './styles/tokens.css';
  * 后台管理（/admin）—— 与前台同一套便当网格 / 玻璃瓷砖风格。
  * 密码登录 → 短期 httpOnly 会话 Cookie；写操作带 X-CSRF-Token（只在内存里，刷新后从 /api/auth/session 重新获取）。
  */
-import { PAGE_LIMIT_MAX, walkPages } from './post-page-core';
+import { PAGE_LIMIT_MAX, walkPages } from '@blog/core/post-page-core';
 import './styles.css';
 import './admin.css';
 import './motion-ui.css';
@@ -19,18 +19,18 @@ import { installIconMotion } from './icon-motion';
 import { backdrop, essaySection, festivalText, memberBadge, url } from './render';
 import { bindEssayEditor, essayEditorHtml, readPostMediaRaw } from './admin-essay';
 import { bindEditor2, editor2Html } from './admin-editor2';
-import { validateEssay } from './essay-core';
+import { validateEssay } from '@blog/core/essay-core';
 import { searchBooks, type BookHit } from './openlibrary';
 import { shotNotesHtml } from './essay-view';
 import { badgeBuilderHtml, bindBadgeBuilder } from './badge-view';
-import { renderCommentHtml, type CommentStatus, type PostComment } from './comment-core';
+import { renderCommentHtml, type CommentStatus, type PostComment } from '@blog/core/comment-core';
 import { toggleTheme } from './theme';
 import type { Album, ContentKey, ContentMap, Favorite, Friend, GuestbookEntry, Post, PostSummary, Profile, Settings, SocialIcon } from './types';
 import { normalizeSettings } from './types';
-import { WEBHOOK_EVENTS, WEBHOOK_EVENT_LABEL } from './webhook-core';
+import { WEBHOOK_EVENTS, WEBHOOK_EVENT_LABEL } from '@blog/core/webhook-core';
 import type { Festival, Member, Project, StickyNote, UploadedFile, VoiceMessage } from './demo/community-types';
 import { isSectionKey, SECTION_KEYS, SECTION_SPECS, toList, type SectionKey } from './sections';
-import { AUDIO_ACCEPT, MAX_AUDIO_BYTES, type PlaylistItem } from './music-core';
+import { AUDIO_ACCEPT, MAX_AUDIO_BYTES, type PlaylistItem } from '@blog/core/music-core';
 import { coarseLabel, GEO_LABEL, gpsForSave, PhotoError, preparePhoto, type PreparedPhoto } from './photo-upload';
 
 /** 博客首页（部署前缀） */

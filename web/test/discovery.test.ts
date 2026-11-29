@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { DemoBackend, memoryKV, type KV } from '../src/demo/mock-api';
 import { DEMO_OTP, DEMO_PASSWORD } from '../src/demo/seed';
-import { STARTER_TOPICS } from '../src/discovery-core';
+import { STARTER_TOPICS } from '@blog/core/discovery-core';
 
 let kv: KV;
 let api: DemoBackend;
@@ -30,9 +30,8 @@ const IMG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJA
 const photo = (o: Record<string, unknown> = {}) => ({ type: 'photo', title: '窗外', caption: '雨', media: [{ url: IMG, alt: '雨中的窗外', width: 1, height: 1 }], visibility: 'public', ...o });
 
 describe('L17 discovery-core 共享', () => {
-  it('web 与 worker 的 discovery-core.ts 内容一致；起步话题与迁移 0014 一致', () => {
+  it('起步话题与迁移 0014 一致', () => {
     const read = (p: string) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
-    expect(read('../src/discovery-core.ts')).toBe(read('../../worker/src/discovery-core.ts'));
     const sql = read('../../worker/migrations/0014_discovery.sql');
     for (const t of STARTER_TOPICS) expect(sql).toContain(`('${t.slug}', '${t.name}'`);
   });

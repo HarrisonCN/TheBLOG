@@ -6,7 +6,7 @@
  * - 新路由 /portfolio/（摄影 › 毕业作品集）与 /portfolio/:slug/：自述、有序策展序列、打印按钮默认隐藏、入口清单都指向已注册的路由。
  */
 import { describe, expect, it } from 'vitest';
-import { HUB, seqText, sortItems, summarize, validateItem, workLine, type Item } from '../src/portfolio-core';
+import { HUB, seqText, sortItems, summarize, validateItem, workLine, type Item } from '@blog/core/portfolio-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

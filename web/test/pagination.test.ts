@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';
-import { compareOrder, decodeCursor, encodeCursor, isAfter, pageOf, parsePageQuery, PAGE_LIMIT_MAX, walkPages } from '../src/post-page-core';
+import { compareOrder, decodeCursor, encodeCursor, isAfter, pageOf, parsePageQuery, PAGE_LIMIT_MAX, walkPages } from '@blog/core/post-page-core';
 import { archivesPage, homePage, setBasePath } from '../src/render';
 import { DEFAULT_PROFILE, DEFAULT_SETTINGS, type PostSummary, type SiteData } from '../src/types';
 // @ts-expect-error 纯 JS 模块
@@ -23,7 +23,6 @@ const html = (p: { top: string; main: string; aside?: string }) => p.top + p.mai
 type Page = { posts: PostSummary[]; total: number; nextCursor: string | null };
 
 describe('post-page-core', () => {
-  it('web 与 worker 两份完全相同', () => expect(read('../src/post-page-core.ts')).toBe(read('../../worker/src/post-page-core.ts')));
   it('游标往返、非法游标', () => {
     const c = { p: 0 as const, t: '2018-06-01T00:00:00.000Z', i: 7 };
     expect(decodeCursor(encodeCursor(c))).toEqual(c);

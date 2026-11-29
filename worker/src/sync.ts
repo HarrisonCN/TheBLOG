@@ -6,7 +6,7 @@
 import type { Env } from './env';
 import { HttpError, json } from './http';
 import { rateLimit, requireMember } from './community';
-import { checkSyncDoc, emptySyncDoc, mergeSync, SYNC_MAX_BYTES, type SyncDoc } from './sync-core';
+import { checkSyncDoc, emptySyncDoc, mergeSync, SYNC_MAX_BYTES, type SyncDoc } from '@blog/core/sync-core';
 
 const NO_STORE = { 'cache-control': 'no-store' };
 interface Row { doc: string; rev: number; updated_at: string }

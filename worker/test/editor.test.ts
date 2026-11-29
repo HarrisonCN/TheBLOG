@@ -5,7 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { call, disposeEnv, login, setupEnv } from './helpers';
 import type { Env } from '../src/env';
 import { scheduledEditor } from '../src/editor';
-import { TEMPLATES } from '../src/editor-core';
+import { TEMPLATES } from '@blog/core/editor-core';
 
 let env: Env;
 let admin: { cookie: string; csrf: string };
@@ -18,14 +18,6 @@ beforeAll(async () => {
 });
 afterAll(async () => {
   await disposeEnv();
-});
-
-describe('editor-core 共享', () => {
-  it('Worker 与前端的 editor-core.ts 逐字相同', () => {
-    const w = readFileSync(join(__dirname, '../src/editor-core.ts'), 'utf8');
-    const f = readFileSync(join(__dirname, '../../web/src/editor-core.ts'), 'utf8');
-    expect(w).toBe(f);
-  });
 });
 
 describe('权限', () => {

@@ -1,7 +1,7 @@
 /**
  * L54 / v1.54.0 关注与动态流演示数据：人物、内容和数字全部虚构。
  */
-import type { Item } from '../activity-core';
+import type { Item } from '@blog/core/activity-core';
 import type { State } from './mock-activity';
 
 export function seed(_base = '/'): State {

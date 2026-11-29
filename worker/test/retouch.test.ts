@@ -31,12 +31,6 @@ const rc = (slug: string, date: string, status = 'published') => ({
 const J = async (r: Response) => (await r.json()) as any;
 const put = (slug: string, body: unknown, auth = true) => call(env, `/api/admin/retouch/${slug}`, { method: 'PUT', body, ...(auth ? { cookie: admin.cookie, csrf: admin.csrf } : {}) });
 
-describe('retouch-core 共享', () => {
-  it('Worker 与前端的 retouch-core.ts 逐字相同', () => {
-    expect(readFileSync(pjoin(__dirname, '../src/retouch-core.ts'), 'utf8')).toBe(readFileSync(pjoin(__dirname, '../../web/src/retouch-core.ts'), 'utf8'));
-  });
-});
-
 describe('/api/retouch', () => {
   it('空库：列表为空，详情 404', async () => {
     expect((await J(await call(env, '/api/retouch'))).cases).toEqual([]);

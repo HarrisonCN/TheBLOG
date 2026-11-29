@@ -17,10 +17,10 @@ import { HttpError, json } from './http';
 import { b64Decode } from './crypto';
 import { storeImage, MAX_IMAGE_BYTES } from './images';
 import * as svc from './service';
-import { decodeCursor } from './post-page-core';
+import { decodeCursor } from '@blog/core/post-page-core';
 import { COMMUNITY_TOOLS } from './community-mcp';
 import { OPEN_TOOLS } from './open-mcp';
-import { scopeAllows, toolScope, SCOPE_LABEL, type McpScope } from './open-core';
+import { scopeAllows, toolScope, SCOPE_LABEL, type McpScope } from '@blog/core/open-core';
 import { auditMcp, type McpAuth } from './open';
 import { CONTENT_KEYS, SECTION_KEYS, albumSchema, favoriteSchema, friendSchema, guestbookModerateSchema, listQuerySchema, postCreateSchema, postUpdateSchema, profilePatchSchema, settingsPatchSchema, slugSchema } from './schema';
 

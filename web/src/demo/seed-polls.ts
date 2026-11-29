@@ -1,7 +1,7 @@
 /**
  * L53 / v1.53.0 投票与小测验演示数据：人物、内容和数字全部虚构。
  */
-import type { Item } from '../polls-core';
+import type { Item } from '@blog/core/polls-core';
 import type { State } from './mock-polls';
 
 export function seed(_base = '/'): State {

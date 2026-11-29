@@ -32,7 +32,7 @@ import {
   type DmMessage,
   type DmSettings,
   type DmUser,
-} from './dm-core';
+} from '@blog/core/dm-core';
 
 type Notify = (msg: string, type?: 'success' | 'error' | 'info' | 'warning') => Promise<void> | void;
 export interface DmCtx { notify: Notify; navigate?: (href: string) => void }

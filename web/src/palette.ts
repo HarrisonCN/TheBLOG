@@ -6,7 +6,7 @@
  */
 import { icon } from './icons';
 import { blend, fuzzy, group, markHits, pushRecent, rank, RECENT_KEY, type Match, type PaletteItem } from './palette-core';
-import { buildIndex, search as coreSearch, type SearchIndex } from './search-core';
+import { buildIndex, search as coreSearch, type SearchIndex } from '@blog/core/search-core';
 import { postDocs } from './search-docs';
 import type { SearchDoc, SiteData } from './types';
 import type { PaletteEntry } from './site-map';

@@ -1,4 +1,4 @@
-// L22 账号安全与隐私中心：纯函数核心（worker/src/security-core.ts，web/src 同名副本逐字相同）。
+// L22 账号安全与隐私中心：纯函数核心（packages/core/src/security-core.ts，web 与 worker 共用这一份，1.61 起）。
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { assertion, b64u, cborEncode, rawToDer, softAuthenticator, unb64u } from './webauthn-helpers';
@@ -22,7 +22,7 @@ import {
   parseAuthData,
   totpVerify,
   verifyClientData,
-} from '../src/security-core';
+} from '@blog/core/security-core';
 
 const enc = new TextEncoder();
 const RFC_SECRET = enc.encode('12345678901234567890');
@@ -202,13 +202,5 @@ describe('network prefix, recovery codes, otpauth URI', () => {
   it('otpauth URI carries issuer, secret and period', () => {
     const u = otpauthUri('GEZDGNBV', 'admin', 'TheBLOG');
     expect(u).toBe('otpauth://totp/TheBLOG%3Aadmin?secret=GEZDGNBV&issuer=TheBLOG&algorithm=SHA1&digits=6&period=30');
-  });
-});
-
-describe('web copy is identical', () => {
-  it('web/src/security-core.ts === worker/src/security-core.ts', () => {
-    const a = readFileSync(join(__dirname, '../src/security-core.ts'), 'utf8');
-    const b = readFileSync(join(__dirname, '../../web/src/security-core.ts'), 'utf8');
-    expect(b).toBe(a);
   });
 });

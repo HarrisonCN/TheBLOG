@@ -22,13 +22,6 @@ async function join(email: string, name: string): Promise<string> {
 const as = (token: string) => ({ authorization: `Bearer ${token}` });
 const B = (r: { body: unknown }) => r.body as any;
 
-describe('L15 social-core 共享', () => {
-  it('web 与 worker 的 social-core.ts 内容一致', () => {
-    const read = (p: string) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
-    expect(read('../src/social-core.ts')).toBe(read('../../worker/src/social-core.ts'));
-  });
-});
-
 describe('演示 mock：L15 社交（与 Worker 同规则）', () => {
   it('种子用户可搜索；两位新会员互相找到并关注；通知 + 已读', async () => {
     expect(B(await api.handle('GET', '/api/social/search?q=momo')).users[0].username).toBe('momo');

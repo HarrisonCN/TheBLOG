@@ -2,8 +2,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { call, disposeEnv, login, setupEnv, tool } from './helpers';
 import { testOutbox } from '../src/community';
 import type { Env } from '../src/env';
-import { BADGE_PRESETS, DEFAULT_BADGE_DESIGN, legacyDesign } from '../src/badge-design';
-import { renderCommentHtml, validateComment } from '../src/comment-core';
+import { BADGE_PRESETS, DEFAULT_BADGE_DESIGN, legacyDesign } from '@blog/core/badge-design';
+import { renderCommentHtml, validateComment } from '@blog/core/comment-core';
 
 let env: Env;
 let admin: { cookie: string; csrf: string };

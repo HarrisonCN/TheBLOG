@@ -6,7 +6,7 @@
  * - 新路由 /composition/（摄影 › 构图辅助线）与 /composition/:slug/：SVG 三组线默认 hidden、切换按钮 aria-pressed=false 且工具栏默认隐藏、说明文字基线。
  */
 import { describe, expect, it } from 'vitest';
-import { guideLines, intersections, nearest, pointText, sortItems, summarize, validateItem, zone, type Item } from '../src/composition-core';
+import { guideLines, intersections, nearest, pointText, sortItems, summarize, validateItem, zone, type Item } from '@blog/core/composition-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';

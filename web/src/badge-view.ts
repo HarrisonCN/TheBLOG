@@ -8,7 +8,7 @@ import {
   BADGE_BORDERS, BADGE_COLOR_PRESETS, BADGE_EFFECTS, BADGE_GRADIENTS, BADGE_ICONS, BADGE_LABEL_MAX, BADGE_PRESETS, BADGE_SHAPES, BADGE_SIZES, BADGE_TEXTURES, BORDER_LABELS,
   EFFECT_LABELS_BADGE, GRADIENT_HEX, GRADIENT_LABELS, SHAPE_LABELS, SIZE_LABELS_BADGE, TEXTURE_LABELS, badgeClasses, badgeColors, badgeContrast, legacyDesign, matchPreset,
   normalizeBadgeDesign, sanitizeBadgeLabel, validateBadgeDesign, type BadgeDesign,
-} from './badge-design';
+} from '@blog/core/badge-design';
 
 /** 一枚徽章的 HTML。design 可以是任何来自接口的值（先宽松归一化；坏数据 → style 对应的预设）。 */
 export function badgeHtml(code: string, label: string, design: unknown, style?: string, extraCls = ''): string {

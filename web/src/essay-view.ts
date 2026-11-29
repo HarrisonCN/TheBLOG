@@ -1,7 +1,7 @@
 /**
  * 拍摄手记卡片、EXIF 条：正文 :::notes 块（Markdown，经过 DOMPurify，所以这里不放 SVG / 按钮）和影集页共用。
  */
-import { exifLine, SHOT_NOTE_KEYS, SHOT_NOTE_LABEL, type EssayExif, type ShotNote } from './essay-core';
+import { exifLine, SHOT_NOTE_KEYS, SHOT_NOTE_LABEL, type EssayExif, type ShotNote } from '@blog/core/essay-core';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 

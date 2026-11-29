@@ -3,7 +3,7 @@
  * 「修图后」是站内已有的示例照片（Wikimedia Commons 开放授权，署名见 demo-assets/photos/credits.json）；
  * 「原图」是从这些照片反向调出来的演示图（降低对比度和饱和度、加偏色或倾斜），沿用原照片的授权，并不是摄影师的真实原片。
  */
-import type { Item } from '../retouch-core';
+import type { Item } from '@blog/core/retouch-core';
 import type { State } from './mock-retouch';
 
 export function seed(base = '/'): State {

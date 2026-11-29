@@ -3,7 +3,7 @@
  * GET /api/activity（已发布摘要）· GET /api/activity/:slug（已发布全文）· GET /api/admin/activity（含草稿）· GET / PUT / DELETE /api/admin/activity/:slug（校验后写入）。
  * 示例内容全部是虚构的演示数据。
  */
-import { sortItems, summarize, validateItem, type Item } from '../activity-core';
+import { sortItems, summarize, validateItem, type Item } from '@blog/core/activity-core';
 import { SocialError } from './mock-social';
 
 export interface State {

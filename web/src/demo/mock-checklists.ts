@@ -3,7 +3,7 @@
  * GET /api/checklists（已发布摘要）· GET /api/checklists/:slug（已发布全文）· GET /api/admin/checklists（含草稿）· GET / PUT / DELETE /api/admin/checklists/:slug（校验后写入）。
  * 示例内容全部是虚构的演示数据。
  */
-import { sortItems, summarize, validateItem, type Item } from '../checklist-core';
+import { sortItems, summarize, validateItem, type Item } from '@blog/core/checklist-core';
 import { SocialError } from './mock-social';
 
 export interface State {

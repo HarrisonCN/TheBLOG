@@ -10,7 +10,7 @@ import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { url, userPath } from './render';
 import { avatar, card, errMsg, type Work } from './ugc-client';
-import { can, JOIN_POLICY_LABEL, ROLE_LABEL, type JoinPolicy, type Standing } from './group-core';
+import { can, JOIN_POLICY_LABEL, ROLE_LABEL, type JoinPolicy, type Standing } from '@blog/core/group-core';
 
 interface Card { username: string; nickname: string; avatarUrl: string; bio: string }
 interface Group { slug: string; name: string; intro: string; joinPolicy: JoinPolicy; notice: string; owner: Card | null; members: number; shares: number; lastActiveAt: string | null; pending: number; myRole: Standing; createdAt: string }

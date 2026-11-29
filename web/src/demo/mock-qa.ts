@@ -3,7 +3,7 @@
  * GET /api/qa（已发布摘要）· GET /api/qa/:slug（已发布全文）· GET /api/admin/qa（含草稿）· GET / PUT / DELETE /api/admin/qa/:slug（校验后写入）。
  * 示例内容全部是虚构的演示数据。
  */
-import { sortItems, summarize, validateItem, type Item } from '../qa-core';
+import { sortItems, summarize, validateItem, type Item } from '@blog/core/qa-core';
 import { SocialError } from './mock-social';
 
 export interface State {

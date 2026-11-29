@@ -6,7 +6,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, catChip, kicker, pageHead, renderPostBody, shell, tile, url, type Page, type Route } from './render';
-import { textStats, type PreviewPayload, type UpcomingPost } from './editor-core';
+import { textStats, type PreviewPayload, type UpcomingPost } from '@blog/core/editor-core';
 import type { SiteData } from './types';
 
 /** 本地时区的「10月15日 09:30」 */

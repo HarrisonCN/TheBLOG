@@ -5,7 +5,7 @@
  * - 点击章节 / 时间码：跳转并同步地址栏 ?t=（replaceState，不触发重新渲染）；
  * - 播放时高亮当前字幕和章节（aria-current），文字稿搜索（忽略大小写与空白）。
  */
-import { activeCue, chapterAt, parseStart, searchCues, toVtt, type Chapter, type Cue } from './media-core';
+import { activeCue, chapterAt, parseStart, searchCues, toVtt, type Chapter, type Cue } from '@blog/core/media-core';
 
 export function bindAv(root: ParentNode): void {
   const box = root.querySelector<HTMLElement>('[data-av]');

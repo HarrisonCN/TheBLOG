@@ -8,8 +8,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { call, disposeEnv, login, setupEnv } from './helpers';
 import { testOutbox } from '../src/community';
 import type { Env } from '../src/env';
-import { verifySignature } from '../src/webhook-core';
-import { AP_CONTENT_TYPE } from '../src/ap-core';
+import { verifySignature } from '@blog/core/webhook-core';
+import { AP_CONTENT_TYPE } from '@blog/core/ap-core';
 import { scheduledWebhooks } from '../src/aistudio';
 
 let env: Env;

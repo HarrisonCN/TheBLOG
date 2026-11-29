@@ -28,9 +28,8 @@ async function openPosting() {
 const M = (n: number) => ({ url: `data:image/png;base64,iVBORw0KGgo${'A'.repeat(n)}`, alt: `图 ${n}`, width: 1, height: 1 });
 
 describe('L18 studio-core 共享', () => {
-  it('web 与 worker 的 studio-core.ts 内容一致；迁移 0015 只做加法、不存访客信息', () => {
+  it('迁移 0015 只做加法、不存访客信息', () => {
     const read = (p: string) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
-    expect(read('../src/studio-core.ts')).toBe(read('../../worker/src/studio-core.ts'));
     const sql = read('../../worker/migrations/0015_studio.sql').replace(/--.*$/gm, '');
     expect(sql).not.toMatch(/^\s*(DROP|UPDATE|DELETE)\b|ALTER TABLE \w+ (DROP|RENAME)/im);
     expect(sql).not.toMatch(/\bip\b|user_agent|visitor/i);

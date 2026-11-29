@@ -2,7 +2,7 @@
  * L47 / v1.47.0 构图辅助线演示数据：说明文字是虚构的示例分析；照片是站内已有的示例照片
  * （Wikimedia Commons 开放授权，署名见 demo-assets/photos/credits.json）。
  */
-import type { Item } from '../composition-core';
+import type { Item } from '@blog/core/composition-core';
 import type { State } from './mock-composition';
 
 export function seed(base = '/'): State {

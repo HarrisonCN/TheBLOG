@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { call, disposeEnv, login, setupEnv } from './helpers';
 import { testOutbox } from '../src/community';
 import type { Env } from '../src/env';
-import { checkCollectionItem, checkEvent, checkTopic, checkWorkTopics, eventPhase, HOT_WINDOW_DAYS, hotScore, rankHot, talliesVisible, voteEligibility } from '../src/discovery-core';
+import { checkCollectionItem, checkEvent, checkTopic, checkWorkTopics, eventPhase, HOT_WINDOW_DAYS, hotScore, rankHot, talliesVisible, voteEligibility } from '@blog/core/discovery-core';
 
 let env: Env;
 let admin: { cookie: string; csrf: string };

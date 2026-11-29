@@ -5,7 +5,7 @@ import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { url, type Page, type Route } from './render';
 import { chips, ckDetail, ckList } from './ck-view';
-import { atText, byTime, followerText, mergeFeed, verbText, type Item, type Summary } from './activity-core';
+import { atText, byTime, followerText, mergeFeed, verbText, type Item, type Summary } from '@blog/core/activity-core';
 import type { SiteData } from './types';
 void icon; void url; void chips; void e;
 
@@ -13,7 +13,7 @@ const sub = (it: Item) => `关注与动态流 · ${it.member} · ${followerText(
 const attrs = (it: Item) => `data-stream="${e(it.slug)}" data-followers="${it.followers}"`;
 const listAttrs = (_l: Summary[]) => 'data-streams';
 const meta = (s: Summary) => `${followerText(s.followers)} · ${s.entries} 条动态${s.recent[0] ? ` · 最近 ${atText(s.recent[0].at)}` : ''}`;
-const item = (x: Pick<import('./activity-core').Entry, 'at' | 'verb' | 'text'>, who = '') =>
+const item = (x: Pick<import('@blog/core/activity-core').Entry, 'at' | 'verb' | 'text'>, who = '') =>
   `<span class="af-at small muted"><time datetime="${x.at}">${atText(x.at)}</time></span><span class="af-line">${who}<span class="af-verb">${verbText(x.verb)}</span> ${e(x.text)}</span>`;
 function top(list: Summary[]): string {
   const feed = mergeFeed(list);

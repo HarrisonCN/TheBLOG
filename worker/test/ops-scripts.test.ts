@@ -10,7 +10,7 @@ import type { AddressInfo } from 'node:net';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import * as core from '../src/ops-core';
+import * as core from '@blog/core/ops-core';
 import { EXPECTED_MIGRATION as LATEST } from '../src/version';
 
 const repo = join(__dirname, '../..');

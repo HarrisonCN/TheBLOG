@@ -3,7 +3,7 @@
  * 列表页提供「全部 / 待解决 / 已解决」筛选。投票只存在 localStorage，没有网络请求。
  */
 import { readMap, writeMap } from './ck-store';
-import { nextVote, VOTE_KEY, withMyVote } from './qa-core';
+import { nextVote, VOTE_KEY, withMyVote } from '@blog/core/qa-core';
 
 export function bind(root: ParentNode): void {
   for (const box of root.querySelectorAll<HTMLElement>('[data-question]')) {

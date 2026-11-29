@@ -3,7 +3,7 @@
  * 列表页和活动页按打开时的当前时间标出「已结束」（只算一次，没有计时器）。报名只存在 localStorage，没有网络请求。
  */
 import { readMap, writeMap } from './ck-store';
-import { isPast, RSVP_KEY, seatsLeft, seatsText } from './meetups-core';
+import { isPast, RSVP_KEY, seatsLeft, seatsText } from '@blog/core/meetups-core';
 
 const LABEL: Record<string, string> = { going: '已报名参加', maybe: '已标记为可能参加', no: '已标记为不参加' };
 

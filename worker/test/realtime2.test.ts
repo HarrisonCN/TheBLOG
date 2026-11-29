@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { call, disposeEnv, setupEnv } from './helpers';
 import { testOutbox } from '../src/community';
 import type { Env } from '../src/env';
-import { readExif } from '../src/exif';
+import { readExif } from '@blog/core/exif';
 
 let env: Env;
 beforeAll(async () => {

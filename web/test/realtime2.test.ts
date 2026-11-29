@@ -13,15 +13,13 @@ import { DEMO_OTP } from '../src/demo/seed';
 import {
   ALT_MAX, DM_IMAGE_MAX, DM_VOICE_MAX, DM_VOICE_MAX_MS, attachmentLabel, backoffMs, checkMedia, excerptOf, fmtDuration, highlightHits, searchMessages,
   type DmMessage,
-} from '../src/dm-core';
-import { SYNC_LATER_TOMBSTONES, checkSyncDoc, emptySyncDoc, laterTombstones, mergeSync, type SyncDoc } from '../src/sync-core';
+} from '@blog/core/dm-core';
+import { SYNC_LATER_TOMBSTONES, checkSyncDoc, emptySyncDoc, laterTombstones, mergeSync, type SyncDoc } from '@blog/core/sync-core';
 
 const read = (p: string) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
 
 describe('共享代码与迁移', () => {
-  it('web 与 worker 的 dm-core.ts / sync-core.ts 一致；迁移 0022 只做加法', () => {
-    expect(read('../src/dm-core.ts')).toBe(read('../../worker/src/dm-core.ts'));
-    expect(read('../src/sync-core.ts')).toBe(read('../../worker/src/sync-core.ts'));
+  it('迁移 0022 只做加法', () => {
     const sql = read('../../worker/migrations/0022_realtime2.sql').replace(/--.*$/gm, '');
     expect(sql).not.toMatch(/^\s*(DROP|UPDATE|DELETE)\b|ALTER TABLE \w+ (DROP|RENAME)/im);
     expect(sql).toMatch(/ALTER TABLE messages ADD COLUMN attachment TEXT/);

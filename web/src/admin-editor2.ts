@@ -38,7 +38,7 @@ import {
   type MediaAsset,
   type PreviewPayload,
   type UpcomingPost,
-} from './editor-core';
+} from '@blog/core/editor-core';
 import type { Post } from './types';
 
 export interface Editor2Host {

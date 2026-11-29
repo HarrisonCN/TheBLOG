@@ -7,7 +7,7 @@
  * - 新路由 /critique/（社区 › 作品点评）与 /critique/:slug/：平均分表格（分布用文字写出）+ 逐条点评；自评表单默认隐藏，只在本页计算。
  */
 import { describe, expect, it } from 'vitest';
-import { DIM_LABEL, averages, compareSelf, compareText, distribution, overall, sortItems, summarize, validateItem, type Item } from '../src/critique-core';
+import { DIM_LABEL, averages, compareSelf, compareText, distribution, overall, sortItems, summarize, validateItem, type Item } from '@blog/core/critique-core';
 import { bind } from '../src/critique-client';
 import { parseRoute, renderRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';

@@ -7,7 +7,7 @@ import { icon } from './icons';
 import {
   emptyExif, emptyNote, ESSAY_LAYOUT_LABEL, ESSAY_LAYOUTS, EXIF_KEYS, MAX_ESSAY_PHOTOS, SHOT_NOTE_KEYS, SHOT_NOTE_LABEL, validatePostMedia,
   type Essay, type EssayExif, type EssayPhoto, type Issue, type PostKind, type ShotNote,
-} from './essay-core';
+} from '@blog/core/essay-core';
 import type { Post } from './types';
 
 const EXIF_LABEL: Record<keyof EssayExif, [string, string]> = {

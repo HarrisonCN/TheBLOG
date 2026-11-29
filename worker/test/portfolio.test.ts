@@ -32,12 +32,6 @@ const pf = (slug: string, date: string, status = 'published') => ({
 const J = async (r: Response) => (await r.json()) as any;
 const put = (slug: string, body: unknown, auth = true) => call(env, `/api/admin/portfolio/${slug}`, { method: 'PUT', body, ...(auth ? { cookie: admin.cookie, csrf: admin.csrf } : {}) });
 
-describe('portfolio-core 共享', () => {
-  it('Worker 与前端的 portfolio-core.ts 逐字相同', () => {
-    expect(readFileSync(pjoin(__dirname, '../src/portfolio-core.ts'), 'utf8')).toBe(readFileSync(pjoin(__dirname, '../../web/src/portfolio-core.ts'), 'utf8'));
-  });
-});
-
 describe('/api/portfolio', () => {
   it('空库：列表为空，详情 404', async () => {
     expect((await J(await call(env, '/api/portfolio'))).portfolio).toEqual([]);

@@ -2,7 +2,7 @@
  * L58 / v1.58.0 话题广场（按需加载）：列表页的排序（最新 / 回复最多 / 最热，置顶永远在前）与标签筛选（aria-pressed，可多选、取交集）；
  * 帖子页「只看楼主」。全部在页面里重排 / 隐藏现有卡片，没有网络请求。
  */
-import { sortThreads, type SortMode } from './threads-core';
+import { sortThreads, type SortMode } from '@blog/core/threads-core';
 
 export function bind(root: ParentNode): void {
   for (const box of root.querySelectorAll<HTMLElement>('[data-threads]')) {

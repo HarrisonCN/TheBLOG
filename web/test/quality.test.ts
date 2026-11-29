@@ -138,8 +138,8 @@ describe('跨引擎日期：时间字面量只用 ISO 8601', () => {
     }
     return out;
   };
-  it('web/src、web/test、worker/src、worker/test 里没有人读格式的时间字符串', () => {
-    const bad = ['web/src', 'web/test', 'worker/src', 'worker/test'].flatMap(files).flatMap((f) =>
+  it('web/src、web/test、worker/src、worker/test、packages/core/src 里没有人读格式的时间字符串', () => {
+    const bad = ['web/src', 'web/test', 'worker/src', 'worker/test', 'packages/core/src'].flatMap(files).flatMap((f) =>
       read(f).split('\n').flatMap((l, i) => (HUMAN.test(l) ? [`${f}:${i + 1}`] : [])),
     );
     expect(bad).toEqual([]);

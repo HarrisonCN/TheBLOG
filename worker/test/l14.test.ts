@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { call, disposeEnv, login, setupEnv, tool } from './helpers';
 import type { Env } from '../src/env';
-import { coarsen, parseMapBlock, validateEssay, validatePostMedia } from '../src/essay-core';
+import { coarsen, parseMapBlock, validateEssay, validatePostMedia } from '@blog/core/essay-core';
 
 let env: Env;
 let admin: { cookie: string; csrf: string };

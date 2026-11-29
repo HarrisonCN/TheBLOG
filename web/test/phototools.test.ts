@@ -13,7 +13,7 @@ import {
   nearestStop, parseAperture, parseExposureQuery, parseIso, parseShutter, phoneRealFocal, solveAperture, solveIso, solveShutter,
   stopsBetween, sunPosition, sunTimes, tzOffsetMinutes, workExposure,
 } from '../src/photo-core';
-import { readExif } from '../src/exif';
+import { readExif } from '@blog/core/exif';
 import { parseRoute, routePath } from '../src/render';
 import { findEntry, sectionOf } from '../src/site-map';
 

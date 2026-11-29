@@ -10,7 +10,7 @@ import { currentMember } from './community';
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { url, userPath } from './render';
-import { renderCommentHtml } from './comment-core';
+import { renderCommentHtml } from '@blog/core/comment-core';
 import { preparePhoto, PhotoError } from './photo-upload';
 import {
   checkWork,
@@ -28,7 +28,7 @@ import {
   type WorkReaction,
   type WorkType,
   type WorkVisibility,
-} from './ugc-core';
+} from '@blog/core/ugc-core';
 
 type Notify = (msg: string, type?: 'success' | 'error' | 'info' | 'warning') => Promise<void> | void;
 export interface UgcCtx { notify: Notify; navigate?: (href: string) => void }

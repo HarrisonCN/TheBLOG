@@ -24,14 +24,6 @@ afterAll(async () => {
   await disposeEnv();
 });
 
-describe('search-core 共享', () => {
-  it('Worker 与前端的 search-core.ts 逐字相同', () => {
-    const w = readFileSync(join(__dirname, '../src/search-core.ts'), 'utf8');
-    const f = readFileSync(join(__dirname, '../../web/src/search-core.ts'), 'utf8');
-    expect(w).toBe(f);
-  });
-});
-
 describe('GET /api/search', () => {
   it('中文二元组命中、只搜已发布文章、带高亮用的分数与总数', async () => {
     const r = await call(env, '/api/search?q=' + encodeURIComponent('城市夜景'));

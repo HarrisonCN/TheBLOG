@@ -25,7 +25,7 @@ import {
   type ComponentState,
   type ErrorInput,
   type HealthRow,
-} from './ops-core';
+} from '@blog/core/ops-core';
 
 const NO_STORE = { 'cache-control': 'no-store' };
 const STATUS_CACHE = { 'cache-control': 'public, max-age=30, s-maxage=30' };
