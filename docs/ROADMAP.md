@@ -44,6 +44,7 @@
 | **1.57.0** | 读书会 | 专题（读书会 /book-club/） | 周次连续、日期递增、讨论编号唯一；Asia/Shanghai 今天的当前周（aria-current）；本机阅读进度条；示例全部虚构 | D1 迁移 0048：SKIPPED-verifiable |
 | **1.58.0** | 话题广场 | 社区（话题广场 /threads/） | 三种排序（置顶优先）、标签 aria-pressed 多选取交集、热度公式、楼层与只看楼主；示例全部虚构 | D1 迁移 0049：SKIPPED-verifiable |
 | **1.59.0** | 依赖升级与图标体系 | 全站（图标、App 图标）· 技术（MCP） | Motionary 13.5 → 17.17（doctor --v17 无发现、首屏不变）；MCP 协议修订 2026-07-28（server/discover、_meta 信封、标准请求头 -32020 / -32022、resultType、ttlMs / cacheScope）与 2025 握手修订并存，官方 MCP 客户端 v2 e2e 两条路径；mcp-gateway v17（schema v13，CI Node 24）；35 个栏目图标、同栏目不重复与图标存在性单测、纯路径 App 图标 + favicon.ico | 正式环境 MCP 2026 联调：SKIPPED-verifiable |
+| **1.60.0** | 内容栏目按路由懒加载 | 全站（性能） | 26 个内容栏目视图按路由 import()（route-views.ts），render.ts 对 core 只剩 import type（route-slugs.ts）；首屏 JS 227.1 → 184.7 KB，预算降回 195；预渲染 / 单测一次性加载全部视图；离线保留预渲染内容 | 无 |
 
 每一版的固定流程：先写失败的测试（保存失败日志）→ 实现 → web / worker 单元测试 → 新的 E2E（1280 浅色 + 390 深色，axe 0）→
 全量回归 → README / CHANGELOG / 版本号 → PR + CI（含 Pages 敏感字符串检查）→ squash 合并 → 发布 + `chore-freeze-1nn` → 线上验证。

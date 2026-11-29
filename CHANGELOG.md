@@ -2,6 +2,22 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.60.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.60.0) — 2026-11-28
+
+_L60 · 内容栏目按路由懒加载_
+
+### 性能 Performance
+
+- **web:** 内容栏目视图按路由懒加载，首屏 JS 227.1 → 184.7 KB (9e18055)
+
+### 测试 Tests
+
+- **perf:** 内容栏目视图按路由懒加载 — 测试先行（fail-before） (4f5e90a)
+
+### 文档 Docs
+
+- L60 性能预算记录（docs/quality.md）、架构后续完成项、README 功能条目与单测数、ROADMAP 1.60.0 (afcfc7c)
+
 ## [1.59.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.59.0) — 2026-11-28
 
 _L59 · 依赖升级与图标体系_

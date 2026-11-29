@@ -19,3 +19,10 @@
 ## 1.52.0 性能预算再次调整与后续
 - **现状**：1.51 起的社区 / 专题栏目共用 `ck-view.ts` 骨架，但每个栏目的视图与展示用核心函数仍随 `render.ts` 静态进首屏（实测每个约 +2.0 KB gzip），演示 mock 的示例数据进懒加载块（每个约 +1.3 KB）。1.52.0 首屏 JS 216.8 KB 超过 215 KB，预算按 1.65 预测值 +3% 调为 250 / 52 / 150 / 690 KB（见 docs/quality.md、scripts/perf-budget.json）。
 - **后续（1.65 之后优先）**：① 内容栏目视图按路由懒加载（`needs()` 带上视图模块，`main.ts` / 预渲染取数据时一起 `import()`，单测先加载视图）；② 演示 mock 按栏目拆分懒加载块；目标是首屏 JS 回到 215 KB 以内后把预算降回去。
+
+## 1.60.0 内容栏目视图按路由懒加载（已完成）
+- 1.43 / 1.52 两次记下的首要性能工作：26 个内容栏目的视图改为按路由 `import()`（`web/src/route-views.ts`），`render.ts` 对各 core 只剩 `import type`（slug 正则在 `web/src/route-slugs.ts`，单测校验与 core 逐一相同）。`renderRoute` 保持同步：`main.ts` 在取数据时并行 `loadRouteView`，预渲染与单测（vitest `setupFiles`）一次性 `loadAllRouteViews()`，漏了加载时 `view()` 直接报错。
+- 结果：首屏 JS 227.1 → 184.7 KB，预算降回 195 KB（见 docs/quality.md）。
+- 原后续 ②「`validateItem` 拆到 `*-validate.ts`」不再需要：core 已经不在首屏。③「演示 mock 按栏目拆分懒加载块」没做：mock 只在演示站加载，最大懒加载块 131.7 / 150 KB。
+- 仍可做：同一栏目的视图与页面脚本合成一块能把 JS 总量降约 12 KB，但 rolldown 的分组默认把依赖一并拉进去，需要 `includeDependenciesRecursively: false` 配合 `strictExecutionOrder`，等有把握时再做。
+

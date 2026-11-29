@@ -52,6 +52,8 @@ await build({
 });
 const R = await import(join(ssrOut, 'render.js'));
 R.setBasePath(BASE);
+// 1.60：内容栏目视图按路由懒加载（浏览器里按需 import()）；预渲染一次全部加载，之后 renderRoute 同步渲染任何路由
+await R.loadAllRouteViews();
 const backend = DEMO ? new (await import(join(ssrOut, 'mock.js'))).DemoBackend({ base: BASE, fixturePosts: FIXTURE_POSTS }) : null;
 
 async function get(path) {
