@@ -9,6 +9,7 @@ import {
   type Essay, type EssayExif, type EssayPhoto, type Issue, type PostKind, type ShotNote,
 } from '@blog/core/essay-core';
 import type { Post } from './types';
+import { CREDENTIAL_STATE_LABEL, validateCredentials, type CredentialSummary } from '@blog/core/content-credentials';
 
 const EXIF_LABEL: Record<keyof EssayExif, [string, string]> = {
   camera: ['机身 / 手机', 'iPhone 15 Pro'], lens: ['镜头', '主摄 26mm'], focal: ['焦距', '26mm'], aperture: ['光圈', 'f/1.8'], shutter: ['快门', '1/120s'], iso: ['ISO', '64'], date: ['拍摄时间', '2026-09-12 18:42'],
@@ -39,6 +40,13 @@ function noteFields(n: ShotNote | null, prefix: string, idp: string): string {
   }).join('');
 }
 
+/** 1.66：照片的内容凭证摘要（隐藏字段里存 JSON；可以移除，移除后不随文章保存）。 */
+function credRowHtml(cr: CredentialSummary | undefined): string {
+  if (!cr) return '';
+  const what = `内容凭证：${CREDENTIAL_STATE_LABEL[cr.state]} · ${cr.issuer}${cr.ai !== 'none' ? ` · ${cr.ai === 'generated' ? 'AI 生成' : '含 AI 生成的部分'}` : ''}`;
+  return `<div class="adm-ep__cr adm-ep__cr--${cr.state}" data-ep-cr><input type="hidden" data-ep-f="cr" value="${e(JSON.stringify(cr))}"><span>${icon(cr.state === 'invalid' ? 'shield' : 'verified')}${e(what)}</span><button type="button" class="btn btn--ghost btn--sm" data-ep-act="uncr" aria-label="移除这张照片的内容凭证记录">移除</button></div>`;
+}
+
 let rowSeq = 0;
 export function photoRowHtml(p: EssayPhoto, i: number): string {
   const id = `ep${++rowSeq}`;
@@ -58,6 +66,7 @@ export function photoRowHtml(p: EssayPhoto, i: number): string {
   </div>
   <div class="field"><label for="${id}-credit">署名（他人照片才填）</label><input id="${id}-credit" data-ep-f="credit" maxlength="200" value="${e(p.credit)}"></div>
   <input type="hidden" data-ep-f="width" value="${p.width || 0}"><input type="hidden" data-ep-f="height" value="${p.height || 0}">
+  ${credRowHtml(p.cr)}
   <details class="adm-ep__more"${EXIF_KEYS.some((k) => x[k]) ? ' open' : ''}><summary>EXIF（上传时自动读取，文件本身的 EXIF / GPS 会被去掉）</summary><div class="adm-grid3">${EXIF_KEYS.map((k) => `<div class="field"><label for="${id}-x-${k}">${EXIF_LABEL[k][0]}</label><input id="${id}-x-${k}" data-ep-x="${k}" maxlength="${k === 'lens' ? 60 : k === 'camera' ? 40 : 20}" placeholder="${e(EXIF_LABEL[k][1])}" value="${e(x[k])}"></div>`).join('')}</div></details>
   <details class="adm-ep__more"${p.notes ? ' open' : ''}><summary>这张照片的拍摄手记</summary><div class="adm-grid2">${noteFields(p.notes, 'data-ep-n', `${id}-n`)}</div></details>
 </li>`;
@@ -92,7 +101,15 @@ export function readPhotos(form: HTMLElement): EssayPhoto[] {
     for (const k of EXIF_KEYS) exif[k] = val(li.querySelector(`[data-ep-x="${k}"]`));
     const n = emptyNote();
     for (const k of SHOT_NOTE_KEYS) n[k] = val(li.querySelector(`[data-ep-n="${k}"]`));
-    return { src: f('src'), alt: f('alt'), caption: f('caption'), credit: f('credit'), width: Number(f('width')) || 0, height: Number(f('height')) || 0, exif, notes: SHOT_NOTE_KEYS.some((k) => n[k]) ? n : null, ...(f('chapter') ? { chapter: f('chapter') } : {}) };
+    // 1.66：内容凭证摘要（隐藏字段里的 JSON；解析或校验失败就不带）
+    let cr: CredentialSummary | undefined;
+    try {
+      const raw = f('cr');
+      cr = raw ? (validateCredentials(JSON.parse(raw)).cr ?? undefined) : undefined;
+    } catch {
+      cr = undefined;
+    }
+    return { ...(cr ? { cr } : {}), src: f('src'), alt: f('alt'), caption: f('caption'), credit: f('credit'), width: Number(f('width')) || 0, height: Number(f('height')) || 0, exif, notes: SHOT_NOTE_KEYS.some((k) => n[k]) ? n : null, ...(f('chapter') ? { chapter: f('chapter') } : {}) };
   });
 }
 
@@ -111,7 +128,7 @@ export function issuesHtml(issues: Issue[]): string {
 }
 
 export interface EssayEditorOpts {
-  upload(file: File): Promise<{ url: string; width: number; height: number; exif: Partial<EssayExif> | null; notes: string[] }>;
+  upload(file: File): Promise<{ url: string; width: number; height: number; exif: Partial<EssayExif> | null; notes: string[]; cr?: CredentialSummary | null }>;
   msg(text: string, error?: boolean): void;
   onChange(): void;
   insert(md: string): void;
@@ -158,7 +175,7 @@ export function bindEssayEditor(form: HTMLElement, o: EssayEditorOpts): { valida
       o.msg(`照片上传中（${k + 1} / ${files.length}）…`);
       try {
         const r = await o.upload(file);
-        addPhoto({ src: r.url, alt: '', caption: '', credit: '', width: r.width, height: r.height, exif: { ...emptyExif(), ...(r.exif ?? {}) }, notes: null });
+        addPhoto({ src: r.url, alt: '', caption: '', credit: '', width: r.width, height: r.height, exif: { ...emptyExif(), ...(r.exif ?? {}) }, notes: null, ...(r.cr ? { cr: r.cr } : {}) });
       } catch (err) {
         o.msg(err instanceof Error ? err.message : '上传失败', true);
         return;
@@ -170,6 +187,11 @@ export function bindEssayEditor(form: HTMLElement, o: EssayEditorOpts): { valida
     const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-ep-act]');
     if (!b) return;
     const li = b.closest<HTMLElement>('[data-ep]')!;
+    if (b.dataset.epAct === 'uncr') {
+      li.querySelector('[data-ep-cr]')?.remove();
+      li.querySelector<HTMLElement>('[data-ep-act="remove"]')?.focus();
+      return void o.onChange();
+    }
     if (b.dataset.epAct === 'remove') li.remove();
     else if (b.dataset.epAct === 'up' && li.previousElementSibling) li.previousElementSibling.before(li);
     else if (b.dataset.epAct === 'down' && li.nextElementSibling) li.nextElementSibling.after(li);

@@ -5,9 +5,12 @@
  *    HEIC / AVIF 用浏览器解码后经 canvas 重新编码成 JPEG（像素已按方向摆正，不带任何元数据）。
  *    浏览器解码不了 HEIC 时给出明确提示。超过上传上限的大图按长边 4096 缩小后重新编码。
  * 3. 位置默认不公开：「在地图上显示（约10公里精度）」勾选后才把坐标粗化到 0.1° 交给表单；原始坐标永远不发给 Worker。
+ * 4. 1.66：文件里嵌着 C2PA 内容凭证时，去元数据之前先在浏览器里验证（c2pa-client.ts，按需加载），
+ *    结果压成摘要交给表单（影集照片的 cr 字段）；发布的图片照旧不带任何元数据。
  */
 import { exifToFields, imageKind, orientedSize, readExif, stripMetadata, type ExifData, type ExifFields } from '@blog/core/exif';
 import { coarseCoord } from './sections';
+import type { CredentialSummary } from '@blog/core/content-credentials';
 
 export interface PreparedPhoto {
   file: File;
@@ -19,6 +22,8 @@ export interface PreparedPhoto {
   height: number;
   /** 做了什么：去除元数据 / 转换格式 / 缩小 */
   notes: string[];
+  /** 1.66：上传前验证的 C2PA 内容凭证摘要（文件里没有凭证时 null） */
+  credentials: CredentialSummary | null;
 }
 
 export const HEIC_HINT = '这个浏览器无法解码 HEIC（iPhone 默认格式）。请用 Safari 上传，或在 iPhone「设置 › 相机 › 格式」选「兼容性最佳」，也可以先把照片导出为 JPEG 再上传。';
@@ -70,6 +75,18 @@ export async function preparePhoto(file: File): Promise<PreparedPhoto> {
   const kind = imageKind(src);
   const exif = readExif(src);
   const notes: string[] = [];
+  // 1.66：去元数据之前先验证内容凭证（文件里没有凭证时不加载任何东西）
+  let credentials: CredentialSummary | null = null;
+  const { hasC2pa } = await import('@blog/core/c2pa-read');
+  if (hasC2pa(src)) {
+    try {
+      const { readCredentials } = await import('./c2pa-client');
+      credentials = await readCredentials(file, file.type);
+      if (credentials) notes.push(credentials.state === 'invalid' ? '内容凭证无效（已记录）' : '已验证内容凭证');
+    } catch {
+      notes.push('内容凭证读取失败，按普通照片处理');
+    }
+  }
   let out: Blob;
   let name = file.name;
   let type = file.type;
@@ -112,5 +129,5 @@ export async function preparePhoto(file: File): Promise<PreparedPhoto> {
   } catch {
     if (exif) ({ width, height } = orientedSize(width, height, exif.orientation));
   }
-  return { file: new File([out], name, { type }), exif, fields: exif ? exifToFields(exif) : null, gps: exif?.gps ?? null, width, height, notes };
+  return { file: new File([out], name, { type }), exif, fields: exif ? exifToFields(exif) : null, gps: exif?.gps ?? null, width, height, notes, credentials };
 }

@@ -27,7 +27,7 @@ const postMediaFields = {
   essay: z
     .union([z.object({}).passthrough(), z.null()])
     .optional()
-    .describe('影集：{ layout: "grid"|"single"|"diptych", photos: [{ src, alt, caption, credit, width, height, exif: { camera, lens, focal, aperture, shutter, iso, date }, notes }] }；最多 40 张；照片地址必须是 https 或本站上传路径；不收坐标'),
+    .describe('影集：{ layout: "grid"|"single"|"diptych", photos: [{ src, alt, caption, credit, width, height, exif: { camera, lens, focal, aperture, shutter, iso, date }, notes, cr（可选：C2PA 内容凭证摘要，只由后台上传时在浏览器验证后写入，不要自己编写） }] }；最多 40 张；照片地址必须是 https 或本站上传路径；不收坐标'),
   notes: z
     .union([z.object({}).passthrough(), z.null()])
     .optional()

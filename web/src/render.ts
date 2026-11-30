@@ -14,7 +14,7 @@ import { REACTIONS } from './reactions-core';
 import { noteTextHtml } from './note-style-view';
 import { DEFAULT_NOTE_STYLE, EFFECT_LABELS, FONT_LABELS, INK_PRESETS, NOTE_EFFECTS, NOTE_FONTS, NOTE_SIZES, SIZE_LABELS } from '@blog/core/note-style';
 import { ESSAY_LAYOUT_LABEL, type Essay } from '@blog/core/essay-core';
-import { exifStripHtml, shotNotesHtml } from './essay-view';
+import { credentialsHtml, exifStripHtml, shotNotesHtml } from './essay-view';
 import type { ChangelogEntry, GearItem, NowItem, Repo, ShelfItem, TimelineItem, Work } from './sections';
 export { rssXml, jsonFeed } from './sections';
 // L20：构建期生成 Atom / 每个创作者·话题·项目的订阅源、分享卡片（prerender 用；客户端不引用会被摇树去掉）
@@ -1612,7 +1612,7 @@ export function essaySection(essay: Essay): string {
       const head = ch ? `<h2 class="essay__ch" id="${ch.id}">${e(ch.title)}</h2>` : '';
       const cap = p.caption || p.alt || `第 ${i + 1} 张`;
       const pic = img(p.src, p.alt || p.caption || `影集第 ${i + 1} 张`, 'essay__img', { sizes: essay.layout === 'single' ? '(max-width: 1100px) 100vw, 1100px' : essay.layout === 'diptych' ? '(max-width: 640px) 100vw, 560px' : '(max-width: 640px) 50vw, 380px', eager: i === 0, w: p.width || undefined, h: p.height || undefined });
-      return `<li class="essay__item${ch ? ' essay__item--ch' : ''}">${head}<figure class="essay__fig"><button type="button" class="essay__open js-essay-open" data-i="${i}" aria-label="故事模式查看第 ${i + 1} 张：${e(cap)}">${pic}</button><figcaption class="essay__cap"><span class="essay__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="essay__txt">${p.caption ? `<span class="essay__caption">${e(p.caption)}</span>` : ''}${exifStripHtml(p.exif)}${p.credit ? `<small class="essay__credit">署名：${e(p.credit)}</small>` : ''}</span></figcaption></figure>${shotNotesHtml(p.notes, `拍摄手记 · 第 ${i + 1} 张`)}</li>`;
+      return `<li class="essay__item${ch ? ' essay__item--ch' : ''}">${head}<figure class="essay__fig"><button type="button" class="essay__open js-essay-open" data-i="${i}" aria-label="故事模式查看第 ${i + 1} 张：${e(cap)}">${pic}</button><figcaption class="essay__cap"><span class="essay__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="essay__txt">${p.caption ? `<span class="essay__caption">${e(p.caption)}</span>` : ''}${exifStripHtml(p.exif)}${credentialsHtml(p.cr)}${p.credit ? `<small class="essay__credit">署名：${e(p.credit)}</small>` : ''}</span></figcaption></figure>${shotNotesHtml(p.notes, `拍摄手记 · 第 ${i + 1} 张`)}</li>`;
     })
     .join('');
   return `<section class="essay essay--${essay.layout}" aria-label="影集：${n} 张照片" data-essay>

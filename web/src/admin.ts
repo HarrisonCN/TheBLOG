@@ -34,6 +34,7 @@ import type { Festival, Member, Project, StickyNote, UploadedFile, VoiceMessage 
 import { isSectionKey, SECTION_KEYS, SECTION_SPECS, toList, type SectionKey } from './sections';
 import { AUDIO_ACCEPT, MAX_AUDIO_BYTES, type PlaylistItem } from '@blog/core/music-core';
 import { coarseLabel, GEO_LABEL, gpsForSave, PhotoError, preparePhoto, type PreparedPhoto } from './photo-upload';
+import { CREDENTIAL_STATE_LABEL } from '@blog/core/content-credentials';
 
 /** 博客首页（部署前缀） */
 const SITE_HOME = import.meta.env.BASE_URL || '/';
@@ -402,6 +403,7 @@ function exifPanelHtml(prep: PreparedPhoto, url: string, extra: string, actions:
   <div class="adm-exif__pv"><img src="${e(rawUrl(url))}" alt="" width="${prep.width || 160}" height="${prep.height || 120}"><p class="muted small">${prep.width && prep.height ? `${prep.width} × ${prep.height} · ` : ''}${e(prep.notes.join(' · ') || '文件里没有元数据')}</p></div>
   <div class="adm-exif__body">
     <p class="adm-exif__status" role="status">${f ? `${icon('check')}已从照片读取 EXIF，可以修改` : `${icon('camera')}照片里没有 EXIF，请手动填写`}</p>
+    ${prep.credentials ? `<p class="adm-exif__cr adm-exif__cr--${prep.credentials.state}">${icon(prep.credentials.state === 'invalid' ? 'shield' : 'verified')}内容凭证：${e(CREDENTIAL_STATE_LABEL[prep.credentials.state])} · ${e(prep.credentials.issuer)}。插入正文的图片不保存凭证；放进影集的照片会保存并在页面上显示。</p>` : ''}
     <div class="adm-grid2">${extra}${EXIF_FIELDS.map(([k, label, ph]) => `<label class="field"><span>${label}</span><input name="exif-${k}" data-exif="${k}" maxlength="${k === 'lens' ? 60 : k === 'camera' ? 40 : 20}" value="${e(f?.[k] ?? '')}" placeholder="${e(ph)}"></label>`).join('')}</div>
     ${gps ? `<div class="adm-exif__geo"><label class="adm-check"><input type="checkbox" data-exif-geo> ${e(GEO_LABEL)}</label><span class="muted small">照片带有位置：${e(coarseLabel(gps))}。不勾选就不保存任何位置；勾选只保存粗化到 0.1° 的坐标，精确坐标不会上传。</span></div>` : '<p class="muted small adm-exif__geo">照片里没有 GPS 位置。</p>'}
     <div class="adm-row">${actions}</div>
@@ -466,7 +468,7 @@ async function renderEditor(): Promise<void> {
   const l14 = bindEssayEditor(form, {
     upload: async (file) => {
       const { res, prep } = await uploadPhoto(file);
-      return { url: res.url, width: prep.width, height: prep.height, exif: prep.fields, notes: prep.notes };
+      return { url: res.url, width: prep.width, height: prep.height, exif: prep.fields, notes: prep.notes, cr: prep.credentials };
     },
     msg: (t, err) => msg(t, err),
     onChange: () => update(),

@@ -794,6 +794,8 @@ if (DEMO) {
 }
 
 // 2) Cloudflare Pages 响应头
+// 1.66：上传照片时验证 C2PA 内容凭证要编译 WASM（'wasm-unsafe-eval'，只放开 WASM 编译、不放开 eval）
+// 并在 blob: Web Worker 里运行（worker-src blob:）；WASM 文件本身从本站加载（connect-src 'self'）
 // api.github.com：开源项目页从 GitHub 公开 API 刷新星标数（只读、匿名）
 // 书影音后台：Open Library 搜书找封面（匿名只读，允许 CORS）
 // 音乐小部件的搜索：Openverse / Internet Archive（完整 CC 曲目）+ iTunes Search（30 秒试听），都是匿名只读的公开 API
@@ -804,7 +806,7 @@ const img = ["'self'", 'https:', 'data:'].join(' ');
 writeFileSync(
   join(dist, '_headers'),
   `/*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src ${img}; connect-src ${connect}; font-src 'self'; media-src ${media}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src ${img}; connect-src ${connect}; font-src 'self'; media-src ${media}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(self), display-capture=(self), geolocation=()
