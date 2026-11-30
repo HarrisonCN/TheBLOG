@@ -8,6 +8,8 @@
  *   API 不可达、任何页面失败、或预渲染的文章页数 ≠ API 的 total，都让构建失败（退出码 1）。
  * - 宽松模式（只给本地开发）：API 不可用时保留空壳并大声警告（浏览器端会在运行时拉取）。
  * - 生成 Cloudflare Pages 的 _headers（CSP 等）。
+ * - 1.65：robots.txt 按站点设置里的 AI 爬虫策略生成（Content Signals + 训练 / 问答两组爬虫）；每篇文章、每个内容栏目条目
+ *   旁边写一份 index.md（Markdown 副本，<link rel="alternate" type="text/markdown"> 指向它）；设置开着时写 /llms.txt。
  * - `--demo`：GitHub Pages 演示版。数据来自浏览器内 mock API 的种子数据（不访问任何服务器），
  *   页面链接带上子路径前缀（BLOG_BASE，默认 /TheBLOG/），并生成 404.html（SPA 回退）、admin/index.html、.nojekyll。
  */
@@ -47,10 +49,12 @@ await build({
     outDir: ssrOut,
     emptyOutDir: true,
     target: 'node22',
-    rollupOptions: { input: { render: join(root, 'src/render.ts'), ...(DEMO ? { mock: join(root, 'src/demo/mock-api.ts') } : {}) } },
+    rollupOptions: { input: { render: join(root, 'src/render.ts'), agent: join(root, 'src/agent-files.ts'), ...(DEMO ? { mock: join(root, 'src/demo/mock-api.ts') } : {}) } },
   },
 });
 const R = await import(join(ssrOut, 'render.js'));
+/** 1.65：robots.txt / llms.txt / Markdown 副本 */
+const A = await import(join(ssrOut, 'agent.js'));
 R.setBasePath(BASE);
 // 1.60：内容栏目视图按路由懒加载（浏览器里按需 import()）；预渲染一次全部加载，之后 renderRoute 同步渲染任何路由
 await R.loadAllRouteViews();
@@ -83,12 +87,43 @@ function absUrl(path) {
   return origin + (path.startsWith('/') ? path : `/${path}`);
 }
 
+/** 图片地址 → 绝对地址：R2 图片（/api/…）在 API 的 origin 上，其余站内路径在站点上。 */
+function absImg(src) {
+  if (!src) return '';
+  if (/^https?:\/\//.test(src)) return src;
+  if (src.startsWith('/api/') && API_BASE) return API_BASE + src;
+  return absUrl(src);
+}
+
+/** 1.65：文章与内容栏目条目的 Markdown 副本（与 index.html 同目录的 index.md）；不是这两类页面时 null。 */
+function markdownFor(route, ex) {
+  const urlPath = R.url(R.routePath(route));
+  const url = absUrl(urlPath) || undefined;
+  const href = `${urlPath}index.md`;
+  if (route.name === 'post' && ex.post) {
+    const p = ex.post;
+    const text = A.postMarkdown({ title: p.title, summary: p.summary, contentMd: p.contentMd ?? '', date: p.publishedAt ?? p.createdAt, category: p.category, tags: p.tags, url, cover: absImg(p.coverUrl) || undefined });
+    return { section: null, title: p.title, summary: p.summary, href, text };
+  }
+  const section = A.sectionForRoute(route.name);
+  if (!section) return null;
+  const item = Object.values(ex).find((v) => v && typeof v === 'object' && !Array.isArray(v) && v.slug === route.slug);
+  if (!item) return null;
+  const text = A.itemMarkdown({ label: section.label, url, item, abs: (src) => absImg(src) || src });
+  return { section, title: item.title ?? item.name ?? item.slug, summary: item.summary, href, text };
+}
+/** llms.txt 的链接（按文章 / 栏目收集） */
+const llmsPosts = [];
+const llmsSections = new Map();
+/** 站点设置（robots.txt 的 AI 爬虫策略用） */
+let siteSettings = null;
+
 /** 每页的 SEO 头：canonical、Open Graph、Twitter 卡片；文章页加 article:* 与 JSON-LD（BlogPosting）。 */
 /** L20：每个创作者 / 话题 / 项目的订阅源地址（演示版 = 构建时生成的静态文件；正式站 = Worker 动态源） */
 const feedHref = (scope, fmt) => R.feedPath(scope, fmt, { apiBase: DEMO ? null : API_BASE, base: BASE });
 const FEED_MIME = { rss: 'application/rss+xml', atom: 'application/atom+xml', json: 'application/feed+json' };
 const FEED_NAME = { rss: 'RSS', atom: 'Atom', json: 'JSON Feed' };
-function headMeta(p, data, share) {
+function headMeta(p, data, share, mdHref) {
   const s = data.settings;
   const post = p.route.name === 'post' ? data.extra?.post : null;
   const urlPath = R.url(R.routePath(p.route));
@@ -116,6 +151,8 @@ function headMeta(p, data, share) {
   if (scope && (!DEMO || feedScopes?.[`${scope.kind}s`]?.includes(scope.ref))) for (const f of ['rss', 'atom', 'json']) tags.push(`<link rel="alternate" type="${FEED_MIME[f]}" title="${esc(`${share?.title ?? scope.ref}（${FEED_NAME[f]}）`)}" href="${esc(feedHref(scope, f))}" />`);
   // 正式站：Webmention 端点（演示站在 GitHub Pages 上没有服务器，不声明端点）
   if (!DEMO && HAS_SITE_URL) tags.push(`<link rel="webmention" href="${esc(API_BASE ? `${API_BASE}/api/webmention` : absUrl('/api/webmention'))}" />`);
+  // 1.65：Markdown 副本（llms.txt v2 的约定：同一页面的 text/markdown 版本）
+  if (mdHref) tags.push(`<link rel="alternate" type="text/markdown" title="Markdown" href="${esc(mdHref)}" />`);
   // L24：个人页面与站长预览不进搜索引擎
   if (R.noindexRoute(p.route.name)) tags.push('<meta name="robots" content="noindex" />');
   if (post) {
@@ -143,13 +180,13 @@ function headMeta(p, data, share) {
   return tags.filter(Boolean).join('\n    ');
 }
 
-function page(p, data, share) {
+function page(p, data, share, mdHref) {
   const s = data.settings;
   const html = template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(p.title)}</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${esc(p.description)}" />`)
     .replace('data-site-theme="system"', `data-site-theme="${esc(s.theme)}"`)
-    .replace('<!--blog:head-->', headMeta(p, data, share))
+    .replace('<!--blog:head-->', headMeta(p, data, share, mdHref))
     .replace('<!--blog:app-->', R.appHtml(data, p))
     // 演示版的数据以访客浏览器为准，不嵌入快照
     .replace('<!--blog:data-->', DEMO ? '' : `<script type="application/json" id="blog-data">${jsonForHtml(data)}</script>`);
@@ -179,6 +216,7 @@ let feedScopes = null;
 if (API || DEMO) {
   try {
     const [settings, profile, list, tags, cats] = await Promise.all([get('/api/settings'), get('/api/profile'), fetchAllPosts(get), get('/api/tags'), soft('/api/categories', { categories: [] })]);
+    siteSettings = settings;
     console.log(`[prerender] 文章：${list.posts.length} 篇（${list.pages} 页游标分页，total=${list.total}）`);
     const site = { settings, profile, posts: list.posts, total: list.total, tags: tags.tags, categories: cats.categories, festivals: (await soft('/api/festivals', { festivals: [] })).festivals };
     const extra = {
@@ -256,7 +294,18 @@ if (API || DEMO) {
         const ex = Object.fromEntries(Object.entries({ ...extra, ...x }).filter(([k]) => want.includes(k)));
         const p = R.renderRoute(route, site, ex);
         const rel = decodeURIComponent(label).replace(/^\/|\/$/g, '');
-        write(rel, page(p, { ...site, extra: ex }, share));
+        const md = markdownFor(route, ex);
+        write(rel, page(p, { ...site, extra: ex }, share, md?.href));
+        if (md) {
+          writeFileSync(join(dist, rel, 'index.md'), md.text);
+          const link = { title: md.title, url: absUrl(md.href) || md.href, summary: md.summary };
+          if (!md.section) llmsPosts.push(link);
+          else {
+            const g = llmsSections.get(md.section.key) ?? { label: md.section.label, url: absUrl(R.url(md.section.path)) || R.url(md.section.path), items: [] };
+            g.items.push(link);
+            llmsSections.set(md.section.key, g);
+          }
+        }
         count++;
         if (route.name === 'post') postPages++;
         if (route.name === 'home') listPages++;
@@ -710,7 +759,25 @@ if (ok && HAS_SITE_URL) {
       .map((u) => `  <url><loc>${xmlEsc(absUrl(encodeURI(decodeURI(u.loc))))}</loc>${u.lastmod ? `<lastmod>${xmlEsc(String(u.lastmod).slice(0, 10))}</lastmod>` : ''}<priority>${u.prio}</priority></url>`)
       .join('\n')}\n</urlset>\n`,
   );
-  writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: ${BASE}\nDisallow: ${BASE}admin/\nSitemap: ${absUrl(`${BASE}sitemap.xml`)}\n`);
+  // 1.65：AI 爬虫策略（站点设置 ai：训练 / 问答两组 + Content Signals）
+  const policy = A.normalizeAiPolicy(siteSettings?.ai);
+  writeFileSync(join(dist, 'robots.txt'), A.robotsTxt(policy, { base: BASE, sitemap: absUrl(`${BASE}sitemap.xml`) }));
+  if (policy.llmsTxt) {
+    const order = A.CONTENT_SECTIONS.map((s) => s.key);
+    const sections = [...llmsSections.entries()].sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0])).map(([, g]) => g);
+    writeFileSync(
+      join(dist, 'llms.txt'),
+      A.llmsTxt({
+        title: siteSettings?.siteTitle ?? '博客',
+        description: siteSettings?.siteDescription ?? '',
+        siteUrl: SITE_URL,
+        posts: llmsPosts,
+        sections,
+        optional: [{ title: 'RSS', url: absUrl(`${BASE}rss.xml`) }, { title: '站点地图', url: absUrl(`${BASE}sitemap.xml`) }],
+      }),
+    );
+  }
+  console.log(`[prerender] 1.65：robots.txt（AI 训练${policy.train ? '允许' : '不允许'}、问答${policy.answer ? '允许' : '不允许'}）、Markdown 副本 ${llmsPosts.length + [...llmsSections.values()].reduce((n, g) => n + g.items.length, 0)} 份${policy.llmsTxt ? '、llms.txt' : ''}`);
 }
 
 if (DEMO) {

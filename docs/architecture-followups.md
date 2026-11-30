@@ -49,3 +49,11 @@
 - 后续：① OAuth 2.0 / OIDC 授权（2026 修订支持；现在是静态 Bearer 令牌 + 分级令牌）；② 预览卡片目前只覆盖单条，列表（`list_content`）可以再做一个视图；
   ③ 确认提示里带上条目标题（现在只写地址），需要先读一次。
 
+## 1.65.0 AI 爬虫策略与 Markdown 副本（已完成）与后续
+- 设置 `ai`（`@blog/core/ai-policy`：类型、默认值、补齐，前台也用，保持很小）；robots.txt / llms.txt / Markdown 副本的生成在 `@blog/core/ai-files`，
+  只进预渲染（`web/src/agent-files.ts` 是 SSR 入口）与后台的 robots.txt 预览。第一次放在一个模块里时 rolldown 把爬虫名单分进了前台共用块（首屏 +0.9 KB），
+  拆成两个模块后回到 +0.1 KB。字段中文名从 `web/src/content-form.ts` 移到 `@blog/core/content-labels`，补齐了 95 个键。
+- 预渲染里每个详情页都经过同一个 `emit()`，Markdown 副本在那里生成：文章取 `ex.post`，内容栏目按详情路由找到栏目、在取到的数据里找 `slug` 相同的对象。
+- 后续：① 设置改了以后自动触发一次 Pages 构建（现在要等下次部署）；② 名单随各家新爬虫更新时，可以考虑从 Cloudflare 的已知爬虫列表生成；
+  ③ 想强制拦截时在 Cloudflare 的 WAF / Bot 管理里配，robots.txt 只是声明。
+

@@ -162,7 +162,7 @@ export const TOOLS: ToolDef[] = [
   {
     name: 'update_settings',
     title: '修改展示设置',
-    description: '修改展示设置（只需传要改的字段）。theme: system|light|dark；animation: off|low|normal|high；sections 控制首页与侧栏区块；heroImage 横幅背景；heroSubtitles 打字机副标题；announcement 公告栏（Markdown）。',
+    description: '修改展示设置（只需传要改的字段）。theme: system|light|dark；animation: off|low|normal|high；sections 控制首页与侧栏区块；heroImage 横幅背景；heroSubtitles 打字机副标题；announcement 公告栏（Markdown）。ai 是 AI 爬虫策略：train 允许训练类爬虫、answer 允许问答 / 搜索类爬虫、llmsTxt 生成 llms.txt（下次构建写进 robots.txt）。',
     input: settingsPatchSchema,
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     run: (env, a) => svc.updateSettings(env, a),

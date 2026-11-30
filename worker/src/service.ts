@@ -385,13 +385,13 @@ export async function updateProfile(env: Env, input: unknown): Promise<Profile> 
 
 export async function getSettings(env: Env): Promise<Settings> {
   const s = await readSingleton(env, 'settings', DEFAULT_SETTINGS);
-  return { ...s, sections: { ...DEFAULT_SETTINGS.sections, ...(s.sections ?? {}) } };
+  return { ...s, sections: { ...DEFAULT_SETTINGS.sections, ...(s.sections ?? {}) }, ai: { ...DEFAULT_SETTINGS.ai, ...(s.ai ?? {}) } };
 }
 
 export async function updateSettings(env: Env, input: unknown): Promise<Settings> {
   const patch = validate(settingsPatchSchema, input);
   const cur = await getSettings(env);
-  const next = validate(settingsSchema, { ...cur, ...patch, sections: { ...cur.sections, ...(patch.sections ?? {}) } });
+  const next = validate(settingsSchema, { ...cur, ...patch, sections: { ...cur.sections, ...(patch.sections ?? {}) }, ai: { ...cur.ai, ...(patch.ai ?? {}) } });
   await writeSingleton(env, 'settings', next);
   return next;
 }

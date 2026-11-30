@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.65.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.65.0) — 2026-11-30
+
+_L65 · AI 爬虫策略与 Markdown 副本_
+
+### 新功能 Features
+
+- **ai:** AI 爬虫策略、robots.txt Content Signals、Markdown 副本与 llms.txt (d273b4c)
+
+### 重构 Refactoring
+
+- **core:** 字段中文名移入 @blog/core/content-labels 并补齐 (dd0eeea)
+
+### 测试 Tests
+
+- **ai:** AI 爬虫策略、robots.txt、Markdown 副本、llms.txt — 测试先行（fail-before） (d54ca0f)
+
+### 文档 Docs
+
+- L65 AI 爬虫策略与 Markdown 副本（docs/ai-crawlers.md）、架构后续、README、ROADMAP 1.65.0 (3c78bbb)
+
 ## [1.64.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.64.0) — 2026-11-30
 
 _L64 · MCP 扩展能力_

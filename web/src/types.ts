@@ -1,5 +1,6 @@
 import type { SectionKey, SectionMap } from './sections';
 import type { Essay, PostKind, ShotNote } from '@blog/core/essay-core';
+import { DEFAULT_AI_POLICY, normalizeAiPolicy, type AiPolicy } from '@blog/core/ai-policy';
 export interface PostSummary {
   id: number;
   slug: string;
@@ -78,6 +79,8 @@ export interface Settings {
   heroImage: string;
   heroSubtitles: string[];
   announcement: string;
+  /** 1.65：AI 爬虫策略（robots.txt / llms.txt） */
+  ai: AiPolicy;
 }
 export interface TagCount {
   tag: string;
@@ -163,12 +166,13 @@ export const DEFAULT_SETTINGS: Settings = {
   heroImage: '',
   heroSubtitles: [],
   announcement: '',
+  ai: DEFAULT_AI_POLICY,
 };
 export const DEFAULT_PROFILE: Profile = { name: 'Winston', tagline: '', avatarUrl: '', bioMd: '', location: '', homeUrl: '', links: [] };
 
 /** 兼容旧数据：补齐缺失字段 */
 export function normalizeSettings(s: Partial<Settings> | undefined): Settings {
-  return { ...DEFAULT_SETTINGS, ...(s ?? {}), sections: { ...DEFAULT_SECTIONS, ...(s?.sections ?? {}) } };
+  return { ...DEFAULT_SETTINGS, ...(s ?? {}), sections: { ...DEFAULT_SECTIONS, ...(s?.sections ?? {}) }, ai: normalizeAiPolicy(s?.ai) };
 }
 export function normalizeProfile(p: Partial<Profile> | undefined): Profile {
   return { ...DEFAULT_PROFILE, ...(p ?? {}) };

@@ -3,6 +3,8 @@ import './styles/tokens.css';
  * 后台管理（/admin）—— 与前台同一套便当网格 / 玻璃瓷砖风格。
  * 密码登录 → 短期 httpOnly 会话 Cookie；写操作带 X-CSRF-Token（只在内存里，刷新后从 /api/auth/session 重新获取）。
  */
+import type { AiPolicy } from '@blog/core/ai-policy';
+import { robotsTxt } from '@blog/core/ai-files';
 import { PAGE_LIMIT_MAX, walkPages } from '@blog/core/post-page-core';
 import './styles.css';
 import './admin.css';
@@ -630,14 +632,25 @@ async function renderSettings(): Promise<void> {
     <div class="field"><label for="s-feat">精选 slug（逗号分隔）</label><input id="s-feat" name="featuredSlugs" value="${e(s.featuredSlugs.join(', '))}"></div>
   </div>
   <fieldset class="adm-sections"><legend>首页区块</legend>${SECS.map(([k, l]) => `<label class="adm-check"><input type="checkbox" name="sec-${k}" ${s.sections[k] ? 'checked' : ''}> ${l}</label>`).join('')}</fieldset>
+  <fieldset class="adm-sections adm-ai"><legend>AI 与爬虫</legend>
+    <label class="adm-check adm-check--block"><input type="checkbox" name="ai-answer" ${s.ai.answer ? 'checked' : ''}> 允许 AI 问答 / 搜索引用（ChatGPT 搜索、Claude、Perplexity……，回答里会带本站链接）</label>
+    <label class="adm-check adm-check--block"><input type="checkbox" name="ai-train" ${s.ai.train ? 'checked' : ''}> 允许拿去训练 AI 模型（GPTBot、ClaudeBot、Google-Extended……）</label>
+    <label class="adm-check adm-check--block"><input type="checkbox" name="ai-llms" ${s.ai.llmsTxt ? 'checked' : ''}> 生成 llms.txt（给 AI 的站点目录，链到每页的 Markdown 副本）</label>
+    <p class="muted small">保存后下次构建生效，写进 robots.txt（含 Content Signals）。robots.txt 是君子协定，靠爬虫自愿遵守；不影响 Google / Bing 的普通搜索。</p>
+    <details class="adm-robots"><summary>robots.txt 预览</summary><pre id="robots-preview"></pre></details>
+  </fieldset>
   <button class="btn" type="submit">${icon('check')}保存设置</button>
 </form>`,
     ) + tile('half', `${head('eye', '首页预览')}<div class="adm-sitepreview" id="site-preview"></div>`, 'adm-preview-tile'),
   );
   const form = root.querySelector<HTMLFormElement>('#settings-form')!;
   const box = root.querySelector<HTMLElement>('#site-preview')!;
+  const robotsBox = root.querySelector<HTMLElement>('#robots-preview')!;
+  const siteBase = new URL(SITE_HOME, location.href);
+  const aiOf = (fd: FormData): AiPolicy => ({ train: fd.get('ai-train') === 'on', answer: fd.get('ai-answer') === 'on', llmsTxt: fd.get('ai-llms') === 'on' });
   const update = () => {
     const fd = new FormData(form);
+    robotsBox.textContent = robotsTxt(aiOf(fd), { base: siteBase.pathname, sitemap: new URL('sitemap.xml', siteBase).href });
     const on = (k: string) => fd.get(`sec-${k}`) === 'on';
     const theme = String(fd.get('theme'));
     const subs = String(fd.get('heroSubtitles') ?? '').split('\n').map((x) => x.trim()).filter(Boolean);
@@ -670,6 +683,7 @@ ${on('categories') ? '<div class="sp-tile"><i>分类</i></div>' : ''}${on('tags'
         postsPerPage: Number(fd.get('postsPerPage')),
         sections,
         featuredSlugs: String(fd.get('featuredSlugs') ?? '').split(/[,，]/).map((x) => x.trim()).filter(Boolean),
+        ai: aiOf(fd),
       });
       msg('设置已保存');
     } catch (err) {

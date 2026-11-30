@@ -173,6 +173,11 @@ describe('演示 mock API：后台写操作', () => {
     expect(s.body).toMatchObject({ animation: 'high', postsPerPage: 3, siteTitle: '演示站', sections: { hero: true, tags: false } });
     expect((await admin('PUT', '/api/admin/settings', { postsPerPage: 0 })).status).toBe(400);
     expect((await admin('PUT', '/api/admin/settings', { theme: 'neon' })).status).toBe(400);
+    // 1.65：AI 爬虫策略——默认不允许训练、允许问答；部分更新只改给出的键；类型不对 400
+    expect(((await get('/api/settings')).body as Settings).ai).toEqual({ train: false, answer: true, llmsTxt: true });
+    const ai = await admin('PUT', '/api/admin/settings', { ai: { answer: false } });
+    expect(ai.body).toMatchObject({ ai: { train: false, answer: false, llmsTxt: true }, animation: 'high' });
+    expect((await admin('PUT', '/api/admin/settings', { ai: { train: 'yes' } })).status).toBe(400);
   });
 
   it('图片上传：位图 data URL 返回 Markdown；SVG / 超大图片被拒绝', async () => {

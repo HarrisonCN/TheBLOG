@@ -26,8 +26,8 @@ const coreModules = readdirSync(CORE)
   .map((f) => f.replace(/\.ts$/, ''));
 
 describe('共享核心包 @blog/core（1.61）', () => {
-  it("packages/core/src 有全部共用模块（1.61 的 50 个 + 1.63 的 content-sections + 1.64 的 content-templates、mcp-app-preview）", () => {
-    expect(coreModules.length).toBe(53); // 1.63 content-sections；1.64 content-templates（从 web 移来，MCP 技能说明也用）、mcp-app-preview（MCP Apps 视图）
+  it("packages/core/src 有全部共用模块（1.61 的 50 个 + 1.63 的 content-sections + 1.64 的 content-templates、mcp-app-preview + 1.65 的 ai-policy、ai-files、content-labels）", () => {
+    expect(coreModules.length).toBe(56); // 1.63 content-sections；1.64 content-templates（从 web 移来，MCP 技能说明也用）、mcp-app-preview（MCP Apps 视图）；1.65 ai-policy（设置类型与默认值）、ai-files（robots / llms.txt / Markdown 副本）、content-labels（字段中文名，从 content-form 移来）
     for (const m of ['content-kit', 'glossary-core', 'security-core', 'exif', 'note-style', 'badge-design']) expect(coreModules).toContain(m);
   });
 
