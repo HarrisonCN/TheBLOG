@@ -1,6 +1,6 @@
 /**
  * 1.63 通用内容后台的表单（纯函数，单测直接测）：
- * - shapeOf / optionalPaths：从一组样本推导「只有结构、没有内容」的模板与可选字段（content-templates.ts 由此生成）；
+ * - shapeOf / optionalPaths：从一组样本推导「只有结构、没有内容」的模板与可选字段（@blog/core/content-templates 由此生成）；
  * - renderForm：按 content-kit 字段表（有的话）或数据本身的类型生成表单——文字 / 长文本 / 数字 / 开关 / 下拉 / 日期，
  *   嵌套对象是 fieldset，数组可以增删、上移下移；每个输入框带 data-path（点号路径，与校验问题的 path 一致）；
  * - setAt / getAt / readInput / addAt / removeAt / moveAt：表单事件改的是内存里的 JSON 值，结构变了再重绘（按钮用 data-cf，不和后台全局的 data-act 冲突）；

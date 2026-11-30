@@ -1,10 +1,10 @@
 /**
- * 1.63 通用内容后台：新建条目的结构模板（只有键与空值，不含任何内容）。
+ * 1.63 通用内容后台：新建条目的结构模板（只有键与空值，不含任何内容）；1.64 起放在 @blog/core，MCP 技能说明也用它列字段。
  * 由 web/test/content-templates.test.ts 从演示种子推导生成，不要手改：
- *   UPDATE_CONTENT_TEMPLATES=1 npx vitest run test/content-templates.test.ts
+ *   cd web && UPDATE_CONTENT_TEMPLATES=1 npx vitest run test/content-templates.test.ts
  * optional：不是每条种子都有的字段（点号路径，数组元素写成 []），留空时保存前去掉。
  */
-import type { ContentSectionKey } from '@blog/core/content-sections';
+import type { ContentSectionKey } from './content-sections';
 
 export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string, unknown>; optional: string[] }> = {
   "magazine": {
