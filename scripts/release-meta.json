@@ -1,7 +1,8 @@
 {
   "$comment": "SemVer ↔ 里程碑：Lnn = 1.nn.0，修补版本 = 1.nn.x。scripts/changelog.mjs 读这里生成 CHANGELOG.md；已发布版本的段落一旦写入就冻结（squash 合并后提交明细会丢失）。",
   "releases": [
-    { "version": "1.65.0", "milestone": "L65", "from": "1f22491", "date": "2026-11-30", "title": "AI 爬虫策略与 Markdown 副本" },
+    { "version": "1.66.0", "milestone": "L66", "from": "bc0a55d", "date": "2026-11-30", "title": "照片来源凭证（C2PA）" },
+    { "version": "1.65.0", "milestone": "L65", "sha": "5938930", "from": "1f22491", "date": "2026-11-30", "title": "AI 爬虫策略与 Markdown 副本" },
     { "version": "1.64.0", "milestone": "L64", "sha": "26857f9", "from": "b8c1ef9", "date": "2026-11-30", "title": "MCP 扩展能力" },
     { "version": "1.63.0", "milestone": "L63", "sha": "1f68ce1", "from": "7ce0d83", "date": "2026-11-29", "title": "通用内容后台" },
     { "version": "1.62.0", "milestone": "L62", "sha": "0be1b75", "from": "c70ff40", "date": "2026-11-29", "title": "工具链" },
