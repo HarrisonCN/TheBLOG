@@ -9,6 +9,7 @@
  */
 import type { Field, Schema } from '@blog/core/content-kit';
 import { escapeHtml as e } from './markdown';
+import { LABELS } from '@blog/core/content-labels';
 
 export type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
 type Obj = Record<string, unknown>;
@@ -151,18 +152,8 @@ export function cleanForSave(value: unknown, optional: ReadonlySet<string>, path
 }
 
 // ------------------------------------------------------------ 表单
-/** 常见字段的中文名（没有字段表的栏目用；其余显示原始键名）。 */
-export const LABELS: Record<string, string> = {
-  slug: '地址', title: '标题', summary: '简介', date: '日期', status: '状态', fictional: '虚构声明', body: '正文', text: '文字', note: '备注',
-  notes: '备注', tags: '标签', alt: '替代文字', src: '图片地址', w: '宽', h: '高', credit: '署名', caption: '说明', name: '名称', id: '编号',
-  intro: '导语', items: '条目', steps: '步骤', image: '图片', cover: '封面', author: '作者', quote: '引语', quotes: '引语', reading: '读音',
-  aliases: '别名', category: '分类', related: '相关', en: '英文', url: '链接', lat: '纬度', lng: '经度', tip: '拍摄提示', stops: '站点',
-  no: '编号', start: '开始', end: '结束', place: '地点', host: '主办', capacity: '名额', person: '受访人', role: '身份', answer: '回答', question: '问题',
-  editor: '编者按', pages: '篇目', layout: '版式', photos: '照片', groups: '分组', rubric: '评分量表', weight: '权重', score: '得分', due: '截止',
-  deadline: '截止时间', organizer: '主办方', week: '周次', theme: '主题', iso: 'ISO', stock: '片种', format: '画幅', push: '推拉', lights: '光源',
-  angle: '角度', power: '功率', points: '兴趣点', guides: '辅助线', palette: '配色', hex: '色值', use: '用途', lessons: '课时', assignment: '作业',
-  replies: '回复', options: '选项', correct: '正确答案', explain: '解析', segments: '段落', rules: '规则', members: '成员', posts: '帖子',
-};
+/** 常见字段的中文名：1.65 起在 @blog/core/content-labels（Markdown 副本也用）。 */
+export { LABELS };
 const LONG = new Set(['summary', 'body', 'text', 'note', 'intro', 'editor', 'answer', 'quote', 'caption', 'description', 'desc', 'transcript', 'explain', 'brief', 'statement', 'story', 'rules', 'tip']);
 const STATUS = ['draft', 'published'] as const;
 const STATUS_LABEL: Record<string, string> = { draft: '草稿', published: '已发布' };
