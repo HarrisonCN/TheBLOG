@@ -40,3 +40,12 @@
 ## 1.63.0 通用内容后台（已完成）与后续
 - 26 个内容栏目登记在 `packages/core/src/content-sections.ts`（键、site-map 入口、接口路径、响应键、大小上限）；`worker/src/content-registry.ts` 接上各栏目的 `routeAdmin`，`index.ts` 的 26 段站长路由改成遍历，MCP 内容工具（`worker/src/content-mcp.ts`）也走同一张表。web 侧 `content-web.ts` 登记详情路由、校验函数与字段表（按需加载），`admin-content.ts` 是后台界面。见 [content-admin.md](content-admin.md)。
 - 后续：① 预览改在 iframe 里加载前台样式表渲染（现在沿用后台的基础样式，个别栏目专用样式缺失，看起来比前台朴素）；② 导入改为服务端批量接口（现在逐条 PUT，不是事务）；③ 1.33–1.50 的 18 个栏目没有 content-kit 字段表（1.51 起的 8 个才有），表单按数据结构生成，没有字数上限提示和枚举下拉（校验照常）；给它们补字段表后表单会自动用上。
+
+## 1.64.0 MCP 扩展能力（已完成）与后续
+- 删除 / 覆盖前确认、MCP Apps 预览卡片、技能 `blog-content` 三项见 [mcp-clients.md](mcp-clients.md)。`CONTENT_SECTIONS` 加了公开路径 `path`（web 的路由表单测逐一核对），
+  新建模板 `content-templates` 从 web 移到 `@blog/core`（MCP 技能说明也用它）；预览视图 `mcp-app-preview` 放在 core，worker 返回它、web 的 happy-dom 单测跑它的脚本。
+- **没做：Tasks 扩展**（批量导入 / 导出变成后台长任务）。官方 TypeScript SDK 2.4 把 Tasks 标为 2025-11-25 的旧词汇、对 2026 修订没有运行时，
+  没有官方客户端能验收；Worker 上的长任务还要 Durable Object 或 Queues 保存进度。等 SDK 支持后与「导入改为服务端批量接口」一起做。
+- 后续：① OAuth 2.0 / OIDC 授权（2026 修订支持；现在是静态 Bearer 令牌 + 分级令牌）；② 预览卡片目前只覆盖单条，列表（`list_content`）可以再做一个视图；
+  ③ 确认提示里带上条目标题（现在只写地址），需要先读一次。
+

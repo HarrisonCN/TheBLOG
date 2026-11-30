@@ -4,7 +4,9 @@
  * 与 HTTP 站长接口（/api/admin/<api>…）走同一份校验与存储逻辑。
  */
 import { z } from 'zod';
-import { ADMIN_SLUG_RE, CONTENT_SECTIONS, CONTENT_SECTION_KEYS, type ContentSectionKey } from '@blog/core/content-sections';
+import { ADMIN_SLUG_RE, CONTENT_SECTIONS, CONTENT_SECTION_KEYS, contentPath, type ContentSectionKey } from '@blog/core/content-sections';
+import { PREVIEW_URI } from '@blog/core/mcp-app-preview';
+import { siteLink } from './mcp-skills';
 import type { Env } from './env';
 import { HttpError } from './http';
 import type { ToolDef } from './mcp';
@@ -23,6 +25,12 @@ async function call(env: Env, key: ContentSectionKey, method: 'GET' | 'PUT' | 'D
   return (await res.json()) as Record<string, unknown>;
 }
 const meta = (key: ContentSectionKey) => CONTENT_SECTIONS.find((s) => s.key === key)!;
+/** 1.64：结果里带栏目名，已发布的条目带公开链接（预览视图用）。 */
+function withLinks(env: Env, key: ContentSectionKey, item: unknown): Record<string, unknown> {
+  const it = (item ?? {}) as { slug?: unknown; status?: unknown };
+  const url = it.status === 'published' && typeof it.slug === 'string' ? siteLink(env, contentPath(key, it.slug)) : undefined;
+  return { section: key, label: meta(key).label, item, ...(url ? { url } : {}) };
+}
 
 export const CONTENT_TOOLS: ToolDef[] = [
   {
@@ -44,9 +52,10 @@ export const CONTENT_TOOLS: ToolDef[] = [
     description: '按地址读取一个条目的完整 JSON（含草稿）。改动时先读出来，改好后整份交给 upsert_content。',
     input: z.object({ section, slug }),
     annotations: { readOnlyHint: true, openWorldHint: false },
+    ui: PREVIEW_URI,
     run: async (env, a: { section: ContentSectionKey; slug: string }) => {
       const m = meta(a.section);
-      return { section: a.section, item: (await call(env, a.section, 'GET', `/${a.slug}`))[m.item] };
+      return withLinks(env, a.section, (await call(env, a.section, 'GET', `/${a.slug}`))[m.item]);
     },
   },
   {
@@ -55,12 +64,13 @@ export const CONTENT_TOOLS: ToolDef[] = [
     description:
       '整份写入一个条目（按 item.slug 新建或覆盖）。用各栏目自己的校验规则（与站长后台、/api/admin 接口相同）；校验失败时返回 validation_error 和逐项问题（path + message）。新条目建议先存为 status: "draft"。',
     input: z.object({ section, item: z.record(z.string(), z.unknown()).describe('完整条目 JSON（字段见 get_content 读出的示例）') }),
+    ui: PREVIEW_URI,
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     run: async (env, a: { section: ContentSectionKey; item: Record<string, unknown> }) => {
       const s = a.item.slug;
       if (typeof s !== 'string' || !ADMIN_SLUG_RE.test(s)) throw new HttpError(400, 'validation_error', '参数校验失败', {}, [{ path: 'slug', message: '地址只能用小写字母、数字和连字符（1–60 个字符）' }]);
       const m = meta(a.section);
-      return { section: a.section, item: (await call(env, a.section, 'PUT', `/${s}`, a.item))[m.item] };
+      return withLinks(env, a.section, (await call(env, a.section, 'PUT', `/${s}`, a.item))[m.item]);
     },
   },
   {
@@ -69,6 +79,7 @@ export const CONTENT_TOOLS: ToolDef[] = [
     description: '按地址永久删除一个条目。',
     input: z.object({ section, slug }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+    confirm: (a: { section: ContentSectionKey; slug: string }) => `永久删除「${meta(a.section).label}」里的「${a.slug}」？删除后不能恢复。`,
     run: async (env, a: { section: ContentSectionKey; slug: string }) => {
       await call(env, a.section, 'DELETE', `/${a.slug}`);
       return { section: a.section, slug: a.slug, deleted: true };

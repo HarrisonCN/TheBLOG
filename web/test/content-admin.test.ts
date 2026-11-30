@@ -8,12 +8,12 @@
  * - 后台流程（happy-dom）：打开栏目 → 编辑 → 改字段 → 保存（PUT 的是清理后的整份 JSON）→ 新建从空白模板开始并实时校验。
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { CONTENT_SECTIONS, CONTENT_SECTION_KEYS, type ContentSectionKey } from '@blog/core/content-sections';
+import { CONTENT_SECTIONS, CONTENT_SECTION_KEYS, contentPath, type ContentSectionKey } from '@blog/core/content-sections';
 import { CONTENT_WEB } from '../src/content-web';
-import { CONTENT_TEMPLATES } from '../src/content-templates';
+import { CONTENT_TEMPLATES } from '@blog/core/content-templates';
 import { addAt, blankObject, cleanForSave, elementFor, moveAt, newItemFrom, readInput, removeAt, renderForm, setAt, type FormOptions } from '../src/content-form';
 import { ROUTE_VIEW } from '../src/route-views';
-import { needs } from '../src/render';
+import { needs, routePath } from '../src/render';
 import { SITE_SECTIONS } from '../src/site-map';
 import { SEEDS } from './content-templates.test';
 
@@ -43,6 +43,8 @@ describe('登记表', () => {
       const detail = CONTENT_WEB[k].detail;
       expect(ROUTE_VIEW[detail], `${k} → ${detail}`).toBe(k);
       expect(needs({ name: detail, slug: 'x' } as never).length, detail).toBeGreaterThan(0);
+      // 1.64：core 表里的公开路径（MCP 预览链接用）与前端路由表一致
+      expect(contentPath(k, 'some-slug'), k).toBe(routePath({ name: detail, slug: 'some-slug' } as never));
     }
   });
 

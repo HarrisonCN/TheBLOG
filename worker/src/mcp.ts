@@ -10,6 +10,13 @@
  * - POST /mcp：JSON-RPC 请求 / 通知 / 批量（批量只限 2025）；请求返回 application/json，通知返回 202。
  * - GET /mcp：不提供服务端推送流，返回 405（2025 规范允许；2026 已删掉 GET 端点）。
  * - 不分配 Mcp-Session-Id（2025 规范允许无状态服务端；2026 已删掉会话）。
+ * 1.64 起的扩展（两个时代都提供，确认只在 2026）：
+ * - 删除 / 覆盖类工具（destructiveHint）先请用户确认：2026 客户端声明了 elicitation 能力时，tools/call 返回
+ *   resultType: "input_required" + inputRequests.confirm（elicitation/create 表单），客户端带 inputResponses 重试；
+ *   拒绝或取消 → 不执行，返回 cancelled。没有这项能力的客户端（含 2025 修订）照旧直接执行，由宿主按注解确认。
+ * - MCP Apps（io.modelcontextprotocol/ui）：get_post / get_content / upsert_content 的工具 _meta.ui.resourceUri
+ *   指向预览视图 ui://winston-blog/preview.html，resources/read 返回它（text/html;profile=mcp-app）。
+ * - Skills（io.modelcontextprotocol/skills）：skills/list、skills/get 列出技能 blog-content，文件走 resources/read。
  */
 import { z } from 'zod';
 import type { Env } from './env';
@@ -21,11 +28,13 @@ import { decodeCursor } from '@blog/core/post-page-core';
 import { COMMUNITY_TOOLS } from './community-mcp';
 import { OPEN_TOOLS } from './open-mcp';
 import { CONTENT_TOOLS } from './content-mcp';
+import { SKILLS_EXTENSION, SKILL_URI, listResources, readResource, siteLink, skillEntry, skillsVisible } from './mcp-skills';
+import { MCP_UI_EXTENSION, PREVIEW_URI } from '@blog/core/mcp-app-preview';
 import { scopeAllows, toolScope, SCOPE_LABEL, type McpScope } from '@blog/core/open-core';
 import { auditMcp, type McpAuth } from './open';
 import { CONTENT_KEYS, SECTION_KEYS, albumSchema, favoriteSchema, friendSchema, guestbookModerateSchema, listQuerySchema, postCreateSchema, postUpdateSchema, profilePatchSchema, settingsPatchSchema, slugSchema } from './schema';
 
-export const SERVER_INFO = { name: 'winston-blog', title: 'Winston 的博客', version: '0.3.0' };
+export const SERVER_INFO = { name: 'winston-blog', title: 'Winston 的博客', version: '0.4.0' };
 /** 2025 年的握手修订：在 initialize 里协商。 */
 export const SUPPORTED_PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 /** 2026-07-28 起的无状态修订：每个请求自带版本，server/discover 只列这些。 */
@@ -50,6 +59,10 @@ export interface ToolDef {
   input: z.ZodObject;
   annotations: { readOnlyHint?: boolean; destructiveHint?: boolean; idempotentHint?: boolean; openWorldHint?: boolean };
   run: (env: Env, args: any, ctx: McpCtx) => Promise<unknown>;
+  /** 1.64 MCP Apps：结果用哪个 ui:// 视图显示 */
+  ui?: string;
+  /** 1.64：执行前请用户确认的提示（返回 null = 这次不用确认）；不写时 destructiveHint 的工具用通用提示 */
+  confirm?: (args: any) => string | null;
 }
 /** L20：调用上下文 = 令牌的作用域与所属会员（站长环境令牌 memberId = null） */
 export interface McpCtx extends McpAuth { req: Request }
@@ -79,7 +92,12 @@ export const TOOLS: ToolDef[] = [
     description: '按 slug 获取一篇文章（含草稿）的完整内容，包括 Markdown 正文。',
     input: slugArg,
     annotations: { readOnlyHint: true, openWorldHint: false },
-    run: (env, a) => svc.getPost(env, a.slug, { includeDrafts: true }),
+    ui: PREVIEW_URI,
+    run: async (env, a) => {
+      const p = await svc.getPost(env, a.slug, { includeDrafts: true });
+      const url = p.status === 'published' ? siteLink(env, `/posts/${p.slug}/`) : undefined;
+      return url ? { ...p, url } : p;
+    },
   },
   {
     name: 'create_post',
@@ -106,6 +124,7 @@ export const TOOLS: ToolDef[] = [
     description: '按 slug 永久删除一篇文章。不可撤销。',
     input: slugArg,
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+    confirm: (a) => `永久删除文章「${a.slug}」？删除后不能恢复。`,
     run: (env, a) => svc.deletePost(env, a.slug),
   },
   {
@@ -190,6 +209,7 @@ export const TOOLS: ToolDef[] = [
     description: '用新列表整体替换友链。每项：name、url、avatar（可选）、description（可选）。',
     input: z.object({ items: z.array(friendSchema).max(100) }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+    confirm: (a) => `用 ${a.items.length} 项新列表整体替换「友链」？原有内容会被覆盖。`,
     run: async (env, a) => ({ items: await svc.setContent(env, 'friends', a.items) }),
   },
   {
@@ -198,6 +218,7 @@ export const TOOLS: ToolDef[] = [
     description: '用新列表整体替换画廊相册。每个相册：slug、title、description、cover、date、photos[{url, caption, width, height}]。',
     input: z.object({ items: z.array(albumSchema).max(50) }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+    confirm: (a) => `用 ${a.items.length} 项新列表整体替换「画廊」？原有内容会被覆盖。`,
     run: async (env, a) => ({ items: await svc.setContent(env, 'gallery', a.items) }),
   },
   {
@@ -206,6 +227,7 @@ export const TOOLS: ToolDef[] = [
     description: '用新列表整体替换「收藏」页（推荐的网站、工具、器材等）。每项：title、url、description、group。',
     input: z.object({ items: z.array(favoriteSchema).max(200) }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+    confirm: (a) => `用 ${a.items.length} 项新列表整体替换「收藏」？原有内容会被覆盖。`,
     run: async (env, a) => ({ items: await svc.setContent(env, 'favorites', a.items) }),
   },
   {
@@ -214,6 +236,7 @@ export const TOOLS: ToolDef[] = [
     description: '用新列表整体替换一个扩展栏目：now（此刻）、works（作品集）、gear（器材）、shelf（书影音）、timeline（时间线）、changelog（更新日志）、repos（开源项目）。字段见 get_site_content 返回的现有条目；先读取再修改。',
     input: z.object({ key: z.enum(SECTION_KEYS), items: z.array(z.record(z.string(), z.unknown())).max(200) }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+    confirm: (a) => `用 ${a.items.length} 项新列表整体替换扩展栏目「${a.key}」？原有内容会被覆盖。`,
     run: async (env, a) => ({ key: a.key, items: await svc.setContent(env, a.key, a.items) }),
   },
   {
@@ -230,6 +253,7 @@ export const TOOLS: ToolDef[] = [
     description: '审核一条留言：approve 公开显示、hide 隐藏、delete 永久删除。',
     input: guestbookModerateSchema,
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+    confirm: (a) => (a.action === 'delete' ? `永久删除留言 #${a.id}？删除后不能恢复。` : null),
     run: (env, a) => svc.moderateGuestbook(env, a),
   },
   ...COMMUNITY_TOOLS,
@@ -244,7 +268,14 @@ function inputSchemaOf(t: ToolDef): Record<string, unknown> {
 }
 
 export function listTools(scope: McpScope = 'admin') {
-  return TOOLS.filter((t) => scopeAllows(scope, toolScope(t.name))).map((t) => ({ name: t.name, title: t.title, description: t.description, inputSchema: inputSchemaOf(t), annotations: t.annotations }));
+  return TOOLS.filter((t) => scopeAllows(scope, toolScope(t.name))).map((t) => ({
+    name: t.name,
+    title: t.title,
+    description: t.description,
+    inputSchema: inputSchemaOf(t),
+    annotations: t.annotations,
+    ...(t.ui ? { _meta: { ui: { resourceUri: t.ui } } } : {}),
+  }));
 }
 
 type Id = string | number;
@@ -260,7 +291,31 @@ interface RpcMessage {
 const rpcError = (id: Id | null, code: number, message: string, data?: unknown) => ({ jsonrpc: '2.0', id, error: { code, message, ...(data === undefined ? {} : { data }) } });
 const rpcResult = (id: Id, result: unknown) => ({ jsonrpc: '2.0', id, result });
 
-async function callTool(env: Env, params: any, ctx: McpCtx) {
+/** 1.64：确认请求的键（inputRequests / inputResponses 里用同一个键） */
+export const CONFIRM_KEY = 'confirm';
+const CONFIRM_SCHEMA = { type: 'object', properties: { confirm: { type: 'boolean', title: '确认执行', description: '勾选表示确认；不勾选或取消都不会执行', default: false } }, required: ['confirm'] };
+
+/** 2026 客户端是否支持表单式 elicitation（空对象 = 只支持表单，规范的向后兼容写法）。 */
+export function supportsFormElicitation(caps: unknown): boolean {
+  const el = isPlainObject(caps) ? caps.elicitation : undefined;
+  if (!isPlainObject(el)) return false;
+  return 'form' in el || !('url' in el);
+}
+
+/** 这次调用要不要确认：工具自己的 confirm 优先；没有时 destructiveHint 的工具用通用提示。 */
+export function confirmMessage(tool: ToolDef, args: unknown): string | null {
+  if (tool.confirm) return tool.confirm(args);
+  return tool.annotations.destructiveHint ? `执行「${tool.title}」？这个操作会删除或覆盖数据，不能撤销。` : null;
+}
+
+/** 2026 修订的多轮请求材料：客户端能力与重试时带回的 inputResponses。 */
+interface Mrtr {
+  caps: unknown;
+  inputResponses?: unknown;
+}
+type CallOutcome = { error: { code: number; message: string } } | { result: Record<string, unknown> } | { inputRequired: { inputRequests: Record<string, unknown> } };
+
+async function callTool(env: Env, params: any, ctx: McpCtx, mrtr?: Mrtr): Promise<CallOutcome> {
   const name = params?.name;
   const tool = TOOLS.find((t) => t.name === name);
   if (!tool) return { error: { code: -32602, message: `未知工具：${String(name)}` } };
@@ -274,6 +329,19 @@ async function callTool(env: Env, params: any, ctx: McpCtx) {
   if (!parsed.success) {
     const msg = parsed.error.issues.map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`).join('; ');
     return { result: { content: [{ type: 'text', text: `参数校验失败：${msg}` }], isError: true } };
+  }
+  const ask = mrtr && supportsFormElicitation(mrtr.caps) ? confirmMessage(tool, parsed.data) : null;
+  if (ask) {
+    const answer = isPlainObject(mrtr!.inputResponses) ? mrtr!.inputResponses[CONFIRM_KEY] : undefined;
+    if (!isPlainObject(answer)) {
+      return { inputRequired: { inputRequests: { [CONFIRM_KEY]: { method: 'elicitation/create', params: { mode: 'form', message: ask, requestedSchema: CONFIRM_SCHEMA } } } } };
+    }
+    const accepted = answer.action === 'accept' && isPlainObject(answer.content) && answer.content.confirm === true;
+    if (!accepted) {
+      const action = typeof answer.action === 'string' ? answer.action : 'unknown';
+      await auditMcp(env, ctx, 'tools/call', tool.name, false, `not_confirmed:${action}`.slice(0, 40));
+      return { result: { content: [{ type: 'text', text: `已取消：用户没有确认（${action}），「${tool.title}」没有执行。` }], structuredContent: { cancelled: true, action, tool: tool.name }, isError: false } };
+    }
   }
   try {
     const out = await tool.run(env, parsed.data, ctx);
@@ -290,7 +358,37 @@ async function callTool(env: Env, params: any, ctx: McpCtx) {
   }
 }
 
-const SERVER_CAPABILITIES = { tools: { listChanged: false } };
+const SERVER_CAPABILITIES = {
+  tools: { listChanged: false },
+  resources: { listChanged: false },
+  extensions: { [MCP_UI_EXTENSION]: {}, [SKILLS_EXTENSION]: {} },
+};
+
+/** 1.64：resources/* 与 skills/*（两个时代共用；2026 的结果另加 resultType / _meta / 缓存提示）。 */
+async function extensionMethod(env: Env, method: unknown, params: any, ctx: McpCtx): Promise<{ result: Record<string, unknown> } | { error: { code: number; message: string; data?: unknown } } | null> {
+  switch (method) {
+    case 'resources/list':
+      return { result: { resources: listResources(ctx.scope) } };
+    case 'resources/templates/list':
+      return { result: { resourceTemplates: [] } };
+    case 'resources/read': {
+      const uri = params?.uri;
+      if (typeof uri !== 'string') return { error: { code: -32602, message: 'resources/read 需要 uri' } };
+      const r = readResource(uri, ctx.scope, env, ctx.req);
+      return r ? { result: r } : { error: { code: -32002, message: `Resource not found: ${uri}`, data: { uri } } };
+    }
+    case 'skills/list':
+      return { result: { skills: skillsVisible(ctx.scope) ? [await skillEntry()] : [], ...CACHE_HINT } };
+    case 'skills/get': {
+      const uri = params?.uri;
+      if (typeof uri !== 'string') return { error: { code: -32602, message: 'skills/get 需要 uri' } };
+      if (uri !== SKILL_URI || !skillsVisible(ctx.scope)) return { error: { code: -32002, message: `Skill not found: ${uri}`, data: { uri } } };
+      return { result: { skill: await skillEntry(), ...CACHE_HINT } };
+    }
+    default:
+      return null;
+  }
+}
 
 function instructionsFor(ctx: McpCtx): string {
   return ctx.scope === 'admin'
@@ -308,11 +406,18 @@ async function handleModernRequest(env: Env, msg: RpcMessage, ctx: McpCtx): Prom
     case 'tools/list':
       return complete({ tools: listTools(ctx.scope), ...CACHE_HINT });
     case 'tools/call': {
-      const r = await callTool(env, msg.params, ctx);
-      return 'error' in r && r.error ? rpcError(id, r.error.code, r.error.message) : complete(r.result as Record<string, unknown>);
+      const meta = metaOf(msg.params) ?? {};
+      const r = await callTool(env, msg.params, ctx, { caps: meta[META_CLIENT_CAPS], inputResponses: msg.params?.inputResponses });
+      if ('error' in r) return rpcError(id, r.error.code, r.error.message);
+      if ('inputRequired' in r) return rpcResult(id, { resultType: 'input_required', ...r.inputRequired, _meta: { [META_SERVER_INFO]: SERVER_INFO } });
+      return complete(r.result);
     }
-    default:
-      return rpcError(id, -32601, `Method not found: ${String(msg.method)}`);
+    default: {
+      const ext = await extensionMethod(env, msg.method, msg.params, ctx);
+      if (!ext) return rpcError(id, -32601, `Method not found: ${String(msg.method)}`);
+      if ('error' in ext) return rpcError(id, ext.error.code, ext.error.message, ext.error.data);
+      return complete({ ...CACHE_HINT, ...ext.result });
+    }
   }
 }
 
@@ -453,10 +558,13 @@ async function handleMessage(env: Env, msg: RpcMessage, ctx: McpCtx): Promise<ob
       return rpcResult(id, { tools: listTools(ctx.scope) });
     case 'tools/call': {
       const r = await callTool(env, msg.params, ctx);
-      return 'error' in r && r.error ? rpcError(id, r.error.code, r.error.message) : rpcResult(id, r.result);
+      return 'error' in r ? rpcError(id, r.error.code, r.error.message) : rpcResult(id, 'result' in r ? r.result : {});
     }
-    default:
-      return rpcError(id, -32601, `Method not found: ${msg.method}`);
+    default: {
+      const ext = await extensionMethod(env, msg.method, msg.params, ctx);
+      if (!ext) return rpcError(id, -32601, `Method not found: ${msg.method}`);
+      return 'error' in ext ? rpcError(id, ext.error.code, ext.error.message, ext.error.data) : rpcResult(id, ext.result);
+    }
   }
 }
 

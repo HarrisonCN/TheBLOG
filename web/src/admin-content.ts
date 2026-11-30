@@ -8,7 +8,7 @@
  */
 import { CONTENT_SECTIONS, contentSection, type ContentSectionKey } from '@blog/core/content-sections';
 import { CONTENT_WEB, type ContentIssue, type ContentItem, type Validator } from './content-web';
-import { CONTENT_TEMPLATES } from './content-templates';
+import { CONTENT_TEMPLATES } from '@blog/core/content-templates';
 import { addAt, cleanForSave, elementFor, moveAt, newItemFrom, readInput, removeAt, renderForm, setAt, type FormOptions } from './content-form';
 import { icon } from './icons';
 import { escapeHtml as e } from './markdown';

@@ -44,6 +44,9 @@ cd web && UPDATE_CONTENT_TEMPLATES=1 npx vitest run test/content-templates.test.
 | `upsert_content` | 整份写入一个条目（按 `item.slug` 新建或覆盖）；校验失败返回 `validation_error` 和逐项问题 |
 | `delete_content` | 按地址永久删除（`destructiveHint: true`） |
 
+1.64 起：`get_content` / `upsert_content` 的结果带栏目名，已发布的带公开链接，在支持 MCP Apps 的客户端里显示成预览卡片；
+`delete_content` 在支持确认的客户端里会先请用户确认；技能 `blog-content` 为每个栏目附一份字段说明。见 [mcp-clients.md](mcp-clients.md)。
+
 `section` 的取值：`magazine` 视觉杂志、`av` 视频与声音、`hall` 沉浸式展厅、`glossary` 术语表、`retouch` 修图前后、`checklist` 拍摄清单、
 `calendar` 照片日历、`course` 课程笔记、`critique` 作品点评、`walk` 扫街路线、`color` 色彩研究、`interview` 摄影人访谈、`challenge` 52 周挑战、
 `film` 胶片记录、`composition` 构图辅助线、`call` 投稿与展览征集、`behind` 作品幕后、`portfolio` 毕业作品集、`circles` 兴趣圈子、

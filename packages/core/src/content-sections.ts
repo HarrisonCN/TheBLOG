@@ -13,6 +13,8 @@ export interface ContentSection {
   /** site-map 入口 id（名称、图标、公开网址从那里取） */
   entry: string;
   label: string;
+  /** 公开详情页的路径前缀：<path><slug>/（1.64 起；web 的路由表单测里逐一核对） */
+  path: string;
   /** /api/admin/<api> */
   api: string;
   list: string;
@@ -26,37 +28,39 @@ export interface ContentSection {
 }
 
 export const CONTENT_SECTIONS = [
-  { key: 'magazine', entry: 'magazine', label: '视觉杂志', api: 'magazine', list: 'issues', item: 'issue', kb: 64, since: '1.33', schema: false },
-  { key: 'av', entry: 'av', label: '视频与声音', api: 'av', list: 'works', item: 'work', kb: 256, since: '1.34', schema: false },
-  { key: 'hall', entry: 'halls', label: '沉浸式展厅', api: 'halls', list: 'halls', item: 'hall', kb: 64, since: '1.35', schema: false },
-  { key: 'glossary', entry: 'glossary', label: '术语表', api: 'glossary', list: 'terms', item: 'term', kb: 64, since: '1.36', schema: false },
-  { key: 'retouch', entry: 'retouch', label: '修图前后', api: 'retouch', list: 'cases', item: 'case', kb: 64, since: '1.37', schema: false },
-  { key: 'checklist', entry: 'checklists', label: '拍摄清单', api: 'checklists', list: 'checklists', item: 'checklist', kb: 64, since: '1.38', schema: false },
-  { key: 'calendar', entry: 'calendar', label: '照片日历', api: 'calendar', list: 'months', item: 'month', kb: 64, since: '1.39', schema: false },
-  { key: 'course', entry: 'courses', label: '课程笔记', api: 'courses', list: 'courses', item: 'course', kb: 64, since: '1.40', schema: false },
-  { key: 'critique', entry: 'critique', label: '作品点评', api: 'critique', list: 'works', item: 'work', kb: 64, since: '1.41', schema: false },
-  { key: 'walk', entry: 'walks', label: '扫街路线', api: 'walks', list: 'walks', item: 'walk', kb: 64, since: '1.42', schema: false },
-  { key: 'color', entry: 'colors', label: '色彩研究', api: 'colors', list: 'studies', item: 'study', kb: 64, since: '1.43', schema: false },
-  { key: 'interview', entry: 'interviews', label: '摄影人访谈', api: 'interviews', list: 'interviews', item: 'interview', kb: 64, since: '1.44', schema: false },
-  { key: 'challenge', entry: 'challenges', label: '52 周挑战', api: 'challenges', list: 'challenges', item: 'challenge', kb: 64, since: '1.45', schema: false },
-  { key: 'film', entry: 'film', label: '胶片记录', api: 'film', list: 'film', item: 'roll', kb: 64, since: '1.46', schema: false },
-  { key: 'composition', entry: 'composition', label: '构图辅助线', api: 'composition', list: 'composition', item: 'study', kb: 64, since: '1.47', schema: false },
-  { key: 'call', entry: 'calls', label: '投稿与展览征集', api: 'calls', list: 'calls', item: 'call', kb: 64, since: '1.48', schema: false },
-  { key: 'behind', entry: 'behind', label: '作品幕后', api: 'behind', list: 'behind', item: 'work', kb: 64, since: '1.49', schema: false },
-  { key: 'portfolio', entry: 'portfolio', label: '毕业作品集', api: 'portfolio', list: 'portfolio', item: 'set', kb: 64, since: '1.50', schema: false },
-  { key: 'circles', entry: 'circles', label: '兴趣圈子', api: 'circles', list: 'circles', item: 'circle', kb: 64, since: '1.51', schema: true },
-  { key: 'qa', entry: 'qa', label: '问答区', api: 'qa', list: 'questions', item: 'question', kb: 64, since: '1.52', schema: true },
-  { key: 'polls', entry: 'polls', label: '投票与小测验', api: 'polls', list: 'polls', item: 'poll', kb: 64, since: '1.53', schema: true },
-  { key: 'activity', entry: 'activity', label: '关注与动态流', api: 'activity', list: 'streams', item: 'stream', kb: 64, since: '1.54', schema: true },
-  { key: 'relay', entry: 'relay', label: '接龙写作', api: 'relay', list: 'stories', item: 'story', kb: 64, since: '1.55', schema: true },
-  { key: 'meetups', entry: 'meetups', label: '活动与聚会', api: 'meetups', list: 'meetups', item: 'meetup', kb: 64, since: '1.56', schema: true },
-  { key: 'bookclub', entry: 'bookclub', label: '读书会', api: 'book-club', list: 'books', item: 'book', kb: 64, since: '1.57', schema: true },
-  { key: 'threads', entry: 'threads', label: '话题广场', api: 'threads', list: 'threads', item: 'thread', kb: 64, since: '1.58', schema: true },
+  { key: 'magazine', entry: 'magazine', label: '视觉杂志', path: '/magazine/', api: 'magazine', list: 'issues', item: 'issue', kb: 64, since: '1.33', schema: false },
+  { key: 'av', entry: 'av', label: '视频与声音', path: '/av/', api: 'av', list: 'works', item: 'work', kb: 256, since: '1.34', schema: false },
+  { key: 'hall', entry: 'halls', label: '沉浸式展厅', path: '/halls/', api: 'halls', list: 'halls', item: 'hall', kb: 64, since: '1.35', schema: false },
+  { key: 'glossary', entry: 'glossary', label: '术语表', path: '/glossary/', api: 'glossary', list: 'terms', item: 'term', kb: 64, since: '1.36', schema: false },
+  { key: 'retouch', entry: 'retouch', label: '修图前后', path: '/retouch/', api: 'retouch', list: 'cases', item: 'case', kb: 64, since: '1.37', schema: false },
+  { key: 'checklist', entry: 'checklists', label: '拍摄清单', path: '/checklists/', api: 'checklists', list: 'checklists', item: 'checklist', kb: 64, since: '1.38', schema: false },
+  { key: 'calendar', entry: 'calendar', label: '照片日历', path: '/calendar/', api: 'calendar', list: 'months', item: 'month', kb: 64, since: '1.39', schema: false },
+  { key: 'course', entry: 'courses', label: '课程笔记', path: '/courses/', api: 'courses', list: 'courses', item: 'course', kb: 64, since: '1.40', schema: false },
+  { key: 'critique', entry: 'critique', label: '作品点评', path: '/critique/', api: 'critique', list: 'works', item: 'work', kb: 64, since: '1.41', schema: false },
+  { key: 'walk', entry: 'walks', label: '扫街路线', path: '/walks/', api: 'walks', list: 'walks', item: 'walk', kb: 64, since: '1.42', schema: false },
+  { key: 'color', entry: 'colors', label: '色彩研究', path: '/colors/', api: 'colors', list: 'studies', item: 'study', kb: 64, since: '1.43', schema: false },
+  { key: 'interview', entry: 'interviews', label: '摄影人访谈', path: '/interviews/', api: 'interviews', list: 'interviews', item: 'interview', kb: 64, since: '1.44', schema: false },
+  { key: 'challenge', entry: 'challenges', label: '52 周挑战', path: '/challenges/', api: 'challenges', list: 'challenges', item: 'challenge', kb: 64, since: '1.45', schema: false },
+  { key: 'film', entry: 'film', label: '胶片记录', path: '/film/', api: 'film', list: 'film', item: 'roll', kb: 64, since: '1.46', schema: false },
+  { key: 'composition', entry: 'composition', label: '构图辅助线', path: '/composition/', api: 'composition', list: 'composition', item: 'study', kb: 64, since: '1.47', schema: false },
+  { key: 'call', entry: 'calls', label: '投稿与展览征集', path: '/calls/', api: 'calls', list: 'calls', item: 'call', kb: 64, since: '1.48', schema: false },
+  { key: 'behind', entry: 'behind', label: '作品幕后', path: '/behind/', api: 'behind', list: 'behind', item: 'work', kb: 64, since: '1.49', schema: false },
+  { key: 'portfolio', entry: 'portfolio', label: '毕业作品集', path: '/portfolio/', api: 'portfolio', list: 'portfolio', item: 'set', kb: 64, since: '1.50', schema: false },
+  { key: 'circles', entry: 'circles', label: '兴趣圈子', path: '/circles/', api: 'circles', list: 'circles', item: 'circle', kb: 64, since: '1.51', schema: true },
+  { key: 'qa', entry: 'qa', label: '问答区', path: '/qa/', api: 'qa', list: 'questions', item: 'question', kb: 64, since: '1.52', schema: true },
+  { key: 'polls', entry: 'polls', label: '投票与小测验', path: '/polls/', api: 'polls', list: 'polls', item: 'poll', kb: 64, since: '1.53', schema: true },
+  { key: 'activity', entry: 'activity', label: '关注与动态流', path: '/activity/', api: 'activity', list: 'streams', item: 'stream', kb: 64, since: '1.54', schema: true },
+  { key: 'relay', entry: 'relay', label: '接龙写作', path: '/relay/', api: 'relay', list: 'stories', item: 'story', kb: 64, since: '1.55', schema: true },
+  { key: 'meetups', entry: 'meetups', label: '活动与聚会', path: '/meetups/', api: 'meetups', list: 'meetups', item: 'meetup', kb: 64, since: '1.56', schema: true },
+  { key: 'bookclub', entry: 'bookclub', label: '读书会', path: '/book-club/', api: 'book-club', list: 'books', item: 'book', kb: 64, since: '1.57', schema: true },
+  { key: 'threads', entry: 'threads', label: '话题广场', path: '/threads/', api: 'threads', list: 'threads', item: 'thread', kb: 64, since: '1.58', schema: true },
 ] as const satisfies readonly ContentSection[];
 
 export type ContentSectionKey = (typeof CONTENT_SECTIONS)[number]['key'];
 export const CONTENT_SECTION_KEYS = CONTENT_SECTIONS.map((s) => s.key) as ContentSectionKey[];
 export const contentSection = (key: string): (typeof CONTENT_SECTIONS)[number] | undefined => CONTENT_SECTIONS.find((s) => s.key === key);
+/** 公开详情页的站内路径（不含站点前缀），例如 /glossary/aperture/ */
+export const contentPath = (key: ContentSectionKey, slug: string): string => `${contentSection(key)!.path}${slug}/`;
 
 /** 地址（slug）在 URL 里的合法字符；各栏目更严的长度 / 格式规则由各自的校验函数负责。 */
 export const ADMIN_SLUG_RE = /^[a-z0-9-]{1,60}$/;

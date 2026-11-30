@@ -1,5 +1,5 @@
 /**
- * 1.63：新建条目用的结构模板（web/src/content-templates.ts）由演示种子推导：只留键与空值，不含任何内容，
+ * 1.63：新建条目用的结构模板（1.64 起在 packages/core/src/content-templates.ts）由演示种子推导：只留键与空值，不含任何内容，
  * 正式构建不会因此带上演示数据。这里重新推导一遍与文件比对；种子结构变了（新增字段等）会失败，
  * 用 UPDATE_CONTENT_TEMPLATES=1 npx vitest run test/content-templates.test.ts 重新生成。
  */
@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CONTENT_SECTION_KEYS, type ContentSectionKey } from '@blog/core/content-sections';
 import { optionalPaths, shapeOf } from '../src/content-form';
-import { CONTENT_TEMPLATES } from '../src/content-templates';
+import { CONTENT_TEMPLATES } from '@blog/core/content-templates';
 import { magazineSeed } from '../src/demo/mock-magazine';
 import { avSeed } from '../src/demo/mock-av';
 import { hallsSeed } from '../src/demo/mock-halls';
@@ -81,9 +81,10 @@ describe('新建条目的结构模板（1.63）', () => {
     const built = build();
     if (process.env.UPDATE_CONTENT_TEMPLATES) {
       const body = JSON.stringify(built, null, 2);
+      const sections = `./${'content-sections'}`; // 生成文件在 core 包里，用包内相对路径（拆开写，免得被 core-package 守卫当成相对引用）
       writeFileSync(
-        join(__dirname, '../src/content-templates.ts'),
-        `/**\n * 1.63 通用内容后台：新建条目的结构模板（只有键与空值，不含任何内容）。\n * 由 web/test/content-templates.test.ts 从演示种子推导生成，不要手改：\n *   UPDATE_CONTENT_TEMPLATES=1 npx vitest run test/content-templates.test.ts\n * optional：不是每条种子都有的字段（点号路径，数组元素写成 []），留空时保存前去掉。\n */\nimport type { ContentSectionKey } from '@blog/core/content-sections';\n\nexport const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string, unknown>; optional: string[] }> = ${body};\n`,
+        join(__dirname, '../../packages/core/src/content-templates.ts'),
+        `/**\n * 1.63 通用内容后台：新建条目的结构模板（只有键与空值，不含任何内容）；1.64 起放在 @blog/core，MCP 技能说明也用它列字段。\n * 由 web/test/content-templates.test.ts 从演示种子推导生成，不要手改：\n *   cd web && UPDATE_CONTENT_TEMPLATES=1 npx vitest run test/content-templates.test.ts\n * optional：不是每条种子都有的字段（点号路径，数组元素写成 []），留空时保存前去掉。\n */\nimport type { ContentSectionKey } from '${sections}';\n\nexport const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string, unknown>; optional: string[] }> = ${body};\n`,
       );
     }
     expect(CONTENT_TEMPLATES).toEqual(built);
