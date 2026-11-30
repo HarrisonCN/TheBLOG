@@ -169,6 +169,10 @@ try {
   assert(!r.isError && r.structuredContent.status === 'published', 'publish_post 发布');
   r = await client.callTool({ name: 'update_settings', arguments: { featuredSlugs: ['welcome', slug] } });
   assert(!r.isError, 'update_settings 设置精选');
+  // 1.66：带内容凭证（C2PA 摘要）的影集；构建后影集页上要有「内容凭证」小标签
+  const crSummary = { state: 'valid', issuer: 'E2E Test Signer', signedAt: '2026-11-01T08:00:00.000Z', app: 'e2e-camera 1.0', actions: ['created'], ai: 'none', location: false, checkedAt: '2026-11-30T10:00:00.000Z' };
+  r = await client.callTool({ name: 'create_post', arguments: { title: 'E2E 凭证影集', slug: 'e2e-cr-essay', kind: 'essay', status: 'published', essay: { layout: 'single', photos: [{ src: 'https://img.example/e2e.jpg', alt: '示例', caption: '示例照片', credit: '', width: 1200, height: 800, exif: { camera: '', lens: '', focal: '', aperture: '', shutter: '', iso: '', date: '' }, notes: null, cr: crSummary }] } } });
+  assert(!r.isError && r.structuredContent.essay?.photos?.[0]?.cr?.issuer === 'E2E Test Signer', 'create_post 写入带内容凭证的影集');
   // 1.65：AI 爬虫策略——关掉问答类，下面的构建应写出对应的 robots.txt（训练类默认就不允许）
   r = await client.callTool({ name: 'update_settings', arguments: { ai: { answer: false } } });
   assert(!r.isError && r.structuredContent.ai?.answer === false && r.structuredContent.ai?.train === false, 'update_settings 设置 AI 爬虫策略');
@@ -217,6 +221,11 @@ try {
   assert(rss.includes(`<link>https://blog.example.com/posts/${slug}/</link>`), 'rss.xml 含 MCP 发布的文章（绝对链接）');
   assert(JSON.parse(readFileSync(join(webDir, 'dist', 'feed.json'), 'utf8')).items.length > 0, 'feed.json 有效');
   assert(readFileSync(join(webDir, 'dist', '_headers'), 'utf8').includes('https://api.github.com'), 'CSP 允许读取 GitHub 公开 API（开源页星标）');
+  // 1.66：影集页上的内容凭证小标签；CSP 允许编译 WASM 与 blob: Worker（上传时验证凭证用）
+  const crHtml = readFileSync(join(webDir, 'dist', 'posts', 'e2e-cr-essay', 'index.html'), 'utf8');
+  assert(crHtml.includes('class="cred cred--valid"') && crHtml.includes('E2E Test Signer'), '影集页显示内容凭证（签发者、状态）');
+  const headers = readFileSync(join(webDir, 'dist', '_headers'), 'utf8');
+  assert(headers.includes("script-src 'self' 'wasm-unsafe-eval'") && headers.includes("worker-src 'self' blob:"), "CSP 允许 'wasm-unsafe-eval' 与 blob: Worker");
   // 1.65：robots.txt（Content Signals + 两组爬虫）、Markdown 副本、llms.txt
   const robots = readFileSync(join(webDir, 'dist', 'robots.txt'), 'utf8');
   assert(robots.includes('Content-Signal: search=yes, ai-input=no, ai-train=no') && /User-agent: GPTBot[\s\S]*?Disallow: \//.test(robots) && /User-agent: OAI-SearchBot[\s\S]*?Disallow: \//.test(robots), 'robots.txt 按设置写出 Content Signals 与训练 / 问答两组');

@@ -50,6 +50,7 @@
 | **1.63.0** | 通用内容后台 | 站长后台（内容栏目）· 技术（MCP） | 26 个内容栏目共用后台：字段表 / 数据结构生成表单 + JSON 编辑、与 Worker 同一份校验实时检查（aria-invalid、问题定位）、前台视图预览、复制 / 删除 / 导出导入；MCP list_content / get_content / upsert_content / delete_content；栏目登记表 content-sections（core）+ content-registry（worker），26 段站长路由改为遍历；JS 总量预算 690 → 710（只增懒加载块） | 无 |
 | **1.64.0** | MCP 扩展能力 | 技术（MCP） | 删除 / 覆盖前确认（2026 多轮请求 + 表单 elicitation，拒绝 / 取消不执行，老客户端不变）；MCP Apps 预览卡片（ui://winston-blog/preview.html，官方 AppBridge 验收）；Skills over MCP 技能 blog-content（SKILL.md + 26 份栏目字段说明，sha256 摘要，官方 SkillsClient 验收）；栏目表加公开路径，新建模板移入 @blog/core | Tasks 扩展：SKIPPED（官方 SDK 2.4 无 2026 Tasks 运行时） |
 | **1.65.0** | AI 爬虫策略与 Markdown 副本 | 站长后台（展示设置）· 全站（robots.txt、llms.txt、index.md） | 设置 ai（train / answer / llmsTxt，默认不允许训练、允许问答），robots.txt 写 Content Signals 与训练 / 问答两组爬虫，后台实时预览；文章与 26 个栏目条目的 Markdown 副本（rel=alternate）、llms.txt；字段中文名补齐并移入 core；首屏 JS 只多 0.1 KB | Search for Agents / Markdown for Agents / pay per crawl：SKIPPED（见 docs/ai-crawlers.md） |
+| **1.66.0** | 照片来源凭证（C2PA） | 摄影（影集）· 站长后台（写文章） | 上传前在浏览器里验证内嵌的 C2PA 凭证（官方 c2pa-web 按需加载，不发网络请求，不取远程凭证），摘要随影集照片保存、页面「内容凭证」小标签；无效凭证提醒；AI 来源与训练声明；不做 AI 图检测；CSP 放开 wasm-unsafe-eval 与 blob: Worker；JS 总量预算 710 → 730 | 保留原文件 / 信任列表 / 会员作品：SKIPPED（见 docs/content-credentials.md） |
 
 每一版的固定流程：先写失败的测试（保存失败日志）→ 实现 → web / worker 单元测试 → 新的 E2E（1280 浅色 + 390 深色，axe 0）→
 全量回归 → README / CHANGELOG / 版本号 → PR + CI（含 Pages 敏感字符串检查）→ squash 合并 → 发布 + `chore-freeze-1nn` → 线上验证。

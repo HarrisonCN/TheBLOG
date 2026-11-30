@@ -4,7 +4,9 @@
  * - 拍摄手记：地点只写粗略地名（不接受坐标），光线 / 器材 / 参数 / 想法。
  * - 正文 :::map 只保存 0.1°（约 11 km）精度的坐标；:::audio 只接受 https 或本站上传的音频路径。
  * 校验是严格的：多余字段、超长、控制字符、尖括号、不安全的链接都会报错（路径形如 photos.2.exif.iso）。
+ * - 1.66：照片可以带 C2PA 内容凭证摘要（cr，上传前在浏览器里验证，见 content-credentials.ts）。
  */
+import { validateCredentials, type CredentialSummary } from './content-credentials';
 
 export type EssayLayout = 'grid' | 'single' | 'diptych';
 export const ESSAY_LAYOUTS: readonly EssayLayout[] = ['grid', 'single', 'diptych'];
@@ -60,6 +62,8 @@ export interface EssayPhoto {
   notes: ShotNote | null;
   /** L25：从这张照片开始新的一章（章节标题，≤ 40 字；没有就不输出这个字段） */
   chapter?: string;
+  /** 1.66：上传前验证的 C2PA 内容凭证摘要（没有就不输出这个字段） */
+  cr?: CredentialSummary;
 }
 export interface Essay {
   layout: EssayLayout;
@@ -158,7 +162,7 @@ export function validateExif(v: unknown, path: string, issues: Issue[]): EssayEx
   return out;
 }
 
-const PHOTO_KEYS = ['src', 'alt', 'caption', 'credit', 'width', 'height', 'exif', 'notes', 'chapter'] as const;
+const PHOTO_KEYS = ['src', 'alt', 'caption', 'credit', 'width', 'height', 'exif', 'notes', 'chapter', 'cr'] as const;
 export const MAX_CHAPTER = 40;
 
 /** 影集 JSON 的严格校验；null / undefined 返回 null（普通文章）。 */
@@ -195,7 +199,9 @@ export function validateEssay(v: unknown): { essay: Essay | null; issues: Issue[
     const exif = validateExif(o.exif, `${p}exif.`, issues);
     const notes = validateShotNote(o.notes, `${p}notes.`, issues).note;
     const chapter = text(o, 'chapter', MAX_CHAPTER, p, issues);
-    return { src: src ?? '', alt, caption, credit, width, height, exif, notes, ...(chapter ? { chapter } : {}) };
+    const cr = validateCredentials(o.cr, `${p}cr`);
+    issues.push(...cr.issues);
+    return { src: src ?? '', alt, caption, credit, width, height, exif, notes, ...(chapter ? { chapter } : {}), ...(cr.cr ? { cr: cr.cr } : {}) };
   });
   if (!photos.length && Array.isArray(v.photos)) issues.push({ path: 'photos', message: '影集至少需要 1 张照片' });
   return { essay: { layout, photos }, issues };

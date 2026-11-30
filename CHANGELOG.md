@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.66.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.66.0) — 2026-11-30
+
+_L66 · 照片来源凭证（C2PA）_
+
+### 新功能 Features
+
+- **c2pa:** 照片来源凭证——上传前在浏览器里验证 C2PA，影集页显示「内容凭证」 (4873b24)
+
+### 测试 Tests
+
+- **c2pa:** 照片来源凭证 — 测试先行（fail-before） (2598070)
+
+### 文档 Docs
+
+- L66 照片来源凭证（docs/content-credentials.md）、性能预算记录、架构后续、README、ROADMAP 1.66.0 (cd3f5de)
+
+### 构建 Build
+
+- **web:** 加入 @contentauth/c2pa-web 0.17.2（固定版本） (9b26798)
+
 ## [1.65.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.65.0) — 2026-11-30
 
 _L65 · AI 爬虫策略与 Markdown 副本_

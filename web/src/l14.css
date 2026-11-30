@@ -175,3 +175,18 @@ html.story-open { overflow: hidden; }
   .md-details > summary::before, .shot-notes > summary::before { transition: none; }
 }
 :root[data-motion="off"] .map-pin__halo { animation: none; }
+
+/* ---------- 1.66 内容凭证（C2PA） ---------- */
+.cred { margin: 0.35em 0 0; font-size: 0.78rem; color: var(--muted); }
+.cred summary { display: inline-flex; align-items: center; gap: 0.45em; cursor: pointer; list-style: none; border-radius: 6px; }
+.cred summary::-webkit-details-marker { display: none; }
+.cred summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cred__k { padding: 0 0.4em; border-radius: 4px; background: var(--soft); color: var(--heading); font-family: var(--mono); font-weight: 700; letter-spacing: 0.04em; }
+.cred__ai { padding: 0 0.45em; border-radius: 999px; background: rgb(124 58 237 / 0.12); color: #6d28d9; font-weight: 600; }
+:root[data-theme="dark"] .cred__ai { color: #c4b5fd; }
+.cred--invalid summary { color: #b45309; font-weight: 600; }
+:root[data-theme="dark"] .cred--invalid summary { color: #fbbf24; }
+.cred__dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.2em 0.8em; margin: 0.45em 0 0; padding: 0.55em 0.7em; border: 1px solid var(--hairline); border-radius: 10px; background: var(--tile); color: var(--text); }
+.cred__dl dt { color: var(--muted); }
+.cred__dl dd { margin: 0; overflow-wrap: anywhere; }
+
