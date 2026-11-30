@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { validatePlaylist, type PlaylistItem } from '@blog/core/music-core';
+import { DEFAULT_AI_POLICY } from '@blog/core/ai-policy';
 
 const SAFE_URL = /^(https?:\/\/[^\s<>"']+|\/[^\s<>"']*)$/i;
 const LINK_URL = /^(https?:\/\/[^\s<>"']+|mailto:[^\s<>"']+|\/[^\s<>"']*)$/i;
@@ -114,9 +115,15 @@ export const settingsSchema = z.object({
   heroImage: optionalUrl.describe('首页横幅背景图'),
   heroSubtitles: z.array(z.string().trim().min(1).max(100)).max(10).describe('横幅打字机轮播副标题'),
   announcement: z.string().max(2000).describe('侧栏公告栏（Markdown）'),
+  // 1.65：AI 爬虫策略（预渲染时写进 robots.txt / llms.txt）
+  ai: z.object({
+    train: z.boolean().describe('允许 AI 训练类爬虫（GPTBot、ClaudeBot、Google-Extended……）'),
+    answer: z.boolean().describe('允许 AI 问答 / 搜索类爬虫（OAI-SearchBot、Claude-SearchBot、PerplexityBot……）'),
+    llmsTxt: z.boolean().describe('生成 /llms.txt'),
+  }),
 });
 export type Settings = z.infer<typeof settingsSchema>;
-export const settingsPatchSchema = settingsSchema.partial().extend({ sections: settingsSchema.shape.sections.partial().optional() });
+export const settingsPatchSchema = settingsSchema.partial().extend({ sections: settingsSchema.shape.sections.partial().optional(), ai: settingsSchema.shape.ai.partial().optional() });
 
 export const DEFAULT_SETTINGS: Settings = {
   siteTitle: 'Winston 的博客',
@@ -129,6 +136,7 @@ export const DEFAULT_SETTINGS: Settings = {
   heroImage: '',
   heroSubtitles: [],
   announcement: '',
+  ai: { ...DEFAULT_AI_POLICY },
 };
 
 export const DEFAULT_PROFILE: Profile = {

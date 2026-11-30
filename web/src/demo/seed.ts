@@ -6,6 +6,7 @@
  * - 头像 SVG 与背景音乐（合成的原创旋律）为本仓库原创。
  * 不包含任何真实账号、密钥或个人隐私信息。
  */
+import { DEFAULT_AI_POLICY } from '@blog/core/ai-policy';
 import type { SectionMap } from '../sections';
 import type { PlaylistItem } from '@blog/core/music-core';
 import { createSectionSeed } from './sections-seed';
@@ -646,6 +647,7 @@ ${credit('baltic-view')}`,
       heroImage: photo('hero-lake').replace('-1280.', '-1920.'),
       heroSubtitles: ['用镜头记录光影，用文字整理生活', '摄影 · 产品体验 · 前端动效', '慢慢走，好好看'],
       announcement: '欢迎来到我的博客 👋 这里是**演示站点**：可以随意进入后台试试写文章、改主题，所有改动只保存在你的浏览器里。',
+      ai: { ...DEFAULT_AI_POLICY },
     },
     friends: [
       { name: 'Motionary', url: 'https://github.com/HarrisonCN/Motionary', avatar: '', description: '这个博客用到的动效库：组件、特效与运行时。' },

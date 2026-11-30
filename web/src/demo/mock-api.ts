@@ -4,6 +4,7 @@
  * 每位访客的改动只留在自己的浏览器里。没有服务器、没有真实账号、没有密钥。
  */
 import { stripMetadata } from '@blog/core/exif';
+import { normalizeAiPolicy } from '@blog/core/ai-policy';
 import type { Album, CategoryCount, ContentKey, Favorite, Friend, Post, PostSummary, Profile, SearchDoc, Settings, SocialIcon, TagCount } from '../types';
 import { createSeed, demoPlaylist, withFixturePosts, DEMO_OTP, DEMO_PASSWORD, type DemoDb } from './seed';
 import { compareOrder, pageOf, parsePageQuery } from '@blog/core/post-page-core';
@@ -1048,7 +1049,7 @@ export class DemoBackend {
       if (path === '/api/notes') return ok({ notes: this.db().notes.filter((n) => !n.hidden) });
       if (path === '/api/members/me') return ok({ member: publicMember(this.withDesigns(this.memberFrom(headers))) });
       if (path === '/api/profile') return ok(this.db().profile);
-      if (path === '/api/settings') return ok(this.db().settings);
+      if (path === '/api/settings') return ok({ ...this.db().settings, ai: normalizeAiPolicy(this.db().settings.ai) });
       if (path === '/api/auth/session') {
         const c = this.csrf();
         return ok(c ? { authenticated: true, csrfToken: c } : { authenticated: false });
@@ -1219,7 +1220,7 @@ export class DemoBackend {
         if (m === 'PATCH' || m === 'PUT') return ok(this.updateProfile(body));
       }
       if (sub === '/settings') {
-        if (m === 'GET') return ok(this.db().settings);
+        if (m === 'GET') return ok({ ...this.db().settings, ai: normalizeAiPolicy(this.db().settings.ai) });
         if (m === 'PATCH' || m === 'PUT') return ok(this.updateSettings(body));
       }
       if (sub === '/images' && m === 'POST') return ok(this.image(body), 201);
@@ -1523,7 +1524,7 @@ export class DemoBackend {
     const o = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>;
     const issues: Issue[] = [];
     const db = structuredClone(this.db());
-    const next: Settings = { ...db.settings, sections: { ...db.settings.sections } };
+    const next: Settings = { ...db.settings, sections: { ...db.settings.sections }, ai: normalizeAiPolicy(db.settings.ai) };
     const siteTitle = strField(o, 'siteTitle', issues, { min: 1, max: 80 });
     const siteDescription = strField(o, 'siteDescription', issues, { max: 200 });
     if (siteTitle !== undefined) next.siteTitle = siteTitle;
@@ -1547,6 +1548,14 @@ export class DemoBackend {
         if (s[k] === undefined) continue;
         if (typeof s[k] !== 'boolean') issues.push({ path: `sections.${k}`, message: '必须是布尔值' });
         else next.sections[k] = s[k] as boolean;
+      }
+    }
+    if (o.ai !== undefined) {
+      const a = (o.ai ?? {}) as Record<string, unknown>;
+      for (const k of ['train', 'answer', 'llmsTxt'] as const) {
+        if (a[k] === undefined) continue;
+        if (typeof a[k] !== 'boolean') issues.push({ path: `ai.${k}`, message: '必须是布尔值' });
+        else next.ai[k] = a[k] as boolean;
       }
     }
     const heroImage = imageUrlField(o, 'heroImage', issues);
