@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.64.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.64.0) — 2026-11-30
+
+_L64 · MCP 扩展能力_
+
+### 新功能 Features
+
+- **mcp:** 删除 / 覆盖前确认、MCP Apps 预览卡片、技能 blog-content (43ebe67)
+
+### 重构 Refactoring
+
+- **core:** 栏目表加公开路径，新建模板移入 @blog/core (8331a6a)
+
+### 测试 Tests
+
+- **mcp:** 删除前确认、MCP Apps 预览视图、技能 blog-content — 测试先行（fail-before） (8a99575)
+
+### 文档 Docs
+
+- L64 MCP 扩展能力（mcp-clients：确认、预览卡片、技能；Tasks 暂缓原因）、架构后续、README、ROADMAP 1.64.0 (e4f0f10)
+
 ## [1.63.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.63.0) — 2026-11-29
 
 _L63 · 通用内容后台_
