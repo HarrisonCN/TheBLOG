@@ -44,6 +44,7 @@ export const COMMUNITY_TOOLS: ToolDef[] = [
     description: 'show 恢复显示（清零举报）/ hide 隐藏 / delete 删除。',
     input: c.noteModerateSchema,
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+    confirm: (a) => (a.action === 'delete' ? `永久删除便利贴 #${a.id}？删除后不能恢复。` : null),
     run: (env, a) => c.moderateNote(env, a),
   },
   {
@@ -60,6 +61,7 @@ export const COMMUNITY_TOOLS: ToolDef[] = [
     description: 'kind=files：approve / reject / delete；kind=voice：read / delete。',
     input: c.inboxActionSchema,
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+    confirm: (a) => (a.action === 'delete' ? `永久删除收件箱里的${a.kind === 'voice' ? '语音留言' : '文件'} #${a.id}？删除后不能恢复。` : null),
     run: (env, a) => c.inboxAction(env, a),
   },
   {
