@@ -57,3 +57,11 @@
 - 后续：① 设置改了以后自动触发一次 Pages 构建（现在要等下次部署）；② 名单随各家新爬虫更新时，可以考虑从 Cloudflare 的已知爬虫列表生成；
   ③ 想强制拦截时在 Cloudflare 的 WAF / Bot 管理里配，robots.txt 只是声明。
 
+## 1.66.0 照片来源凭证（已完成）与后续
+- 读取与验证在浏览器里（`web/src/photo-upload.ts` → `web/src/c2pa-client.ts`，官方 `@contentauth/c2pa-web` 0.17.2）：先用 `@blog/core/c2pa-read` 的 `hasC2pa` 嗅探，
+  有内嵌凭证才加载库与 WASM；`Context` 关掉远程 manifest 与 OCSP。摘要类型、校验与说明在 `@blog/core/content-credentials`（影集校验与页面都用，保持很小）。
+- CSP：正式站 `script-src` 加 `'wasm-unsafe-eval'`、加 `worker-src 'self' blob:`。
+- 后续：① 保留原文件（站长可选，需要确认文件与凭证里都没有位置，服务端 `storeImage` 相应放行）；② 核对 C2PA 信任列表（需要网络与 CSP）；
+  ③ 会员作品保存与显示凭证；④ 正文图片（Markdown）目前不保存凭证。
+- 依赖审计：加入 c2pa-web 前后 `npm audit` 都是同样 3 个问题，都在开发依赖（vitest 4 的 @vitest/mocker、happy-dom 20），与这一版无关；修复要和 vitest / happy-dom 的大版本升级一起评估。
+

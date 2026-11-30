@@ -53,7 +53,7 @@ worker/                 Cloudflare Worker（TypeScript）
   migrations/           D1 迁移（0002 是种子：欢迎文章 + 占位资料 + 默认设置）
   scripts/hash-secret.mjs  生成密码哈希 / API token / JWT 密钥
   test/                 vitest：API、鉴权、MCP（真实本地 D1/R2，经 wrangler getPlatformProxy）
-packages/core/          @blog/core：web 与 worker 共用的纯函数核心（56 个模块：各栏目的校验 / 排序 / 格式化、content-kit、exif、内容栏目表与新建模板、MCP Apps 预览视图、AI 爬虫策略与 robots / llms.txt / Markdown 副本…），只有一份源码，
+packages/core/          @blog/core：web 与 worker 共用的纯函数核心（58 个模块：各栏目的校验 / 排序 / 格式化、content-kit、exif、内容栏目表与新建模板、MCP Apps 预览视图、AI 爬虫策略与 robots / llms.txt / Markdown 副本、C2PA 内容凭证…），只有一份源码，
                         两边都从 @blog/core/<模块> 导入；零依赖，按 Workers 运行时做类型检查（1.61 起；以前 web/src 与 worker/src 各一份副本）
 web/                    前端（Vite + TypeScript，无框架）
   src/render.ts         纯函数视图（浏览器与构建期预渲染共用）；内容栏目的视图按路由懒加载（src/route-views.ts）
@@ -71,6 +71,7 @@ docs/security.md        账号安全与隐私：会话、Passkey、安全记录�
 docs/sections.md        栏目地图：9 个栏目、每个功能属于哪个栏目、身份可见性、新增功能怎么挂栏目
 docs/content-admin.md   通用内容后台与 MCP 内容工具（1.63）
 docs/ai-crawlers.md     AI 爬虫策略、Markdown 副本与 llms.txt（1.65）
+docs/content-credentials.md  照片来源凭证（C2PA）（1.66）
 scripts/ops/            部署后冒烟、D1 备份 / 恢复、回滚脚本（backup.yml / rollback.yml / deploy.yml 调用）
 scripts/e2e.mjs         端到端测试
 ```
@@ -154,6 +155,7 @@ scripts/e2e.mjs         端到端测试
 - **通用内容后台（L63 · 1.63.0）**：1.33–1.58 的 26 个内容栏目以前只有站长接口、没有后台界面，现在后台多了 **内容栏目**：按栏目列出条目（含草稿），表单或 JSON 两种方式编辑——有 content-kit 字段表的栏目按字段表生成下拉 / 日期 / 数值范围 / 开关，其余按数据结构生成，数组项可增删、上下移；每次输入都用该栏目自己的校验（`@blog/core` 里与 Worker 同一份）实时检查，问题逐条定位到输入框；预览用前台同一个视图渲染详情页（草稿也能看）；复制、删除、导出 / 导入 JSON。MCP 多了 `list_content` / `get_content` / `upsert_content` / `delete_content` 四个站长工具（按 `section` 选栏目，与 HTTP 接口同一份校验与存储）。26 个栏目登记在一张表（`packages/core/src/content-sections.ts`），Worker 的 26 段站长路由改成遍历这张表。不需要数据库迁移。见 [docs/content-admin.md](docs/content-admin.md)。
 - **MCP 扩展能力（L64 · 1.64.0）**：跟进 MCP 2026 年的三个扩展。① **删除 / 覆盖前确认**：支持 elicitation 的 2026 客户端调用 `delete_post`、`delete_content`、整表替换等工具时，先收到一个确认表单（`input_required` 多轮请求），用户确认才执行，拒绝则返回 `cancelled`；老客户端行为不变。② **预览卡片（MCP Apps）**：`get_post`、`get_content`、`upsert_content` 的结果在 Claude、VS Code 等客户端里显示成排版好的卡片（标题、状态、封面、字段概览），已发布的带「在站点打开」。③ **技能 `blog-content`（Skills over MCP）**：教代理怎样把内容一次写对，附 26 个栏目的字段说明（从字段表与新建模板生成，带 sha256 摘要供客户端校验），只对站长令牌可见。不需要数据库迁移。见 [docs/mcp-clients.md](docs/mcp-clients.md)。
 - **AI 爬虫策略与 Markdown 副本（L65 · 1.65.0）**：后台「展示设置 → AI 与爬虫」三个开关（也能用 MCP `update_settings` 改）：默认**不允许训练类爬虫**（GPTBot、ClaudeBot、Google-Extended……）、**允许问答 / 搜索类**（OAI-SearchBot、Claude-SearchBot、PerplexityBot……），这样不被拿去训练、仍能在 AI 回答里被引用；构建时写进 robots.txt（含 Cloudflare 的 Content Signals），表单里实时预览。每篇文章、每个内容栏目条目旁边多一份 `index.md`（Markdown 副本，页面用 `rel="alternate"` 指向它），另有 `/llms.txt` 站点目录。不需要数据库迁移。见 [docs/ai-crawlers.md](docs/ai-crawlers.md)。
+- **照片来源凭证（L66 · 1.66.0）**：上传照片时，如果文件里嵌着 C2PA 内容凭证（相机、Adobe 软件、生图工具写入的签名记录），先在浏览器里用官方 `@contentauth/c2pa-web` 验证（只在有凭证时按需加载，不发网络请求），再照旧去掉元数据上传；验证结果压成摘要跟着影集照片保存，页面上 EXIF 条下多一个「内容凭证」小标签：签名是否有效、签发者、工具、操作、是否用了生成式 AI、作者对 AI 训练的声明。被改过的文件显示无效。不做 AI 图检测。正式站 CSP 放开 `wasm-unsafe-eval` 与 blob: Worker。不需要数据库迁移。见 [docs/content-credentials.md](docs/content-credentials.md)。
 - **MCP**：`/mcp`，工具 `list_posts` `get_post` `create_post` `update_post` `delete_post` `publish_post` `get_profile` `update_profile` `get_settings` `update_settings` `upload_image` 以及社区工具 `list_members` `grant_badge` `revoke_badge` `list_sticky_notes` `moderate_sticky_note` `list_inbox` `moderate_inbox` `get_festivals` `set_festivals` `set_projects`，以及 `update_section`（整体替换一个扩展栏目；`get_site_content` 可读取全部栏目）；L20 起还有按令牌作用域分级的开放工具 `whoami` `search_public_works` `get_public_work` `list_public_posts` `get_public_profile` `list_topics`（只读公开）、`list_my_works` `get_my_work` `create_my_work` `update_my_work` `publish_my_work` `delete_my_work`（作者）、`list_moderation_queue` `moderate_content` `list_webmentions` `moderate_webmention`（审核员）。详见 [docs/mcp-clients.md](docs/mcp-clients.md)。
 
 ## API
@@ -239,7 +241,7 @@ npm run dev:web        # 前端    http://localhost:5173 （/api、/mcp 代理�
 
 ```bash
 npm run typecheck
-npm test               # worker 518 个 + web 1029 个单元测试（含 CI 里每次都跑的 D1 恢复演练）
+npm test               # worker 520 个 + web 1040 个单元测试（含 CI 里每次都跑的 D1 恢复演练）
 npm run e2e            # wrangler dev + 官方 MCP 客户端 v2（2026-07-28 与 2025 握手两个修订）建文、改文、发布 → 前端构建 → 检查生成的页面
 ```
 
