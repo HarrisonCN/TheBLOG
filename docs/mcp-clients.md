@@ -36,6 +36,45 @@
 | `list_content` / `get_content` | 内容栏目（1.33–1.58 的 26 个）的条目列表 / 完整 JSON | 1.63 起；`section` 选栏目（`glossary`、`threads`…），含草稿 |
 | `upsert_content` / `delete_content` | 整份写入 / 删除一个内容栏目条目 | 与站长后台、`/api/admin` 同一份校验；失败返回逐项问题。见 [content-admin.md](content-admin.md) |
 
+## 1.64 起的扩展能力
+
+三项都按 MCP 规范的扩展声明（`server/discover` / `initialize` 的 `capabilities`：`resources`、`extensions["io.modelcontextprotocol/ui"]`、`extensions["io.modelcontextprotocol/skills"]`），
+不支持的客户端照旧只用工具，行为不变。
+
+### 删除 / 覆盖前确认（2026-07-28 多轮请求 + elicitation）
+
+- 带 `destructiveHint` 的工具执行前先请用户确认：`delete_post`、`delete_content`、`update_friends` / `update_gallery` / `update_favorites` / `update_section`（整表替换）、
+  `revoke_badge`、`set_festivals`、`set_projects`、`delete_my_work`（作者令牌删自己的作品）；`moderate_guestbook` / `moderate_sticky_note` / `moderate_inbox` 只有 `action: "delete"` 时确认。
+- 条件：2026 修订的请求，且客户端在 `_meta["io.modelcontextprotocol/clientCapabilities"]` 里声明了表单式 `elicitation`（`{}` 或 `{ form: {} }`）。
+- 过程：`tools/call` 先返回 `resultType: "input_required"`，`inputRequests.confirm` 是一个 `elicitation/create` 表单（一个 `confirm` 布尔字段，提示里写明删什么）；
+  客户端带 `inputResponses.confirm` 重试同一个调用。`action: "accept"` 且 `confirm: true` 才执行；拒绝、取消、没勾选都返回
+  `structuredContent: { cancelled: true, action }`，不执行，审计记录 `not_confirmed:<action>`。
+- 官方 TypeScript SDK v2 会自动完成这一轮：构造 `Client` 时声明 `capabilities: { elicitation: { form: {} } }`，再
+  `client.setRequestHandler('elicitation/create', …)` 返回用户的选择即可（`npm run e2e` 里有拒绝与确认两种）。
+- 没有这项能力的客户端（包括所有 2025 握手修订的客户端）照旧直接执行，由宿主按 `destructiveHint` 自己弹确认。
+
+### 预览卡片（MCP Apps）
+
+- `get_post`、`get_content`、`upsert_content` 的工具定义带 `_meta.ui.resourceUri: "ui://winston-blog/preview.html"`。
+- `resources/read` 返回自包含的 HTML（`text/html;profile=mcp-app`，内联样式与脚本，不加载外部脚本）；`_meta.ui.csp.resourceDomains`
+  只放行站点（`SITE_URL`）与 Worker 自己的 origin（R2 图片在 `/api/` 下）。宿主把它放进沙箱 iframe，按 MCP Apps 协议
+  （`ui/initialize` → `ui/notifications/tool-result`）把工具结果交给它，显示标题、状态、日期、简介、封面和字段概览。
+- 已发布的条目在结果里带 `url`（`SITE_URL` + 栏目公开路径，文章是 `/posts/<slug>/`），卡片上的「在站点打开」经 `ui/open-link` 交给宿主打开；
+  没配置 `SITE_URL` 时不带链接。数据一律当文字显示，不执行其中的 HTML。
+- 验收：单测在 happy-dom 里按协议跑视图脚本；另用官方 `@modelcontextprotocol/ext-apps` 2.0.4 的 `AppBridge`（宿主端）在 Chromium 的沙箱 iframe 里
+  验证了握手、主题、渲染、`ui/open-link`、`size-changed`、`ui/resource-teardown`（浅色 / 深色，无页面报错）。
+
+### 技能 `blog-content`（Skills over MCP，SEP-2640）
+
+- `skills/list` / `skills/get` 列出一个技能 `skill://winston-blog/blog-content/SKILL.md`；文件用 `resources/read` 读取，每个文件带 `sha256:` 摘要与字节数，
+  客户端（例如官方 `SkillsClient`）读的时候逐一校验。
+- 内容：`SKILL.md` 讲工作流程（先读后写、整份写回、新内容先存草稿、slug 规则、按校验问题逐条修正、可选字段整个省略、删除要确认），
+  另有 26 份 `references/<栏目>.md`：参数、公开路径、字段说明——有字段表的 8 个栏目直接用字段表（类型、长度、枚举、必填 / 可选），
+  其余用新建模板（`@blog/core/content-templates`）列出数据结构。
+- 只对站长令牌（admin 作用域）可见；其他令牌的 `resources/list` 只有预览视图。
+- Tasks 扩展这一版没有做：官方 SDK 2.4 对 2026 修订还没有 Tasks 的运行时，没法用官方客户端验收；Worker 上的长任务还需要 Durable Object 或队列。
+  见 [architecture-followups.md](architecture-followups.md)。
+
 ## 方式一：客户端直连 Worker
 
 生成 token：
