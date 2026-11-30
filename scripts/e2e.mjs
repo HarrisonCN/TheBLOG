@@ -169,6 +169,9 @@ try {
   assert(!r.isError && r.structuredContent.status === 'published', 'publish_post 发布');
   r = await client.callTool({ name: 'update_settings', arguments: { featuredSlugs: ['welcome', slug] } });
   assert(!r.isError, 'update_settings 设置精选');
+  // 1.65：AI 爬虫策略——关掉问答类，下面的构建应写出对应的 robots.txt（训练类默认就不允许）
+  r = await client.callTool({ name: 'update_settings', arguments: { ai: { answer: false } } });
+  assert(!r.isError && r.structuredContent.ai?.answer === false && r.structuredContent.ai?.train === false, 'update_settings 设置 AI 爬虫策略');
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
   r = await client.callTool({ name: 'upload_image', arguments: { dataBase64: png.toString('base64'), contentType: 'image/png', alt: 'pixel' } });
   assert(!r.isError && (await fetch(BASE + r.structuredContent.url)).status === 200, 'upload_image 写入 R2 并可读取');
@@ -214,6 +217,14 @@ try {
   assert(rss.includes(`<link>https://blog.example.com/posts/${slug}/</link>`), 'rss.xml 含 MCP 发布的文章（绝对链接）');
   assert(JSON.parse(readFileSync(join(webDir, 'dist', 'feed.json'), 'utf8')).items.length > 0, 'feed.json 有效');
   assert(readFileSync(join(webDir, 'dist', '_headers'), 'utf8').includes('https://api.github.com'), 'CSP 允许读取 GitHub 公开 API（开源页星标）');
+  // 1.65：robots.txt（Content Signals + 两组爬虫）、Markdown 副本、llms.txt
+  const robots = readFileSync(join(webDir, 'dist', 'robots.txt'), 'utf8');
+  assert(robots.includes('Content-Signal: search=yes, ai-input=no, ai-train=no') && /User-agent: GPTBot[\s\S]*?Disallow: \//.test(robots) && /User-agent: OAI-SearchBot[\s\S]*?Disallow: \//.test(robots), 'robots.txt 按设置写出 Content Signals 与训练 / 问答两组');
+  const postMd = join(webDir, 'dist', 'posts', slug, 'index.md');
+  assert(existsSync(postMd) && readFileSync(postMd, 'utf8').startsWith('# 来自 MCP 的文章\n') && readFileSync(postMd, 'utf8').includes('## MCP 写的小节'), `生成 Markdown 副本 posts/${slug}/index.md`);
+  assert(html.includes(`<link rel="alternate" type="text/markdown" title="Markdown" href="/posts/${slug}/index.md" />`), '文章页 <head> 指向 Markdown 副本');
+  const llms = readFileSync(join(webDir, 'dist', 'llms.txt'), 'utf8');
+  assert(llms.startsWith('# Winston 的博客\n') && llms.includes(`(https://blog.example.com/posts/${slug}/index.md)`), 'llms.txt 列出文章的 Markdown 副本');
   const bi = JSON.parse(readFileSync(join(webDir, 'dist', 'build.json'), 'utf8'));
   assert(bi.version === rootPkg.version && /^[0-9a-f]{64}$/.test(bi.bundleHash ?? ''), `dist/build.json 版本 ${bi.version}、bundle ${String(bi.bundleHash).slice(0, 12)}`);
   console.log('\n✅ E2E 全部通过');
