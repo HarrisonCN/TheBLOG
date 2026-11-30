@@ -10,6 +10,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:f
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
+import { SkillsClient } from '@modelcontextprotocol/client/ext/skills';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const workerDir = join(root, 'worker');
@@ -110,6 +111,44 @@ try {
   const prof = await modern.callTool({ name: 'get_profile', arguments: {} });
   assert(!prof.isError && typeof prof.structuredContent === 'object', '2026 修订 tools/call（get_profile）');
   await modern.close();
+
+  // 1.64：删除前确认（2026 多轮请求 + elicitation）。客户端声明表单 elicitation，SDK 用注册的处理函数自动回应并重试。
+  const asked = [];
+  const confirming = (answer) => {
+    const c = new Client({ name: 'blog-e2e-confirm', version: '1.0.0' }, { capabilities: { elicitation: { form: {} } }, versionNegotiation: { mode: { pin: '2026-07-28' } } });
+    c.setRequestHandler('elicitation/create', async (req) => {
+      asked.push(req.params.message);
+      return answer;
+    });
+    return c;
+  };
+  const yes = confirming({ action: 'accept', content: { confirm: true } });
+  await yes.connect(mcpTransport());
+  let cr = await yes.callTool({ name: 'create_post', arguments: { title: 'E2E 确认删除', slug: 'e2e-confirm-delete', contentMd: 'x' } });
+  assert(!cr.isError && asked.length === 0, '新建不需要确认');
+  const no = confirming({ action: 'decline' });
+  await no.connect(mcpTransport());
+  cr = await no.callTool({ name: 'delete_post', arguments: { slug: 'e2e-confirm-delete' } });
+  assert(asked.length === 1 && asked[0].includes('e2e-confirm-delete') && cr.structuredContent?.cancelled === true, `delete_post 先请用户确认；拒绝时不执行（${asked[0] ?? '没有确认请求'}）`);
+  assert(!(await yes.callTool({ name: 'get_post', arguments: { slug: 'e2e-confirm-delete' } })).isError, '拒绝后文章仍在');
+  cr = await yes.callTool({ name: 'delete_post', arguments: { slug: 'e2e-confirm-delete' } });
+  assert(!cr.isError && asked.length === 2 && cr.structuredContent?.cancelled !== true, '确认后 delete_post 执行');
+  assert((await yes.callTool({ name: 'get_post', arguments: { slug: 'e2e-confirm-delete' } })).isError, '确认后文章已删除');
+  await no.close();
+
+  // 1.64：MCP Apps 预览视图 + Skills（官方 SkillsClient 校验每个文件的摘要与字节数）
+  const uiTools = (await yes.listTools()).tools.filter((t) => t._meta?.ui?.resourceUri).map((t) => t.name).sort();
+  assert(uiTools.join(',') === 'get_content,get_post,upsert_content', `带 MCP Apps 视图的工具：${uiTools.join(', ')}`);
+  const view = await yes.readResource({ uri: 'ui://winston-blog/preview.html' });
+  assert(view.contents[0]?.mimeType === 'text/html;profile=mcp-app' && view.contents[0].text.includes('ui/initialize'), 'resources/read 返回 MCP Apps 预览视图');
+  const skills = new SkillsClient(yes);
+  const { skills: entries } = await skills.list();
+  assert(entries.length === 1 && entries[0].frontmatter.name === 'blog-content', `skills/list：${entries.map((e) => e.frontmatter.name).join(', ')}`);
+  const manifest = await skills.read(entries[0]);
+  assert(manifest.verified === true && manifest.body?.includes('upsert_content'), 'SKILL.md 摘要校验通过');
+  const ref = await skills.read(entries[0], 'references/glossary.md');
+  assert(ref.verified === true && ref.text?.includes('section: "glossary"'), '栏目说明 references/glossary.md 摘要校验通过');
+  await yes.close();
 
   // 2025 握手修订：客户端默认（initialize），老客户端走这条路
   const client = new Client({ name: 'blog-e2e', version: '1.0.0' });
