@@ -34,5 +34,5 @@ export const LABELS: Record<string, string> = {
   // 1.70：树洞
   mood: '心情', hugs: '抱抱',
   // 1.71：互助交换
-  cat: '类别', method: '方式', owner: '发布人', wants: '想换的东西', open: '进行中', interested: '感兴趣',
+  cat: '类别', method: '方式', owner: '发布人', wants: '想换的东西', open: '进行中', interested: '感兴趣', result: '结果',
 };
