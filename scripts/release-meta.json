@@ -1,7 +1,8 @@
 {
   "$comment": "SemVer ↔ 里程碑：Lnn = 1.nn.0，修补版本 = 1.nn.x。scripts/changelog.mjs 读这里生成 CHANGELOG.md；已发布版本的段落一旦写入就冻结（squash 合并后提交明细会丢失）。",
   "releases": [
-    { "version": "1.73.0", "milestone": "L73", "from": "146e4a1b1a8abecbbde7619262e32254c0f4670c", "date": "2026-12-07", "title": "社区守则与治理" },
+    { "version": "1.74.0", "milestone": "L74", "from": "a790ff9a9083d86b1f66bad6e1e266d2e3e24369", "date": "2026-12-07", "title": "习惯打卡" },
+    { "version": "1.73.0", "milestone": "L73", "sha": "a790ff9a9083d86b1f66bad6e1e266d2e3e24369", "from": "146e4a1b1a8abecbbde7619262e32254c0f4670c", "date": "2026-12-07", "title": "社区守则与治理" },
     { "version": "1.72.0", "milestone": "L72", "sha": "146e4a1b1a8abecbbde7619262e32254c0f4670c", "from": "1c661b930432304e873f08e4dc2b4b33d4f4b329", "date": "2026-12-07", "title": "生活专栏" },
     { "version": "1.71.0", "milestone": "L71", "sha": "1c661b930432304e873f08e4dc2b4b33d4f4b329", "from": "ad1bb88", "date": "2026-12-07", "title": "互助交换" },
     { "version": "1.70.0", "milestone": "L70", "sha": "ad1bb88", "from": "711fc9f", "date": "2026-12-07", "title": "树洞" },
