@@ -81,6 +81,7 @@ docs/life.md                 生活专栏（1.72）
 docs/guidelines.md           社区守则与治理（1.73）
 docs/habits.md               习惯打卡（1.74）
 docs/wiki.md                 社区维基（1.75）
+docs/local.md                同城与校园（1.76）
 scripts/ops/            部署后冒烟、D1 备份 / 恢复、回滚脚本（backup.yml / rollback.yml / deploy.yml 调用）
 scripts/e2e.mjs         端到端测试
 ```
@@ -174,6 +175,7 @@ scripts/e2e.mjs         端到端测试
 - **社区守则与治理（L73 · 1.73.0）**：社区栏目新增 **社区守则与治理** `/guidelines/`：守则逐条写清楚，附治理透明度看板和举报表单；举报只检查、只存本机。见 [docs/guidelines.md](docs/guidelines.md)。
 - **习惯打卡（L74 · 1.74.0）**：社区栏目新增 **习惯打卡** `/habits/`：公开的打卡挑战，连续天数按北京时间算，漏了可以按规则补卡；我的打卡只存本机。见 [docs/habits.md](docs/habits.md)。
 - **社区维基（L75 · 1.75.0）**：社区栏目新增 **社区维基** `/wiki/`：大家一起写的词条，每次修改留下版本，可以对比差异，词条之间用 `[[互链]]` 互相链接。见 [docs/wiki.md](docs/wiki.md)。
+- **同城与校园（L76 · 1.76.0）**：社区栏目新增 **同城与校园** `/local/`：按城市和学校分版，推荐榜和本地帖；我的分版和投票只存本机，示例地名全部虚构。见 [docs/local.md](docs/local.md)。
 - **MCP**：`/mcp`，工具 `list_posts` `get_post` `create_post` `update_post` `delete_post` `publish_post` `get_profile` `update_profile` `get_settings` `update_settings` `upload_image` 以及社区工具 `list_members` `grant_badge` `revoke_badge` `list_sticky_notes` `moderate_sticky_note` `list_inbox` `moderate_inbox` `get_festivals` `set_festivals` `set_projects`，以及 `update_section`（整体替换一个扩展栏目；`get_site_content` 可读取全部栏目）；L20 起还有按令牌作用域分级的开放工具 `whoami` `search_public_works` `get_public_work` `list_public_posts` `get_public_profile` `list_topics`（只读公开）、`list_my_works` `get_my_work` `create_my_work` `update_my_work` `publish_my_work` `delete_my_work`（作者）、`list_moderation_queue` `moderate_content` `list_webmentions` `moderate_webmention`（审核员）。详见 [docs/mcp-clients.md](docs/mcp-clients.md)。
 
 ## API
