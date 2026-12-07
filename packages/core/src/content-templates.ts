@@ -853,5 +853,28 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       ]
     },
     "optional": []
+  },
+  "bookmarks": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "url": "",
+      "sharer": "",
+      "tags": [],
+      "note": [],
+      "votes": 0,
+      "comments": [
+        {
+          "id": "",
+          "author": "",
+          "text": ""
+        }
+      ]
+    },
+    "optional": []
   }
 };
