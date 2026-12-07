@@ -52,6 +52,7 @@ import { routePublic as routePublicLife } from './life';
 import { routePublic as routePublicGuidelines } from './guidelines';
 import { routePublic as routePublicHabits } from './habits';
 import { routePublic as routePublicWiki } from './wiki';
+import { routePublic as routePublicLocal } from './local';
 import { CONTENT_ADMIN } from './content-registry';
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
@@ -311,6 +312,11 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
   // ---------- L75 社区维基（公开：只有已发布） ----------
   if (path === '/api/wiki' || path.startsWith('/api/wiki/')) {
     const r = await routePublicWiki(req, env, path);
+    if (r) return r;
+  }
+  // ---------- L76 同城与校园（公开：只有已发布） ----------
+  if (path === '/api/local' || path.startsWith('/api/local/')) {
+    const r = await routePublicLocal(req, env, path);
     if (r) return r;
   }
   // @content:wk-public — L36+ 内容栏目挂载点（scaffold）

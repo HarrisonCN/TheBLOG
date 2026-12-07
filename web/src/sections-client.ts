@@ -76,6 +76,7 @@ export function bindSections(root: ParentNode, ctx: Ctx): void {
   if (root.querySelector('[data-guidelines], [data-guideline]')) void import('./guidelines-client').then((m) => m.bind(root));
   if (root.querySelector('[data-habit]')) void import('./habits-client').then((m) => m.bind(root));
   if (root.querySelector('[data-wiki]')) void import('./wiki-client').then((m) => m.bind(root));
+  if (root.querySelector('[data-localboards], [data-localboard]')) void import('./local-client').then((m) => m.bind(root));
   // @content:clients — L36+ 内容栏目挂载点（scaffold）
   // L28：小组（按需加载）
   if (root.querySelector('[data-groups], [data-group]')) void import('./groups-client').then((m) => m.bindGroups(root, ctx));

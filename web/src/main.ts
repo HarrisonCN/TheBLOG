@@ -599,6 +599,19 @@ async function loadExtra(route: Route): Promise<Extra> {
           }
           return;
         }
+        case 'local':
+          x.local = (await api.local().catch(() => ({ boards: [] }))).boards;
+          return;
+        case 'localboard': {
+          if (route.name !== 'localboard') return;
+          try {
+            x.localboard = (await api.localboard(route.slug)).board;
+          } catch (e) {
+            if (e instanceof ApiError && e.status === 404) return;
+            throw e;
+          }
+          return;
+        }
         case 'issueNav': {
           if (route.name !== 'issue') return;
           const list = (await api.magazine().catch(() => ({ issues: [] }))).issues;

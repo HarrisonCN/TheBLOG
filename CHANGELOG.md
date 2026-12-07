@@ -2,6 +2,35 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.76.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.76.0) — 2026-12-07
+
+_L76 · 同城与校园_
+
+### 新功能 Features
+
+- **l76:** 同城与校园 — local-core、/local/ 分版 + 推荐榜 + 本地帖 + 本机投票与我的分版、/api/local + 站长接口、迁移 0059_local (a0d17e4)
+
+### 修复 Fixes
+
+- **l76:** 测试里同票排序的预期按字符编码（断言未放宽） (7446b3d)
+
+### 性能 Performance
+
+- **l76:** JS 总量预算 760 → 810 KB（实测 764.4 KB，首屏 JS 195 不变） (f984630)
+
+### 测试 Tests
+
+- **l76:** 同城与校园 — 测试先行（fail-before） (6c00eaf)
+
+### 文档 Docs
+
+- **changelog:** 1.76.0 (0aaa4be)
+- **local:** L76 docs/local.md、README、ROADMAP 1.76.0 (cdcd0c0)
+
+### 杂项 Chores
+
+- **release:** 1.76.0 — version bump, release-meta (1.75.0 frozen at 458b75f) (6218098)
+
 ## [1.75.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.75.0) — 2026-12-07
 
 _L75 · 社区维基_
