@@ -151,6 +151,9 @@ export const api = {
   // L70 树洞
   treehole: () => request<{ notes: import('@blog/core/treehole-core').Summary[] }>('/api/treehole'),
   treenote: (slug: string) => request<{ note: import('@blog/core/treehole-core').Item }>(`/api/treehole/${encodeURIComponent(slug)}`),
+  // L71 互助交换
+  swap: () => request<{ posts: import('@blog/core/swap-core').Summary[] }>('/api/swap'),
+  swapitem: (slug: string) => request<{ post: import('@blog/core/swap-core').Item }>(`/api/swap/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

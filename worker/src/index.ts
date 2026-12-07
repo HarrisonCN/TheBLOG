@@ -47,6 +47,7 @@ import { routePublic as routePublicProfiles } from './profiles';
 import { routePublic as routePublicWeekly } from './weekly';
 import { routePublic as routePublicBookmarks } from './bookmarks';
 import { routePublic as routePublicTreehole } from './treehole';
+import { routePublic as routePublicSwap } from './swap';
 import { CONTENT_ADMIN } from './content-registry';
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
@@ -281,6 +282,11 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
   // ---------- L70 树洞（公开：只有已发布） ----------
   if (path === '/api/treehole' || path.startsWith('/api/treehole/')) {
     const r = await routePublicTreehole(req, env, path);
+    if (r) return r;
+  }
+  // ---------- L71 互助交换（公开：只有已发布） ----------
+  if (path === '/api/swap' || path.startsWith('/api/swap/')) {
+    const r = await routePublicSwap(req, env, path);
     if (r) return r;
   }
   // @content:wk-public — L36+ 内容栏目挂载点（scaffold）
