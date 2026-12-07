@@ -61,6 +61,7 @@ const core = {
   bookmarks: () => import('@blog/core/bookmarks-core'),
   treehole: () => import('@blog/core/treehole-core'),
   swap: () => import('@blog/core/swap-core'),
+  life: () => import('@blog/core/life-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -122,6 +123,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   bookmarks: { detail: 'bookmark', validator: std(core.bookmarks), schema: withSchema(core.bookmarks) },
   treehole: { detail: 'treenote', validator: std(core.treehole), schema: withSchema(core.treehole) },
   swap: { detail: 'swapitem', validator: std(core.swap), schema: withSchema(core.swap) },
+  life: { detail: 'lifepost', validator: std(core.life), schema: withSchema(core.life) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };
