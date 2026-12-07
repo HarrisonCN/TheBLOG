@@ -27,4 +27,6 @@ export const LABELS: Record<string, string> = {
   online: '线上', going: '报名人数', agenda: '议程', time: '时间', from: '起', pinned: '置顶', views: '浏览', likes: '点赞',
   // 1.67：成员主页与成就
   joined: '加入日期', city: '所在地', stats: '参与数据', meetups: '参加活动', streak: '最长连续天数', links: '链接',
+  // 1.68：社区周刊
+  sections: '栏目',
 };
