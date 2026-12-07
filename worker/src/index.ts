@@ -43,6 +43,7 @@ import { routePublic as routePublicRelay } from './relay';
 import { routePublic as routePublicMeetups } from './meetups';
 import { routePublic as routePublicBookclub } from './bookclub';
 import { routePublic as routePublicThreads } from './threads';
+import { routePublic as routePublicProfiles } from './profiles';
 import { CONTENT_ADMIN } from './content-registry';
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
@@ -258,6 +259,11 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
   if (path === '/api/threads' || path.startsWith('/api/threads/')) {
     const r58 = await routePublicThreads(req, env, path);
     if (r58) return r58;
+  }
+  // ---------- L67 个人主页 2.0（公开：只有已发布） ----------
+  if (path === '/api/profiles' || path.startsWith('/api/profiles/')) {
+    const r67 = await routePublicProfiles(req, env, path);
+    if (r67) return r67;
   }
   // @content:wk-public — L36+ 内容栏目挂载点（scaffold）
 

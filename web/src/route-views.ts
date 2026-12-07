@@ -35,6 +35,7 @@ export const VIEW_LOADERS = {
   meetups: () => import('./meetups-view'),
   bookclub: () => import('./bookclub-view'),
   threads: () => import('./threads-view'),
+  profiles: () => import('./profiles-view'),
 };
 export type ViewKey = keyof typeof VIEW_LOADERS;
 export type Views = { [K in ViewKey]: Awaited<ReturnType<(typeof VIEW_LOADERS)[K]>> };
@@ -67,6 +68,7 @@ export const ROUTE_VIEW: Partial<Record<Route['name'], ViewKey>> = {
   meetups: 'meetups', meetup: 'meetups',
   bookclub: 'bookclub', clubbook: 'bookclub',
   threads: 'threads', thread: 'threads',
+  profiles: 'profiles', memberprofile: 'profiles',
 };
 
 const loaded: Partial<Views> = {};

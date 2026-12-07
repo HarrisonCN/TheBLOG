@@ -796,5 +796,35 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       ]
     },
     "optional": []
+  },
+  "profiles": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "name": "",
+      "joined": "",
+      "bio": "",
+      "city": "",
+      "stats": [
+        {
+          "posts": 0,
+          "answers": 0,
+          "accepted": 0,
+          "meetups": 0,
+          "streak": 0
+        }
+      ],
+      "links": [
+        {
+          "label": "",
+          "url": ""
+        }
+      ]
+    },
+    "optional": []
   }
 };

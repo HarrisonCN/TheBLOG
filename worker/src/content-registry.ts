@@ -32,6 +32,7 @@ import { routeAdmin as relay } from './relay';
 import { routeAdmin as meetups } from './meetups';
 import { routeAdmin as bookclub } from './bookclub';
 import { routeAdmin as threads } from './threads';
+import { routeAdmin as profiles } from './profiles';
 
 export type AdminRoute = (req: Request, env: Env, sub: string, body: () => Promise<unknown>) => Promise<Response | null>;
 
@@ -62,6 +63,7 @@ const ROUTES: Record<ContentSectionKey, AdminRoute> = {
   meetups,
   bookclub,
   threads,
+  profiles,
 };
 
 /** 按上线顺序（与 CONTENT_SECTIONS 一致）。 */

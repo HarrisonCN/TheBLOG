@@ -65,6 +65,7 @@ import type { Item as RelayItem, Summary as RelaySummary } from '@blog/core/rela
 import type { Item as MeetupsItem, Summary as MeetupsSummary } from '@blog/core/meetups-core';
 import type { Item as BookclubItem, Summary as BookclubSummary } from '@blog/core/bookclub-core';
 import type { Item as ThreadsItem, Summary as ThreadsSummary } from '@blog/core/threads-core';
+import type { Item as ProfilesItem, Summary as ProfilesSummary } from '@blog/core/profiles-core';
 // @content:imports — L36+ 内容栏目挂载点（scaffold）
 import { GROUP_SLUG_RE } from '@blog/core/group-core';
 import { view } from './route-views';
@@ -223,6 +224,8 @@ export type Route =
   | { name: 'clubbook'; slug: string }
   | { name: 'threads' }
   | { name: 'thread'; slug: string }
+  | { name: 'profiles' }
+  | { name: 'memberprofile'; slug: string }
   | { name: 'notfound' };
 
 /** 全部路由名（编译期穷举：Route 加了新成员而这里没加会报错）。栏目注册表的单元测试用它找孤儿路由。 */
@@ -230,7 +233,7 @@ const ROUTE_NAME_SET: Record<Route['name'], 1> = {
   home: 1, post: 1, archives: 1, tags: 1, tag: 1, categories: 1, category: 1, gallery: 1, album: 1, favorites: 1, guestbook: 1, links: 1, about: 1, privacy: 1, join: 1, mailbox: 1,
   now: 1, works: 1, gear: 1, shelf: 1, timeline: 1, changelog: 1, opensource: 1, stats: 1, search: 1, subscribe: 1, map: 1, user: 1, notifications: 1, me: 1, feed: 1, compose: 1,
   work: 1, discover: 1, topics: 1, topic: 1, events: 1, event: 1, collection: 1, projects: 1, project: 1, features: 1, feature: 1, mystats: 1, security: 1, messages: 1,
-  msgrequests: 1, msgsettings: 1, conversation: 1, status: 1, community: 1, tools: 1, account: 1, sections: 1, essays: 1, series: 1, preview: 1, scheduled: 1, seriesdetail: 1, monthly: 1, month: 1, quotes: 1, shelfyear: 1, readinglist: 1, groups: 1, group: 1, exposure: 1, dof: 1, goldenhour: 1, exifviewer: 1, guide: 1, magazine: 1, issue: 1, avlist: 1, av: 1, halls: 1, hall: 1, glossary: 1, term: 1, retouch: 1, retouchcase: 1, checklists: 1, checklist: 1, calendar: 1, calendarmonth: 1, courses: 1, course: 1, critique: 1, critiquework: 1, walks: 1, walk: 1, colors: 1, colorstudy: 1, interviews: 1, interview: 1, challenges: 1, challenge: 1, film: 1, filmroll: 1, composition: 1, compositionstudy: 1, calls: 1, call: 1, behind: 1, behindwork: 1, portfolio: 1, portfolioset: 1, circles: 1, circle: 1, qa: 1, question: 1, polls: 1, poll: 1, activity: 1, stream: 1, relay: 1, relaystory: 1, meetups: 1, meetup: 1, bookclub: 1, clubbook: 1, threads: 1, thread: 1, notfound: 1,
+  msgrequests: 1, msgsettings: 1, conversation: 1, status: 1, community: 1, tools: 1, account: 1, sections: 1, essays: 1, series: 1, preview: 1, scheduled: 1, seriesdetail: 1, monthly: 1, month: 1, quotes: 1, shelfyear: 1, readinglist: 1, groups: 1, group: 1, exposure: 1, dof: 1, goldenhour: 1, exifviewer: 1, guide: 1, magazine: 1, issue: 1, avlist: 1, av: 1, halls: 1, hall: 1, glossary: 1, term: 1, retouch: 1, retouchcase: 1, checklists: 1, checklist: 1, calendar: 1, calendarmonth: 1, courses: 1, course: 1, critique: 1, critiquework: 1, walks: 1, walk: 1, colors: 1, colorstudy: 1, interviews: 1, interview: 1, challenges: 1, challenge: 1, film: 1, filmroll: 1, composition: 1, compositionstudy: 1, calls: 1, call: 1, behind: 1, behindwork: 1, portfolio: 1, portfolioset: 1, circles: 1, circle: 1, qa: 1, question: 1, polls: 1, poll: 1, activity: 1, stream: 1, relay: 1, relaystory: 1, meetups: 1, meetup: 1, bookclub: 1, clubbook: 1, threads: 1, thread: 1, profiles: 1, memberprofile: 1, notfound: 1,
 };
 export const ROUTE_NAMES = Object.keys(ROUTE_NAME_SET) as Route['name'][];
 
@@ -348,6 +351,8 @@ const STATIC: Record<string, Route['name']> = {
   '/book-club': 'bookclub',
   // L58 话题广场
   '/threads': 'threads',
+  // L67 个人主页 2.0（成员主页与成就）
+  '/members': 'profiles',
   // @content:static — L36+ 内容栏目挂载点（scaffold）
 };
 /** 扩展栏目的静态路由（预渲染用） */
@@ -477,6 +482,9 @@ export function parseRoute(pathname: string): Route {
   // L58：话题广场
   m = /^\/threads\/([^/]+)$/.exec(p);
   if (m) return ROUTE_SLUG.threads.test(m[1]!) ? { name: 'thread', slug: m[1]! } : { name: 'notfound' };
+  // L67：个人主页 2.0（成员主页与成就）
+  m = /^\/members\/([^/]+)$/.exec(p);
+  if (m) return ROUTE_SLUG.profiles.test(m[1]!) ? { name: 'memberprofile', slug: m[1]! } : { name: 'notfound' };
   // L28：小组详情
   m = /^\/groups\/([^/]+)$/.exec(p);
   if (m) return GROUP_SLUG_RE.test(m[1]!) ? { name: 'group', slug: m[1]! } : { name: 'notfound' };
@@ -670,6 +678,10 @@ export function routePath(r: Route): string {
       return '/threads/';
     case 'thread':
       return `/threads/${r.slug}/`;
+    case 'profiles':
+      return '/members/';
+    case 'memberprofile':
+      return `/members/${r.slug}/`;
     case 'notfound':
       return '/404/';
     default:
@@ -842,6 +854,9 @@ export interface Extra {
   /** L58 话题广场：列表（已发布）/ 详情 */
   threads?: ThreadsSummary[];
   thread?: ThreadsItem;
+  /** L67 个人主页 2.0（成员主页与成就）：列表（已发布）/ 详情 */
+  profiles?: ProfilesSummary[];
+  memberprofile?: ProfilesItem;
   issueNav?: { prev: Pick<IssueSummary, 'slug' | 'no' | 'title'> | null; next: Pick<IssueSummary, 'slug' | 'no' | 'title'> | null };
 }
 
@@ -987,6 +1002,10 @@ export function needs(r: Route): (keyof Extra)[] {
       return ['threads'];
     case 'thread':
       return ['thread'];
+    case 'profiles':
+      return ['profiles'];
+    case 'memberprofile':
+      return ['memberprofile'];
     default:
       return [];
   }
@@ -2247,6 +2266,10 @@ export function renderRoute(route: Route, site: SiteData, x: Extra = {}): Page {
       return view('threads').listPage(site, route, x.threads ?? []);
     case 'thread':
       return x.thread ? view('threads').detailPage(site, route, x.thread) : notFoundPage(site, route);
+    case 'profiles':
+      return view('profiles').listPage(site, route, x.profiles ?? []);
+    case 'memberprofile':
+      return x.memberprofile ? view('profiles').detailPage(site, route, x.memberprofile) : notFoundPage(site, route);
     case 'group':
       return groupPage(site, route);
     case 'user':
