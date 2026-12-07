@@ -1,7 +1,8 @@
 {
   "$comment": "SemVer ↔ 里程碑：Lnn = 1.nn.0，修补版本 = 1.nn.x。scripts/changelog.mjs 读这里生成 CHANGELOG.md；已发布版本的段落一旦写入就冻结（squash 合并后提交明细会丢失）。",
   "releases": [
-    { "version": "1.77.0", "milestone": "L77", "from": "1b48bd68ebfe053e27e7887a2f94e1b58957683b", "date": "2026-12-07", "title": "每日一问" },
+    { "version": "1.78.0", "milestone": "L78", "from": "dffab1708439a78fa6274ca4177855aee99126e2", "date": "2026-12-07", "title": "推荐清单" },
+    { "version": "1.77.0", "milestone": "L77", "sha": "dffab1708439a78fa6274ca4177855aee99126e2", "from": "1b48bd68ebfe053e27e7887a2f94e1b58957683b", "date": "2026-12-07", "title": "每日一问" },
     { "version": "1.76.0", "milestone": "L76", "sha": "1b48bd68ebfe053e27e7887a2f94e1b58957683b", "from": "458b75fca0cc1a252a4aa97d744ce337ee063d72", "date": "2026-12-07", "title": "同城与校园" },
     { "version": "1.75.0", "milestone": "L75", "sha": "458b75fca0cc1a252a4aa97d744ce337ee063d72", "from": "f394bb03d7f05ab3979e24629b0dce49eb62ed6b", "date": "2026-12-07", "title": "社区维基" },
     { "version": "1.74.0", "milestone": "L74", "sha": "f394bb03d7f05ab3979e24629b0dce49eb62ed6b", "from": "a790ff9a9083d86b1f66bad6e1e266d2e3e24369", "date": "2026-12-07", "title": "习惯打卡" },
