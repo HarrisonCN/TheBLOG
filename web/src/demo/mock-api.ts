@@ -85,6 +85,8 @@ import { Mock as MockGuidelines } from './mock-guidelines';
 import { seed as guidelinesSeed } from './seed-guidelines';
 import { Mock as MockHabits } from './mock-habits';
 import { seed as habitsSeed } from './seed-habits';
+import { Mock as MockWiki } from './mock-wiki';
+import { seed as wikiSeed } from './seed-wiki';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -752,6 +754,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.wiki = new MockWiki({
+      state: () => this.db().wiki ?? wikiSeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.wiki ??= wikiSeed(this.base);
+        mutate(db.wiki);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -856,6 +867,7 @@ export class DemoBackend {
   private life: MockLife;
   private guidelines: MockGuidelines;
   private habits: MockHabits;
+  private wiki: MockWiki;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1118,6 +1130,11 @@ export class DemoBackend {
       const r = this.habits.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L75 社区维基（公开：只有已发布）----
+    if (path === '/api/wiki' || path.startsWith('/api/wiki/')) {
+      const r = this.wiki.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1351,6 +1368,9 @@ export class DemoBackend {
       // L74 习惯打卡
       const aL74 = this.habits.routeAdmin(m, sub, body);
       if (aL74) return aL74;
+      // L75 社区维基
+      const aL75 = this.wiki.routeAdmin(m, sub, body);
+      if (aL75) return aL75;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;

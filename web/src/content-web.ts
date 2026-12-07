@@ -64,6 +64,7 @@ const core = {
   life: () => import('@blog/core/life-core'),
   guidelines: () => import('@blog/core/guidelines-core'),
   habits: () => import('@blog/core/habits-core'),
+  wiki: () => import('@blog/core/wiki-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -128,6 +129,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   life: { detail: 'lifepost', validator: std(core.life), schema: withSchema(core.life) },
   guidelines: { detail: 'guideline', validator: std(core.guidelines), schema: withSchema(core.guidelines) },
   habits: { detail: 'habit', validator: std(core.habits), schema: withSchema(core.habits) },
+  wiki: { detail: 'wikientry', validator: std(core.wiki), schema: withSchema(core.wiki) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };

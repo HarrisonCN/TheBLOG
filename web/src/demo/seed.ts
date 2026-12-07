@@ -122,6 +122,8 @@ export interface DemoDb {
   guidelines?: import('./mock-guidelines').State;
   /** L74 习惯打卡 */
   habits?: import('./mock-habits').State;
+  /** L75 社区维基 */
+  wiki?: import('./mock-wiki').State;
   // @content:db — L36+ 内容栏目挂载点（scaffold）
   /** L30 跨设备同步（阅读进度 + 稍后读） */
   readingSync?: import('./mock-sync').SyncState;

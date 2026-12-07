@@ -62,6 +62,7 @@ export const CONTENT_SECTIONS = [
   { key: 'life', entry: 'life', label: '生活专栏', path: '/life/', api: 'life', list: 'posts', item: 'post', kb: 64, since: '1.72', schema: true },
   { key: 'guidelines', entry: 'guidelines', label: '社区守则与治理', path: '/guidelines/', api: 'guidelines', list: 'guidelines', item: 'guideline', kb: 64, since: '1.73', schema: true },
   { key: 'habits', entry: 'habits', label: '习惯打卡', path: '/habits/', api: 'habits', list: 'habits', item: 'habit', kb: 64, since: '1.74', schema: true },
+  { key: 'wiki', entry: 'wiki', label: '社区维基', path: '/wiki/', api: 'wiki', list: 'entries', item: 'entry', kb: 64, since: '1.75', schema: true },
 ] as const satisfies readonly ContentSection[];
 
 export type ContentSectionKey = (typeof CONTENT_SECTIONS)[number]['key'];
