@@ -66,6 +66,7 @@ const core = {
   habits: () => import('@blog/core/habits-core'),
   wiki: () => import('@blog/core/wiki-core'),
   local: () => import('@blog/core/local-core'),
+  prompts: () => import('@blog/core/prompts-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -132,6 +133,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   habits: { detail: 'habit', validator: std(core.habits), schema: withSchema(core.habits) },
   wiki: { detail: 'wikientry', validator: std(core.wiki), schema: withSchema(core.wiki) },
   local: { detail: 'localboard', validator: std(core.local), schema: withSchema(core.local) },
+  prompts: { detail: 'dailyprompt', validator: std(core.prompts), schema: withSchema(core.prompts) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };

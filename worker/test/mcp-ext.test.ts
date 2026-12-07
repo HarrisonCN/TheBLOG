@@ -4,7 +4,7 @@
  *   带 inputResponses 重试才执行；拒绝 / 取消 / 没勾选都不执行；没有这项能力（含 2025 修订）照旧直接执行。
  * - MCP Apps：get_post / get_content / upsert_content 的 _meta.ui.resourceUri；resources/read 返回自包含的预览视图。
  * - Skills：skills/list / skills/get 列出 blog-content；每个文件的摘要与字节数和 resources/read 读到的一致；
- *   36 个栏目各有一份字段说明；只对站长令牌可见。
+ *   37 个栏目各有一份字段说明；只对站长令牌可见。
  */
 import { createHash } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -112,7 +112,7 @@ describe('MCP Apps 预览视图', () => {
 });
 
 describe('Skills：blog-content', () => {
-  it('skills/list：一个技能，名称与目录一致，文件 = SKILL.md + 36 份栏目说明，带缓存提示', async () => {
+  it('skills/list：一个技能，名称与目录一致，文件 = SKILL.md + 37 份栏目说明，带缓存提示', async () => {
     const r = (await modern('skills/list')).body.result;
     expect(r.resultType).toBe('complete');
     expect(Number.isInteger(r.ttlMs)).toBe(true);

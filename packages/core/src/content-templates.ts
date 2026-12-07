@@ -1069,5 +1069,26 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       ]
     },
     "optional": []
+  },
+  "prompts": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "theme": "",
+      "hint": "",
+      "answers": [
+        {
+          "id": "",
+          "author": "",
+          "day": "",
+          "text": ""
+        }
+      ]
+    },
+    "optional": []
   }
 };

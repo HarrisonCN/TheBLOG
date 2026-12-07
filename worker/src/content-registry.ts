@@ -42,6 +42,7 @@ import { routeAdmin as guidelines } from './guidelines';
 import { routeAdmin as habits } from './habits';
 import { routeAdmin as wiki } from './wiki';
 import { routeAdmin as local } from './local';
+import { routeAdmin as prompts } from './prompts';
 
 export type AdminRoute = (req: Request, env: Env, sub: string, body: () => Promise<unknown>) => Promise<Response | null>;
 
@@ -82,6 +83,7 @@ const ROUTES: Record<ContentSectionKey, AdminRoute> = {
   habits,
   wiki,
   local,
+  prompts,
 };
 
 /** 按上线顺序（与 CONTENT_SECTIONS 一致）。 */

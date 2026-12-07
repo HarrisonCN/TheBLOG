@@ -48,4 +48,5 @@ export const ROUTE_SLUG = {
   habits: ITEM_SLUG_RE,
   wiki: ITEM_SLUG_RE,
   local: ITEM_SLUG_RE,
+  prompts: ITEM_SLUG_RE,
 } satisfies Record<ViewKey, RegExp>;

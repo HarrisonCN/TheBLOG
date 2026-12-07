@@ -612,6 +612,19 @@ async function loadExtra(route: Route): Promise<Extra> {
           }
           return;
         }
+        case 'prompts':
+          x.prompts = (await api.prompts().catch(() => ({ prompts: [] }))).prompts;
+          return;
+        case 'dailyprompt': {
+          if (route.name !== 'dailyprompt') return;
+          try {
+            x.dailyprompt = (await api.dailyprompt(route.slug)).prompt;
+          } catch (e) {
+            if (e instanceof ApiError && e.status === 404) return;
+            throw e;
+          }
+          return;
+        }
         case 'issueNav': {
           if (route.name !== 'issue') return;
           const list = (await api.magazine().catch(() => ({ issues: [] }))).issues;
