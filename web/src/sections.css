@@ -1102,3 +1102,17 @@ a.repo-mini__a:hover { background: var(--accent-soft); color: var(--fg); }
 .hb-day { text-align: center; padding: 0.3rem 0.2rem; border-radius: 8px; border: 1px dashed var(--border, rgb(127 127 127 / 0.45)); color: var(--text); font-variant-numeric: tabular-nums; font-size: 0.85rem; }
 .hb-day--on { border-style: solid; border-color: var(--accent); background: var(--accent-soft); color: var(--heading); }
 .hb-day--today { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* L75 社区维基 */
+.wk-text p { margin: 0 0 0.6rem; overflow-wrap: anywhere; }
+.wk-link { text-decoration: underline; text-underline-offset: 2px; }
+.wk-revs { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.4rem; }
+.wk-revs summary { cursor: pointer; }
+.wk-rev { margin: 0.4rem 0 0.2rem; padding-left: 0.8rem; border-left: 3px solid var(--border, rgb(127 127 127 / 0.4)); }
+.wk-rev p { margin: 0 0 0.4rem; overflow-wrap: anywhere; }
+.wk-diff { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.25rem; }
+.wk-diff li { display: flex; gap: 0.5rem; padding: 0.3rem 0.5rem; border-radius: 8px; border-left: 4px solid transparent; color: var(--text); overflow-wrap: anywhere; }
+.wk-diff__m { flex: none; width: 1.2rem; text-align: center; font-weight: 700; }
+.wk-diff__add { border-left-color: var(--accent); background: var(--accent-soft); color: var(--heading); }
+.wk-diff__del { border-left-color: var(--muted, rgb(127 127 127 / 0.8)); text-decoration: line-through; }
+.wk-cmp { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.6rem 0 0; }
+.wk-cmp select { font: inherit; padding: 0.25rem 0.4rem; border-radius: 8px; border: 1px solid var(--border, rgb(127 127 127 / 0.45)); background: var(--bg, transparent); color: var(--text); }

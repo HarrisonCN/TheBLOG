@@ -1016,5 +1016,27 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       ]
     },
     "optional": []
+  },
+  "wiki": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "topic": "",
+      "tags": [],
+      "revisions": [
+        {
+          "rev": 0,
+          "date": "",
+          "editor": "",
+          "note": "",
+          "body": []
+        }
+      ]
+    },
+    "optional": []
   }
 };

@@ -40,4 +40,6 @@ export const LABELS: Record<string, string> = {
   chapter: '章节号', example: '示例', actions: '处理方式', log: '本章记录', month: '月份', reports: '收到举报', removed: '已删除', warned: '已警告', dismissed: '不成立',
   // 1.74：习惯打卡
   rule: '每日要求', makeupLimit: '补卡次数', makeupWindow: '可补天数', tips: '小贴士', dates: '打卡日期',
+  // 1.75：社区维基
+  topic: '分类', revisions: '修订版', rev: '版本号',
 };

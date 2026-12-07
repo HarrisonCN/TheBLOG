@@ -40,6 +40,7 @@ import { routeAdmin as swap } from './swap';
 import { routeAdmin as life } from './life';
 import { routeAdmin as guidelines } from './guidelines';
 import { routeAdmin as habits } from './habits';
+import { routeAdmin as wiki } from './wiki';
 
 export type AdminRoute = (req: Request, env: Env, sub: string, body: () => Promise<unknown>) => Promise<Response | null>;
 
@@ -78,6 +79,7 @@ const ROUTES: Record<ContentSectionKey, AdminRoute> = {
   life,
   guidelines,
   habits,
+  wiki,
 };
 
 /** 按上线顺序（与 CONTENT_SECTIONS 一致）。 */

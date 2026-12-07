@@ -73,6 +73,7 @@ import type { Item as SwapItem, Summary as SwapSummary } from '@blog/core/swap-c
 import type { Item as LifeItem, Summary as LifeSummary } from '@blog/core/life-core';
 import type { Item as GuidelinesItem, Summary as GuidelinesSummary } from '@blog/core/guidelines-core';
 import type { Item as HabitsItem, Summary as HabitsSummary } from '@blog/core/habits-core';
+import type { Item as WikiItem, Summary as WikiSummary } from '@blog/core/wiki-core';
 // @content:imports — L36+ 内容栏目挂载点（scaffold）
 import { GROUP_SLUG_RE } from '@blog/core/group-core';
 import { view } from './route-views';
@@ -247,6 +248,8 @@ export type Route =
   | { name: 'guideline'; slug: string }
   | { name: 'habits' }
   | { name: 'habit'; slug: string }
+  | { name: 'wiki' }
+  | { name: 'wikientry'; slug: string }
   | { name: 'notfound' };
 
 /** 全部路由名（编译期穷举：Route 加了新成员而这里没加会报错）。栏目注册表的单元测试用它找孤儿路由。 */
@@ -254,7 +257,7 @@ const ROUTE_NAME_SET: Record<Route['name'], 1> = {
   home: 1, post: 1, archives: 1, tags: 1, tag: 1, categories: 1, category: 1, gallery: 1, album: 1, favorites: 1, guestbook: 1, links: 1, about: 1, privacy: 1, join: 1, mailbox: 1,
   now: 1, works: 1, gear: 1, shelf: 1, timeline: 1, changelog: 1, opensource: 1, stats: 1, search: 1, subscribe: 1, map: 1, user: 1, notifications: 1, me: 1, feed: 1, compose: 1,
   work: 1, discover: 1, topics: 1, topic: 1, events: 1, event: 1, collection: 1, projects: 1, project: 1, features: 1, feature: 1, mystats: 1, security: 1, messages: 1,
-  msgrequests: 1, msgsettings: 1, conversation: 1, status: 1, community: 1, tools: 1, account: 1, sections: 1, essays: 1, series: 1, preview: 1, scheduled: 1, seriesdetail: 1, monthly: 1, month: 1, quotes: 1, shelfyear: 1, readinglist: 1, groups: 1, group: 1, exposure: 1, dof: 1, goldenhour: 1, exifviewer: 1, guide: 1, magazine: 1, issue: 1, avlist: 1, av: 1, halls: 1, hall: 1, glossary: 1, term: 1, retouch: 1, retouchcase: 1, checklists: 1, checklist: 1, calendar: 1, calendarmonth: 1, courses: 1, course: 1, critique: 1, critiquework: 1, walks: 1, walk: 1, colors: 1, colorstudy: 1, interviews: 1, interview: 1, challenges: 1, challenge: 1, film: 1, filmroll: 1, composition: 1, compositionstudy: 1, calls: 1, call: 1, behind: 1, behindwork: 1, portfolio: 1, portfolioset: 1, circles: 1, circle: 1, qa: 1, question: 1, polls: 1, poll: 1, activity: 1, stream: 1, relay: 1, relaystory: 1, meetups: 1, meetup: 1, bookclub: 1, clubbook: 1, threads: 1, thread: 1, profiles: 1, memberprofile: 1, weekly: 1, weeklyissue: 1, bookmarks: 1, bookmark: 1, treehole: 1, treenote: 1, swap: 1, swapitem: 1, life: 1, lifepost: 1, guidelines: 1, guideline: 1, habits: 1, habit: 1, notfound: 1,
+  msgrequests: 1, msgsettings: 1, conversation: 1, status: 1, community: 1, tools: 1, account: 1, sections: 1, essays: 1, series: 1, preview: 1, scheduled: 1, seriesdetail: 1, monthly: 1, month: 1, quotes: 1, shelfyear: 1, readinglist: 1, groups: 1, group: 1, exposure: 1, dof: 1, goldenhour: 1, exifviewer: 1, guide: 1, magazine: 1, issue: 1, avlist: 1, av: 1, halls: 1, hall: 1, glossary: 1, term: 1, retouch: 1, retouchcase: 1, checklists: 1, checklist: 1, calendar: 1, calendarmonth: 1, courses: 1, course: 1, critique: 1, critiquework: 1, walks: 1, walk: 1, colors: 1, colorstudy: 1, interviews: 1, interview: 1, challenges: 1, challenge: 1, film: 1, filmroll: 1, composition: 1, compositionstudy: 1, calls: 1, call: 1, behind: 1, behindwork: 1, portfolio: 1, portfolioset: 1, circles: 1, circle: 1, qa: 1, question: 1, polls: 1, poll: 1, activity: 1, stream: 1, relay: 1, relaystory: 1, meetups: 1, meetup: 1, bookclub: 1, clubbook: 1, threads: 1, thread: 1, profiles: 1, memberprofile: 1, weekly: 1, weeklyissue: 1, bookmarks: 1, bookmark: 1, treehole: 1, treenote: 1, swap: 1, swapitem: 1, life: 1, lifepost: 1, guidelines: 1, guideline: 1, habits: 1, habit: 1, wiki: 1, wikientry: 1, notfound: 1,
 };
 export const ROUTE_NAMES = Object.keys(ROUTE_NAME_SET) as Route['name'][];
 
@@ -388,6 +391,8 @@ const STATIC: Record<string, Route['name']> = {
   '/guidelines': 'guidelines',
   // L74 习惯打卡
   '/habits': 'habits',
+  // L75 社区维基
+  '/wiki': 'wiki',
   // @content:static — L36+ 内容栏目挂载点（scaffold）
 };
 /** 扩展栏目的静态路由（预渲染用） */
@@ -541,6 +546,9 @@ export function parseRoute(pathname: string): Route {
   // L74：习惯打卡
   m = /^\/habits\/([^/]+)$/.exec(p);
   if (m) return ROUTE_SLUG.habits.test(m[1]!) ? { name: 'habit', slug: m[1]! } : { name: 'notfound' };
+  // L75：社区维基
+  m = /^\/wiki\/([^/]+)$/.exec(p);
+  if (m) return ROUTE_SLUG.wiki.test(m[1]!) ? { name: 'wikientry', slug: m[1]! } : { name: 'notfound' };
   // L28：小组详情
   m = /^\/groups\/([^/]+)$/.exec(p);
   if (m) return GROUP_SLUG_RE.test(m[1]!) ? { name: 'group', slug: m[1]! } : { name: 'notfound' };
@@ -766,6 +774,10 @@ export function routePath(r: Route): string {
       return '/habits/';
     case 'habit':
       return `/habits/${r.slug}/`;
+    case 'wiki':
+      return '/wiki/';
+    case 'wikientry':
+      return `/wiki/${r.slug}/`;
     case 'notfound':
       return '/404/';
     default:
@@ -962,6 +974,9 @@ export interface Extra {
   /** L74 习惯打卡：列表（已发布）/ 详情 */
   habits?: HabitsSummary[];
   habit?: HabitsItem;
+  /** L75 社区维基：列表（已发布）/ 详情 */
+  wiki?: WikiSummary[];
+  wikientry?: WikiItem;
   issueNav?: { prev: Pick<IssueSummary, 'slug' | 'no' | 'title'> | null; next: Pick<IssueSummary, 'slug' | 'no' | 'title'> | null };
 }
 
@@ -1139,6 +1154,10 @@ export function needs(r: Route): (keyof Extra)[] {
       return ['habits'];
     case 'habit':
       return ['habit'];
+    case 'wiki':
+      return ['wiki'];
+    case 'wikientry':
+      return ['wikientry'];
     default:
       return [];
   }
@@ -2431,6 +2450,10 @@ export function renderRoute(route: Route, site: SiteData, x: Extra = {}): Page {
       return view('habits').listPage(site, route, x.habits ?? []);
     case 'habit':
       return x.habit ? view('habits').detailPage(site, route, x.habit) : notFoundPage(site, route);
+    case 'wiki':
+      return view('wiki').listPage(site, route, x.wiki ?? []);
+    case 'wikientry':
+      return x.wikientry ? view('wiki').detailPage(site, route, x.wikientry) : notFoundPage(site, route);
     case 'group':
       return groupPage(site, route);
     case 'user':

@@ -43,6 +43,7 @@ export const VIEW_LOADERS = {
   life: () => import('./life-view'),
   guidelines: () => import('./guidelines-view'),
   habits: () => import('./habits-view'),
+  wiki: () => import('./wiki-view'),
 };
 export type ViewKey = keyof typeof VIEW_LOADERS;
 export type Views = { [K in ViewKey]: Awaited<ReturnType<(typeof VIEW_LOADERS)[K]>> };
@@ -83,6 +84,7 @@ export const ROUTE_VIEW: Partial<Record<Route['name'], ViewKey>> = {
   life: 'life', lifepost: 'life',
   guidelines: 'guidelines', guideline: 'guidelines',
   habits: 'habits', habit: 'habits',
+  wiki: 'wiki', wikientry: 'wiki',
 };
 
 const loaded: Partial<Views> = {};
