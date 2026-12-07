@@ -14,12 +14,17 @@ _L76 · 同城与校园_
 
 - **l76:** 测试里同票排序的预期按字符编码（断言未放宽） (7446b3d)
 
+### 性能 Performance
+
+- **l76:** JS 总量预算 760 → 810 KB（实测 764.4 KB，首屏 JS 195 不变） (f984630)
+
 ### 测试 Tests
 
 - **l76:** 同城与校园 — 测试先行（fail-before） (6c00eaf)
 
 ### 文档 Docs
 
+- **changelog:** 1.76.0 (0aaa4be)
 - **local:** L76 docs/local.md、README、ROADMAP 1.76.0 (cdcd0c0)
 
 ### 杂项 Chores
