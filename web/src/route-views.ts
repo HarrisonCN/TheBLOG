@@ -41,6 +41,7 @@ export const VIEW_LOADERS = {
   treehole: () => import('./treehole-view'),
   swap: () => import('./swap-view'),
   life: () => import('./life-view'),
+  guidelines: () => import('./guidelines-view'),
 };
 export type ViewKey = keyof typeof VIEW_LOADERS;
 export type Views = { [K in ViewKey]: Awaited<ReturnType<(typeof VIEW_LOADERS)[K]>> };
@@ -79,6 +80,7 @@ export const ROUTE_VIEW: Partial<Record<Route['name'], ViewKey>> = {
   treehole: 'treehole', treenote: 'treehole',
   swap: 'swap', swapitem: 'swap',
   life: 'life', lifepost: 'life',
+  guidelines: 'guidelines', guideline: 'guidelines',
 };
 
 const loaded: Partial<Views> = {};

@@ -49,6 +49,7 @@ import { routePublic as routePublicBookmarks } from './bookmarks';
 import { routePublic as routePublicTreehole } from './treehole';
 import { routePublic as routePublicSwap } from './swap';
 import { routePublic as routePublicLife } from './life';
+import { routePublic as routePublicGuidelines } from './guidelines';
 import { CONTENT_ADMIN } from './content-registry';
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
@@ -293,6 +294,11 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
   // ---------- L72 生活专栏（公开：只有已发布） ----------
   if (path === '/api/life' || path.startsWith('/api/life/')) {
     const r = await routePublicLife(req, env, path);
+    if (r) return r;
+  }
+  // ---------- L73 社区守则与治理（公开：只有已发布） ----------
+  if (path === '/api/guidelines' || path.startsWith('/api/guidelines/')) {
+    const r = await routePublicGuidelines(req, env, path);
     if (r) return r;
   }
   // @content:wk-public — L36+ 内容栏目挂载点（scaffold）

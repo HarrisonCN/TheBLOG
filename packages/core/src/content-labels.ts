@@ -36,4 +36,6 @@ export const LABELS: Record<string, string> = {
   mood: '心情', hugs: '抱抱',
   // 1.71：互助交换
   cat: '类别', method: '方式', owner: '发布人', wants: '想换的东西', open: '进行中', interested: '感兴趣', result: '结果',
+  // 1.73：社区守则与治理
+  chapter: '章节号', example: '示例', actions: '处理方式', log: '本章记录', month: '月份', reports: '收到举报', removed: '已删除', warned: '已警告', dismissed: '不成立',
 };
