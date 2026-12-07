@@ -47,5 +47,5 @@ export const LABELS: Record<string, string> = {
   // 1.77：每日一问
   hint: '提示',
   // 1.78：推荐清单
-  curator: '整理人', entries: '清单条目',
+  curator: '整理人',
 };
