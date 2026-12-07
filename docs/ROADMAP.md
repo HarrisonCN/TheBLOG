@@ -53,6 +53,7 @@
 | **1.66.0** | 照片来源凭证（C2PA） | 摄影（影集）· 站长后台（写文章） | 上传前在浏览器里验证内嵌的 C2PA 凭证（官方 c2pa-web 按需加载，不发网络请求，不取远程凭证），摘要随影集照片保存、页面「内容凭证」小标签；无效凭证提醒；AI 来源与训练声明；不做 AI 图检测；CSP 放开 wasm-unsafe-eval 与 blob: Worker；JS 总量预算 710 → 730 | 保留原文件 / 信任列表 / 会员作品：SKIPPED（见 docs/content-credentials.md） |
 | **1.67.0** | 个人主页 2.0（成员主页与成就） | 社区（成员主页与成就 /members/） | 8 枚成就规则（BADGES）与进度条；加入日期 / 被采纳数校验；链接只允许 https + nofollow ugc；只看已获得、排序；按 1.66 结构：@blog/core、懒加载视图、通用后台 / MCP 登记、Markdown 副本；示例全部虚构 | D1 迁移 0050：SKIPPED-verifiable；真实账号统计 SKIPPED |
 | **1.68.0** | 社区周刊 | 专题（社区周刊 /weekly/） | 每周一期，从成员动态自动组稿（assembleIssue）；周一起始、类型不重复、动态落在本周内；只看我关注的人；示例全部虚构 | D1 迁移 0051：SKIPPED-verifiable；邮件推送 SKIPPED |
+| **1.69.0** | 链接分享 | 社区（链接分享 /bookmarks/） | https 链接、标签 1–4、推荐语 1–4 段、讨论 0–50；排序；nofollow ugc；点赞只存本机；示例全部虚构 | D1 迁移 0052：SKIPPED-verifiable |
 
 每一版的固定流程：先写失败的测试（保存失败日志）→ 实现 → web / worker 单元测试 → 新的 E2E（1280 浅色 + 390 深色，axe 0）→
 全量回归 → README / CHANGELOG / 版本号 → PR + CI（含 Pages 敏感字符串检查）→ squash 合并 → 发布 + `chore-freeze-1nn` → 线上验证。

@@ -2,6 +2,32 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.69.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.69.0) — 2026-12-07
+
+_L69 · 链接分享_
+
+### 新功能 Features
+
+- **l69:** 链接分享 — bookmarks 实现与接线、迁移 0052 (6d5076a)
+
+### 修复 Fixes
+
+- **archives:** 归档日历底色由站点样式给出，不依赖组件样式注入时序（webkit 390 dark axe 偶发失败，连续两次） (24406fc)
+
+### 测试 Tests
+
+- **l69:** 链接分享 — 测试先行（fail-before） (7e79a93)
+
+### 文档 Docs
+
+- **roadmap:** 1.69.0 行位置 (ac09a10)
+- **changelog:** 1.69.0 (7c9ce5f)
+- **bookmarks:** L69 docs/bookmarks.md、README、ROADMAP 1.69.0 (4c75552)
+
+### 杂项 Chores
+
+- **release:** 1.69.0 — version bump, release-meta (1.68.0 frozen at b7fe9eb) (a05c344)
+
 ## [1.68.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.68.0) — 2026-12-07
 
 _L68 · 社区周刊_

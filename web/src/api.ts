@@ -145,6 +145,9 @@ export const api = {
   // L68 社区周刊
   weekly: () => request<{ issues: import('@blog/core/weekly-core').Summary[] }>('/api/weekly'),
   weeklyissue: (slug: string) => request<{ issue: import('@blog/core/weekly-core').Item }>(`/api/weekly/${encodeURIComponent(slug)}`),
+  // L69 链接分享
+  bookmarks: () => request<{ links: import('@blog/core/bookmarks-core').Summary[] }>('/api/bookmarks'),
+  bookmark: (slug: string) => request<{ link: import('@blog/core/bookmarks-core').Item }>(`/api/bookmarks/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

@@ -29,4 +29,6 @@ export const LABELS: Record<string, string> = {
   joined: '加入日期', city: '所在地', stats: '参与数据', meetups: '参加活动', streak: '最长连续天数', links: '链接',
   // 1.68：社区周刊
   sections: '栏目',
+  // 1.69：链接分享
+  sharer: '分享者', comments: '讨论',
 };

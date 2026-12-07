@@ -37,6 +37,7 @@ export const VIEW_LOADERS = {
   threads: () => import('./threads-view'),
   profiles: () => import('./profiles-view'),
   weekly: () => import('./weekly-view'),
+  bookmarks: () => import('./bookmarks-view'),
 };
 export type ViewKey = keyof typeof VIEW_LOADERS;
 export type Views = { [K in ViewKey]: Awaited<ReturnType<(typeof VIEW_LOADERS)[K]>> };
@@ -71,6 +72,7 @@ export const ROUTE_VIEW: Partial<Record<Route['name'], ViewKey>> = {
   threads: 'threads', thread: 'threads',
   profiles: 'profiles', memberprofile: 'profiles',
   weekly: 'weekly', weeklyissue: 'weekly',
+  bookmarks: 'bookmarks', bookmark: 'bookmarks',
 };
 
 const loaded: Partial<Views> = {};

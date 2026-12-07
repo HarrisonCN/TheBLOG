@@ -34,6 +34,7 @@ import { routeAdmin as bookclub } from './bookclub';
 import { routeAdmin as threads } from './threads';
 import { routeAdmin as profiles } from './profiles';
 import { routeAdmin as weekly } from './weekly';
+import { routeAdmin as bookmarks } from './bookmarks';
 
 export type AdminRoute = (req: Request, env: Env, sub: string, body: () => Promise<unknown>) => Promise<Response | null>;
 
@@ -66,6 +67,7 @@ const ROUTES: Record<ContentSectionKey, AdminRoute> = {
   threads,
   profiles,
   weekly,
+  bookmarks,
 };
 
 /** 按上线顺序（与 CONTENT_SECTIONS 一致）。 */
