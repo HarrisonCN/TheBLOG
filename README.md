@@ -75,6 +75,7 @@ docs/content-credentials.md  照片来源凭证（C2PA）（1.66）
 docs/profiles.md             成员主页与成就（个人主页 2.0）（1.67）
 docs/weekly.md               社区周刊（1.68）
 docs/bookmarks.md            链接分享（1.69）
+docs/treehole.md             树洞（1.70）
 scripts/ops/            部署后冒烟、D1 备份 / 恢复、回滚脚本（backup.yml / rollback.yml / deploy.yml 调用）
 scripts/e2e.mjs         端到端测试
 ```
@@ -162,6 +163,7 @@ scripts/e2e.mjs         端到端测试
 - **个人主页 2.0：成员主页与成就（L67 · 1.67.0）**：社区栏目新增 **成员主页与成就** `/members/`：参与数据与 8 枚按公开规则自动点亮的成就（进度条、还差多少），「只看已获得」与排序；按路由懒加载，接入通用内容后台、MCP 内容工具与 Markdown 副本。见 [docs/profiles.md](docs/profiles.md)。
 - **社区周刊（L68 · 1.68.0）**：专题栏目新增 **社区周刊** `/weekly/`：每周一期，从社区动态里自动整理新帖、新成员、回答、投票和读完的书，按类型分栏，可「只看我关注的人」。见 [docs/weekly.md](docs/weekly.md)。
 - **链接分享（L69 · 1.69.0）**：社区栏目新增 **链接分享** `/bookmarks/`：一句话推荐、标签和讨论，链接页 nofollow ugc，点赞只记在本机。见 [docs/bookmarks.md](docs/bookmarks.md)。
+- **树洞（L70 · 1.70.0）**：社区栏目新增 **树洞** `/treehole/`：匿名纸条，不署名、不留联系方式，先审核再公开；抱抱只记在本机。见 [docs/treehole.md](docs/treehole.md)。
 - **MCP**：`/mcp`，工具 `list_posts` `get_post` `create_post` `update_post` `delete_post` `publish_post` `get_profile` `update_profile` `get_settings` `update_settings` `upload_image` 以及社区工具 `list_members` `grant_badge` `revoke_badge` `list_sticky_notes` `moderate_sticky_note` `list_inbox` `moderate_inbox` `get_festivals` `set_festivals` `set_projects`，以及 `update_section`（整体替换一个扩展栏目；`get_site_content` 可读取全部栏目）；L20 起还有按令牌作用域分级的开放工具 `whoami` `search_public_works` `get_public_work` `list_public_posts` `get_public_profile` `list_topics`（只读公开）、`list_my_works` `get_my_work` `create_my_work` `update_my_work` `publish_my_work` `delete_my_work`（作者）、`list_moderation_queue` `moderate_content` `list_webmentions` `moderate_webmention`（审核员）。详见 [docs/mcp-clients.md](docs/mcp-clients.md)。
 
 ## API
