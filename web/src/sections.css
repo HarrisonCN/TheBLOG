@@ -1154,3 +1154,8 @@ a.repo-mini__a:hover { background: var(--accent-soft); color: var(--fg); }
 .ls-entry__name { font-weight: 600; }
 .ls-entry__note { margin: 0.2rem 0; overflow-wrap: anywhere; }
 .ls-entry__move { display: inline-flex; gap: 0.3rem; }
+/* L79 时间胶囊 */
+.cp-sealed, .cp-open { margin: 0 0 1rem; padding: 0.6rem 0.8rem; border-radius: 12px; border: 1px solid var(--accent); }
+.cp-cover { font-weight: 600; overflow-wrap: anywhere; }
+.cp-letter p { margin: 0 0 0.6rem; overflow-wrap: anywhere; }
+.cp-tools[hidden] { display: none; }

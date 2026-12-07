@@ -175,6 +175,9 @@ export const api = {
   // L78 推荐清单
   lists: () => request<{ lists: import('@blog/core/lists-core').Summary[] }>('/api/lists'),
   reclist: (slug: string) => request<{ list: import('@blog/core/lists-core').Item }>(`/api/lists/${encodeURIComponent(slug)}`),
+  // L79 时间胶囊
+  capsules: () => request<{ capsules: import('@blog/core/capsule-core').Summary[] }>('/api/capsule'),
+  capsuleletter: (slug: string) => request<{ capsule: import('@blog/core/capsule-core').Item }>(`/api/capsule/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

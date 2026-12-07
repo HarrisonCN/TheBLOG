@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.79.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.79.0) — 2026-12-07
+
+_L79 · 时间胶囊_
+
+### 新功能 Features
+
+- **capsule:** L79 时间胶囊 /capsule/ — core, worker, view, client, mock, seed, wiring, D1 0062 (07ca3c7)
+
+### 测试 Tests
+
+- **capsule:** L79 时间胶囊 failing tests first + section count 38→39 (f97c2ba)
+
+### 文档 Docs
+
+- **capsule:** L79 docs/capsule.md、README、ROADMAP 1.79.0 (7444428)
+
+### 杂项 Chores
+
+- **release:** 1.79.0 — version bump, release-meta (1.78.0 frozen at 3bdc85e) (f4d3532)
+
 ## [1.78.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.78.0) — 2026-12-07
 
 _L78 · 推荐清单_

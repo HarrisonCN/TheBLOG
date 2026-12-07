@@ -47,6 +47,7 @@ export const VIEW_LOADERS = {
   local: () => import('./local-view'),
   prompts: () => import('./prompts-view'),
   lists: () => import('./lists-view'),
+  capsule: () => import('./capsule-view'),
 };
 export type ViewKey = keyof typeof VIEW_LOADERS;
 export type Views = { [K in ViewKey]: Awaited<ReturnType<(typeof VIEW_LOADERS)[K]>> };
@@ -91,6 +92,7 @@ export const ROUTE_VIEW: Partial<Record<Route['name'], ViewKey>> = {
   local: 'local', localboard: 'local',
   prompts: 'prompts', dailyprompt: 'prompts',
   lists: 'lists', reclist: 'lists',
+  capsules: 'capsule', capsuleletter: 'capsule',
 };
 
 const loaded: Partial<Views> = {};

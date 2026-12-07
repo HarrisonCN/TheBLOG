@@ -638,6 +638,19 @@ async function loadExtra(route: Route): Promise<Extra> {
           }
           return;
         }
+        case 'capsules':
+          x.capsules = (await api.capsules().catch(() => ({ capsules: [] }))).capsules;
+          return;
+        case 'capsuleletter': {
+          if (route.name !== 'capsuleletter') return;
+          try {
+            x.capsuleletter = (await api.capsuleletter(route.slug)).capsule;
+          } catch (e) {
+            if (e instanceof ApiError && e.status === 404) return;
+            throw e;
+          }
+          return;
+        }
         case 'issueNav': {
           if (route.name !== 'issue') return;
           const list = (await api.magazine().catch(() => ({ issues: [] }))).issues;

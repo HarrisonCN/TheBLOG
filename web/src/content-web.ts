@@ -68,6 +68,7 @@ const core = {
   local: () => import('@blog/core/local-core'),
   prompts: () => import('@blog/core/prompts-core'),
   lists: () => import('@blog/core/lists-core'),
+  capsule: () => import('@blog/core/capsule-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -136,6 +137,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   local: { detail: 'localboard', validator: std(core.local), schema: withSchema(core.local) },
   prompts: { detail: 'dailyprompt', validator: std(core.prompts), schema: withSchema(core.prompts) },
   lists: { detail: 'reclist', validator: std(core.lists), schema: withSchema(core.lists) },
+  capsule: { detail: 'capsuleletter', validator: std(core.capsule), schema: withSchema(core.capsule) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };
