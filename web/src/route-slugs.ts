@@ -41,4 +41,5 @@ export const ROUTE_SLUG = {
   profiles: ITEM_SLUG_RE,
   weekly: ITEM_SLUG_RE,
   bookmarks: ITEM_SLUG_RE,
+  treehole: ITEM_SLUG_RE,
 } satisfies Record<ViewKey, RegExp>;

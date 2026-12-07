@@ -75,6 +75,8 @@ import { Mock as MockWeekly } from './mock-weekly';
 import { seed as weeklySeed } from './seed-weekly';
 import { Mock as MockBookmarks } from './mock-bookmarks';
 import { seed as bookmarksSeed } from './seed-bookmarks';
+import { Mock as MockTreehole } from './mock-treehole';
+import { seed as treeholeSeed } from './seed-treehole';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -697,6 +699,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.treehole = new MockTreehole({
+      state: () => this.db().treehole ?? treeholeSeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.treehole ??= treeholeSeed(this.base);
+        mutate(db.treehole);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -796,6 +807,7 @@ export class DemoBackend {
   private studio: MockStudio;
   private weekly: MockWeekly;
   private bookmarks: MockBookmarks;
+  private treehole: MockTreehole;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1033,6 +1045,11 @@ export class DemoBackend {
       const r = this.bookmarks.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L70 树洞（公开：只有已发布）----
+    if (path === '/api/treehole' || path.startsWith('/api/treehole/')) {
+      const r = this.treehole.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1251,6 +1268,9 @@ export class DemoBackend {
       // L69 链接分享
       const aL69 = this.bookmarks.routeAdmin(m, sub, body);
       if (aL69) return aL69;
+      // L70 树洞
+      const aL70 = this.treehole.routeAdmin(m, sub, body);
+      if (aL70) return aL70;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;

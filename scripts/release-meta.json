@@ -1,7 +1,8 @@
 {
   "$comment": "SemVer ↔ 里程碑：Lnn = 1.nn.0，修补版本 = 1.nn.x。scripts/changelog.mjs 读这里生成 CHANGELOG.md；已发布版本的段落一旦写入就冻结（squash 合并后提交明细会丢失）。",
   "releases": [
-    { "version": "1.69.0", "milestone": "L69", "from": "b7fe9eb", "date": "2026-12-07", "title": "链接分享" },
+    { "version": "1.70.0", "milestone": "L70", "from": "711fc9f", "date": "2026-12-07", "title": "树洞" },
+    { "version": "1.69.0", "milestone": "L69", "sha": "711fc9f", "from": "b7fe9eb", "date": "2026-12-07", "title": "链接分享" },
     { "version": "1.68.0", "milestone": "L68", "sha": "b7fe9eb", "from": "ce25e69", "date": "2026-12-07", "title": "社区周刊" },
     { "version": "1.67.0", "milestone": "L67", "sha": "ce25e69", "from": "84bff3e", "date": "2026-12-07", "title": "个人主页 2.0（成员主页与成就）" },
     { "version": "1.66.0", "milestone": "L66", "sha": "84bff3e", "from": "bc0a55d", "date": "2026-11-30", "title": "照片来源凭证（C2PA）" },
