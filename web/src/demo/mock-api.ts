@@ -71,6 +71,8 @@ import { Mock as MockThreads } from './mock-threads';
 import { seed as threadsSeed } from './seed-threads';
 import { Mock as MockProfiles } from './mock-profiles';
 import { seed as profilesSeed } from './seed-profiles';
+import { Mock as MockWeekly } from './mock-weekly';
+import { seed as weeklySeed } from './seed-weekly';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -675,6 +677,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.weekly = new MockWeekly({
+      state: () => this.db().weekly ?? weeklySeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.weekly ??= weeklySeed(this.base);
+        mutate(db.weekly);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -772,6 +783,7 @@ export class DemoBackend {
   private ugc: MockUgc;
   private disc: MockDiscovery;
   private studio: MockStudio;
+  private weekly: MockWeekly;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -999,6 +1011,11 @@ export class DemoBackend {
       const r67 = this.profiles.routePublic(m, path);
       if (r67) return r67;
     }
+    // ---- L68 社区周刊（公开：只有已发布）----
+    if (path === '/api/weekly' || path.startsWith('/api/weekly/')) {
+      const r = this.weekly.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1211,6 +1228,9 @@ export class DemoBackend {
       // L67 个人主页 2.0
       const a67 = this.profiles.routeAdmin(m, sub, body);
       if (a67) return a67;
+      // L68 社区周刊
+      const aL68 = this.weekly.routeAdmin(m, sub, body);
+      if (aL68) return aL68;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;

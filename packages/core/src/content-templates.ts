@@ -826,5 +826,32 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       ]
     },
     "optional": []
+  },
+  "weekly": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "from": "",
+      "editor": "",
+      "intro": [],
+      "sections": [
+        {
+          "verb": "",
+          "items": [
+            {
+              "member": "",
+              "slug": "",
+              "at": "",
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    "optional": []
   }
 };

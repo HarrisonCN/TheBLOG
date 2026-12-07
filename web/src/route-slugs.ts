@@ -39,4 +39,5 @@ export const ROUTE_SLUG = {
   bookclub: ITEM_SLUG_RE,
   threads: ITEM_SLUG_RE,
   profiles: ITEM_SLUG_RE,
+  weekly: ITEM_SLUG_RE,
 } satisfies Record<ViewKey, RegExp>;
