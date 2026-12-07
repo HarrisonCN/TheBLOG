@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.80.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.80.0) — 2026-12-07
+
+_L80 · 社区导航_
+
+### 新功能 Features
+
+- **explore:** L80 社区导航 /explore/ — core, worker, view, client, mock, seed, wiring, D1 0063 (64bcd20)
+
+### 测试 Tests
+
+- **explore:** L80 社区导航 failing tests first + section count 39→40 (b2d9b23)
+
+### 文档 Docs
+
+- **explore:** L80 docs/explore.md、README、ROADMAP 1.80.0 (138f8fb)
+
+### 杂项 Chores
+
+- **release:** 1.80.0 — version bump, release-meta (1.79.0 frozen at 7d87b95) (e8e65c9)
+
 ## [1.79.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.79.0) — 2026-12-07
 
 _L79 · 时间胶囊_

@@ -1159,3 +1159,14 @@ a.repo-mini__a:hover { background: var(--accent-soft); color: var(--fg); }
 .cp-cover { font-weight: 600; overflow-wrap: anywhere; }
 .cp-letter p { margin: 0 0 0.6rem; overflow-wrap: anywhere; }
 .cp-tools[hidden] { display: none; }
+/* L80 社区导航 */
+.ex-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin: 0 0 0.6rem; }
+.ex-chips[hidden] { display: none; }
+.ex-chips .btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--heading); border-color: var(--accent); }
+.ex-card--mine .ck-card__a { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ck-card[hidden] { display: none; }
+.ex-stops { margin: 0 0 1rem; padding: 0 0 0 1.4rem; display: grid; gap: 0.5rem; }
+.ex-stop { padding: 0.5rem 0.7rem; border-radius: 10px; border: 1px solid var(--border, rgb(127 127 127 / 0.3)); }
+.ex-stop__a { font-weight: 600; }
+.ex-stop__why { margin: 0.2rem 0 0; overflow-wrap: anywhere; }
+.ex-news { margin: 0 0 1rem; padding: 0 0 0 1.4rem; display: grid; gap: 0.25rem; }

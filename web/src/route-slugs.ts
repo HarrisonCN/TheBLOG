@@ -51,4 +51,5 @@ export const ROUTE_SLUG = {
   prompts: ITEM_SLUG_RE,
   lists: ITEM_SLUG_RE,
   capsule: ITEM_SLUG_RE,
+  explore: ITEM_SLUG_RE,
 } satisfies Record<ViewKey, RegExp>;
