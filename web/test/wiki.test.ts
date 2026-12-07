@@ -154,7 +154,7 @@ describe('路由与页面', () => {
   it('详情页：虚构声明、简介与正文转义、互链成站内链接、修订历史、最新差异', () => {
     const it = base({ summary: '<b>简介</b>' });
     it.revisions[2]!.body[0] = '<i>正文</i> 见 [[streak|<u>连续</u>]]';
-    const p = renderRoute({ name: 'wikientry', slug: 'test-x' } as never, site, { entry: it } as never);
+    const p = renderRoute({ name: 'wikientry', slug: 'test-x' } as never, site, { wikientry: it } as never);
     expect(p.main).toContain('ck-note');
     expect(p.main).toContain('&lt;b&gt;简介&lt;/b&gt;');
     expect(p.main).not.toContain('<b>简介</b>');
@@ -169,16 +169,16 @@ describe('路由与页面', () => {
     expect(p.main).toContain('data-wiki="test-x"');
   });
   it('只有一个版本：没有可对比的修改，也没有对比表单', () => {
-    const p = renderRoute({ name: 'wikientry', slug: 'test-x' } as never, site, { entry: base({ revisions: [rv(1, '2026-10-01', ['只有一版'])] }) } as never);
+    const p = renderRoute({ name: 'wikientry', slug: 'test-x' } as never, site, { wikientry: base({ revisions: [rv(1, '2026-10-01', ['只有一版'])] }) } as never);
     expect(p.main).toContain('还没有可对比的修改');
     expect(p.main).not.toContain('data-wk-cmp');
   });
   it('列表页卡片；空列表与 404', () => {
-    const l = renderRoute({ name: 'wiki' } as never, site, { entries: [summarize(base())] } as never);
+    const l = renderRoute({ name: 'wiki' } as never, site, { wiki: [summarize(base())] } as never);
     expect(l.main).toContain('/wiki/test-x/');
     expect((l.main.match(/class="ck-card"/g) ?? []).length).toBe(1);
     expect(l.main).toContain('指南 · 3 个版本 · 3 位编辑 · 2026-11-20 更新');
-    expect(renderRoute({ name: 'wiki' } as never, site, { entries: [] } as never).main).toContain('还没有词条。');
+    expect(renderRoute({ name: 'wiki' } as never, site, { wiki: [] } as never).main).toContain('还没有词条。');
     expect(renderRoute({ name: 'wikientry', slug: 'nope' } as never, site, {} as never).title).toMatch(/404|找不到|不存在/);
   });
 });
