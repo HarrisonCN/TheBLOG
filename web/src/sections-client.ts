@@ -80,6 +80,7 @@ export function bindSections(root: ParentNode, ctx: Ctx): void {
   if (root.querySelector('[data-prompts], [data-prompt]')) void import('./prompts-client').then((m) => m.bind(root));
   if (root.querySelector('[data-reclists], [data-reclist]')) void import('./lists-client').then((m) => m.bind(root));
   if (root.querySelector('[data-capsules], [data-capsule]')) void import('./capsule-client').then((m) => m.bind(root));
+  if (root.querySelector('[data-explore]')) void import('./explore-client').then((m) => m.bind(root));
   // @content:clients — L36+ 内容栏目挂载点（scaffold）
   // L28：小组（按需加载）
   if (root.querySelector('[data-groups], [data-group]')) void import('./groups-client').then((m) => m.bindGroups(root, ctx));

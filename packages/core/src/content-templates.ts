@@ -1126,5 +1126,25 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       "letter": ""
     },
     "optional": []
+  },
+  "explore": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "interest": "",
+      "minutes": 0,
+      "stops": [
+        {
+          "id": "",
+          "path": "",
+          "why": ""
+        }
+      ]
+    },
+    "optional": []
   }
 };

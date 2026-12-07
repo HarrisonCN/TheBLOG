@@ -50,4 +50,6 @@ export const LABELS: Record<string, string> = {
   curator: '整理人',
   // 1.79：时间胶囊
   opens: '开启日期', zone: '开启时区', letter: '信的正文',
+  // 1.80：社区导航
+  interest: '兴趣方向', path: '栏目入口', why: '推荐理由',
 };

@@ -93,7 +93,7 @@ describe('explore-core', () => {
       expect(r.name, s.path).not.toBe('notfound');
       const sec = sectionOf(r.name as never);
       expect(sec, s.path).toBeTruthy();
-      expect(findEntry(sec!.id, CONTENT_SECTIONS.find((c) => c.key === s.key)!.entry)?.href, s.path).toBe(s.path);
+      expect(findEntry(sec!.id, r.name as never)?.href, s.path).toBe(s.path);
       expect(C.SECTION_PATHS).toContain(s.path);
       expect(C.labelOf(s.path)).toBe(s.label);
     }

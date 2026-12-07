@@ -178,6 +178,9 @@ export const api = {
   // L79 时间胶囊
   capsules: () => request<{ capsules: import('@blog/core/capsule-core').Summary[] }>('/api/capsule'),
   capsuleletter: (slug: string) => request<{ capsule: import('@blog/core/capsule-core').Item }>(`/api/capsule/${encodeURIComponent(slug)}`),
+  // L80 社区导航
+  explore: () => request<{ routes: import('@blog/core/explore-core').Summary[] }>('/api/explore'),
+  exploreroute: (slug: string) => request<{ route: import('@blog/core/explore-core').Item }>(`/api/explore/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),
