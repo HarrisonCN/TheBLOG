@@ -47,38 +47,6 @@ const mk = (slug: string, date: string, status = 'published') => ({ ...structure
     }
   ]
 }), slug, date, status, summary: '简介 & <b>' });
-const mk = (slug: string, date: string, status = 'published') => ({ ...structuredClone({
-  "slug": "writing-music",
-  "title": "写作时听的纯音乐",
-  "summary": "虚构示例：没有歌词、不抢注意力的专辑。",
-  "fictional": true,
-  "date": "2026-11-26",
-  "status": "published",
-  "cat": "music",
-  "curator": "夏至",
-  "entries": [
-    {
-      "id": "e1",
-      "name": "《雨停之前》（虚构专辑）",
-      "note": "钢琴为主，下雨天最合适。"
-    },
-    {
-      "id": "e2",
-      "name": "《慢速河流》（虚构专辑）",
-      "note": "电子氛围，适合长时间专注。"
-    },
-    {
-      "id": "e3",
-      "name": "《木窗》（虚构专辑）",
-      "note": "吉他独奏，温暖安静。"
-    },
-    {
-      "id": "e4",
-      "name": "《晨雾》（虚构专辑）",
-      "note": "弦乐小品，适合早上。"
-    }
-  ]
-}), slug, date, status, summary: '简介 & <b>' });
 const J = async (r: Response) => (await r.json()) as any;
 const put = (slug: string, body: unknown, auth = true) => call(env, `/api/admin/lists/${slug}`, { method: 'PUT', body, ...(auth ? { cookie: admin.cookie, csrf: admin.csrf } : {}) });
 
@@ -94,10 +62,10 @@ describe('/api/lists', () => {
     expect(r.status).toBe(400);
     expect(JSON.stringify(await J(r))).toContain('fictional');
     const m = mk('w-a', '2026-10-01');
-    const r2 = await put('w-a', { ...m, entries: [m.entries[0], m.entries[1], { ...m.entries[2], id: m.entries[0].id }] });
+    const r2 = await put('w-a', { ...m, entries: [m.entries[0], m.entries[1], { ...m.entries[2]!, id: m.entries[0]!.id }] });
     expect(r2.status).toBe(400);
     expect(JSON.stringify(await J(r2))).toContain('entries.2.id');
-    const r3 = await put('w-a', { ...m, entries: [m.entries[0], m.entries[1], { ...m.entries[2], name: m.entries[0].name }] });
+    const r3 = await put('w-a', { ...m, entries: [m.entries[0], m.entries[1], { ...m.entries[2]!, name: m.entries[0]!.name }] });
     expect(r3.status).toBe(400);
     expect(JSON.stringify(await J(r3))).toContain('entries.2.name');
     const r4 = await put('w-a', { ...m, entries: m.entries.slice(0, 2) });

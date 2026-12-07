@@ -1143,3 +1143,14 @@ a.repo-mini__a:hover { background: var(--accent-soft); color: var(--fg); }
 .pr-mine { margin: 0 0 1rem; padding: 0.6rem 0.8rem; border-radius: 12px; border: 1px solid var(--accent); }
 .pr-mine[hidden], .pr-today[hidden], .pr-stats[hidden] { display: none; }
 .pr-mine textarea { width: 100%; min-height: 6rem; box-sizing: border-box; }
+/* L78 推荐清单 */
+.ls-fav { margin: 0 0 1rem; padding: 0.6rem 0.8rem; border-radius: 12px; border: 1px solid var(--accent); }
+.ls-fav h2 { margin: 0 0 0.3rem; }
+.ls-fav[hidden], .ls-tools[hidden] { display: none; }
+.ls-card--fav .ck-card__a { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ls-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0 0 0.6rem; }
+.ls-entries { margin: 0 0 1rem; padding: 0 0 0 1.4rem; display: grid; gap: 0.5rem; }
+.ls-entry { padding: 0.5rem 0.7rem; border-radius: 10px; border: 1px solid var(--border, rgb(127 127 127 / 0.3)); }
+.ls-entry__name { font-weight: 600; }
+.ls-entry__note { margin: 0.2rem 0; overflow-wrap: anywhere; }
+.ls-entry__move { display: inline-flex; gap: 0.3rem; }
