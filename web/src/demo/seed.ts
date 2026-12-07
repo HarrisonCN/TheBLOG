@@ -130,6 +130,8 @@ export interface DemoDb {
   prompts?: import('./mock-prompts').State;
   /** L78 推荐清单 */
   lists?: import('./mock-lists').State;
+  /** L79 时间胶囊 */
+  capsule?: import('./mock-capsule').State;
   // @content:db — L36+ 内容栏目挂载点（scaffold）
   /** L30 跨设备同步（阅读进度 + 稍后读） */
   readingSync?: import('./mock-sync').SyncState;

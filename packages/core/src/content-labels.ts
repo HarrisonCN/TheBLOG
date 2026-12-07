@@ -48,4 +48,6 @@ export const LABELS: Record<string, string> = {
   hint: '提示',
   // 1.78：推荐清单
   curator: '整理人',
+  // 1.79：时间胶囊
+  opens: '开启日期', zone: '开启时区', letter: '信的正文',
 };

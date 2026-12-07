@@ -44,7 +44,10 @@ describe('capsule-core', () => {
     expect(paths(base({ letter: '' }))).toEqual(['letter']);
     expect(paths(base({ letter: 'x'.repeat(601) }))).toEqual(['letter']);
     expect(paths(base({ cover: 'x'.repeat(41) }))).toEqual(['cover']);
-    expect(paths(base({ opens: '2026-13-40' }))).toContain('opens');
+    expect(paths(base({ opens: '2026-13-40' }))).toEqual(['opens']);
+    expect(paths(base({ opens: '2027-02-30' }))).toEqual(['opens']);
+    expect(C.isRealDay('2028-02-29')).toBe(true);
+    expect(C.isRealDay('2027-02-29')).toBe(false);
   });
   it('开启日期必须晚于写信日期', () => {
     expect(paths(base({ date: '2026-06-01', opens: '2026-06-01' }))).toEqual(['opens']);
