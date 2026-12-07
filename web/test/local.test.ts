@@ -132,7 +132,7 @@ describe('local-core', () => {
       { id: 'b', name: '甲店', cat: 'eat', note: '', votes: 10 },
       { id: 'c', name: '步道', cat: 'walk', note: '', votes: 5 },
     ] as C.Rec[];
-    expect(C.rankRecs(recs, '', new Set()).map((r) => r.id)).toEqual(['b', 'a', 'c']);
+    expect(C.rankRecs(recs, '', new Set()).map((r) => r.id)).toEqual(['a', 'b', 'c']); // 同票按名称的字符编码排（乙 U+4E59 在甲 U+7532 前）
     const m = C.rankRecs(recs, '', new Set(['a', 'c']));
     expect(m.map((r) => `${r.id}:${r.total}:${r.mine}`)).toEqual(['a:11:true', 'b:10:false', 'c:6:true']);
     expect(C.rankRecs(recs, 'walk', new Set()).map((r) => r.id)).toEqual(['c']);
