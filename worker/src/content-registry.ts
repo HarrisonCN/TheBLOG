@@ -39,6 +39,7 @@ import { routeAdmin as treehole } from './treehole';
 import { routeAdmin as swap } from './swap';
 import { routeAdmin as life } from './life';
 import { routeAdmin as guidelines } from './guidelines';
+import { routeAdmin as habits } from './habits';
 
 export type AdminRoute = (req: Request, env: Env, sub: string, body: () => Promise<unknown>) => Promise<Response | null>;
 
@@ -76,6 +77,7 @@ const ROUTES: Record<ContentSectionKey, AdminRoute> = {
   swap,
   life,
   guidelines,
+  habits,
 };
 
 /** 按上线顺序（与 CONTENT_SECTIONS 一致）。 */

@@ -993,5 +993,28 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
     "optional": [
       "rules[].example"
     ]
+  },
+  "habits": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "start": "",
+      "days": 0,
+      "rule": "",
+      "makeupLimit": 0,
+      "makeupWindow": 0,
+      "tips": [],
+      "members": [
+        {
+          "name": "",
+          "dates": []
+        }
+      ]
+    },
+    "optional": []
   }
 };

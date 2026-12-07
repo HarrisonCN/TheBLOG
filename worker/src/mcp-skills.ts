@@ -26,6 +26,7 @@ import { SCHEMA as treehole } from '@blog/core/treehole-core';
 import { SCHEMA as swap } from '@blog/core/swap-core';
 import { SCHEMA as life } from '@blog/core/life-core';
 import { SCHEMA as guidelines } from '@blog/core/guidelines-core';
+import { SCHEMA as habits } from '@blog/core/habits-core';
 import type { McpScope } from '@blog/core/open-core';
 import type { Env } from './env';
 
@@ -36,7 +37,7 @@ export const SKILL_URI = `${SKILL_ROOT}/SKILL.md`;
 const refUri = (key: string) => `${SKILL_ROOT}/references/${key}.md`;
 
 /** 有字段表的 8 个栏目（1.51 起）；字段表就是校验规则本身。 */
-export const SECTION_SCHEMAS: Partial<Record<ContentSectionKey, Schema>> = { circles, qa, polls, activity, relay, meetups, bookclub, threads, profiles, weekly, bookmarks, treehole, swap, life, guidelines };
+export const SECTION_SCHEMAS: Partial<Record<ContentSectionKey, Schema>> = { circles, qa, polls, activity, relay, meetups, bookclub, threads, profiles, weekly, bookmarks, treehole, swap, life, guidelines, habits };
 
 const DESCRIPTION =
   '管理 Winston 博客的文章和 26 个内容栏目（术语表、视觉杂志、问答区、话题广场……）：先读后写、新内容先存草稿、整份写回、按校验问题逐条修正。用户要新建、修改、发布或删除博客内容时使用；配合 list_content / get_content / upsert_content / delete_content 与文章工具。';

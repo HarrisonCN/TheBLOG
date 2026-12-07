@@ -573,6 +573,19 @@ async function loadExtra(route: Route): Promise<Extra> {
           }
           return;
         }
+        case 'habits':
+          x.habits = (await api.habits().catch(() => ({ habits: [] }))).habits;
+          return;
+        case 'habit': {
+          if (route.name !== 'habit') return;
+          try {
+            x.habit = (await api.habit(route.slug)).habit;
+          } catch (e) {
+            if (e instanceof ApiError && e.status === 404) return;
+            throw e;
+          }
+          return;
+        }
         case 'issueNav': {
           if (route.name !== 'issue') return;
           const list = (await api.magazine().catch(() => ({ issues: [] }))).issues;

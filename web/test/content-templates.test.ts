@@ -42,6 +42,7 @@ import { seed as treehole } from '../src/demo/seed-treehole';
 import { seed as swap } from '../src/demo/seed-swap';
 import { seed as life } from '../src/demo/seed-life';
 import { seed as guidelines } from '../src/demo/seed-guidelines';
+import { seed as habits } from '../src/demo/seed-habits';
 
 export const SEEDS: Record<ContentSectionKey, () => unknown[]> = {
   magazine: () => magazineSeed('/').issues,
@@ -77,6 +78,7 @@ export const SEEDS: Record<ContentSectionKey, () => unknown[]> = {
   swap: () => swap('/').items,
   life: () => life('/').items,
   guidelines: () => guidelines('/').items,
+  habits: () => habits('/').items,
 };
 
 function build(): Record<string, { shape: unknown; optional: string[] }> {
@@ -87,7 +89,7 @@ function build(): Record<string, { shape: unknown; optional: string[] }> {
 }
 
 describe('新建条目的结构模板（1.63）', () => {
-  it('33 个栏目都有种子，且每个种子至少 1 条', () => {
+  it('34 个栏目都有种子，且每个种子至少 1 条', () => {
     for (const k of CONTENT_SECTION_KEYS) expect(SEEDS[k]().length, k).toBeGreaterThan(0);
   });
 
