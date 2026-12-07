@@ -42,4 +42,6 @@ export const LABELS: Record<string, string> = {
   rule: '每日要求', makeupLimit: '补卡次数', makeupWindow: '可补天数', tips: '小贴士', dates: '打卡日期',
   // 1.75：社区维基
   topic: '分类', revisions: '修订版', rev: '版本号',
+  // 1.76：同城与校园
+  recs: '推荐榜', tag: '帖子标签',
 };
