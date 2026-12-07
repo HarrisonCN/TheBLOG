@@ -85,6 +85,7 @@ docs/local.md                同城与校园（1.76）
 docs/prompts.md              每日一问（1.77）
 docs/lists.md                推荐清单（1.78）
 docs/capsule.md              时间胶囊（1.79）
+docs/explore.md              社区导航（1.80）
 scripts/ops/            部署后冒烟、D1 备份 / 恢复、回滚脚本（backup.yml / rollback.yml / deploy.yml 调用）
 scripts/e2e.mjs         端到端测试
 ```
@@ -182,6 +183,7 @@ scripts/e2e.mjs         端到端测试
 - **每日一问（L77 · 1.77.0）**：专题栏目新增 **每日一问** `/prompts/`：每天一个话题，按月归档，地址就是日期；今日一问按北京时间算，回答草稿和连续天数只存本机，示例全部虚构。见 [docs/prompts.md](docs/prompts.md)。
 - **推荐清单（L78 · 1.78.0）**：专题栏目新增 **推荐清单** `/lists/`：成员整理的书影音、工具和好物清单，收藏和自己调整的条目顺序只存本机，示例全部虚构。见 [docs/lists.md](docs/lists.md)。
 - **时间胶囊（L79 · 1.79.0）**：专题栏目新增 **时间胶囊** `/capsule/`：写给未来的信，到期前只显示封面（公开接口不下发正文），按所选时区的 0 点开启，可下载 .ics 日历提醒，示例全部虚构。见 [docs/capsule.md](docs/capsule.md)。
+- **社区导航（L80 · 1.80.0，里程碑）**：社区栏目新增 **社区导航** `/explore/`：按兴趣逛社区的导览路线，加上 1.67 起新增栏目的一览（版本连续、路由已注册有单测）；兴趣选择只存本机，示例路线虚构但每一站都是真实入口。见 [docs/explore.md](docs/explore.md)。
 - **MCP**：`/mcp`，工具 `list_posts` `get_post` `create_post` `update_post` `delete_post` `publish_post` `get_profile` `update_profile` `get_settings` `update_settings` `upload_image` 以及社区工具 `list_members` `grant_badge` `revoke_badge` `list_sticky_notes` `moderate_sticky_note` `list_inbox` `moderate_inbox` `get_festivals` `set_festivals` `set_projects`，以及 `update_section`（整体替换一个扩展栏目；`get_site_content` 可读取全部栏目）；L20 起还有按令牌作用域分级的开放工具 `whoami` `search_public_works` `get_public_work` `list_public_posts` `get_public_profile` `list_topics`（只读公开）、`list_my_works` `get_my_work` `create_my_work` `update_my_work` `publish_my_work` `delete_my_work`（作者）、`list_moderation_queue` `moderate_content` `list_webmentions` `moderate_webmention`（审核员）。详见 [docs/mcp-clients.md](docs/mcp-clients.md)。
 
 ## API
