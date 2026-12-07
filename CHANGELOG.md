@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.68.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.68.0) — 2026-12-07
+
+_L68 · 社区周刊_
+
+### 新功能 Features
+
+- **l68:** 社区周刊 — @blog/core/weekly-core（isoWeek / assembleIssue）、/weekly/ 周刊列表与周刊页（按类型分栏、成员链接、只看我关注的人），演示数据由 1.54 动态自动组稿；route-views 懒加载、content-sections/content-registry 登记（通用后台 + MCP）、Markdown 副本字段名、专题栏目图标 mail、/api/weekly + 站长接口、迁移 0051_weekly (95fe4d0)
+
+### 测试 Tests
+
+- **l68:** 社区周刊 — 测试先行（fail-before）；内容栏目计数 27 → 28、core 模块数 59 → 60 (7be1e5c)
+
+### 文档 Docs
+
+- **weekly:** L68 docs/weekly.md、README、ROADMAP 1.68.0 (7778f69)
+
+### 杂项 Chores
+
+- **release:** 1.68.0 — version bump, release-meta (1.67.0 frozen at ce25e69) (2d6ead4)
+
 ## [1.67.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.67.0) — 2026-12-07
 
 _L67 · 个人主页 2.0（成员主页与成就）_
