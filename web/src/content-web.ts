@@ -60,6 +60,7 @@ const core = {
   weekly: () => import('@blog/core/weekly-core'),
   bookmarks: () => import('@blog/core/bookmarks-core'),
   treehole: () => import('@blog/core/treehole-core'),
+  swap: () => import('@blog/core/swap-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -120,6 +121,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   weekly: { detail: 'weeklyissue', validator: std(core.weekly), schema: withSchema(core.weekly) },
   bookmarks: { detail: 'bookmark', validator: std(core.bookmarks), schema: withSchema(core.bookmarks) },
   treehole: { detail: 'treenote', validator: std(core.treehole), schema: withSchema(core.treehole) },
+  swap: { detail: 'swapitem', validator: std(core.swap), schema: withSchema(core.swap) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };

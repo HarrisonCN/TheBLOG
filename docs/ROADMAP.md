@@ -55,6 +55,7 @@
 | **1.68.0** | 社区周刊 | 专题（社区周刊 /weekly/） | 每周一期，从成员动态自动组稿（assembleIssue）；周一起始、类型不重复、动态落在本周内；只看我关注的人；示例全部虚构 | D1 迁移 0051：SKIPPED-verifiable；邮件推送 SKIPPED |
 | **1.69.0** | 链接分享 | 社区（链接分享 /bookmarks/） | https 链接、标签 1–4、推荐语 1–4 段、讨论 0–50；排序；nofollow ugc；点赞只存本机；示例全部虚构 | D1 迁移 0052：SKIPPED-verifiable |
 | **1.70.0** | 树洞 | 社区（树洞 /treehole/） | 匿名纸条，moderate 挡住可识别信息；先审核再公开；抱抱只存本机；示例全部虚构 | D1 迁移 0053：SKIPPED-verifiable |
+| **1.71.0** | 互助交换 | 社区（互助交换 /swap/） | 提供 / 需要、类别、方式（交换 / 免费 / 借用）；筛选与只看进行中；我感兴趣只存本机；示例全部虚构 | D1 迁移 0054：SKIPPED-verifiable |
 
 每一版的固定流程：先写失败的测试（保存失败日志）→ 实现 → web / worker 单元测试 → 新的 E2E（1280 浅色 + 390 深色，axe 0）→
 全量回归 → README / CHANGELOG / 版本号 → PR + CI（含 Pages 敏感字符串检查）→ squash 合并 → 发布 + `chore-freeze-1nn` → 线上验证。

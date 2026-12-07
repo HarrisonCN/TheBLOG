@@ -2,6 +2,30 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.71.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.71.0) — 2026-12-07
+
+_L71 · 互助交换_
+
+### 新功能 Features
+
+- **l71:** 互助交换 实现与接线、迁移 0054 (8cb8644)
+
+### 修复 Fixes
+
+- **l71:** 补 result 字段中文名 (c8d5fed)
+
+### 测试 Tests
+
+- **l71:** 互助交换 — 测试先行（fail-before） (3c2c9d5)
+
+### 文档 Docs
+
+- **swap:** L71 docs/swap.md、README、ROADMAP 1.71.0 (88dc70d)
+
+### 杂项 Chores
+
+- **release:** 1.71.0 — version bump, release-meta (1.70.0 frozen at ad1bb88) (0a6768c)
+
 ## [1.70.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.70.0) — 2026-12-07
 
 _L70 · 树洞_

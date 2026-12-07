@@ -896,5 +896,29 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       ]
     },
     "optional": []
+  },
+  "swap": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "kind": "",
+      "cat": "",
+      "method": "",
+      "owner": "",
+      "area": "",
+      "wants": "",
+      "body": [],
+      "open": false,
+      "interested": 0,
+      "result": ""
+    },
+    "optional": [
+      "wants",
+      "result"
+    ]
   }
 };
