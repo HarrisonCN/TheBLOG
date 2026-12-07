@@ -160,6 +160,9 @@ export const api = {
   // L73 社区守则与治理
   guidelines: () => request<{ guidelines: import('@blog/core/guidelines-core').Summary[] }>('/api/guidelines'),
   guideline: (slug: string) => request<{ guideline: import('@blog/core/guidelines-core').Item }>(`/api/guidelines/${encodeURIComponent(slug)}`),
+  // L74 习惯打卡
+  habits: () => request<{ habits: import('@blog/core/habits-core').Summary[] }>('/api/habits'),
+  habit: (slug: string) => request<{ habit: import('@blog/core/habits-core').Item }>(`/api/habits/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

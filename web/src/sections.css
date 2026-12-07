@@ -1086,3 +1086,19 @@ a.repo-mini__a:hover { background: var(--accent-soft); color: var(--fg); }
 .gl-mine__item { padding: 0.5rem 0.7rem; border-radius: 10px; border: 1px dashed var(--accent); }
 .gl-mine__item p { margin: 0 0 0.3rem; overflow-wrap: anywhere; }
 .gl-sent { padding: 0 0.35rem; border-radius: 6px; background: var(--accent-soft); color: var(--heading); }
+/* L74 习惯打卡 */
+.hb-tips { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.35rem; }
+.hb-tablewrap { overflow-x: auto; }
+.hb-table { border-collapse: collapse; min-width: 100%; font-variant-numeric: tabular-nums; }
+.hb-table caption { text-align: left; font-size: 0.85rem; margin-bottom: 0.3rem; }
+.hb-table th, .hb-table td { padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--border, rgb(127 127 127 / 0.3)); text-align: right; white-space: nowrap; }
+.hb-table th:first-child, .hb-table thead th:first-child { text-align: left; }
+.hb-me { margin: 1.5rem 0 0; padding: 0.8rem; border-radius: 12px; border: 1px solid var(--border, rgb(127 127 127 / 0.3)); max-width: 640px; }
+.hb-me h2 { margin: 0 0 0.4rem; }
+.hb-stats { margin: 0 0 0.6rem; font-weight: 600; }
+.hb-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0 0 0.5rem; }
+.hb-actions select { font: inherit; padding: 0.25rem 0.4rem; border-radius: 8px; border: 1px solid var(--border, rgb(127 127 127 / 0.45)); background: var(--bg, transparent); color: var(--text); }
+.hb-grid { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(3.2rem, 1fr)); gap: 0.35rem; }
+.hb-day { text-align: center; padding: 0.3rem 0.2rem; border-radius: 8px; border: 1px dashed var(--border, rgb(127 127 127 / 0.45)); color: var(--text); font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+.hb-day--on { border-style: solid; border-color: var(--accent); background: var(--accent-soft); color: var(--heading); }
+.hb-day--today { outline: 2px solid var(--accent); outline-offset: 1px; }

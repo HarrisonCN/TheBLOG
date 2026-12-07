@@ -45,4 +45,5 @@ export const ROUTE_SLUG = {
   swap: ITEM_SLUG_RE,
   life: ITEM_SLUG_RE,
   guidelines: ITEM_SLUG_RE,
+  habits: ITEM_SLUG_RE,
 } satisfies Record<ViewKey, RegExp>;

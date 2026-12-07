@@ -42,6 +42,7 @@ export const VIEW_LOADERS = {
   swap: () => import('./swap-view'),
   life: () => import('./life-view'),
   guidelines: () => import('./guidelines-view'),
+  habits: () => import('./habits-view'),
 };
 export type ViewKey = keyof typeof VIEW_LOADERS;
 export type Views = { [K in ViewKey]: Awaited<ReturnType<(typeof VIEW_LOADERS)[K]>> };
@@ -81,6 +82,7 @@ export const ROUTE_VIEW: Partial<Record<Route['name'], ViewKey>> = {
   swap: 'swap', swapitem: 'swap',
   life: 'life', lifepost: 'life',
   guidelines: 'guidelines', guideline: 'guidelines',
+  habits: 'habits', habit: 'habits',
 };
 
 const loaded: Partial<Views> = {};

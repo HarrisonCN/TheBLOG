@@ -38,4 +38,6 @@ export const LABELS: Record<string, string> = {
   cat: '类别', method: '方式', owner: '发布人', wants: '想换的东西', open: '进行中', interested: '感兴趣', result: '结果',
   // 1.73：社区守则与治理
   chapter: '章节号', example: '示例', actions: '处理方式', log: '本章记录', month: '月份', reports: '收到举报', removed: '已删除', warned: '已警告', dismissed: '不成立',
+  // 1.74：习惯打卡
+  rule: '每日要求', makeupLimit: '补卡次数', makeupWindow: '可补天数', tips: '小贴士', dates: '打卡日期',
 };
