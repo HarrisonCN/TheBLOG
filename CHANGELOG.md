@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.77.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.77.0) — 2026-12-07
+
+_L77 · 每日一问_
+
+### 新功能 Features
+
+- **prompts:** L77 每日一问 /prompts/ — core, worker, view, client, mock, seed, wiring, D1 0060 (643bf18)
+
+### 测试 Tests
+
+- **prompts:** L77 每日一问 failing tests first + section count 36→37 (9afe0d5)
+
+### 文档 Docs
+
+- **prompts:** L77 docs/prompts.md、README、ROADMAP 1.77.0 (760e8de)
+
+### 杂项 Chores
+
+- **release:** 1.77.0 — version bump, release-meta (1.76.0 frozen at 1b48bd6) (d924c02)
+
 ## [1.76.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.76.0) — 2026-12-07
 
 _L76 · 同城与校园_
