@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.74.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.74.0) — 2026-12-07
+
+_L74 · 习惯打卡_
+
+### 新功能 Features
+
+- **l74:** 习惯打卡 — habits-core、/habits/ 挑战 + 本机打卡与补卡、/api/habits + 站长接口、迁移 0057_habits (8482223)
+
+### 测试 Tests
+
+- **l74:** 习惯打卡 — 测试先行（fail-before） (3ca3c99)
+
+### 文档 Docs
+
+- **habits:** L74 docs/habits.md、README、ROADMAP 1.74.0 (45da2eb)
+
+### 杂项 Chores
+
+- **release:** 1.74.0 — version bump, release-meta (1.73.0 frozen at a790ff9) (f0198d7)
+
 ## [1.73.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.73.0) — 2026-12-07
 
 _L73 · 社区守则与治理_
