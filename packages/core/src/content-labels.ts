@@ -46,4 +46,6 @@ export const LABELS: Record<string, string> = {
   recs: '推荐榜', tag: '帖子标签',
   // 1.77：每日一问
   hint: '提示',
+  // 1.78：推荐清单
+  curator: '整理人',
 };

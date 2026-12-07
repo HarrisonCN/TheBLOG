@@ -54,6 +54,7 @@ import { routePublic as routePublicHabits } from './habits';
 import { routePublic as routePublicWiki } from './wiki';
 import { routePublic as routePublicLocal } from './local';
 import { routePublic as routePublicPrompts } from './prompts';
+import { routePublic as routePublicLists } from './lists';
 import { CONTENT_ADMIN } from './content-registry';
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
@@ -323,6 +324,11 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
   // ---------- L77 每日一问（公开：只有已发布） ----------
   if (path === '/api/prompts' || path.startsWith('/api/prompts/')) {
     const r = await routePublicPrompts(req, env, path);
+    if (r) return r;
+  }
+  // ---------- L78 推荐清单（公开：只有已发布） ----------
+  if (path === '/api/lists' || path.startsWith('/api/lists/')) {
+    const r = await routePublicLists(req, env, path);
     if (r) return r;
   }
   // @content:wk-public — L36+ 内容栏目挂载点（scaffold）

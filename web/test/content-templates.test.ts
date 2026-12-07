@@ -46,6 +46,7 @@ import { seed as habits } from '../src/demo/seed-habits';
 import { seed as wiki } from '../src/demo/seed-wiki';
 import { seed as local } from '../src/demo/seed-local';
 import { seed as prompts } from '../src/demo/seed-prompts';
+import { seed as lists } from '../src/demo/seed-lists';
 
 export const SEEDS: Record<ContentSectionKey, () => unknown[]> = {
   magazine: () => magazineSeed('/').issues,
@@ -85,6 +86,7 @@ export const SEEDS: Record<ContentSectionKey, () => unknown[]> = {
   wiki: () => wiki('/').items,
   local: () => local('/').items,
   prompts: () => prompts('/').items,
+  lists: () => lists('/').items,
 };
 
 function build(): Record<string, { shape: unknown; optional: string[] }> {
@@ -95,7 +97,7 @@ function build(): Record<string, { shape: unknown; optional: string[] }> {
 }
 
 describe('新建条目的结构模板（1.63）', () => {
-  it('37 个栏目都有种子，且每个种子至少 1 条', () => {
+  it('38 个栏目都有种子，且每个种子至少 1 条', () => {
     for (const k of CONTENT_SECTION_KEYS) expect(SEEDS[k]().length, k).toBeGreaterThan(0);
   });
 

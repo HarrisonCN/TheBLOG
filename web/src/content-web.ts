@@ -67,6 +67,7 @@ const core = {
   wiki: () => import('@blog/core/wiki-core'),
   local: () => import('@blog/core/local-core'),
   prompts: () => import('@blog/core/prompts-core'),
+  lists: () => import('@blog/core/lists-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -134,6 +135,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   wiki: { detail: 'wikientry', validator: std(core.wiki), schema: withSchema(core.wiki) },
   local: { detail: 'localboard', validator: std(core.local), schema: withSchema(core.local) },
   prompts: { detail: 'dailyprompt', validator: std(core.prompts), schema: withSchema(core.prompts) },
+  lists: { detail: 'reclist', validator: std(core.lists), schema: withSchema(core.lists) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };
