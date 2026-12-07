@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.67.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.67.0) — 2026-12-07
+
+_L67 · 个人主页 2.0（成员主页与成就）_
+
+### 新功能 Features
+
+- **l67:** 个人主页 2.0 — 成员主页与成就：@blog/core/profiles-core（BADGES / badgeProgress）、/members/ 列表（排序）与成员页（参与数据、成就墙进度条、只看已获得），route-views 懒加载、content-sections/content-registry 登记（通用后台 + MCP upsert_content）、Markdown 副本字段名、栏目图标 verified、/api/profiles + 站长接口、迁移 0050_members (2baae54)
+
+### 测试 Tests
+
+- **l67:** 个人主页 2.0（成员主页与成就）— 测试先行（fail-before）；内容栏目计数 26 → 27 (5036bac)
+
+### 文档 Docs
+
+- **profiles:** L67 docs/profiles.md、README（功能、模块数 59）、ROADMAP 1.67.0；EXPECTED_MIGRATION → 0050_members (64ed151)
+
+### 杂项 Chores
+
+- **release:** 1.67.0 — version bump, release-meta (1.66.0 frozen at 84bff3e) (8ae7762)
+
 ## [1.66.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.66.0) — 2026-11-30
 
 _L66 · 照片来源凭证（C2PA）_

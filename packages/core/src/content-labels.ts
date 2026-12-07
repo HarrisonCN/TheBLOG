@@ -25,4 +25,6 @@ export const LABELS: Record<string, string> = {
   hosts: '主理人', asker: '提问者', answers: '回答', votes: '票数', accepted: '采纳', questions: '题目', member: '成员', interests: '兴趣',
   followers: '关注者', entries: '动态', at: '时间', verb: '动作', starter: '发起人', prompt: '开头提示', maxTurns: '最多段数', paragraphs: '段落',
   online: '线上', going: '报名人数', agenda: '议程', time: '时间', from: '起', pinned: '置顶', views: '浏览', likes: '点赞',
+  // 1.67：成员主页与成就
+  joined: '加入日期', city: '所在地', stats: '参与数据', meetups: '参加活动', streak: '最长连续天数', links: '链接',
 };

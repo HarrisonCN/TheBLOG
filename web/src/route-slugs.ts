@@ -38,4 +38,5 @@ export const ROUTE_SLUG = {
   meetups: ITEM_SLUG_RE,
   bookclub: ITEM_SLUG_RE,
   threads: ITEM_SLUG_RE,
+  profiles: ITEM_SLUG_RE,
 } satisfies Record<ViewKey, RegExp>;

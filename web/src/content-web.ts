@@ -56,6 +56,7 @@ const core = {
   meetups: () => import('@blog/core/meetups-core'),
   bookclub: () => import('@blog/core/bookclub-core'),
   threads: () => import('@blog/core/threads-core'),
+  profiles: () => import('@blog/core/profiles-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -112,6 +113,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   meetups: { detail: 'meetup', validator: std(core.meetups), schema: withSchema(core.meetups) },
   bookclub: { detail: 'clubbook', validator: std(core.bookclub), schema: withSchema(core.bookclub) },
   threads: { detail: 'thread', validator: std(core.threads), schema: withSchema(core.threads) },
+  profiles: { detail: 'memberprofile', validator: std(core.profiles), schema: withSchema(core.profiles) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };

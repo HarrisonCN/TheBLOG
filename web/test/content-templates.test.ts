@@ -35,6 +35,7 @@ import { seed as relay } from '../src/demo/seed-relay';
 import { seed as meetups } from '../src/demo/seed-meetups';
 import { seed as bookclub } from '../src/demo/seed-bookclub';
 import { seed as threads } from '../src/demo/seed-threads';
+import { seed as profiles } from '../src/demo/seed-profiles';
 
 export const SEEDS: Record<ContentSectionKey, () => unknown[]> = {
   magazine: () => magazineSeed('/').issues,
@@ -63,6 +64,7 @@ export const SEEDS: Record<ContentSectionKey, () => unknown[]> = {
   meetups: () => meetups('/').items,
   bookclub: () => bookclub('/').items,
   threads: () => threads('/').items,
+  profiles: () => profiles('/').items,
 };
 
 function build(): Record<string, { shape: unknown; optional: string[] }> {
@@ -73,7 +75,7 @@ function build(): Record<string, { shape: unknown; optional: string[] }> {
 }
 
 describe('新建条目的结构模板（1.63）', () => {
-  it('26 个栏目都有种子，且每个种子至少 1 条', () => {
+  it('27 个栏目都有种子，且每个种子至少 1 条', () => {
     for (const k of CONTENT_SECTION_KEYS) expect(SEEDS[k]().length, k).toBeGreaterThan(0);
   });
 
