@@ -10,12 +10,18 @@ _L69 · 链接分享_
 
 - **l69:** 链接分享 — bookmarks 实现与接线、迁移 0052 (6d5076a)
 
+### 修复 Fixes
+
+- **archives:** 归档日历底色由站点样式给出，不依赖组件样式注入时序（webkit 390 dark axe 偶发失败，连续两次） (24406fc)
+
 ### 测试 Tests
 
 - **l69:** 链接分享 — 测试先行（fail-before） (7e79a93)
 
 ### 文档 Docs
 
+- **roadmap:** 1.69.0 行位置 (ac09a10)
+- **changelog:** 1.69.0 (7c9ce5f)
 - **bookmarks:** L69 docs/bookmarks.md、README、ROADMAP 1.69.0 (4c75552)
 
 ### 杂项 Chores
