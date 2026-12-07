@@ -38,6 +38,7 @@ export const VIEW_LOADERS = {
   profiles: () => import('./profiles-view'),
   weekly: () => import('./weekly-view'),
   bookmarks: () => import('./bookmarks-view'),
+  treehole: () => import('./treehole-view'),
 };
 export type ViewKey = keyof typeof VIEW_LOADERS;
 export type Views = { [K in ViewKey]: Awaited<ReturnType<(typeof VIEW_LOADERS)[K]>> };
@@ -73,6 +74,7 @@ export const ROUTE_VIEW: Partial<Record<Route['name'], ViewKey>> = {
   profiles: 'profiles', memberprofile: 'profiles',
   weekly: 'weekly', weeklyissue: 'weekly',
   bookmarks: 'bookmarks', bookmark: 'bookmarks',
+  treehole: 'treehole', treenote: 'treehole',
 };
 
 const loaded: Partial<Views> = {};

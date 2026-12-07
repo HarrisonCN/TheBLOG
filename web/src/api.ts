@@ -148,6 +148,9 @@ export const api = {
   // L69 链接分享
   bookmarks: () => request<{ links: import('@blog/core/bookmarks-core').Summary[] }>('/api/bookmarks'),
   bookmark: (slug: string) => request<{ link: import('@blog/core/bookmarks-core').Item }>(`/api/bookmarks/${encodeURIComponent(slug)}`),
+  // L70 树洞
+  treehole: () => request<{ notes: import('@blog/core/treehole-core').Summary[] }>('/api/treehole'),
+  treenote: (slug: string) => request<{ note: import('@blog/core/treehole-core').Item }>(`/api/treehole/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

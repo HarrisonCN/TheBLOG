@@ -31,4 +31,6 @@ export const LABELS: Record<string, string> = {
   sections: '栏目',
   // 1.69：链接分享
   sharer: '分享者', comments: '讨论',
+  // 1.70：树洞
+  mood: '心情', hugs: '抱抱',
 };

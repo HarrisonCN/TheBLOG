@@ -59,6 +59,7 @@ const core = {
   profiles: () => import('@blog/core/profiles-core'),
   weekly: () => import('@blog/core/weekly-core'),
   bookmarks: () => import('@blog/core/bookmarks-core'),
+  treehole: () => import('@blog/core/treehole-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -118,6 +119,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   profiles: { detail: 'memberprofile', validator: std(core.profiles), schema: withSchema(core.profiles) },
   weekly: { detail: 'weeklyissue', validator: std(core.weekly), schema: withSchema(core.weekly) },
   bookmarks: { detail: 'bookmark', validator: std(core.bookmarks), schema: withSchema(core.bookmarks) },
+  treehole: { detail: 'treenote', validator: std(core.treehole), schema: withSchema(core.treehole) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };

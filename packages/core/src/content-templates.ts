@@ -876,5 +876,25 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       ]
     },
     "optional": []
+  },
+  "treehole": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "mood": "",
+      "body": [],
+      "hugs": 0,
+      "replies": [
+        {
+          "id": "",
+          "text": ""
+        }
+      ]
+    },
+    "optional": []
   }
 };
