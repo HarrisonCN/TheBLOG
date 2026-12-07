@@ -26,8 +26,8 @@ const coreModules = readdirSync(CORE)
   .map((f) => f.replace(/\.ts$/, ''));
 
 describe('共享核心包 @blog/core（1.61）', () => {
-  it("packages/core/src 有全部共用模块（1.61 的 50 个 + 1.63 的 content-sections + 1.64 的 content-templates、mcp-app-preview + 1.65 的 ai-policy、ai-files、content-labels + 1.66 的 content-credentials、c2pa-read + 1.67 的 profiles-core + 1.68 的 weekly-core）", () => {
-    expect(coreModules.length).toBe(60); // 1.68 weekly-core；1.67 profiles-core（成员主页与成就）；1.63 content-sections；1.64 content-templates（从 web 移来，MCP 技能说明也用）、mcp-app-preview（MCP Apps 视图）；1.65 ai-policy（设置类型与默认值）、ai-files（robots / llms.txt / Markdown 副本）、content-labels（字段中文名，从 content-form 移来）；1.66 content-credentials（内容凭证摘要的校验与说明）、c2pa-read（上传时的嗅探与 manifest 摘要，按需加载）
+  it("packages/core/src 有全部共用模块（1.61 的 50 个 + 1.63 的 content-sections + 1.64 的 content-templates、mcp-app-preview + 1.65 的 ai-policy、ai-files、content-labels + 1.66 的 content-credentials、c2pa-read + 1.67 的 profiles-core + 1.68 的 weekly-core + 1.69 的 bookmarks-core）", () => {
+    expect(coreModules.length).toBe(61); // 1.69 bookmarks-core；1.68 weekly-core；1.67 profiles-core（成员主页与成就）；1.63 content-sections；1.64 content-templates（从 web 移来，MCP 技能说明也用）、mcp-app-preview（MCP Apps 视图）；1.65 ai-policy（设置类型与默认值）、ai-files（robots / llms.txt / Markdown 副本）、content-labels（字段中文名，从 content-form 移来）；1.66 content-credentials（内容凭证摘要的校验与说明）、c2pa-read（上传时的嗅探与 manifest 摘要，按需加载）
     for (const m of ['content-kit', 'glossary-core', 'security-core', 'exif', 'note-style', 'badge-design']) expect(coreModules).toContain(m);
   });
 
