@@ -22,6 +22,7 @@ export const LABELS: Record<string, string> = {
   process: '冲洗工艺', developer: '显影液', baseMinutes: '基准显影分钟', frames: '底片', n: '序号', subject: '拍摄对象', shutter: '快门', aperture: '光圈',
   photo: '照片', x: '横坐标', y: '纵坐标', fee: '费用', exif: '拍摄参数', camera: '相机', lens: '镜头', focal: '焦距',
   setup: '布置', lightingText: '布光说明', gear: '器材', terms: '相关术语', statement: '创作自述', works: '作品', medium: '媒介', size: '尺寸',
+  servings: '份数', minutes: '用时（分钟）', ingredients: '食材', amount: '用量', unit: '单位',
   hosts: '主理人', asker: '提问者', answers: '回答', votes: '票数', accepted: '采纳', questions: '题目', member: '成员', interests: '兴趣',
   followers: '关注者', entries: '动态', at: '时间', verb: '动作', starter: '发起人', prompt: '开头提示', maxTurns: '最多段数', paragraphs: '段落',
   online: '线上', going: '报名人数', agenda: '议程', time: '时间', from: '起', pinned: '置顶', views: '浏览', likes: '点赞',

@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.72.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.72.0) — 2026-12-07
+
+_L72 · 生活专栏_
+
+### 新功能 Features
+
+- **l72:** 生活专栏 — life-core、/life/、菜谱换算与游记、/api/life、迁移 0055_life (9f8f8bf)
+
+### 测试 Tests
+
+- **l72:** 生活专栏 — 测试先行（fail-before） (098cc7a)
+
+### 文档 Docs
+
+- **life:** L72 docs/life.md、README、ROADMAP 1.72.0 (fee5bc3)
+
+### 杂项 Chores
+
+- **release:** 1.72.0 — version bump, release-meta (1.71.0 frozen at 1c661b9) (c44e8e9)
+
 ## [1.71.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.71.0) — 2026-12-07
 
 _L71 · 互助交换_

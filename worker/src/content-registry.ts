@@ -37,6 +37,7 @@ import { routeAdmin as weekly } from './weekly';
 import { routeAdmin as bookmarks } from './bookmarks';
 import { routeAdmin as treehole } from './treehole';
 import { routeAdmin as swap } from './swap';
+import { routeAdmin as life } from './life';
 
 export type AdminRoute = (req: Request, env: Env, sub: string, body: () => Promise<unknown>) => Promise<Response | null>;
 
@@ -72,6 +73,7 @@ const ROUTES: Record<ContentSectionKey, AdminRoute> = {
   bookmarks,
   treehole,
   swap,
+  life,
 };
 
 /** 按上线顺序（与 CONTENT_SECTIONS 一致）。 */

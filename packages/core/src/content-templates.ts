@@ -920,5 +920,47 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       "wants",
       "result"
     ]
+  },
+  "life": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "kind": "",
+      "author": "",
+      "tags": [],
+      "intro": [],
+      "servings": 0,
+      "minutes": 0,
+      "ingredients": [
+        {
+          "name": "",
+          "amount": 0,
+          "unit": ""
+        }
+      ],
+      "steps": [],
+      "place": "",
+      "days": 0,
+      "stops": [
+        {
+          "day": 0,
+          "name": "",
+          "note": ""
+        }
+      ]
+    },
+    "optional": [
+      "servings",
+      "minutes",
+      "ingredients",
+      "steps",
+      "place",
+      "days",
+      "stops"
+    ]
   }
 };
