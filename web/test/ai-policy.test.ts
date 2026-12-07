@@ -2,7 +2,7 @@
  * 1.65：AI 爬虫策略（@blog/core/ai-policy）与给 AI 读的文件（@blog/core/ai-files，预渲染与后台预览共用）
  * - robots.txt：Content Signals 一行；训练 / 问答两组爬虫按设置出现，每组都以 Disallow 结尾；后台目录不让抓；
  * - Markdown 副本：每个栏目的每条演示种子都能转成可读的 Markdown（标题、栏目、图片绝对地址，没有 undefined / [object Object]）；
- * - 字段中文名覆盖 29 个栏目里出现的所有键；
+ * - 字段中文名覆盖 30 个栏目里出现的所有键；
  * - llms.txt：H1、引用块、H2 分组、链接行、Optional；
  * - 详情路由 → 内容栏目的对照与前端登记表一致。
  */
@@ -79,7 +79,7 @@ describe('Markdown 副本', () => {
     expect(md).toBe('# 桂林夜游\n\n> 等风停。 第二行\n\n- 日期：2026-09-02\n- 分类：摄影\n- 标签：夜景、旅行\n- 原文：https://b.example/posts/a/\n\n![](https://b.example/c.webp)\n\n## 小节\n\n正文\n');
   });
 
-  it('29 个栏目的每条种子都能转成可读的 Markdown；相对图片按 abs 补全', () => {
+  it('30 个栏目的每条种子都能转成可读的 Markdown；相对图片按 abs 补全', () => {
     const abs = (s: string) => (s.startsWith('/') ? `https://b.example${s}` : s);
     for (const s of CONTENT_SECTIONS) {
       for (const item of SEEDS[s.key]() as Record<string, unknown>[]) {
@@ -95,7 +95,7 @@ describe('Markdown 副本', () => {
     }
   });
 
-  it('字段中文名覆盖 29 个栏目里出现过的每个键', () => {
+  it('字段中文名覆盖 30 个栏目里出现过的每个键', () => {
     const missing = new Set<string>();
     const walk = (v: unknown) => {
       if (Array.isArray(v)) v.forEach(walk);
