@@ -56,3 +56,4 @@
 
 每一版的固定流程：先写失败的测试（保存失败日志）→ 实现 → web / worker 单元测试 → 新的 E2E（1280 浅色 + 390 深色，axe 0）→
 全量回归 → README / CHANGELOG / 版本号 → PR + CI（含 Pages 敏感字符串检查）→ squash 合并 → 发布 + `chore-freeze-1nn` → 线上验证。
+| **1.69.0** | 链接分享 | 社区（链接分享 /bookmarks/） | https 链接、标签 1–4、推荐语 1–4 段、讨论 0–50；排序；nofollow ugc；点赞只存本机；示例全部虚构 | D1 迁移 0052：SKIPPED-verifiable |

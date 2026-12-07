@@ -1,5 +1,5 @@
 /**
- * L69 / v1.69.0 链接分享（web = worker 逐字相同，纯函数）：链接分享的字段表（https 地址、推荐人、标签 1–4 个、推荐语 1–4 段、点赞数、讨论 0–50 条且编号唯一）、域名、点赞计算、排序（最新 / 最多赞）、摘要。
+ * L69 / v1.69.0 链接分享（web 与 worker 共用一份源码，纯函数）：链接分享的字段表（https 地址、推荐人、标签 1–4 个、推荐语 1–4 段、点赞数、讨论 0–50 条且编号唯一）、域名、点赞计算、排序（最新 / 最多赞）、摘要。
  * 校验用 content-kit 的字段表；演示站只收录虚构内容（fictional 必须为 true）。
  */
 import { baseSummary, validateWith, type BaseSummary, type Schema } from './content-kit';
