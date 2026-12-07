@@ -2,6 +2,30 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.78.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.78.0) — 2026-12-07
+
+_L78 · 推荐清单_
+
+### 新功能 Features
+
+- **lists:** L78 推荐清单 /lists/ — core, worker, view, client, mock, seed, wiring, D1 0061 (394d06d)
+
+### 修复 Fixes
+
+- **lists:** content-labels 去掉重复的 entries 键 (86a2a8d)
+
+### 测试 Tests
+
+- **lists:** L78 推荐清单 failing tests first + section count 37→38 (db430cc)
+
+### 文档 Docs
+
+- **lists:** L78 docs/lists.md、README、ROADMAP 1.78.0 (52f0fd2)
+
+### 杂项 Chores
+
+- **release:** 1.78.0 — version bump, release-meta (1.77.0 frozen at dffab17) (7ec06f1)
+
 ## [1.77.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.77.0) — 2026-12-07
 
 _L77 · 每日一问_
