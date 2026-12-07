@@ -73,6 +73,7 @@ docs/content-admin.md   通用内容后台与 MCP 内容工具（1.63）
 docs/ai-crawlers.md     AI 爬虫策略、Markdown 副本与 llms.txt（1.65）
 docs/content-credentials.md  照片来源凭证（C2PA）（1.66）
 docs/profiles.md             成员主页与成就（个人主页 2.0）（1.67）
+docs/weekly.md               社区周刊（1.68）
 scripts/ops/            部署后冒烟、D1 备份 / 恢复、回滚脚本（backup.yml / rollback.yml / deploy.yml 调用）
 scripts/e2e.mjs         端到端测试
 ```
@@ -158,6 +159,7 @@ scripts/e2e.mjs         端到端测试
 - **AI 爬虫策略与 Markdown 副本（L65 · 1.65.0）**：后台「展示设置 → AI 与爬虫」三个开关（也能用 MCP `update_settings` 改）：默认**不允许训练类爬虫**（GPTBot、ClaudeBot、Google-Extended……）、**允许问答 / 搜索类**（OAI-SearchBot、Claude-SearchBot、PerplexityBot……），这样不被拿去训练、仍能在 AI 回答里被引用；构建时写进 robots.txt（含 Cloudflare 的 Content Signals），表单里实时预览。每篇文章、每个内容栏目条目旁边多一份 `index.md`（Markdown 副本，页面用 `rel="alternate"` 指向它），另有 `/llms.txt` 站点目录。不需要数据库迁移。见 [docs/ai-crawlers.md](docs/ai-crawlers.md)。
 - **照片来源凭证（L66 · 1.66.0）**：上传照片时，如果文件里嵌着 C2PA 内容凭证（相机、Adobe 软件、生图工具写入的签名记录），先在浏览器里用官方 `@contentauth/c2pa-web` 验证（只在有凭证时按需加载，不发网络请求），再照旧去掉元数据上传；验证结果压成摘要跟着影集照片保存，页面上 EXIF 条下多一个「内容凭证」小标签：签名是否有效、签发者、工具、操作、是否用了生成式 AI、作者对 AI 训练的声明。被改过的文件显示无效。不做 AI 图检测。正式站 CSP 放开 `wasm-unsafe-eval` 与 blob: Worker。不需要数据库迁移。见 [docs/content-credentials.md](docs/content-credentials.md)。
 - **个人主页 2.0：成员主页与成就（L67 · 1.67.0）**：社区栏目新增 **成员主页与成就** `/members/`：参与数据与 8 枚按公开规则自动点亮的成就（进度条、还差多少），「只看已获得」与排序；按路由懒加载，接入通用内容后台、MCP 内容工具与 Markdown 副本。见 [docs/profiles.md](docs/profiles.md)。
+- **社区周刊（L68 · 1.68.0）**：专题栏目新增 **社区周刊** `/weekly/`：每周一期，从社区动态里自动整理新帖、新成员、回答、投票和读完的书，按类型分栏，可「只看我关注的人」。见 [docs/weekly.md](docs/weekly.md)。
 - **MCP**：`/mcp`，工具 `list_posts` `get_post` `create_post` `update_post` `delete_post` `publish_post` `get_profile` `update_profile` `get_settings` `update_settings` `upload_image` 以及社区工具 `list_members` `grant_badge` `revoke_badge` `list_sticky_notes` `moderate_sticky_note` `list_inbox` `moderate_inbox` `get_festivals` `set_festivals` `set_projects`，以及 `update_section`（整体替换一个扩展栏目；`get_site_content` 可读取全部栏目）；L20 起还有按令牌作用域分级的开放工具 `whoami` `search_public_works` `get_public_work` `list_public_posts` `get_public_profile` `list_topics`（只读公开）、`list_my_works` `get_my_work` `create_my_work` `update_my_work` `publish_my_work` `delete_my_work`（作者）、`list_moderation_queue` `moderate_content` `list_webmentions` `moderate_webmention`（审核员）。详见 [docs/mcp-clients.md](docs/mcp-clients.md)。
 
 ## API
