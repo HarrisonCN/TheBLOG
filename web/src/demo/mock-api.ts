@@ -89,6 +89,8 @@ import { Mock as MockWiki } from './mock-wiki';
 import { seed as wikiSeed } from './seed-wiki';
 import { Mock as MockLocal } from './mock-local';
 import { seed as localSeed } from './seed-local';
+import { Mock as MockPrompts } from './mock-prompts';
+import { seed as promptsSeed } from './seed-prompts';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -774,6 +776,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.prompts = new MockPrompts({
+      state: () => this.db().prompts ?? promptsSeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.prompts ??= promptsSeed(this.base);
+        mutate(db.prompts);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -880,6 +891,7 @@ export class DemoBackend {
   private habits: MockHabits;
   private wiki: MockWiki;
   private local: MockLocal;
+  private prompts: MockPrompts;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1152,6 +1164,11 @@ export class DemoBackend {
       const r = this.local.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L77 每日一问（公开：只有已发布）----
+    if (path === '/api/prompts' || path.startsWith('/api/prompts/')) {
+      const r = this.prompts.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1391,6 +1408,9 @@ export class DemoBackend {
       // L76 同城与校园
       const aL76 = this.local.routeAdmin(m, sub, body);
       if (aL76) return aL76;
+      // L77 每日一问
+      const aL77 = this.prompts.routeAdmin(m, sub, body);
+      if (aL77) return aL77;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;

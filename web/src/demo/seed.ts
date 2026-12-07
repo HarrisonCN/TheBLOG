@@ -126,6 +126,8 @@ export interface DemoDb {
   wiki?: import('./mock-wiki').State;
   /** L76 同城与校园 */
   local?: import('./mock-local').State;
+  /** L77 每日一问 */
+  prompts?: import('./mock-prompts').State;
   // @content:db — L36+ 内容栏目挂载点（scaffold）
   /** L30 跨设备同步（阅读进度 + 稍后读） */
   readingSync?: import('./mock-sync').SyncState;

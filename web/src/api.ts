@@ -169,6 +169,9 @@ export const api = {
   // L76 同城与校园
   local: () => request<{ boards: import('@blog/core/local-core').Summary[] }>('/api/local'),
   localboard: (slug: string) => request<{ board: import('@blog/core/local-core').Item }>(`/api/local/${encodeURIComponent(slug)}`),
+  // L77 每日一问
+  prompts: () => request<{ prompts: import('@blog/core/prompts-core').Summary[] }>('/api/prompts'),
+  dailyprompt: (slug: string) => request<{ prompt: import('@blog/core/prompts-core').Item }>(`/api/prompts/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),
