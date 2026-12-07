@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.70.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.70.0) — 2026-12-07
+
+_L70 · 树洞_
+
+### 新功能 Features
+
+- **l70:** 树洞 — treehole 实现与接线、迁移 0053 (896b6b4)
+
+### 测试 Tests
+
+- **l70:** 树洞 — 测试先行（fail-before） (559d7b7)
+
+### 文档 Docs
+
+- **treehole:** L70 docs/treehole.md、README、ROADMAP 1.70.0 (86263c7)
+
+### 杂项 Chores
+
+- **release:** 1.70.0 — version bump, release-meta (1.69.0 frozen at 711fc9f) (545df33)
+
 ## [1.69.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.69.0) — 2026-12-07
 
 _L69 · 链接分享_
