@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.75.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.75.0) — 2026-12-07
+
+_L75 · 社区维基_
+
+### 新功能 Features
+
+- **l75:** 社区维基 — wiki-core、/wiki/ 词条 + 修订历史与差异对比 + 互链校验、/api/wiki + 站长接口、迁移 0058_wiki (33685b8)
+
+### 修复 Fixes
+
+- **l75:** 维基测试的 Extra 键名与路由名一致；docs/wiki.md、README、ROADMAP 1.75.0 (7a465fb)
+
+### 测试 Tests
+
+- **l75:** 社区维基 — 测试先行（fail-before） (7126c76)
+
+### 杂项 Chores
+
+- **release:** 1.75.0 — version bump, release-meta (1.74.0 frozen at f394bb0) (d9c18f2)
+
 ## [1.74.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.74.0) — 2026-12-07
 
 _L74 · 习惯打卡_
