@@ -78,6 +78,7 @@ docs/bookmarks.md            链接分享（1.69）
 docs/treehole.md             树洞（1.70）
 docs/swap.md                 互助交换（1.71）
 docs/life.md                 生活专栏（1.72）
+docs/guidelines.md           社区守则与治理（1.73）
 scripts/ops/            部署后冒烟、D1 备份 / 恢复、回滚脚本（backup.yml / rollback.yml / deploy.yml 调用）
 scripts/e2e.mjs         端到端测试
 ```
@@ -168,6 +169,7 @@ scripts/e2e.mjs         端到端测试
 - **树洞（L70 · 1.70.0）**：社区栏目新增 **树洞** `/treehole/`：匿名纸条，不署名、不留联系方式，先审核再公开；抱抱只记在本机。见 [docs/treehole.md](docs/treehole.md)。
 - **互助交换（L71 · 1.71.0）**：社区栏目新增 **互助交换** `/swap/`：闲置交换、免费送、借用和技能互助，可按类型、类别筛选、只看进行中；「我感兴趣」只记在本机。见 [docs/swap.md](docs/swap.md)。
 - **生活专栏（L72 · 1.72.0）**：专题栏目新增 **生活专栏** `/life/`：家常菜谱（可按人数换算用量）和旅行笔记（按天行程）；换算与勾选只记在本机。见 [docs/life.md](docs/life.md)。
+- **社区守则与治理（L73 · 1.73.0）**：社区栏目新增 **社区守则与治理** `/guidelines/`：守则逐条写清楚，附治理透明度看板和举报表单；举报只检查、只存本机。见 [docs/guidelines.md](docs/guidelines.md)。
 - **MCP**：`/mcp`，工具 `list_posts` `get_post` `create_post` `update_post` `delete_post` `publish_post` `get_profile` `update_profile` `get_settings` `update_settings` `upload_image` 以及社区工具 `list_members` `grant_badge` `revoke_badge` `list_sticky_notes` `moderate_sticky_note` `list_inbox` `moderate_inbox` `get_festivals` `set_festivals` `set_projects`，以及 `update_section`（整体替换一个扩展栏目；`get_site_content` 可读取全部栏目）；L20 起还有按令牌作用域分级的开放工具 `whoami` `search_public_works` `get_public_work` `list_public_posts` `get_public_profile` `list_topics`（只读公开）、`list_my_works` `get_my_work` `create_my_work` `update_my_work` `publish_my_work` `delete_my_work`（作者）、`list_moderation_queue` `moderate_content` `list_webmentions` `moderate_webmention`（审核员）。详见 [docs/mcp-clients.md](docs/mcp-clients.md)。
 
 ## API
