@@ -1,7 +1,7 @@
 /**
  * 1.60：内容栏目视图按路由懒加载（web/src/route-views.ts、route-slugs.ts）。
  * - 没加载时 view() 报错、routeViewReady 为 false；loadRouteView 之后可同步渲染；
- * - ROUTE_VIEW 覆盖 37 个栏目的列表页与详情页，每个视图模块都能加载；
+ * - ROUTE_VIEW 覆盖 38 个栏目的列表页与详情页，每个视图模块都能加载；
  * - route-slugs 的正则与 @blog/core 各 core 的 SLUG_RE 逐一相同（render.ts 不再为了正则导入 core）；
  * - render.ts 不再静态导入这些视图与 core（只允许 import type）。
  */
@@ -28,8 +28,8 @@ const site = {
 } as unknown as SiteData;
 
 describe('内容栏目视图按路由懒加载（1.60）', () => {
-  it('37 个视图模块，每个都覆盖列表页与详情页两条路由，并且都能加载', async () => {
-    expect(KEYS).toHaveLength(37);
+  it('38 个视图模块，每个都覆盖列表页与详情页两条路由，并且都能加载', async () => {
+    expect(KEYS).toHaveLength(38);
     for (const k of KEYS) expect(Object.values(ROUTE_VIEW).filter((v) => v === k), k).toHaveLength(2);
     for (const k of KEYS) {
       const m = (await VIEW_LOADERS[k]()) as Record<string, unknown>;
