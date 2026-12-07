@@ -1,4 +1,4 @@
-// 1.63 通用内容后台：32 个内容栏目（1.33–1.58、1.67、1.68、1.69、1.70、1.71、1.72）的站长接口表（@blog/core/content-sections）
+// 1.63 通用内容后台：33 个内容栏目（1.33–1.58、1.67、1.68、1.69、1.70、1.71、1.72、1.73）的站长接口表（@blog/core/content-sections）
 // 与 MCP 内容工具 list / get / upsert / delete_content（只给站长令牌；内部走各栏目自己的 routeAdmin，与 /api/admin 同一份校验）。
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -34,9 +34,9 @@ const term = (slug: string, status = 'draft') => ({
 });
 
 describe('内容栏目接口表（@blog/core/content-sections）', () => {
-  it('32 个栏目，key 唯一，每个都接到了 routeAdmin', () => {
-    expect(CONTENT_SECTIONS).toHaveLength(32);
-    expect(new Set(CONTENT_SECTION_KEYS).size).toBe(32);
+  it('33 个栏目，key 唯一，每个都接到了 routeAdmin', () => {
+    expect(CONTENT_SECTIONS).toHaveLength(33);
+    expect(new Set(CONTENT_SECTION_KEYS).size).toBe(33);
     expect(CONTENT_ADMIN.every((c) => typeof c.route === 'function')).toBe(true);
   });
 
@@ -59,7 +59,7 @@ describe('内容栏目接口表（@blog/core/content-sections）', () => {
 });
 
 describe('MCP 内容工具', () => {
-  it('站长令牌能看到四个工具，section 参数是 32 个栏目的枚举', async () => {
+  it('站长令牌能看到四个工具，section 参数是 33 个栏目的枚举', async () => {
     const tools = (await mcp(env, 'tools/list')).body.result.tools as { name: string; inputSchema: any }[];
     for (const n of ['list_content', 'get_content', 'upsert_content', 'delete_content']) expect(tools.map((t) => t.name)).toContain(n);
     expect(tools.find((t) => t.name === 'list_content')!.inputSchema.properties.section.enum).toEqual(CONTENT_SECTION_KEYS);

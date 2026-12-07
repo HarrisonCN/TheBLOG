@@ -962,5 +962,36 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       "days",
       "stops"
     ]
+  },
+  "guidelines": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "chapter": 0,
+      "rules": [
+        {
+          "id": "",
+          "text": "",
+          "example": ""
+        }
+      ],
+      "actions": [],
+      "log": [
+        {
+          "month": "",
+          "reports": 0,
+          "removed": 0,
+          "warned": 0,
+          "dismissed": 0
+        }
+      ]
+    },
+    "optional": [
+      "rules[].example"
+    ]
   }
 };

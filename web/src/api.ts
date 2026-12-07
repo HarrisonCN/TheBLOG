@@ -157,6 +157,9 @@ export const api = {
   // L72 生活专栏
   life: () => request<{ posts: import('@blog/core/life-core').Summary[] }>('/api/life'),
   lifepost: (slug: string) => request<{ post: import('@blog/core/life-core').Item }>(`/api/life/${encodeURIComponent(slug)}`),
+  // L73 社区守则与治理
+  guidelines: () => request<{ guidelines: import('@blog/core/guidelines-core').Summary[] }>('/api/guidelines'),
+  guideline: (slug: string) => request<{ guideline: import('@blog/core/guidelines-core').Item }>(`/api/guidelines/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),
