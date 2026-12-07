@@ -1,7 +1,8 @@
 {
   "$comment": "SemVer ↔ 里程碑：Lnn = 1.nn.0，修补版本 = 1.nn.x。scripts/changelog.mjs 读这里生成 CHANGELOG.md；已发布版本的段落一旦写入就冻结（squash 合并后提交明细会丢失）。",
   "releases": [
-    { "version": "1.75.0", "milestone": "L75", "from": "f394bb03d7f05ab3979e24629b0dce49eb62ed6b", "date": "2026-12-07", "title": "社区维基" },
+    { "version": "1.76.0", "milestone": "L76", "from": "458b75fca0cc1a252a4aa97d744ce337ee063d72", "date": "2026-12-07", "title": "同城与校园" },
+    { "version": "1.75.0", "milestone": "L75", "sha": "458b75fca0cc1a252a4aa97d744ce337ee063d72", "from": "f394bb03d7f05ab3979e24629b0dce49eb62ed6b", "date": "2026-12-07", "title": "社区维基" },
     { "version": "1.74.0", "milestone": "L74", "sha": "f394bb03d7f05ab3979e24629b0dce49eb62ed6b", "from": "a790ff9a9083d86b1f66bad6e1e266d2e3e24369", "date": "2026-12-07", "title": "习惯打卡" },
     { "version": "1.73.0", "milestone": "L73", "sha": "a790ff9a9083d86b1f66bad6e1e266d2e3e24369", "from": "146e4a1b1a8abecbbde7619262e32254c0f4670c", "date": "2026-12-07", "title": "社区守则与治理" },
     { "version": "1.72.0", "milestone": "L72", "sha": "146e4a1b1a8abecbbde7619262e32254c0f4670c", "from": "1c661b930432304e873f08e4dc2b4b33d4f4b329", "date": "2026-12-07", "title": "生活专栏" },
