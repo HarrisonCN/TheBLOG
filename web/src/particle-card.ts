@@ -106,6 +106,9 @@ export const isSettled = (s: State) => s.dir === 0;
 /** 粒子局部进度：整体进度扣掉自己的延迟 */
 export const local = (p: number, delay: number) => clamp01((p - delay * SPREAD) / (1 - SPREAD));
 
+/** 触屏：按下那一刻照片还没显出（也没在显出中）→ 这次点按只显出照片、不跳转。要在 pointerdown 时判断，因为随后的 focus 会先开始过渡 */
+export const tapReveals = (atDown: State) => !(atDown.dir === 1 || atDown.p >= 1);
+
 export const shouldAnimate = (o: { reducedMotion: boolean; canvas: boolean }) => !o.reducedMotion && o.canvas;
 
 // ---------------- 浏览器部分 ----------------
@@ -282,6 +285,7 @@ export function bind(root: ParentNode, opts: { reducedMotion?: boolean } = {}): 
   const wire = (card: Card) => {
     const a = card.el.closest('a') ?? card.el;
     let touched = false;
+    let reveal = false;
     a.addEventListener('pointerenter', (e) => {
       if ((e as PointerEvent).pointerType !== 'touch') card.to('enter');
     });
@@ -292,12 +296,14 @@ export function bind(root: ParentNode, opts: { reducedMotion?: boolean } = {}): 
     a.addEventListener('blur', () => card.to('leave'));
     a.addEventListener('pointerdown', (e) => {
       touched = (e as PointerEvent).pointerType === 'touch';
+      reveal = touched && tapReveals(card.s);
     });
     // 触屏：第一次点按先显出照片（不跳转），再点一次进入成员主页
     a.addEventListener('click', (e) => {
       if (!touched) return;
       touched = false;
-      if (card.s.dir !== 1 && card.s.p < 1) {
+      if (reveal) {
+        reveal = false;
         e.preventDefault();
         for (const c of cards) if (c !== card) c.to('leave');
         card.to('enter');

@@ -108,6 +108,16 @@ describe('动画状态机', () => {
   });
 });
 
+describe('触屏点按', () => {
+  it('按下时还没显出照片 → 第一次点按只显出照片（即使随后的 focus 已开始过渡）；已显出 → 正常跳转', () => {
+    expect(P.tapReveals(P.initial())).toBe(true);
+    expect(P.tapReveals(P.advance(P.onEvent(P.initial(), 'leave'), 100))).toBe(true);
+    const shown = P.advance(P.onEvent(P.initial(), 'enter'), P.DURATION);
+    expect(P.tapReveals(shown)).toBe(false);
+    expect(P.tapReveals(P.advance(P.onEvent(P.initial(), 'enter'), 100))).toBe(false);
+  });
+});
+
 describe('reduced-motion 与降级', () => {
   it('reduced-motion 或没有 canvas 时不动画', () => {
     expect(P.shouldAnimate({ reducedMotion: true, canvas: true })).toBe(false);
