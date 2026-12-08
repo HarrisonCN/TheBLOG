@@ -14,6 +14,9 @@ export interface CkCard {
   summary: string;
   /** 已转义的元信息 HTML */
   meta: string;
+  /** L81：链接开头 / 结尾的额外 HTML（已转义），例如成员卡片的照片与箭头 */
+  lead?: string;
+  tail?: string;
 }
 export const ficNote = (text: string, ic = 'users') => `<p class="ck-note small" role="note">${icon(ic)}<span>${e(text)}</span></p>`;
 export const chips = (tags: string[], cls = 'ck-chip') => (tags.length ? `<span class="ck-chips">${tags.map((t) => `<span class="${cls}">${e(t)}</span>`).join('')}</span>` : '');
@@ -21,13 +24,13 @@ export const chips = (tags: string[], cls = 'ck-chip') => (tags.length ? `<span 
 export function ckList(
   site: SiteData,
   route: Route,
-  o: { label: string; desc: string; base: string; cls: string; cards: CkCard[]; empty: string; top?: string; bottom?: string; attrs?: string },
+  o: { label: string; desc: string; base: string; cls: string; cards: CkCard[]; empty: string; top?: string; bottom?: string; attrs?: string; listCls?: string },
 ): Page {
   const cards = o.cards.length
-    ? `<ul class="ck-cards" role="list">${o.cards
+    ? `<ul class="ck-cards${o.listCls ? ` ${o.listCls}` : ''}" role="list">${o.cards
         .map(
           (c) =>
-            `<li class="ck-card" data-slug="${e(c.slug)}"><a class="ck-card__a" href="${url(`${o.base}${c.slug}/`)}"><span class="ck-card__title">${e(c.title)}</span><span class="ck-card__sum">${e(c.summary)}</span><span class="ck-card__meta small muted">${c.meta}</span></a></li>`,
+            `<li class="ck-card" data-slug="${e(c.slug)}"><a class="ck-card__a" href="${url(`${o.base}${c.slug}/`)}">${c.lead ?? ''}<span class="ck-card__title">${e(c.title)}</span><span class="ck-card__sum">${e(c.summary)}</span><span class="ck-card__meta small muted">${c.meta}</span>${c.tail ?? ''}</a></li>`,
         )
         .join('')}</ul>`
     : `<p class="muted">${e(o.empty)}</p>`;

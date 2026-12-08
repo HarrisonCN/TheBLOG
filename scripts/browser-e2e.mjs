@@ -19,7 +19,7 @@ const req = createRequire(process.env.PW_DIR ? join(process.env.PW_DIR, 'x.js') 
 const pw = req('playwright');
 const AXE = readFileSync(req.resolve('axe-core/axe.min.js'), 'utf8');
 
-export const ROUTES = ['', 'posts/', 'archives/', 'works/', 'community/', 'groups/', 'tools/', 'tools/exposure/', 'search/?q=摄影', 'about/', 'join/', 'privacy/', 'sections/', 'guide/', 'nope-404/'];
+export const ROUTES = ['', 'posts/', 'archives/', 'works/', 'community/', 'groups/', 'tools/', 'tools/exposure/', 'search/?q=摄影', 'about/', 'join/', 'privacy/', 'sections/', 'guide/', 'members/', 'nope-404/'];
 export const VIEWPORTS = [[1280, 'light'], [390, 'dark']];
 const routes = arg('--routes', '') ? arg('--routes').split(',') : ROUTES;
 // 第三方 / 沙箱网络噪音：只看本站自己的报错
@@ -97,6 +97,71 @@ for (const [width, scheme] of VIEWPORTS) {
     await page.close();
   }
   await ctx.close();
+}
+// L81 / v1.81.0 粒子成员卡片：减少动态效果时只有静态照片（没有 canvas）；正常动态下 1280 浅色悬停 / 390 深色键盘聚焦与触屏点按
+// 走完 网点 → 照片 → 网点，照片态 axe 0；触屏第一次点按只显出照片，第二次才进入成员主页。E2E_SHOTS=目录 时保存截图。
+if (routes.includes('members/')) {
+  const SHOTS = process.env.E2E_SHOTS;
+  for (const [width, scheme] of VIEWPORTS) {
+    const T = `[${BROWSER} ${width} ${scheme}] /members/ 粒子卡片`;
+    const mk = (o) => browser.newContext({ viewport: { width, height: width < 500 ? 844 : 900 }, locale: 'zh-CN', colorScheme: scheme, serviceWorkers: 'block', ...o });
+    try {
+      const rc = await mk({ reducedMotion: 'reduce' });
+      const rp = await rc.newPage();
+      await rp.goto(ROOT + 'members/', { waitUntil: 'load', timeout: 30000 });
+      await rp.waitForSelector('.mb-photo img', { timeout: 10000 });
+      await rp.waitForTimeout(800);
+      const st = await rp.evaluate(() => ({ cv: document.querySelectorAll('.mb-photo canvas').length, imgs: [...document.querySelectorAll('.mb-photo img')].filter((i) => i.getBoundingClientRect().height > 50).length }));
+      ok(st.cv === 0 && st.imgs >= 3, `${T} 减少动态效果：静态照片 ${st.imgs} 张、canvas ${st.cv}`);
+      await rc.close();
+      const mc = await mk({ reducedMotion: 'no-preference', hasTouch: width < 500 });
+      const p = await mc.newPage();
+      const errs = [];
+      p.on('pageerror', (e) => errs.push(String(e)));
+      await p.goto(ROOT + 'members/', { waitUntil: 'load', timeout: 30000 });
+      await p.waitForSelector('.mb-photo img', { timeout: 10000 });
+      // 卡片进入视口才启用（IntersectionObserver）：逐张滚动到视口
+      for (let i = 0; i < 3; i++) {
+        await p.evaluate((k) => document.querySelectorAll('.mb-photo')[k]?.scrollIntoView({ block: 'center' }), i);
+        await p.waitForTimeout(250);
+      }
+      await p.evaluate(() => document.querySelector('.mb-cards--photo')?.scrollIntoView());
+      const ready = await p.waitForFunction(() => document.querySelectorAll('.mb-photo.is-pc canvas').length >= 3, null, { timeout: 10000 }).then(() => true, () => false);
+      ok(ready, `${T} 3 张卡片都已启用粒子 canvas`);
+      const phase = (i) => p.evaluate((k) => document.querySelectorAll('.mb-photo')[k]?.dataset.pcPhase ?? 'idle', i);
+      const waitPhase = (i, want) => p.waitForFunction(([k, w]) => (document.querySelectorAll('.mb-photo')[k]?.dataset.pcPhase ?? 'idle') === w, [i, want], { timeout: 4000 }).then(() => true, () => false);
+      if (SHOTS) await p.screenshot({ path: `${SHOTS}/${BROWSER}-${width}-${scheme}-idle.png` });
+      const link = p.locator('.mb-cards--photo .ck-card__a').first();
+      if (width >= 500) await link.hover();
+      else await link.focus();
+      ok(await waitPhase(0, 'photo'), `${T} ${width >= 500 ? '悬停' : '键盘聚焦'} → 照片（${await phase(0)}）`);
+      if (SHOTS) await p.screenshot({ path: `${SHOTS}/${BROWSER}-${width}-${scheme}-photo.png` });
+      await p.addScriptTag({ content: AXE });
+      const v = await p.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).violations.filter((x) => x.impact === 'serious' || x.impact === 'critical').map((x) => `${x.id}(${x.nodes.length})`));
+      ok(v.length === 0, `${T} 照片态 axe: ${v.length ? v.join(' ;; ') : '0 issues'}`);
+      if (width >= 500) await p.mouse.move(2, 2);
+      else await link.evaluate((a) => a.blur());
+      ok(await waitPhase(0, 'idle'), `${T} 离开 → 溶解回网点（${await phase(0)}）`);
+      if (width < 500) {
+        const before = p.url();
+        const second = p.locator('.mb-cards--photo .ck-card__a').nth(1);
+        const tapIt = async () => {
+          await second.evaluate((a) => a.querySelector('.mb-photo')?.scrollIntoView({ block: 'center' }));
+          const b = await second.locator('.mb-photo').boundingBox();
+          await p.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2);
+        };
+        await tapIt();
+        ok((await waitPhase(1, 'photo')) && p.url() === before, `${T} 触屏第一次点按只显出照片、不跳转`);
+        await tapIt();
+        const went = await p.waitForFunction(() => /\/members\/[a-z0-9-]+\/$/.test(location.pathname), null, { timeout: 5000 }).then(() => true, () => false);
+        ok(went, `${T} 第二次点按进入成员主页（${p.url().replace(ROOT, '/')}）`);
+      }
+      ok(errs.length === 0, `${T} no page errors${errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''}`);
+      await mc.close();
+    } catch (e) {
+      ok(false, `${T}: ${String(e).split('\n')[0]}`);
+    }
+  }
 }
 await browser.close();
 srv?.close();

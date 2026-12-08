@@ -76,6 +76,17 @@ describe('/api/profiles', () => {
     const a = await J(await call(env, '/api/admin/profiles', { cookie: admin.cookie }));
     expect(a.profiles.map((x: any) => `${x.slug}:${x.status}`)).toEqual(['w-c:draft', 'w-b:published', 'w-a:published']);
   });
+  it('L81 头像：站内图片随列表摘要与详情返回；非法地址 400', async () => {
+    const av = { src: '/img/members/w-d.webp', alt: 'AI 生成的虚构头像', w: 360, h: 480 };
+    expect((await put('w-d', { ...mk('w-d', '2026-10-11'), avatar: [av] })).status).toBe(200);
+    const l = await J(await call(env, '/api/profiles'));
+    expect(l.profiles.find((x: any) => x.slug === 'w-d').avatar).toEqual(av);
+    expect((await J(await call(env, '/api/profiles/w-d'))).profile.avatar).toEqual([av]);
+    const bad = await put('w-d', { ...mk('w-d', '2026-10-11'), avatar: [{ ...av, src: 'javascript:alert(1)' }] });
+    expect(bad.status).toBe(400);
+    expect(JSON.stringify(await J(bad))).toContain('avatar.0.src');
+    expect((await call(env, '/api/admin/profiles/w-d', { method: 'DELETE', cookie: admin.cookie, csrf: admin.csrf })).status).toBe(200);
+  });
   it('删除', async () => {
     expect((await call(env, '/api/admin/profiles/w-a', { method: 'DELETE', cookie: admin.cookie, csrf: admin.csrf })).status).toBe(200);
     expect((await call(env, '/api/profiles/w-a')).status).toBe(404);

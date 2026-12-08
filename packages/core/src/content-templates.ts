@@ -818,6 +818,14 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
           "streak": 0
         }
       ],
+      "avatar": [
+        {
+          "src": "",
+          "alt": "",
+          "w": 0,
+          "h": 0
+        }
+      ],
       "links": [
         {
           "label": "",
@@ -825,7 +833,9 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
         }
       ]
     },
-    "optional": []
+    "optional": [
+      "avatar"
+    ]
   },
   "weekly": {
     "shape": {
