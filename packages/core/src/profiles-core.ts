@@ -1,6 +1,7 @@
 /**
  * L67 / v1.67.0 成员主页与成就（web = worker 逐字相同，纯函数）：成员主页的字段表（昵称、加入日期不晚于更新日期、简介、所在地、参与数据：帖子 / 回答 / 被采纳（不超过回答数）/ 参加活动 / 最长连续天数、外部链接 https）、8 枚成就的规则与进度、入站天数、摘要。
  * 校验用 content-kit 的字段表；演示站只收录虚构内容（fictional 必须为 true）。
+ * L81 / v1.81.0：可选头像 avatar（最多 1 张：站内 /img/ 图片或 https 地址、alt 必填、宽高），/members/ 卡片用它做粒子效果。
  */
 import { baseSummary, validateWith, type BaseSummary, type Schema } from './content-kit';
 
@@ -15,12 +16,22 @@ export interface Item extends BaseSummary {
   city: string;
   stats: Stats;
   links: { label: string; url: string }[];
+  avatar?: [Avatar];
+}
+export interface Avatar {
+  src: string;
+  alt: string;
+  w: number;
+  h: number;
 }
 export interface Summary extends BaseSummary {
   name: string;
   joined: string;
   badges: number;
+  avatar?: Avatar;
 }
+/** 头像地址：站内 /img/ 下的图片（只允许小写字母、数字、- _ /，不允许 ..）或 https 地址 */
+export const AVATAR_SRC_RE = /^(?:\/img\/[a-z0-9][a-z0-9/_-]*\.(?:webp|jpe?g|png|avif)|https:\/\/[^\s"'<>]+)$/;
 export const SCHEMA: Schema = {
   name: { k: 's', label: '昵称', max: 20 },
   joined: { k: 'd', label: '加入日期' },
@@ -40,6 +51,19 @@ export const SCHEMA: Schema = {
     },
   },
   links: { k: 'l', label: '链接', min: 0, max: 4, of: { label: { k: 's', label: '链接名', max: 20 }, url: { k: 'u', label: '链接地址' } } },
+  avatar: {
+    k: 'l',
+    label: '头像',
+    min: 1,
+    max: 1,
+    opt: true,
+    of: {
+      src: { k: 's', label: '头像地址', max: 300 },
+      alt: { k: 's', label: '头像说明', max: 80 },
+      w: { k: 'i', label: '头像宽度', lo: 16, hi: 4000 },
+      h: { k: 'i', label: '头像高度', lo: 16, hi: 4000 },
+    },
+  },
 };
 export interface StatsRow {
   posts: number;
@@ -89,9 +113,12 @@ export function validateItem(input: unknown, _known?: string[]): { item?: Item; 
     if (it.joined > it.date) bad('joined', '加入日期不能晚于更新日期');
     const s = it.stats[0];
     if (s && s.accepted > s.answers) bad('stats.0.accepted', '被采纳数不能超过回答数');
+    const a = it.avatar?.[0];
+    if (a && typeof a.src === 'string' && !AVATAR_SRC_RE.test(a.src)) bad('avatar.0.src', '头像地址必须是站内 /img/ 图片或 https:// 地址');
     void raw;
   });
 }
 export function summarize(it: Item): Summary {
-  return { ...baseSummary(it), name: it.name, joined: it.joined, badges: earnedCount(it) };
+  const a = it.avatar?.[0];
+  return { ...baseSummary(it), name: it.name, joined: it.joined, badges: earnedCount(it), ...(a ? { avatar: { src: a.src, alt: a.alt, w: a.w, h: a.h } } : {}) };
 }

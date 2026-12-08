@@ -1170,3 +1170,19 @@ a.repo-mini__a:hover { background: var(--accent-soft); color: var(--fg); }
 .ex-stop__a { font-weight: 600; }
 .ex-stop__why { margin: 0.2rem 0 0; overflow-wrap: anywhere; }
 .ex-news { margin: 0 0 1rem; padding: 0 0 0 1.4rem; display: grid; gap: 0.25rem; }
+/* L81 / v1.81.0 粒子成员卡片：/members/ 有头像时的照片卡片（错落高度、右下箭头）。没有 JS / 减少动态效果时就是静态照片；
+   粒子 canvas（.mb-photo__pc）由 particle-card.ts 按需加上，盖在照片上，--mb-paper / --mb-ink 是网点的底色与墨色（深色主题反相）。 */
+.mb-cards--photo { --mb-paper: #f3f0ea; --mb-ink: #1a1a1a; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); align-items: start; }
+html[data-theme="dark"] .mb-cards--photo { --mb-paper: #1c1e22; --mb-ink: #e8e4dc; }
+@media (min-width: 700px) { .mb-cards--photo > li:nth-child(even) { margin-top: 1.75rem; } }
+.mb-cards--photo .ck-card__a { position: relative; padding: 0.5rem 0.5rem 0.8rem; align-content: start; }
+.mb-cards--photo .ck-card__meta { padding-right: 2.4rem; }
+.mb-photo { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 10px; background: var(--mb-paper); margin-bottom: 0.35rem; }
+.mb-photo__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.mb-photo__pc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mb-no { position: absolute; z-index: 1; top: 0.4rem; left: 0.4rem; padding: 0.05rem 0.4rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; line-height: 1.4; background: var(--mb-paper); color: var(--mb-ink); }
+.mb-go { position: absolute; right: 0.6rem; bottom: 0.6rem; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1px solid currentColor; color: var(--heading); }
+.mb-go svg { width: 1rem; height: 1rem; }
+.mb-cards--photo .ck-card__a:hover .mb-go, .mb-cards--photo .ck-card__a:focus-visible .mb-go, .mb-cards--photo .ck-card__a:has(.is-on) .mb-go { background: var(--heading); border-color: var(--heading); color: var(--mb-paper); }
+@media (prefers-reduced-motion: no-preference) { .mb-go { transition: background-color 0.25s, color 0.25s; } }
+.mb-ai-note { margin: 0.9rem 0 0; }

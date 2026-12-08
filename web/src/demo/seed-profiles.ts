@@ -1,5 +1,6 @@
 /**
  * L67 / v1.67.0 成员主页与成就演示数据：人物、内容和数字全部虚构。
+ * L81 / v1.81.0：三位已发布成员加上头像（web/public/img/members/*.webp，AI 生成的虚构人像，不是真人照片）。
  */
 import type { Item } from '@blog/core/profiles-core';
 import type { State } from './mock-profiles';
@@ -24,6 +25,14 @@ export function seed(_base = '/'): State {
         "accepted": 7,
         "meetups": 5,
         "streak": 41
+      }
+    ],
+    "avatar": [
+      {
+        "src": "/img/members/xiaoman.webp",
+        "alt": "小满的头像（AI 生成的虚构人物，不是真人照片）",
+        "w": 360,
+        "h": 480
       }
     ],
     "links": [
@@ -53,6 +62,14 @@ export function seed(_base = '/'): State {
         "streak": 9
       }
     ],
+    "avatar": [
+      {
+        "src": "/img/members/qinghe.webp",
+        "alt": "青禾的头像（AI 生成的虚构人物，不是真人照片）",
+        "w": 360,
+        "h": 480
+      }
+    ],
     "links": []
   },
   {
@@ -73,6 +90,14 @@ export function seed(_base = '/'): State {
         "accepted": 2,
         "meetups": 3,
         "streak": 12
+      }
+    ],
+    "avatar": [
+      {
+        "src": "/img/members/songguo.webp",
+        "alt": "松果的头像（AI 生成的虚构人物，不是真人照片）",
+        "w": 360,
+        "h": 480
       }
     ],
     "links": []
