@@ -27,7 +27,7 @@ export const LABELS: Record<string, string> = {
   followers: '关注者', entries: '动态', at: '时间', verb: '动作', starter: '发起人', prompt: '开头提示', maxTurns: '最多段数', paragraphs: '段落',
   online: '线上', going: '报名人数', agenda: '议程', time: '时间', from: '起', pinned: '置顶', views: '浏览', likes: '点赞',
   // 1.67：成员主页与成就
-  joined: '加入日期', city: '所在地', stats: '参与数据', meetups: '参加活动', streak: '最长连续天数', links: '链接',
+  joined: '加入日期', city: '所在地', stats: '参与数据', meetups: '参加活动', streak: '最长连续天数', links: '链接', avatar: '头像',
   // 1.68：社区周刊
   sections: '栏目',
   // 1.69：链接分享
