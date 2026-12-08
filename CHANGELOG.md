@@ -2,6 +2,31 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.81.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.81.0) — 2026-12-08
+
+_L81 · 粒子成员卡片_
+
+### 新功能 Features
+
+- **L81:** 成员 avatar 字段进新建模板与字段中文名 (6c20226)
+- **L81:** 粒子成员卡片——/members/ 头像 halftone 网点 → 粒子散开 → 彩色照片（懒加载 particle-card，减少动态效果 / 无 JS 显示静态照片） (4b4ab08)
+
+### 修复 Fixes
+
+- **L81:** 触屏第一次点按在按下时判断（focus 先开始过渡导致直接跳转）；浏览器验收加 /members/ 与粒子卡片检查 (0271b63)
+
+### 测试 Tests
+
+- **L81:** 粒子成员卡片测试先行（halftone 采样、状态机、reduced-motion、avatar 校验、列表卡片） (81faa30)
+
+### 文档 Docs
+
+- **L81:** 粒子成员卡片 docs/profiles.md、README、ROADMAP 1.81.0 (b619dde)
+
+### 杂项 Chores
+
+- **release:** 1.81.0 — version bump, release-meta (1.80.0 frozen at c9a0272) (6ecd8fe)
+
 ## [1.80.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.80.0) — 2026-12-07
 
 _L80 · 社区导航_
