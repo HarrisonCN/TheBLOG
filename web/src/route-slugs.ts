@@ -57,4 +57,5 @@ export const ROUTE_SLUG = {
   squads: ITEM_SLUG_RE,
   wishes: ITEM_SLUG_RE,
   study: ITEM_SLUG_RE,
+  quiz: ITEM_SLUG_RE,
 } satisfies Record<ViewKey, RegExp>;

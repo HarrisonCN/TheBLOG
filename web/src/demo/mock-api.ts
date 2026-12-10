@@ -107,6 +107,8 @@ import { Mock as MockWishes } from './mock-wishes';
 import { seed as wishesSeed } from './seed-wishes';
 import { Mock as MockStudy } from './mock-study';
 import { seed as studySeed } from './seed-study';
+import { Mock as MockQuiz } from './mock-quiz';
+import { seed as quizSeed } from './seed-quiz';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -875,6 +877,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.quiz = new MockQuiz({
+      state: () => this.db().quiz ?? quizSeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.quiz ??= quizSeed(this.base);
+        mutate(db.quiz);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -990,6 +1001,7 @@ export class DemoBackend {
   private squads: MockSquads;
   private wishes: MockWishes;
   private study: MockStudy;
+  private quiz: MockQuiz;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1307,6 +1319,11 @@ export class DemoBackend {
       const r = this.study.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L87 趣味测验（公开：只有已发布）----
+    if (path === '/api/quiz' || path.startsWith('/api/quiz/')) {
+      const r = this.quiz.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1573,6 +1590,9 @@ export class DemoBackend {
       // L86 线上自习室
       const aL86 = this.study.routeAdmin(m, sub, body);
       if (aL86) return aL86;
+      // L87 趣味测验
+      const aL87 = this.quiz.routeAdmin(m, sub, body);
+      if (aL87) return aL87;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;

@@ -103,4 +103,5 @@ export const KEYWORDS: Record<string, string> = {
   'squads': 'squads squad team lfg party game gamers rank platform timezone 游戏 组队 队友 开黑 车队 段位 平台 时区 招募',
   'wishes': 'wishes wish wall granted help fulfil request gift 心愿 愿望 许愿 帮你实现 认领 晒结果 感谢',
   'study': 'study room pomodoro focus timer goals habit homework 自习 自习室 番茄钟 专注 共学 学习 目标 打卡',
+  'quiz': 'quiz trivia questions test exam score 测验 趣味测验 答题 选择题 题目 判分 解析 常识 知识',
 };

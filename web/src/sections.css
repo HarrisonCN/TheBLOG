@@ -1228,3 +1228,14 @@ html[data-theme="dark"] .mb-cards--photo { --mb-paper: #1c1e22; --mb-ink: #e8e4d
 .st-phase { font-weight: 600; margin: 0; }
 .st-timer[hidden], .st-board[hidden] { display: none; }
 .st-timer button[aria-pressed='true'] { background: var(--accent); color: var(--accent-fg); }
+/* L87 趣味测验 */
+.qz-info, .qz-body, .qz-act { margin: 0 0 1rem; }
+.qz-q { border: 1px solid var(--hairline); border-radius: 10px; margin: 0 0 0.8rem; padding: 0.7rem 0.9rem; }
+.qz-q legend { font-weight: 600; padding: 0 0.3rem; }
+.qz-n { color: var(--muted); font-weight: 400; margin-right: 0.3rem; }
+.qz-opts { list-style: none; margin: 0.3rem 0; padding: 0; }
+.qz-opts li { margin: 0.25rem 0; }
+.qz-l { font-weight: 600; }
+.qz-why[hidden], .qz-mark[hidden], .qz-result[hidden], .qz-actions[hidden], .qz-best[hidden] { display: none; }
+.qz-mark { font-weight: 600; margin: 0.3rem 0 0; }
+.qz-score { font-size: 1.3rem; font-weight: 700; margin: 0.2rem 0; }
