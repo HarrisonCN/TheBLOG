@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.87.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.87.0) — 2026-12-10
+
+_L87 · 趣味测验_
+
+### 新功能 Features
+
+- **quiz:** 趣味测验 /quiz/ 与 /quiz/:slug/（core、页面、懒加载脚本、mock、Worker、迁移 0069） (017890a)
+
+### 测试 Tests
+
+- **quiz:** 趣味测验 1.87 先行测试（core / 路由页面 / mock / worker / client / explore 断言） (378c108)
+
+### 文档 Docs
+
+- **quiz:** README、ROADMAP 与 docs/quiz.md (0ae1c76)
+
+### 杂项 Chores
+
+- **release:** 1.87.0 — L87 趣味测验 (aa10968)
+
 ## [1.86.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.86.0) — 2026-12-10
 
 _L86 · 线上自习室_
