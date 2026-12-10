@@ -1237,5 +1237,26 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       "result",
       "helper"
     ]
+  },
+  "study": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "host": "",
+      "subject": "",
+      "focus": 0,
+      "rest": 0,
+      "rounds": 0,
+      "when": "",
+      "intro": "",
+      "goals": []
+    },
+    "optional": [
+      "goals"
+    ]
   }
 };

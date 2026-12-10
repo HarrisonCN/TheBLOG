@@ -193,6 +193,9 @@ export const api = {
   // L85 心愿墙
   wishes: () => request<{ wishes: import('@blog/core/wishes-core').Summary[] }>('/api/wishes'),
   wishitem: (slug: string) => request<{ wish: import('@blog/core/wishes-core').Item }>(`/api/wishes/${encodeURIComponent(slug)}`),
+  // L86 线上自习室
+  study: () => request<{ rooms: import('@blog/core/study-core').Summary[] }>('/api/study'),
+  studyroom: (slug: string) => request<{ room: import('@blog/core/study-core').Item }>(`/api/study/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

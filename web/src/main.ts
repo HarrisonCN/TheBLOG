@@ -716,6 +716,19 @@ async function loadExtra(route: Route): Promise<Extra> {
           }
           return;
         }
+        case 'study':
+          x.study = (await api.study().catch(() => ({ rooms: [] }))).rooms;
+          return;
+        case 'studyroom': {
+          if (route.name !== 'studyroom') return;
+          try {
+            x.studyroom = (await api.studyroom(route.slug)).room;
+          } catch (e) {
+            if (e instanceof ApiError && e.status === 404) return;
+            throw e;
+          }
+          return;
+        }
         case 'issueNav': {
           if (route.name !== 'issue') return;
           const list = (await api.magazine().catch(() => ({ issues: [] }))).issues;

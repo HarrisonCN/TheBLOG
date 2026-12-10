@@ -50,6 +50,7 @@ import { routeAdmin as penpals } from './penpals';
 import { routeAdmin as watchlog } from './watchlog';
 import { routeAdmin as squads } from './squads';
 import { routeAdmin as wishes } from './wishes';
+import { routeAdmin as study } from './study';
 
 export type AdminRoute = (req: Request, env: Env, sub: string, body: () => Promise<unknown>) => Promise<Response | null>;
 
@@ -98,6 +99,7 @@ const ROUTES: Record<ContentSectionKey, AdminRoute> = {
   watchlog,
   squads,
   wishes,
+  study,
 };
 
 /** 按上线顺序（与 CONTENT_SECTIONS 一致）。 */
