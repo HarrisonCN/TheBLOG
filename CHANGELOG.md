@@ -10,6 +10,10 @@ _L84 · 游戏组队_
 
 - **squads:** 游戏组队 /squads/ (L84) (9296ae4)
 
+### 修复 Fixes
+
+- **squads:** 状态角标对比度（axe color-contrast），E2E 先失败后修复 (L84) (50d1309)
+
 ### 性能 Performance
 
 - **site-map:** ⌘K 关键词移到懒加载的 site-keywords，首屏 JS 释放预算 (L84) (8e699a9)
@@ -22,6 +26,7 @@ _L84 · 游戏组队_
 
 ### 文档 Docs
 
+- **changelog:** 1.84.0 (cf38c10)
 - **squads:** L84 docs/squads.md、README、ROADMAP 1.84.0 (4b3675e)
 
 ### 杂项 Chores
