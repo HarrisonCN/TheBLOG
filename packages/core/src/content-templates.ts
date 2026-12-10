@@ -1216,5 +1216,26 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
     "optional": [
       "rules"
     ]
+  },
+  "wishes": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "nick": "",
+      "category": "",
+      "size": "",
+      "granted": false,
+      "intro": "",
+      "result": "",
+      "helper": ""
+    },
+    "optional": [
+      "result",
+      "helper"
+    ]
   }
 };

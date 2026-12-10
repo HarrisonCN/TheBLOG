@@ -103,6 +103,8 @@ import { Mock as MockWatchlog } from './mock-watchlog';
 import { seed as watchlogSeed } from './seed-watchlog';
 import { Mock as MockSquads } from './mock-squads';
 import { seed as squadsSeed } from './seed-squads';
+import { Mock as MockWishes } from './mock-wishes';
+import { seed as wishesSeed } from './seed-wishes';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -853,6 +855,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.wishes = new MockWishes({
+      state: () => this.db().wishes ?? wishesSeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.wishes ??= wishesSeed(this.base);
+        mutate(db.wishes);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -966,6 +977,7 @@ export class DemoBackend {
   private penpals: MockPenpals;
   private watchlog: MockWatchlog;
   private squads: MockSquads;
+  private wishes: MockWishes;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1273,6 +1285,11 @@ export class DemoBackend {
       const r = this.squads.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L85 心愿墙（公开：只有已发布）----
+    if (path === '/api/wishes' || path.startsWith('/api/wishes/')) {
+      const r = this.wishes.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1533,6 +1550,9 @@ export class DemoBackend {
       // L84 游戏组队
       const aL84 = this.squads.routeAdmin(m, sub, body);
       if (aL84) return aL84;
+      // L85 心愿墙
+      const aL85 = this.wishes.routeAdmin(m, sub, body);
+      if (aL85) return aL85;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;

@@ -101,4 +101,5 @@ export const KEYWORDS: Record<string, string> = {
   'security': 'security passkey 安全 设备 导出 注销',
   'admin': 'admin 后台 管理',
   'squads': 'squads squad team lfg party game gamers rank platform timezone 游戏 组队 队友 开黑 车队 段位 平台 时区 招募',
+  'wishes': 'wishes wish wall granted help fulfil request gift 心愿 愿望 许愿 帮你实现 认领 晒结果 感谢',
 };

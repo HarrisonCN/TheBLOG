@@ -55,4 +55,5 @@ export const ROUTE_SLUG = {
   penpals: ITEM_SLUG_RE,
   watchlog: ITEM_SLUG_RE,
   squads: ITEM_SLUG_RE,
+  wishes: ITEM_SLUG_RE,
 } satisfies Record<ViewKey, RegExp>;
