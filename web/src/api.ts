@@ -181,6 +181,9 @@ export const api = {
   // L80 社区导航
   explore: () => request<{ routes: import('@blog/core/explore-core').Summary[] }>('/api/explore'),
   exploreroute: (slug: string) => request<{ route: import('@blog/core/explore-core').Item }>(`/api/explore/${encodeURIComponent(slug)}`),
+  // L82 笔友信
+  penpals: () => request<{ letters: import('@blog/core/penpals-core').Summary[] }>('/api/penpals'),
+  penletter: (slug: string) => request<{ letter: import('@blog/core/penpals-core').Item }>(`/api/penpals/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),
