@@ -100,4 +100,5 @@ export const KEYWORDS: Record<string, string> = {
   'mystats': 'my stats 我的数据 创作者',
   'security': 'security passkey 安全 设备 导出 注销',
   'admin': 'admin 后台 管理',
+  'squads': 'squads squad team lfg party game gamers rank platform timezone 游戏 组队 队友 开黑 车队 段位 平台 时区 招募',
 };

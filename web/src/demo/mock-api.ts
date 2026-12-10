@@ -101,6 +101,8 @@ import { Mock as MockPenpals } from './mock-penpals';
 import { seed as penpalsSeed } from './seed-penpals';
 import { Mock as MockWatchlog } from './mock-watchlog';
 import { seed as watchlogSeed } from './seed-watchlog';
+import { Mock as MockSquads } from './mock-squads';
+import { seed as squadsSeed } from './seed-squads';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -842,6 +844,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.squads = new MockSquads({
+      state: () => this.db().squads ?? squadsSeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.squads ??= squadsSeed(this.base);
+        mutate(db.squads);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -954,6 +965,7 @@ export class DemoBackend {
   private explore: MockExplore;
   private penpals: MockPenpals;
   private watchlog: MockWatchlog;
+  private squads: MockSquads;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1256,6 +1268,11 @@ export class DemoBackend {
       const r = this.watchlog.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L84 游戏组队（公开：只有已发布）----
+    if (path === '/api/squads' || path.startsWith('/api/squads/')) {
+      const r = this.squads.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1513,6 +1530,9 @@ export class DemoBackend {
       // L83 观影追剧记录
       const aL83 = this.watchlog.routeAdmin(m, sub, body);
       if (aL83) return aL83;
+      // L84 游戏组队
+      const aL84 = this.squads.routeAdmin(m, sub, body);
+      if (aL84) return aL84;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;

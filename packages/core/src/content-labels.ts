@@ -56,4 +56,6 @@ export const LABELS: Record<string, string> = {
   pen: '笔名', to: '收信地', km: '距离（公里）', box: '信箱',
   // 1.83：观影追剧记录
   episodes: '总集数', rating: '评分', genres: '类型标签', review: '短评', spoiler: '防剧透长评',
+  // 1.84：游戏组队
+  game: '游戏名', platform: '平台', rank: '段位', slots: '队伍人数', tz: '时区', startsAt: '开始时间',
 };
