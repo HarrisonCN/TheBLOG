@@ -1258,5 +1258,27 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
     "optional": [
       "goals"
     ]
+  },
+  "quiz": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "author": "",
+      "topic": "",
+      "intro": "",
+      "questions": [
+        {
+          "q": "",
+          "options": [],
+          "answer": 0,
+          "why": ""
+        }
+      ]
+    },
+    "optional": []
   }
 };

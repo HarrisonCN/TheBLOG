@@ -144,6 +144,8 @@ export interface DemoDb {
   wishes?: import('./mock-wishes').State;
   /** L86 线上自习室 */
   study?: import('./mock-study').State;
+  /** L87 趣味测验 */
+  quiz?: import('./mock-quiz').State;
   // @content:db — L36+ 内容栏目挂载点（scaffold）
   /** L30 跨设备同步（阅读进度 + 稍后读） */
   readingSync?: import('./mock-sync').SyncState;

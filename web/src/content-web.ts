@@ -75,6 +75,7 @@ const core = {
   squads: () => import('@blog/core/squads-core'),
   wishes: () => import('@blog/core/wishes-core'),
   study: () => import('@blog/core/study-core'),
+  quiz: () => import('@blog/core/quiz-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -150,6 +151,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   squads: { detail: 'squaditem', validator: std(core.squads), schema: withSchema(core.squads) },
   wishes: { detail: 'wishitem', validator: std(core.wishes), schema: withSchema(core.wishes) },
   study: { detail: 'studyroom', validator: std(core.study), schema: withSchema(core.study) },
+  quiz: { detail: 'quizset', validator: std(core.quiz), schema: withSchema(core.quiz) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };
