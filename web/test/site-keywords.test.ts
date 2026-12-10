@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { paletteEntries, SITE_SECTIONS, type Audience } from '../src/site-map';
 import { KEYWORDS } from '../src/site-keywords';
 
-const ADMIN: Audience = { signedIn: true, admin: true } as Audience;
+const ADMIN: Audience = { member: true, admin: true };
 
 describe('site-keywords（⌘K 关键词懒加载）', () => {
   it('site-map 的条目不再内联 keywords（首屏不带）', () => {

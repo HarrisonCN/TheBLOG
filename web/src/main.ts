@@ -985,22 +985,29 @@ function esc(s: string): string {
   return s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 }
 let indexPromise: Promise<SearchDoc[]> | null = null;
+// L84：⌘K 关键词懒加载（不进首屏 JS）；面板首次打开时随搜索索引一起到
+let kwMap: Record<string, string> = {};
+let kwPromise: Promise<void> | null = null;
+const loadKw = () => (kwPromise ??= import('./site-keywords').then((m) => void (kwMap = m.KEYWORDS)).catch(() => undefined));
 const palette = createPalette({
   site: () => site,
   searchIndex: () =>
-    (indexPromise ??= api
-      .searchIndex()
-      .then((r) => r.posts)
-      .catch(() => {
-        indexPromise = null;
-        throw new Error('index');
-      })),
+    loadKw().then(
+      () =>
+        (indexPromise ??= api
+          .searchIndex()
+          .then((r) => r.posts)
+          .catch(() => {
+            indexPromise = null;
+            throw new Error('index');
+          })),
+    ),
   go: (h) => void go(h),
   url,
   postPath,
   tagPath,
   categoryPath,
-  entries: () => paletteEntries(audience()),
+  entries: () => paletteEntries(audience(), kwMap),
   isPost: () => current?.route.name === 'post',
   run: (a) => runAction(a),
 });
