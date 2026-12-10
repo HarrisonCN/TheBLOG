@@ -21,7 +21,7 @@ export async function routePublic(req: Request, env: Env, path: string): Promise
   if (req.method !== 'GET' && req.method !== 'HEAD') return null;
   if (path === '/api/study') {
     const { results } = await env.DB.prepare("SELECT slug, data FROM study WHERE status = 'published' LIMIT 1000").all<Row>();
-    return json({ study: sortItems(results.map(parse).filter(isPublic)).map(summarize) }, { headers: PUBLIC_CACHE });
+    return json({ rooms: sortItems(results.map(parse).filter(isPublic)).map(summarize) }, { headers: PUBLIC_CACHE });
   }
   const m = /^\/api\/study\/([a-z0-9-]{1,60})$/.exec(path);
   if (m) {
@@ -40,7 +40,7 @@ export async function routeAdmin(req: Request, env: Env, sub: string, body: () =
   if (sub === '/study') {
     if (m !== 'GET') return null;
     const { results } = await env.DB.prepare('SELECT slug, data FROM study LIMIT 2000').all<Row>();
-    return ok({ study: sortItems(results.map(parse)).map(summarize) });
+    return ok({ rooms: sortItems(results.map(parse)).map(summarize) });
   }
   const mt = /^\/study\/([a-z0-9-]{1,60})$/.exec(sub);
   if (!mt) return null;
