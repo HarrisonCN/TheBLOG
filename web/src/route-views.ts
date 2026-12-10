@@ -53,6 +53,7 @@ export const VIEW_LOADERS = {
   watchlog: () => import('./watchlog-view'),
   squads: () => import('./squads-view'),
   wishes: () => import('./wishes-view'),
+  study: () => import('./study-view'),
 };
 export type ViewKey = keyof typeof VIEW_LOADERS;
 export type Views = { [K in ViewKey]: Awaited<ReturnType<(typeof VIEW_LOADERS)[K]>> };
@@ -103,6 +104,7 @@ export const ROUTE_VIEW: Partial<Record<Route['name'], ViewKey>> = {
   watchlog: 'watchlog', watchitem: 'watchlog',
   squads: 'squads', squaditem: 'squads',
   wishes: 'wishes', wishitem: 'wishes',
+  study: 'study', studyroom: 'study',
 };
 
 const loaded: Partial<Views> = {};

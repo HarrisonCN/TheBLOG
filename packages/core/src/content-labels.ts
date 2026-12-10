@@ -60,4 +60,6 @@ export const LABELS: Record<string, string> = {
   game: '游戏名', platform: '平台', rank: '段位', slots: '队伍人数', tz: '时区', startsAt: '开始时间',
   // 1.85：心愿墙
   nick: '许愿人昵称', granted: '是否已实现', helper: '帮忙的人',
+  // 1.86：线上自习室
+  focus: '每轮专注分钟', rest: '每轮休息分钟', rounds: '轮数', when: '开放时段', goals: '今日目标',
 };

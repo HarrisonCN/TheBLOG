@@ -2,6 +2,31 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.86.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.86.0) — 2026-12-10
+
+_L86 · 线上自习室_
+
+### 新功能 Features
+
+- **study:** 线上自习室 /study/（番茄钟、今日目标、本机专注记录） (5545601)
+
+### 修复 Fixes
+
+- **study:** worker 列表键应为 rooms（首次全量 worker 测试发现）(L86) (0c3d047)
+
+### 测试 Tests
+
+- **study:** 线上自习室 L86 测试先行（番茄钟推算、本机记录、路由、mock、worker、explore 断言） (3c2d3a8)
+
+### 文档 Docs
+
+- **changelog:** 1.86.0 (a81e5c9)
+- **study:** L86 docs/study.md、README、ROADMAP 1.86.0 (f83e9a3)
+
+### 杂项 Chores
+
+- **release:** 1.86.0 — version bump, release-meta (1.85.0 frozen at 318b998) (8cadab1)
+
 ## [1.85.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.85.0) — 2026-12-10
 
 _L85 · 心愿墙_

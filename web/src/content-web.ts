@@ -74,6 +74,7 @@ const core = {
   watchlog: () => import('@blog/core/watchlog-core'),
   squads: () => import('@blog/core/squads-core'),
   wishes: () => import('@blog/core/wishes-core'),
+  study: () => import('@blog/core/study-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -148,6 +149,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   watchlog: { detail: 'watchitem', validator: std(core.watchlog), schema: withSchema(core.watchlog) },
   squads: { detail: 'squaditem', validator: std(core.squads), schema: withSchema(core.squads) },
   wishes: { detail: 'wishitem', validator: std(core.wishes), schema: withSchema(core.wishes) },
+  study: { detail: 'studyroom', validator: std(core.study), schema: withSchema(core.study) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };
