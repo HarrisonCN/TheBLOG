@@ -91,6 +91,7 @@ docs/watchlog.md             观影追剧记录（1.83）
 docs/squads.md               游戏组队（1.84）
 docs/wishes.md               心愿墙（1.85）
 docs/study.md                线上自习室（1.86）
+docs/quiz.md                 趣味测验（1.87）
 scripts/ops/            部署后冒烟、D1 备份 / 恢复、回滚脚本（backup.yml / rollback.yml / deploy.yml 调用）
 scripts/e2e.mjs         端到端测试
 ```
@@ -195,6 +196,7 @@ scripts/e2e.mjs         端到端测试
 - **游戏组队（L84 · 1.84.0）**：社区栏目新增 **游戏组队** `/squads/`：按游戏、平台和段位找队友，开始时间按帖子的时区写、自动换算成读者本地时间，开始时间一到帖子自动「已结束」，「我感兴趣」只存本机，不收集联系方式，示例全部虚构。同版把 ⌘K 关键词搬到懒加载模块，首屏 JS 194.9 → 192.1 KB。见 [docs/squads.md](docs/squads.md)。
 - **心愿墙（L85 · 1.85.0）**：社区栏目新增 **心愿墙** `/wishes/`：贴出小心愿，「我来帮忙」认领只记在本机，实现后晒出结果和帮忙的人；列表可只看待实现；举报与审核沿用社区守则。昵称、心愿和结果全部虚构，不收集联系方式。JS 总量预算 810 → 850 KB、最大懒加载块 150 → 160 KB（实测 810.7 / 150.7）。见 [docs/wishes.md](docs/wishes.md)。
 - **线上自习室（L86 · 1.86.0）**：社区栏目新增 **线上自习室** `/study/`：番茄钟共学房间，各自计时、勾选今日目标；专注时长（今日 / 近 7 天 / 连续天数）只记在本机。没有实时语音或视频，房主、自习室和目标全部虚构，不收集联系方式；举报与审核沿用社区守则。见 [docs/study.md](docs/study.md)。
+- **趣味测验（L87 · 1.87.0）**：社区栏目新增 **趣味测验** `/quiz/`：社区出题的选择题，交卷即时判分、标出对错并展开解析；最好成绩与次数只记在本机，可复制成绩文字。出题人和题目全部虚构，不排行、不收集个人信息；举报与审核沿用社区守则。见 [docs/quiz.md](docs/quiz.md)。
 - **MCP**：`/mcp`，工具 `list_posts` `get_post` `create_post` `update_post` `delete_post` `publish_post` `get_profile` `update_profile` `get_settings` `update_settings` `upload_image` 以及社区工具 `list_members` `grant_badge` `revoke_badge` `list_sticky_notes` `moderate_sticky_note` `list_inbox` `moderate_inbox` `get_festivals` `set_festivals` `set_projects`，以及 `update_section`（整体替换一个扩展栏目；`get_site_content` 可读取全部栏目）；L20 起还有按令牌作用域分级的开放工具 `whoami` `search_public_works` `get_public_work` `list_public_posts` `get_public_profile` `list_topics`（只读公开）、`list_my_works` `get_my_work` `create_my_work` `update_my_work` `publish_my_work` `delete_my_work`（作者）、`list_moderation_queue` `moderate_content` `list_webmentions` `moderate_webmention`（审核员）。详见 [docs/mcp-clients.md](docs/mcp-clients.md)。
 
 ## API
