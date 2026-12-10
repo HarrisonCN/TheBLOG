@@ -77,19 +77,19 @@ describe('explore-core', () => {
   it('1.67 起新增的栏目：版本连续、每个版本恰好一个、都带字段表', () => {
     const list = C.newSections();
     // 1.82：1.81（粒子成员卡片）改进的是成员主页，没有新增栏目——登记在 NO_SECTION_RELEASES，不算缺口；别的缺口照样报
-    expect(list.map((s) => s.since)).toEqual([...Array.from({ length: 14 }, (_, i) => `1.${67 + i}`), '1.82', '1.83']);
+    expect(list.map((s) => s.since)).toEqual([...Array.from({ length: 14 }, (_, i) => `1.${67 + i}`), '1.82', '1.83', '1.84']);
     expect(Object.keys(C.NO_SECTION_RELEASES)).toEqual(['1.81']);
     expect(C.versionGaps(list, Object.keys(C.NO_SECTION_RELEASES))).toEqual({ missing: [], duplicated: [] });
     expect(C.versionGaps(list)).toEqual({ missing: ['1.81'], duplicated: [] });
     for (const v of Object.keys(C.NO_SECTION_RELEASES)) expect(list.some((s) => s.since === v), v).toBe(false);
     expect(list[0]).toMatchObject({ key: 'profiles', path: '/members/', since: '1.67' });
-    expect(list.at(-1)).toMatchObject({ key: 'watchlog', path: '/watchlog/', since: '1.83' });
+    expect(list.at(-1)).toMatchObject({ key: 'squads', path: '/squads/', since: '1.84' });
     for (const s of list) expect(CONTENT_SECTIONS.find((c) => c.key === s.key)?.schema, s.key).toBe(true);
   });
   it('版本缺口与重复都能被发现', () => {
     expect(C.versionGaps([{ since: '1.67' }, { since: '1.69' }, { since: '1.69' }, { since: '1.72' }])).toEqual({ missing: ['1.68', '1.70', '1.71'], duplicated: ['1.69'] });
     expect(C.versionGaps([])).toEqual({ missing: [], duplicated: [] });
-    expect(C.newSections('1.79').map((s) => s.since)).toEqual(['1.79', '1.80', '1.82', '1.83']);
+    expect(C.newSections('1.79').map((s) => s.since)).toEqual(['1.79', '1.80', '1.82', '1.83', '1.84']);
     expect(C.versionGaps([{ since: '1.80' }, { since: '1.82' }, { since: '1.84' }], ['1.81'])).toEqual({ missing: ['1.83'], duplicated: [] });
   });
   it('每个新增栏目的入口路径都是已注册的路由，并在 site-map 里有入口', () => {
