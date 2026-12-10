@@ -1,7 +1,8 @@
 {
   "$comment": "SemVer ↔ 里程碑：Lnn = 1.nn.0，修补版本 = 1.nn.x。scripts/changelog.mjs 读这里生成 CHANGELOG.md；已发布版本的段落一旦写入就冻结（squash 合并后提交明细会丢失）。",
   "releases": [
-    { "version": "1.86.0", "milestone": "L86", "from": "318b998", "date": "2026-12-10", "title": "线上自习室" },
+    { "version": "1.87.0", "milestone": "L87", "from": "d67e2ec", "date": "2026-12-10", "title": "趣味测验" },
+    { "version": "1.86.0", "milestone": "L86", "sha": "d67e2ec", "from": "318b998", "date": "2026-12-10", "title": "线上自习室" },
     { "version": "1.85.0", "milestone": "L85", "sha": "318b998", "from": "08edeea", "date": "2026-12-10", "title": "心愿墙" },
     { "version": "1.84.0", "milestone": "L84", "sha": "08edeea", "from": "6a4f88c", "date": "2026-12-10", "title": "游戏组队" },
     { "version": "1.83.0", "milestone": "L83", "sha": "6a4f88c", "from": "ed847b1", "date": "2026-12-10", "title": "观影追剧记录" },
