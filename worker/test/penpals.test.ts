@@ -17,7 +17,7 @@ afterAll(async () => {
 
 const mk = (slug: string, date: string, km: number, over: Record<string, unknown> = {}) => ({
   slug,
-  title: '灯塔下的第一封信',
+  title: '第一封信',
   summary: '简介 & <b>',
   fictional: true,
   date,
