@@ -10,12 +10,17 @@ _L86 · 线上自习室_
 
 - **study:** 线上自习室 /study/（番茄钟、今日目标、本机专注记录） (5545601)
 
+### 修复 Fixes
+
+- **study:** worker 列表键应为 rooms（首次全量 worker 测试发现）(L86) (0c3d047)
+
 ### 测试 Tests
 
 - **study:** 线上自习室 L86 测试先行（番茄钟推算、本机记录、路由、mock、worker、explore 断言） (3c2d3a8)
 
 ### 文档 Docs
 
+- **changelog:** 1.86.0 (a81e5c9)
 - **study:** L86 docs/study.md、README、ROADMAP 1.86.0 (f83e9a3)
 
 ### 杂项 Chores
