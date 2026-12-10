@@ -2,6 +2,27 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.83.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.83.0) — 2026-12-10
+
+_L83 · 观影追剧记录_
+
+### 新功能 Features
+
+- **watchlog:** L83 观影追剧记录 /watchlog/ — core, worker, view, client, mock, seed, wiring, D1 0065 (81e451b)
+
+### 测试 Tests
+
+- **explore:** 新增栏目一览 16 项到 1.83 (7872bb0)
+- **watchlog:** L83 观影追剧记录 failing tests first + section count 41→42 (c8a4b05)
+
+### 文档 Docs
+
+- **watchlog:** L83 docs/watchlog.md、README、ROADMAP 1.83.0 (e371c82)
+
+### 杂项 Chores
+
+- **release:** 1.83.0 — version bump, release-meta (1.82.0 frozen at ed847b1) (7f5a834)
+
 ## [1.82.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.82.0) — 2026-12-10
 
 _L82 · 笔友信_

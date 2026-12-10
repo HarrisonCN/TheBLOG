@@ -1174,5 +1174,25 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       "body": ""
     },
     "optional": []
+  },
+  "watchlog": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "kind": "",
+      "year": 0,
+      "episodes": 0,
+      "rating": 0,
+      "genres": [],
+      "review": "",
+      "spoiler": ""
+    },
+    "optional": [
+      "spoiler"
+    ]
   }
 };

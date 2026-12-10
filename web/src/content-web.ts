@@ -71,6 +71,7 @@ const core = {
   capsule: () => import('@blog/core/capsule-core'),
   explore: () => import('@blog/core/explore-core'),
   penpals: () => import('@blog/core/penpals-core'),
+  watchlog: () => import('@blog/core/watchlog-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -142,6 +143,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   capsule: { detail: 'capsuleletter', validator: std(core.capsule), schema: withSchema(core.capsule) },
   explore: { detail: 'exploreroute', validator: std(core.explore), schema: withSchema(core.explore) },
   penpals: { detail: 'penletter', validator: std(core.penpals), schema: withSchema(core.penpals) },
+  watchlog: { detail: 'watchitem', validator: std(core.watchlog), schema: withSchema(core.watchlog) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };

@@ -54,4 +54,6 @@ export const LABELS: Record<string, string> = {
   interest: '兴趣方向', path: '栏目入口', why: '推荐理由',
   // 1.82：笔友信
   pen: '笔名', to: '收信地', km: '距离（公里）', box: '信箱',
+  // 1.83：观影追剧记录
+  episodes: '总集数', rating: '评分', genres: '类型标签', review: '短评', spoiler: '防剧透长评',
 };

@@ -58,6 +58,7 @@ import { routePublic as routePublicLists } from './lists';
 import { routePublic as routePublicCapsule } from './capsule';
 import { routePublic as routePublicExplore } from './explore';
 import { routePublic as routePublicPenpals } from './penpals';
+import { routePublic as routePublicWatchlog } from './watchlog';
 import { CONTENT_ADMIN } from './content-registry';
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
@@ -347,6 +348,11 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
   // ---------- L82 笔友信（公开：只有已发布） ----------
   if (path === '/api/penpals' || path.startsWith('/api/penpals/')) {
     const r = await routePublicPenpals(req, env, path);
+    if (r) return r;
+  }
+  // ---------- L83 观影追剧记录（公开：只有已发布） ----------
+  if (path === '/api/watchlog' || path.startsWith('/api/watchlog/')) {
+    const r = await routePublicWatchlog(req, env, path);
     if (r) return r;
   }
   // @content:wk-public — L36+ 内容栏目挂载点（scaffold）

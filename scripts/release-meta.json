@@ -1,7 +1,8 @@
 {
   "$comment": "SemVer ↔ 里程碑：Lnn = 1.nn.0，修补版本 = 1.nn.x。scripts/changelog.mjs 读这里生成 CHANGELOG.md；已发布版本的段落一旦写入就冻结（squash 合并后提交明细会丢失）。",
   "releases": [
-    { "version": "1.82.0", "milestone": "L82", "from": "99b62e9", "date": "2026-12-10", "title": "笔友信" },
+    { "version": "1.83.0", "milestone": "L83", "from": "ed847b1", "date": "2026-12-10", "title": "观影追剧记录" },
+    { "version": "1.82.0", "milestone": "L82", "sha": "ed847b1", "from": "99b62e9", "date": "2026-12-10", "title": "笔友信" },
     { "version": "1.81.0", "milestone": "L81", "sha": "99b62e9", "from": "c9a02722b1e45b57f8cb576d00a47f797f286423", "date": "2026-12-08", "title": "粒子成员卡片" },
     { "version": "1.80.0", "milestone": "L80", "sha": "c9a02722b1e45b57f8cb576d00a47f797f286423", "from": "7d87b9560532f4ed7b4304ac3f0dc632bba17418", "date": "2026-12-07", "title": "社区导航" },
     { "version": "1.79.0", "milestone": "L79", "sha": "7d87b9560532f4ed7b4304ac3f0dc632bba17418", "from": "3bdc85ee2ec4e34a64bcc53698a88d53ea0f8c29", "date": "2026-12-07", "title": "时间胶囊" },
