@@ -2,6 +2,32 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.84.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.84.0) — 2026-12-10
+
+_L84 · 游戏组队_
+
+### 新功能 Features
+
+- **squads:** 游戏组队 /squads/ (L84) (9296ae4)
+
+### 性能 Performance
+
+- **site-map:** ⌘K 关键词移到懒加载的 site-keywords，首屏 JS 释放预算 (L84) (8e699a9)
+
+### 测试 Tests
+
+- **explore:** 栏目一览末项 1.84 (L84) (3767683)
+- **squads:** 游戏组队测试先行 + explore 断言 17 项到 1.84 (L84) (6588c51)
+- **site-map:** 关键词搬到懒加载模块的失败测试 (L84) (e437667)
+
+### 文档 Docs
+
+- **squads:** L84 docs/squads.md、README、ROADMAP 1.84.0 (4b3675e)
+
+### 杂项 Chores
+
+- **release:** 1.84.0 — version bump, release-meta (1.83.0 frozen at 6a4f88c) (61de966)
+
 ## [1.83.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.83.0) — 2026-12-10
 
 _L83 · 观影追剧记录_
