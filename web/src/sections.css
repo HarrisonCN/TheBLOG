@@ -1239,3 +1239,18 @@ html[data-theme="dark"] .mb-cards--photo { --mb-paper: #1c1e22; --mb-ink: #e8e4d
 .qz-why[hidden], .qz-mark[hidden], .qz-result[hidden], .qz-actions[hidden], .qz-best[hidden] { display: none; }
 .qz-mark { font-weight: 600; margin: 0.3rem 0 0; }
 .qz-score { font-size: 1.3rem; font-weight: 700; margin: 0.2rem 0; }
+/* L88 正反方辩论 */
+.db-info, .db-vote, .db-body, .db-after, .db-act { margin: 0 0 1rem; }
+.db-motion { font-size: 1.2rem; font-weight: 700; margin: 0.2rem 0; }
+.db-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+@media (max-width: 640px) { .db-cols { grid-template-columns: 1fr; } }
+.db-col { border: 1px solid var(--hairline); border-radius: 10px; padding: 0.6rem 0.9rem; }
+.db-col--pro { border-left: 4px solid var(--accent); }
+.db-col--con { border-left: 4px solid var(--text); }
+.db-posts { list-style: none; margin: 0; padding: 0; }
+.db-post { margin: 0 0 0.7rem; }
+.db-post p { margin: 0.15rem 0; }
+.db-vote[hidden], .db-after[hidden], .db-sort[hidden], .db-chip[hidden] { display: none; }
+.db-picks { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.db-pick[aria-pressed="true"], [data-db-order][aria-pressed="true"] { font-weight: 700; border-color: var(--text); }
+.db-shift { font-weight: 600; margin: 0.4rem 0; }

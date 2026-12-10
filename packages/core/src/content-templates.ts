@@ -1280,5 +1280,29 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       ]
     },
     "optional": []
+  },
+  "debate": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "author": "",
+      "topic": "",
+      "motion": "",
+      "intro": "",
+      "posts": [
+        {
+          "side": "",
+          "name": "",
+          "text": "",
+          "date": "",
+          "agree": 0
+        }
+      ]
+    },
+    "optional": []
   }
 };
