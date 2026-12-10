@@ -1193,3 +1193,11 @@ html[data-theme="dark"] .mb-cards--photo { --mb-paper: #1c1e22; --mb-ink: #e8e4d
 .pp-match[hidden], .pp-tools[hidden] { display: none; }
 .pp-match { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0 0 1rem; border: 0; padding: 0; }
 .pp-match button[aria-pressed='true'] { background: var(--accent); color: var(--accent-fg); }
+/* L83 观影追剧记录 */
+.wl-review, .wl-track { margin: 0 0 1rem; }
+.wl-spoiler { margin: 0 0 1rem; padding: 0.6rem 0.8rem; border-radius: 12px; border: 1px dashed var(--accent); }
+.wl-spoiler summary { cursor: pointer; font-weight: 600; }
+.wl-spoiler p { overflow-wrap: anywhere; }
+.wl-eps { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0 0 0.6rem; padding: 0; }
+.wl-eps[hidden] { display: none; }
+.wl-eps button[aria-pressed='true'], .wl-track button[aria-pressed='true'] { background: var(--accent); color: var(--accent-fg); }

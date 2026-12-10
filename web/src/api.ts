@@ -184,6 +184,9 @@ export const api = {
   // L82 笔友信
   penpals: () => request<{ letters: import('@blog/core/penpals-core').Summary[] }>('/api/penpals'),
   penletter: (slug: string) => request<{ letter: import('@blog/core/penpals-core').Item }>(`/api/penpals/${encodeURIComponent(slug)}`),
+  // L83 观影追剧记录
+  watchlog: () => request<{ titles: import('@blog/core/watchlog-core').Summary[] }>('/api/watchlog'),
+  watchitem: (slug: string) => request<{ title: import('@blog/core/watchlog-core').Item }>(`/api/watchlog/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

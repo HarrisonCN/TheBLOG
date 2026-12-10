@@ -53,4 +53,5 @@ export const ROUTE_SLUG = {
   capsule: ITEM_SLUG_RE,
   explore: ITEM_SLUG_RE,
   penpals: ITEM_SLUG_RE,
+  watchlog: ITEM_SLUG_RE,
 } satisfies Record<ViewKey, RegExp>;

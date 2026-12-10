@@ -50,6 +50,7 @@ export const VIEW_LOADERS = {
   capsule: () => import('./capsule-view'),
   explore: () => import('./explore-view'),
   penpals: () => import('./penpals-view'),
+  watchlog: () => import('./watchlog-view'),
 };
 export type ViewKey = keyof typeof VIEW_LOADERS;
 export type Views = { [K in ViewKey]: Awaited<ReturnType<(typeof VIEW_LOADERS)[K]>> };
@@ -97,6 +98,7 @@ export const ROUTE_VIEW: Partial<Record<Route['name'], ViewKey>> = {
   capsules: 'capsule', capsuleletter: 'capsule',
   explore: 'explore', exploreroute: 'explore',
   penpals: 'penpals', penletter: 'penpals',
+  watchlog: 'watchlog', watchitem: 'watchlog',
 };
 
 const loaded: Partial<Views> = {};
