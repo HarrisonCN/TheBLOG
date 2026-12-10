@@ -199,6 +199,9 @@ export const api = {
   // L87 趣味测验
   quiz: () => request<{ quizzes: import('@blog/core/quiz-core').Summary[] }>('/api/quiz'),
   quizset: (slug: string) => request<{ quiz: import('@blog/core/quiz-core').Item }>(`/api/quiz/${encodeURIComponent(slug)}`),
+  // L88 正反方辩论
+  debates: () => request<{ debates: import('@blog/core/debate-core').Summary[] }>('/api/debates'),
+  debateitem: (slug: string) => request<{ debate: import('@blog/core/debate-core').Item }>(`/api/debates/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

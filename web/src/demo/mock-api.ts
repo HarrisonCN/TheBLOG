@@ -109,6 +109,8 @@ import { Mock as MockStudy } from './mock-study';
 import { seed as studySeed } from './seed-study';
 import { Mock as MockQuiz } from './mock-quiz';
 import { seed as quizSeed } from './seed-quiz';
+import { Mock as MockDebate } from './mock-debate';
+import { seed as debateSeed } from './seed-debate';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -886,6 +888,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.debate = new MockDebate({
+      state: () => this.db().debate ?? debateSeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.debate ??= debateSeed(this.base);
+        mutate(db.debate);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -1002,6 +1013,7 @@ export class DemoBackend {
   private wishes: MockWishes;
   private study: MockStudy;
   private quiz: MockQuiz;
+  private debate: MockDebate;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1324,6 +1336,11 @@ export class DemoBackend {
       const r = this.quiz.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L88 正反方辩论（公开：只有已发布）----
+    if (path === '/api/debates' || path.startsWith('/api/debates/')) {
+      const r = this.debate.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1593,6 +1610,9 @@ export class DemoBackend {
       // L87 趣味测验
       const aL87 = this.quiz.routeAdmin(m, sub, body);
       if (aL87) return aL87;
+      // L88 正反方辩论
+      const aL88 = this.debate.routeAdmin(m, sub, body);
+      if (aL88) return aL88;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;
