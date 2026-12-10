@@ -53,7 +53,7 @@ worker/                 Cloudflare Worker（TypeScript）
   migrations/           D1 迁移（0002 是种子：欢迎文章 + 占位资料 + 默认设置）
   scripts/hash-secret.mjs  生成密码哈希 / API token / JWT 密钥
   test/                 vitest：API、鉴权、MCP（真实本地 D1/R2，经 wrangler getPlatformProxy）
-packages/core/          @blog/core：web 与 worker 共用的纯函数核心（79 个模块：各栏目的校验 / 排序 / 格式化、content-kit、exif、内容栏目表与新建模板、MCP Apps 预览视图、AI 爬虫策略与 robots / llms.txt / Markdown 副本、C2PA 内容凭证…），只有一份源码，
+packages/core/          @blog/core：web 与 worker 共用的纯函数核心（80 个模块：各栏目的校验 / 排序 / 格式化、content-kit、exif、内容栏目表与新建模板、MCP Apps 预览视图、AI 爬虫策略与 robots / llms.txt / Markdown 副本、C2PA 内容凭证…），只有一份源码，
                         两边都从 @blog/core/<模块> 导入；零依赖，按 Workers 运行时做类型检查（1.61 起；以前 web/src 与 worker/src 各一份副本）
 web/                    前端（Vite + TypeScript，无框架）
   src/render.ts         纯函数视图（浏览器与构建期预渲染共用）；内容栏目的视图按路由懒加载（src/route-views.ts）
@@ -92,6 +92,7 @@ docs/squads.md               游戏组队（1.84）
 docs/wishes.md               心愿墙（1.85）
 docs/study.md                线上自习室（1.86）
 docs/quiz.md                 趣味测验（1.87）
+docs/debates.md              正反方辩论（1.88）
 scripts/ops/            部署后冒烟、D1 备份 / 恢复、回滚脚本（backup.yml / rollback.yml / deploy.yml 调用）
 scripts/e2e.mjs         端到端测试
 ```
@@ -197,6 +198,7 @@ scripts/e2e.mjs         端到端测试
 - **心愿墙（L85 · 1.85.0）**：社区栏目新增 **心愿墙** `/wishes/`：贴出小心愿，「我来帮忙」认领只记在本机，实现后晒出结果和帮忙的人；列表可只看待实现；举报与审核沿用社区守则。昵称、心愿和结果全部虚构，不收集联系方式。JS 总量预算 810 → 850 KB、最大懒加载块 150 → 160 KB（实测 810.7 / 150.7）。见 [docs/wishes.md](docs/wishes.md)。
 - **线上自习室（L86 · 1.86.0）**：社区栏目新增 **线上自习室** `/study/`：番茄钟共学房间，各自计时、勾选今日目标；专注时长（今日 / 近 7 天 / 连续天数）只记在本机。没有实时语音或视频，房主、自习室和目标全部虚构，不收集联系方式；举报与审核沿用社区守则。见 [docs/study.md](docs/study.md)。
 - **趣味测验（L87 · 1.87.0）**：社区栏目新增 **趣味测验** `/quiz/`：社区出题的选择题，交卷即时判分、标出对错并展开解析；最好成绩与次数只记在本机，可复制成绩文字。出题人和题目全部虚构，不排行、不收集个人信息；举报与审核沿用社区守则。见 [docs/quiz.md](docs/quiz.md)。
+- **正反方辩论（L88 · 1.88.0）**：社区栏目新增 **正反方辩论** `/debates/`：一个辩题，正方 / 反方两栏发言；读之前先投一次立场、读完再投一次，页面给出前后对比，发言可按时间或赞同排序。投票只记在本机，不统计。昵称和发言全部虚构；举报与审核沿用社区守则。见 [docs/debates.md](docs/debates.md)。
 - **MCP**：`/mcp`，工具 `list_posts` `get_post` `create_post` `update_post` `delete_post` `publish_post` `get_profile` `update_profile` `get_settings` `update_settings` `upload_image` 以及社区工具 `list_members` `grant_badge` `revoke_badge` `list_sticky_notes` `moderate_sticky_note` `list_inbox` `moderate_inbox` `get_festivals` `set_festivals` `set_projects`，以及 `update_section`（整体替换一个扩展栏目；`get_site_content` 可读取全部栏目）；L20 起还有按令牌作用域分级的开放工具 `whoami` `search_public_works` `get_public_work` `list_public_posts` `get_public_profile` `list_topics`（只读公开）、`list_my_works` `get_my_work` `create_my_work` `update_my_work` `publish_my_work` `delete_my_work`（作者）、`list_moderation_queue` `moderate_content` `list_webmentions` `moderate_webmention`（审核员）。详见 [docs/mcp-clients.md](docs/mcp-clients.md)。
 
 ## API
