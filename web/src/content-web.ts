@@ -72,6 +72,7 @@ const core = {
   explore: () => import('@blog/core/explore-core'),
   penpals: () => import('@blog/core/penpals-core'),
   watchlog: () => import('@blog/core/watchlog-core'),
+  squads: () => import('@blog/core/squads-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -144,6 +145,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   explore: { detail: 'exploreroute', validator: std(core.explore), schema: withSchema(core.explore) },
   penpals: { detail: 'penletter', validator: std(core.penpals), schema: withSchema(core.penpals) },
   watchlog: { detail: 'watchitem', validator: std(core.watchlog), schema: withSchema(core.watchlog) },
+  squads: { detail: 'squaditem', validator: std(core.squads), schema: withSchema(core.squads) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };

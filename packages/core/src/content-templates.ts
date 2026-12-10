@@ -1194,5 +1194,27 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
     "optional": [
       "spoiler"
     ]
+  },
+  "squads": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "game": "",
+      "platform": "",
+      "rank": "",
+      "slots": 0,
+      "joined": 0,
+      "tz": "",
+      "startsAt": "",
+      "intro": "",
+      "rules": ""
+    },
+    "optional": [
+      "rules"
+    ]
   }
 };

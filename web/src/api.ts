@@ -187,6 +187,9 @@ export const api = {
   // L83 观影追剧记录
   watchlog: () => request<{ titles: import('@blog/core/watchlog-core').Summary[] }>('/api/watchlog'),
   watchitem: (slug: string) => request<{ title: import('@blog/core/watchlog-core').Item }>(`/api/watchlog/${encodeURIComponent(slug)}`),
+  // L84 游戏组队
+  squads: () => request<{ squads: import('@blog/core/squads-core').Summary[] }>('/api/squads'),
+  squaditem: (slug: string) => request<{ squad: import('@blog/core/squads-core').Item }>(`/api/squads/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

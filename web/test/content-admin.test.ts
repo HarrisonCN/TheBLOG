@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 /**
  * 1.63 通用内容后台（web/src/content-web.ts、content-form.ts、admin-content.ts）：
- * - 登记表覆盖 42 个栏目：详情路由与懒加载视图一致、site-map 入口存在、校验函数能加载；
+ * - 登记表覆盖 43 个栏目：详情路由与懒加载视图一致、site-map 入口存在、校验函数能加载；
  * - 每个栏目的演示种子都能通过它自己的校验（证明三个旧栏目的适配也对）；
  * - 表单往返：用种子渲染表单，再从每个输入框读回来，值不变且仍然通过校验；
  * - 可选字段留空不写入；数组增删、上下移；字段表栏目生成下拉 / 日期 / 数值范围；
@@ -37,7 +37,7 @@ const mount = (html: string) => {
 };
 
 describe('登记表', () => {
-  it('覆盖 42 个栏目；详情路由由同一个懒加载视图渲染，并且有对应的数据键', () => {
+  it('覆盖 43 个栏目；详情路由由同一个懒加载视图渲染，并且有对应的数据键', () => {
     expect(Object.keys(CONTENT_WEB).sort()).toEqual([...CONTENT_SECTION_KEYS].sort());
     for (const k of CONTENT_SECTION_KEYS) {
       const detail = CONTENT_WEB[k].detail;
@@ -60,7 +60,7 @@ describe('登记表', () => {
 });
 
 describe('校验（与 worker 同一份 core）', () => {
-  it('42 个栏目的演示种子都能通过各自的校验', async () => {
+  it('43 个栏目的演示种子都能通过各自的校验', async () => {
     for (const k of CONTENT_SECTION_KEYS) {
       const items = SEEDS[k]();
       const v = await CONTENT_WEB[k].validator();
@@ -188,7 +188,7 @@ describe('后台流程（happy-dom）', () => {
   it('栏目一览 → 术语表 → 编辑 → 改标题 → 保存', async () => {
     const c = ctx();
     await m.renderContentAdmin(c);
-    expect(document.querySelectorAll('[data-cadm="open"]').length).toBe(42);
+    expect(document.querySelectorAll('[data-cadm="open"]').length).toBe(43);
     await click('[data-cadm="open"][data-key="glossary"]');
     expect(document.querySelectorAll('tbody tr').length).toBe(glossary.length);
     const first = glossary[0]!;

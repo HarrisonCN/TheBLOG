@@ -1201,3 +1201,12 @@ html[data-theme="dark"] .mb-cards--photo { --mb-paper: #1c1e22; --mb-ink: #e8e4d
 .wl-eps { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0 0 0.6rem; padding: 0; }
 .wl-eps[hidden] { display: none; }
 .wl-eps button[aria-pressed='true'], .wl-track button[aria-pressed='true'] { background: var(--accent); color: var(--accent-fg); }
+/* L84 游戏组队 */
+.sq-info, .sq-rules, .sq-act { margin: 0 0 1rem; }
+.sq-rules ul { margin: 0; padding-left: 1.2rem; }
+.sq-state { font-weight: 600; }
+.sq-badge, .sq-state { color: var(--text); }
+.sq-badge[data-state='open'], .sq-state[data-state='open'] { font-weight: 700; }
+.sq-filter { display: inline-flex; gap: 0.4rem; align-items: center; margin: 0 0 0.6rem; }
+.sq-filter[hidden], .ck-card[hidden] { display: none; }
+.sq-act button[aria-pressed='true'] { background: var(--accent); color: var(--accent-fg); }
