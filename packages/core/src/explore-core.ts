@@ -67,14 +67,16 @@ export function newSections(from: string = FIRST_NEW, list: readonly { key: stri
     .map((s) => ({ key: s.key, label: s.label, path: s.path, since: s.since }))
     .sort((a, b) => vnum(a.since) - vnum(b.since));
 }
-/** 版本是否连续：每个版本恰好新增一个栏目、没有缺口和重复（返回缺的 / 重复的版本，都空才算连续） */
-export function versionGaps(list: readonly { since: string }[]): { missing: string[]; duplicated: string[] } {
+/** 1.82：没有新增栏目的版本（改进已有栏目），版本连续检查时不算缺口；每一项都要写明原因 */
+export const NO_SECTION_RELEASES: Readonly<Record<string, string>> = { '1.81': '粒子成员卡片，改进的是成员主页' };
+/** 版本是否连续：每个版本恰好新增一个栏目、没有缺口和重复（返回缺的 / 重复的版本，都空才算连续）；skip 里登记的版本不算缺口 */
+export function versionGaps(list: readonly { since: string }[], skip: readonly string[] = []): { missing: string[]; duplicated: string[] } {
   const vs = list.map((s) => vnum(s.since)).sort((a, b) => a - b);
   const missing: string[] = [];
   const duplicated: string[] = [];
   for (let i = 1; i < vs.length; i++) {
     if (vs[i] === vs[i - 1]) duplicated.push(`1.${vs[i]! % 1000}`);
-    for (let v = vs[i - 1]! + 1; v < vs[i]!; v++) missing.push(`1.${v % 1000}`);
+    for (let v = vs[i - 1]! + 1; v < vs[i]!; v++) if (!skip.includes(`1.${v % 1000}`)) missing.push(`1.${v % 1000}`);
   }
   return { missing, duplicated };
 }
