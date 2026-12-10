@@ -664,6 +664,19 @@ async function loadExtra(route: Route): Promise<Extra> {
           }
           return;
         }
+        case 'penpals':
+          x.penpals = (await api.penpals().catch(() => ({ letters: [] }))).letters;
+          return;
+        case 'penletter': {
+          if (route.name !== 'penletter') return;
+          try {
+            x.penletter = (await api.penletter(route.slug)).letter;
+          } catch (e) {
+            if (e instanceof ApiError && e.status === 404) return;
+            throw e;
+          }
+          return;
+        }
         case 'issueNav': {
           if (route.name !== 'issue') return;
           const list = (await api.magazine().catch(() => ({ issues: [] }))).issues;

@@ -1156,5 +1156,23 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       ]
     },
     "optional": []
+  },
+  "penpals": {
+    "shape": {
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "fictional": false,
+      "date": "",
+      "status": "",
+      "pen": "",
+      "from": "",
+      "to": "",
+      "km": 0,
+      "interests": [],
+      "box": "",
+      "body": ""
+    },
+    "optional": []
   }
 };

@@ -1186,3 +1186,10 @@ html[data-theme="dark"] .mb-cards--photo { --mb-paper: #1c1e22; --mb-ink: #e8e4d
 .mb-cards--photo .ck-card__a:hover .mb-go, .mb-cards--photo .ck-card__a:focus-visible .mb-go, .mb-cards--photo .ck-card__a:has(.is-on) .mb-go { background: var(--heading); border-color: var(--heading); color: var(--mb-paper); }
 @media (prefers-reduced-motion: no-preference) { .mb-go { transition: background-color 0.25s, color 0.25s; } }
 .mb-ai-note { margin: 0.9rem 0 0; }
+/* L82 笔友信 */
+.pp-transit, .pp-open { margin: 0 0 1rem; padding: 0.6rem 0.8rem; border-radius: 12px; border: 1px solid var(--accent); }
+.pp-route { font-weight: 600; overflow-wrap: anywhere; }
+.pp-body p { margin: 0 0 0.6rem; overflow-wrap: anywhere; }
+.pp-match[hidden], .pp-tools[hidden] { display: none; }
+.pp-match { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0 0 1rem; border: 0; padding: 0; }
+.pp-match button[aria-pressed='true'] { background: var(--accent); color: var(--accent-fg); }

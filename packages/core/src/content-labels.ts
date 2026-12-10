@@ -52,4 +52,6 @@ export const LABELS: Record<string, string> = {
   opens: '开启日期', zone: '开启时区', letter: '信的正文',
   // 1.80：社区导航
   interest: '兴趣方向', path: '栏目入口', why: '推荐理由',
+  // 1.82：笔友信
+  pen: '笔名', to: '收信地', km: '距离（公里）', box: '信箱',
 };

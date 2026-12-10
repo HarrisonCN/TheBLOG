@@ -134,6 +134,8 @@ export interface DemoDb {
   capsule?: import('./mock-capsule').State;
   /** L80 社区导航 */
   explore?: import('./mock-explore').State;
+  /** L82 笔友信 */
+  penpals?: import('./mock-penpals').State;
   // @content:db — L36+ 内容栏目挂载点（scaffold）
   /** L30 跨设备同步（阅读进度 + 稍后读） */
   readingSync?: import('./mock-sync').SyncState;

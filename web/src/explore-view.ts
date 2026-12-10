@@ -7,7 +7,7 @@ import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { url, type Page, type Route } from './render';
 import { ckDetail, ckList } from './ck-view';
-import { INTERESTS, labelOf, newSections, type Item, type Summary } from '@blog/core/explore-core';
+import { INTERESTS, labelOf, newSections, NO_SECTION_RELEASES, type Item, type Summary } from '@blog/core/explore-core';
 import type { SiteData } from './types';
 void icon;
 
@@ -35,8 +35,10 @@ export function listPage(site: SiteData, route: Route, list: Summary[]): Page {
         .join('')}</ul>`
     : '';
   const fresh = newSections();
+  const skips = Object.entries(NO_SECTION_RELEASES);
+  const skipNote = skips.length ? `（${skips.map(([v, why]) => `${v} ${e(why)}`).join('；')}，没有新增栏目）` : '';
   const news = `<section aria-labelledby="ex-new-h"><h2 id="ex-new-h">1.67 起新增的栏目（${fresh.length} 个）</h2>
-<p class="small muted">每个版本新增一个栏目，从 ${fresh[0]?.since ?? ''} 到 ${fresh[fresh.length - 1]?.since ?? ''}，没有缺口。</p>
+<p class="small muted">从 ${fresh[0]?.since ?? ''} 到 ${fresh[fresh.length - 1]?.since ?? ''}，每个版本新增一个栏目，没有缺口${skipNote}。</p>
 <ol class="ex-news" role="list">${fresh.map((s) => `<li data-since="${s.since}"><a href="${url(s.path)}">${e(s.label)}</a> <span class="ck-chip">${s.since}</span></li>`).join('')}</ol></section>`;
   return ckList(site, route, {
     label: '社区导航',

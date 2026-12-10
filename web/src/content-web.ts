@@ -70,6 +70,7 @@ const core = {
   lists: () => import('@blog/core/lists-core'),
   capsule: () => import('@blog/core/capsule-core'),
   explore: () => import('@blog/core/explore-core'),
+  penpals: () => import('@blog/core/penpals-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -140,6 +141,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   lists: { detail: 'reclist', validator: std(core.lists), schema: withSchema(core.lists) },
   capsule: { detail: 'capsuleletter', validator: std(core.capsule), schema: withSchema(core.capsule) },
   explore: { detail: 'exploreroute', validator: std(core.explore), schema: withSchema(core.explore) },
+  penpals: { detail: 'penletter', validator: std(core.penpals), schema: withSchema(core.penpals) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };

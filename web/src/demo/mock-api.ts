@@ -97,6 +97,8 @@ import { Mock as MockCapsule } from './mock-capsule';
 import { seed as capsuleSeed } from './seed-capsule';
 import { Mock as MockExplore } from './mock-explore';
 import { seed as exploreSeed } from './seed-explore';
+import { Mock as MockPenpals } from './mock-penpals';
+import { seed as penpalsSeed } from './seed-penpals';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -819,6 +821,16 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.penpals = new MockPenpals({
+      state: () => this.db().penpals ?? penpalsSeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.penpals ??= penpalsSeed(this.base);
+        mutate(db.penpals);
+        this.save(db);
+      },
+      now: () => this.now().getTime(),
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -929,6 +941,7 @@ export class DemoBackend {
   private lists: MockLists;
   private capsule: MockCapsule;
   private explore: MockExplore;
+  private penpals: MockPenpals;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1221,6 +1234,11 @@ export class DemoBackend {
       const r = this.explore.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L82 笔友信（公开：只有已发布）----
+    if (path === '/api/penpals' || path.startsWith('/api/penpals/')) {
+      const r = this.penpals.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1472,6 +1490,9 @@ export class DemoBackend {
       // L80 社区导航
       const aL80 = this.explore.routeAdmin(m, sub, body);
       if (aL80) return aL80;
+      // L82 笔友信
+      const aL82 = this.penpals.routeAdmin(m, sub, body);
+      if (aL82) return aL82;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;
