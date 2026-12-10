@@ -10,13 +10,19 @@ _L82 · 笔友信_
 
 - **penpals:** L82 笔友信 /penpals/ — core, worker, view, client, mock, seed, wiring, D1 0064 (975ba9c)
 
+### 修复 Fixes
+
+- **explore:** 版本连续检查登记没有新增栏目的版本（1.81），导航页如实写明 (db8427d)
+
 ### 测试 Tests
 
+- **explore:** 1.81 没有新增栏目——版本连续检查需要登记例外（先写失败测试） (798aa35)
 - **penpals:** worker 示例标题不含正文关键词（测试本身的断言冲突） (3a4cf05)
 - **penpals:** L82 笔友信 failing tests first + section count 40→41 (5ba6b62)
 
 ### 文档 Docs
 
+- **changelog:** 1.82.0 (a09ebde)
 - **penpals:** L82 docs/penpals.md、README、ROADMAP 1.82.0 (239c696)
 
 ### 杂项 Chores
