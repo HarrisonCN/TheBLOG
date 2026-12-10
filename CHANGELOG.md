@@ -10,12 +10,17 @@ _L85 · 心愿墙_
 
 - **wishes:** 心愿墙 /wishes/ (L85) (33c4391)
 
+### 修复 Fixes
+
+- **wishes:** worker 测试里详情断言字段写错（rules→result），首次全量/CI 失败后修正 (L85) (7e068fc)
+
 ### 测试 Tests
 
 - **wishes:** 心愿墙测试先行 + explore 断言 18 项到 1.85 (L85) (549c850)
 
 ### 文档 Docs
 
+- **changelog:** 1.85.0 (82b933e)
 - **wishes:** L85 docs/wishes.md、README、ROADMAP 1.85.0 (9c7ff2a)
 
 ### 杂项 Chores
