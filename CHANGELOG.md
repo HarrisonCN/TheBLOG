@@ -2,6 +2,27 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.82.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.82.0) — 2026-12-10
+
+_L82 · 笔友信_
+
+### 新功能 Features
+
+- **penpals:** L82 笔友信 /penpals/ — core, worker, view, client, mock, seed, wiring, D1 0064 (975ba9c)
+
+### 测试 Tests
+
+- **penpals:** worker 示例标题不含正文关键词（测试本身的断言冲突） (3a4cf05)
+- **penpals:** L82 笔友信 failing tests first + section count 40→41 (5ba6b62)
+
+### 文档 Docs
+
+- **penpals:** L82 docs/penpals.md、README、ROADMAP 1.82.0 (239c696)
+
+### 杂项 Chores
+
+- **release:** 1.82.0 — version bump, release-meta (1.81.0 frozen at 99b62e9) (2bc90e0)
+
 ## [1.81.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.81.0) — 2026-12-08
 
 _L81 · 粒子成员卡片_
