@@ -2,6 +2,32 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.85.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.85.0) — 2026-12-10
+
+_L85 · 心愿墙_
+
+### 新功能 Features
+
+- **wishes:** 心愿墙 /wishes/ (L85) (33c4391)
+
+### 修复 Fixes
+
+- **wishes:** worker 测试里详情断言字段写错（rules→result），首次全量/CI 失败后修正 (L85) (7e068fc)
+
+### 测试 Tests
+
+- **wishes:** 心愿墙测试先行 + explore 断言 18 项到 1.85 (L85) (549c850)
+
+### 文档 Docs
+
+- **changelog:** 1.85.0 (82b933e)
+- **wishes:** L85 docs/wishes.md、README、ROADMAP 1.85.0 (9c7ff2a)
+
+### 杂项 Chores
+
+- **release:** 1.85.0 — version bump, release-meta (1.84.0 frozen at 08edeea) (fa89358)
+- **perf:** JS 总量预算 810→850、最大懒加载块 150→160（实测 810.7 / 150.7，写明原因）(L85) (354fe0b)
+
 ## [1.84.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.84.0) — 2026-12-10
 
 _L84 · 游戏组队_

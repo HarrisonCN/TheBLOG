@@ -1210,3 +1210,10 @@ html[data-theme="dark"] .mb-cards--photo { --mb-paper: #1c1e22; --mb-ink: #e8e4d
 .sq-filter { display: inline-flex; gap: 0.4rem; align-items: center; margin: 0 0 0.6rem; }
 .sq-filter[hidden], .ck-card[hidden] { display: none; }
 .sq-act button[aria-pressed='true'] { background: var(--accent); color: var(--accent-fg); }
+/* L85 心愿墙 */
+.wi-info, .wi-result, .wi-act { margin: 0 0 1rem; }
+.wi-state { font-weight: 600; }
+.wi-badge[data-state='granted'], .wi-state[data-state='granted'] { color: var(--text); }
+.wi-filter { display: inline-flex; gap: 0.4rem; align-items: center; margin: 0 0 0.6rem; }
+.wi-filter[hidden], .ck-card[hidden] { display: none; }
+.wi-act button[aria-pressed='true'] { background: var(--accent); color: var(--accent-fg); }

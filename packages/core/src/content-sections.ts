@@ -71,6 +71,7 @@ export const CONTENT_SECTIONS = [
   { key: 'penpals', entry: 'penpals', label: '笔友信', path: '/penpals/', api: 'penpals', list: 'letters', item: 'letter', kb: 64, since: '1.82', schema: true },
   { key: 'watchlog', entry: 'watchlog', label: '观影追剧记录', path: '/watchlog/', api: 'watchlog', list: 'titles', item: 'title', kb: 64, since: '1.83', schema: true },
   { key: 'squads', entry: 'squads', label: '游戏组队', path: '/squads/', api: 'squads', list: 'squads', item: 'squad', kb: 64, since: '1.84', schema: true },
+  { key: 'wishes', entry: 'wishes', label: '心愿墙', path: '/wishes/', api: 'wishes', list: 'wishes', item: 'wish', kb: 64, since: '1.85', schema: true },
 ] as const satisfies readonly ContentSection[];
 
 export type ContentSectionKey = (typeof CONTENT_SECTIONS)[number]['key'];

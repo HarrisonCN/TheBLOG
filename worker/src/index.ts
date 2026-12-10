@@ -60,6 +60,7 @@ import { routePublic as routePublicExplore } from './explore';
 import { routePublic as routePublicPenpals } from './penpals';
 import { routePublic as routePublicWatchlog } from './watchlog';
 import { routePublic as routePublicSquads } from './squads';
+import { routePublic as routePublicWishes } from './wishes';
 import { CONTENT_ADMIN } from './content-registry';
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
@@ -359,6 +360,11 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
   // ---------- L84 游戏组队（公开：只有已发布） ----------
   if (path === '/api/squads' || path.startsWith('/api/squads/')) {
     const r = await routePublicSquads(req, env, path);
+    if (r) return r;
+  }
+  // ---------- L85 心愿墙（公开：只有已发布） ----------
+  if (path === '/api/wishes' || path.startsWith('/api/wishes/')) {
+    const r = await routePublicWishes(req, env, path);
     if (r) return r;
   }
   // @content:wk-public — L36+ 内容栏目挂载点（scaffold）
