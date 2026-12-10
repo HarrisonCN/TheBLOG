@@ -2,6 +2,27 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.88.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.88.0) — 2026-12-11
+
+_L88 · 正反方辩论_
+
+### 新功能 Features
+
+- **debate:** 正反方辩论 /debates/ 与 /debates/:slug/（core、页面、懒加载脚本、mock、Worker、迁移 0070） (a3f3fb1)
+
+### 测试 Tests
+
+- **debate:** explore 版本列表补 1.88 (bd8496d)
+- **debate:** 正反方辩论 1.88 先行测试（core / 路由页面 / mock / worker / client / explore 断言） (eef271d)
+
+### 文档 Docs
+
+- **debate:** README、ROADMAP 与 docs/debates.md (a991b66)
+
+### 杂项 Chores
+
+- **release:** 1.88.0 — L88 正反方辩论 (50a7458)
+
 ## [1.87.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.87.0) — 2026-12-10
 
 _L87 · 趣味测验_
