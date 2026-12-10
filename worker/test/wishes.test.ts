@@ -62,7 +62,7 @@ describe('/api/wishes', () => {
     expect(JSON.stringify(l)).not.toContain('改好了');
     const one = await J(await call(env, '/api/wishes/s-one'));
     expect(one.wish).toMatchObject({ fictional: true, granted: true, summary: '简介 & <b>' });
-    expect(one.wish.rules).toContain('改好了');
+    expect(one.wish.result).toContain('改好了');
     expect((await call(env, '/api/wishes/s-draft')).status).toBe(404);
     const a = await J(await call(env, '/api/admin/wishes', { cookie: admin.cookie }));
     expect(a.wishes.map((x: any) => `${x.slug}:${x.status}`)).toEqual(['s-draft:draft', 's-two:published', 's-one:published']);
