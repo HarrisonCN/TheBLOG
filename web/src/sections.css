@@ -1205,8 +1205,8 @@ html[data-theme="dark"] .mb-cards--photo { --mb-paper: #1c1e22; --mb-ink: #e8e4d
 .sq-info, .sq-rules, .sq-act { margin: 0 0 1rem; }
 .sq-rules ul { margin: 0; padding-left: 1.2rem; }
 .sq-state { font-weight: 600; }
-.sq-state[data-state='closed'], .sq-badge[data-state='closed'] { opacity: 0.7; }
-.sq-badge[data-state='open'], .sq-state[data-state='open'] { color: var(--accent); }
+.sq-badge, .sq-state { color: var(--text); }
+.sq-badge[data-state='open'], .sq-state[data-state='open'] { font-weight: 700; }
 .sq-filter { display: inline-flex; gap: 0.4rem; align-items: center; margin: 0 0 0.6rem; }
 .sq-filter[hidden], .ck-card[hidden] { display: none; }
 .sq-act button[aria-pressed='true'] { background: var(--accent); color: var(--accent-fg); }

@@ -43,7 +43,7 @@ export function listPage(site: SiteData, route: Route, list: Summary[]): Page {
       title: s.title,
       summary: s.summary,
       meta: e(`${s.game} · ${meta(s)}`),
-      tail: `<span class="ck-card__meta small muted sq-badge" data-sq-state ${dataAttrs(s)}></span>`,
+      tail: `<span class="ck-card__meta small sq-badge" data-sq-state ${dataAttrs(s)}></span>`,
     })),
     empty: '还没有组队帖。',
     top: '<p class="small muted">示例组队帖：游戏和队伍全部虚构。时间按帖子写的时区显示，加载完成后换算成你的本地时间。</p><label class="small sq-filter" data-sq-filter hidden><input type="checkbox" data-sq-open> 只看招募中</label>',
