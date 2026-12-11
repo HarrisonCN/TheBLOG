@@ -105,4 +105,5 @@ export const KEYWORDS: Record<string, string> = {
   'study': 'study room pomodoro focus timer goals habit homework 自习 自习室 番茄钟 专注 共学 学习 目标 打卡',
   'quiz': 'quiz trivia questions test exam score 测验 趣味测验 答题 选择题 题目 判分 解析 常识 知识',
   'debates': 'debate argue pros cons stance vote roundtable 辩论 正反方 辩题 立场 投票 圆桌 正方 反方 观点',
+  'welcome': 'welcome onboarding newcomer checklist buddy start guide 新人 引导 上手 清单 结伴 入门 欢迎 新成员',
 };

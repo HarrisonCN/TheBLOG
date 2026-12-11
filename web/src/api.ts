@@ -202,6 +202,9 @@ export const api = {
   // L88 正反方辩论
   debates: () => request<{ debates: import('@blog/core/debate-core').Summary[] }>('/api/debates'),
   debateitem: (slug: string) => request<{ debate: import('@blog/core/debate-core').Item }>(`/api/debates/${encodeURIComponent(slug)}`),
+  // L89 新人引导
+  welcome: () => request<{ guides: import('@blog/core/welcome-core').Summary[] }>('/api/guides'),
+  welcomeitem: (slug: string) => request<{ guide: import('@blog/core/welcome-core').Item }>(`/api/guides/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),
