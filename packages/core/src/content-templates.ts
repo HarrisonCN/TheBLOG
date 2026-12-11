@@ -1197,12 +1197,12 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
   },
   "squads": {
     "shape": {
+      "fictional": false,
+      "status": "",
       "slug": "",
       "title": "",
       "summary": "",
-      "fictional": false,
       "date": "",
-      "status": "",
       "game": "",
       "platform": "",
       "rank": "",
@@ -1219,12 +1219,12 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
   },
   "wishes": {
     "shape": {
+      "fictional": false,
+      "status": "",
       "slug": "",
       "title": "",
       "summary": "",
-      "fictional": false,
       "date": "",
-      "status": "",
       "nick": "",
       "category": "",
       "size": "",
@@ -1240,12 +1240,12 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
   },
   "study": {
     "shape": {
+      "fictional": false,
+      "status": "",
       "slug": "",
       "title": "",
       "summary": "",
-      "fictional": false,
       "date": "",
-      "status": "",
       "host": "",
       "subject": "",
       "focus": 0,
@@ -1261,12 +1261,12 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
   },
   "quiz": {
     "shape": {
+      "fictional": false,
+      "status": "",
       "slug": "",
       "title": "",
       "summary": "",
-      "fictional": false,
       "date": "",
-      "status": "",
       "author": "",
       "topic": "",
       "intro": "",
@@ -1283,12 +1283,12 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
   },
   "debate": {
     "shape": {
+      "fictional": false,
+      "status": "",
       "slug": "",
       "title": "",
       "summary": "",
-      "fictional": false,
       "date": "",
-      "status": "",
       "author": "",
       "topic": "",
       "motion": "",
@@ -1326,6 +1326,38 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
           "minutes": 0
         }
       ]
+    },
+    "optional": []
+  },
+  "year": {
+    "shape": {
+      "fictional": false,
+      "status": "",
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "date": "",
+      "author": "",
+      "year": 0,
+      "mood": "",
+      "intro": "",
+      "stats": [
+        {
+          "label": "",
+          "value": "",
+          "note": ""
+        }
+      ],
+      "highlights": [
+        {
+          "month": 0,
+          "title": "",
+          "text": "",
+          "path": ""
+        }
+      ],
+      "thanks": "",
+      "thanksLine": ""
     },
     "optional": []
   }

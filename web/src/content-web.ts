@@ -78,6 +78,7 @@ const core = {
   quiz: () => import('@blog/core/quiz-core'),
   debate: () => import('@blog/core/debate-core'),
   welcome: () => import('@blog/core/welcome-core'),
+  year: () => import('@blog/core/year-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -156,6 +157,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   quiz: { detail: 'quizset', validator: std(core.quiz), schema: withSchema(core.quiz) },
   debate: { detail: 'debateitem', validator: std(core.debate), schema: withSchema(core.debate) },
   welcome: { detail: 'welcomeitem', validator: std(core.welcome), schema: withSchema(core.welcome) },
+  year: { detail: 'yearitem', validator: std(core.year), schema: withSchema(core.year) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };

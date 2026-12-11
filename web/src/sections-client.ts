@@ -89,6 +89,7 @@ export function bindSections(root: ParentNode, ctx: Ctx): void {
   if (root.querySelector('[data-quiz], [data-quizset]')) void import('./quiz-client').then((m) => m.bind(root));
   if (root.querySelector('[data-debates], [data-debateitem]')) void import('./debate-client').then((m) => m.bind(root));
   if (root.querySelector('[data-welcome], [data-welcomeitem]')) void import('./welcome-client').then((m) => m.bind(root));
+  if (root.querySelector('[data-year], [data-yearitem]')) void import('./year-client').then((m) => m.bind(root));
   // @content:clients — L36+ 内容栏目挂载点（scaffold）
   // L28：小组（按需加载）
   if (root.querySelector('[data-groups], [data-group]')) void import('./groups-client').then((m) => m.bindGroups(root, ctx));

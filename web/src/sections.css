@@ -1268,3 +1268,20 @@ html[data-theme="dark"] .mb-cards--photo { --mb-paper: #1c1e22; --mb-ink: #e8e4d
 .wl-line { font-weight: 600; margin: 0.2rem 0; }
 .wl-bar { width: min(24rem, 100%); height: 0.7rem; vertical-align: middle; }
 .wl-prog[hidden], .wl-check[hidden], .wl-chip[hidden] { display: none; }
+/* L90 年度回顾 */
+.yr-info, .yr-stats, .yr-highlights, .yr-thanks, .yr-act { margin: 0 0 1rem; }
+.yr-quote { font-size: 1.05rem; margin: 0.2rem 0; padding-left: 0.8rem; border-left: 4px solid var(--accent); }
+.yr-stat-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.6rem; }
+.yr-stat { border: 1px solid var(--hairline); border-radius: 10px; padding: 0.6rem 0.9rem; }
+.yr-stat__v { font-size: 1.5rem; font-weight: 700; margin-right: 0.3rem; }
+.yr-list { list-style: none; margin: 0; padding: 0; }
+.yr-highlight { display: flex; gap: 0.6rem; border: 1px solid var(--hairline); border-radius: 10px; padding: 0.6rem 0.9rem; margin: 0 0 0.6rem; }
+.yr-highlight h3 { font-size: 1rem; margin: 0 0 0.2rem; }
+.yr-highlight p { margin: 0.15rem 0; }
+.yr-highlight.is-done { border-color: var(--accent); }
+.yr-check { padding-top: 0.2rem; white-space: nowrap; }
+.yr-check input { width: 1.2rem; height: 1.2rem; vertical-align: middle; }
+.yr-prog { margin: 0 0 0.8rem; }
+.yr-line { font-weight: 600; margin: 0.2rem 0; }
+.yr-bar { width: min(24rem, 100%); height: 0.7rem; vertical-align: middle; }
+.yr-prog[hidden], .yr-check[hidden], .yr-chip[hidden] { display: none; }

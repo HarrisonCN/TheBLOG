@@ -94,6 +94,7 @@ docs/study.md                线上自习室（1.86）
 docs/quiz.md                 趣味测验（1.87）
 docs/debates.md              正反方辩论（1.88）
 docs/welcome.md              新人引导（1.89）
+docs/year.md                 年度回顾（1.90）
 scripts/ops/            部署后冒烟、D1 备份 / 恢复、回滚脚本（backup.yml / rollback.yml / deploy.yml 调用）
 scripts/e2e.mjs         端到端测试
 ```
@@ -200,6 +201,7 @@ scripts/e2e.mjs         端到端测试
 - **线上自习室（L86 · 1.86.0）**：社区栏目新增 **线上自习室** `/study/`：番茄钟共学房间，各自计时、勾选今日目标；专注时长（今日 / 近 7 天 / 连续天数）只记在本机。没有实时语音或视频，房主、自习室和目标全部虚构，不收集联系方式；举报与审核沿用社区守则。见 [docs/study.md](docs/study.md)。
 - **趣味测验（L87 · 1.87.0）**：社区栏目新增 **趣味测验** `/quiz/`：社区出题的选择题，交卷即时判分、标出对错并展开解析；最好成绩与次数只记在本机，可复制成绩文字。出题人和题目全部虚构，不排行、不收集个人信息；举报与审核沿用社区守则。见 [docs/quiz.md](docs/quiz.md)。
 - **新人引导（L89 · 1.89.0）**：社区栏目新增 **新人引导** `/welcome/`：新成员的上手清单，每份 3–8 步、每步带说明、用时和去哪一页的站内链接，还有结伴人的一句话；可逐步勾选，显示完成进度与剩余时间，进度只记在本机，示例全部虚构。详见 [docs/welcome.md](docs/welcome.md)。
+- **年度回顾（L90 · 1.90.0）**：社区栏目新增 **年度回顾** `/year/`：社区的一年，3–6 条年度数据加 3–8 件按月份排的大事，每件带站内链接；可点「我也在」，只记在本机；示例全部虚构。详见 [docs/year.md](docs/year.md)。
 - **正反方辩论（L88 · 1.88.0）**：社区栏目新增 **正反方辩论** `/debates/`：一个辩题，正方 / 反方两栏发言；读之前先投一次立场、读完再投一次，页面给出前后对比，发言可按时间或赞同排序。投票只记在本机，不统计。昵称和发言全部虚构；举报与审核沿用社区守则。见 [docs/debates.md](docs/debates.md)。
 - **MCP**：`/mcp`，工具 `list_posts` `get_post` `create_post` `update_post` `delete_post` `publish_post` `get_profile` `update_profile` `get_settings` `update_settings` `upload_image` 以及社区工具 `list_members` `grant_badge` `revoke_badge` `list_sticky_notes` `moderate_sticky_note` `list_inbox` `moderate_inbox` `get_festivals` `set_festivals` `set_projects`，以及 `update_section`（整体替换一个扩展栏目；`get_site_content` 可读取全部栏目）；L20 起还有按令牌作用域分级的开放工具 `whoami` `search_public_works` `get_public_work` `list_public_posts` `get_public_profile` `list_topics`（只读公开）、`list_my_works` `get_my_work` `create_my_work` `update_my_work` `publish_my_work` `delete_my_work`（作者）、`list_moderation_queue` `moderate_content` `list_webmentions` `moderate_webmention`（审核员）。详见 [docs/mcp-clients.md](docs/mcp-clients.md)。
 
