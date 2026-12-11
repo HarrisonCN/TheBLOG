@@ -57,6 +57,7 @@ export const VIEW_LOADERS = {
   quiz: () => import('./quiz-view'),
   debate: () => import('./debate-view'),
   welcome: () => import('./welcome-view'),
+  year: () => import('./year-view'),
 };
 export type ViewKey = keyof typeof VIEW_LOADERS;
 export type Views = { [K in ViewKey]: Awaited<ReturnType<(typeof VIEW_LOADERS)[K]>> };
@@ -111,6 +112,7 @@ export const ROUTE_VIEW: Partial<Record<Route['name'], ViewKey>> = {
   quiz: 'quiz', quizset: 'quiz',
   debates: 'debate', debateitem: 'debate',
   welcome: 'welcome', welcomeitem: 'welcome',
+  year: 'year', yearitem: 'year',
 };
 
 const loaded: Partial<Views> = {};

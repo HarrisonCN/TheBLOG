@@ -65,5 +65,6 @@ export const LABELS: Record<string, string> = {
   // 1.86：线上自习室
   focus: '每轮专注分钟', rest: '每轮休息分钟', rounds: '轮数', when: '开放时段', goals: '今日目标',
   // 1.89：新人引导
-  audience: '适合谁', buddy: '结伴人', buddyLine: '结伴人的一句话',
+  audience: '适合谁', buddy: '结伴人', buddyLine: '结伴人的一句话',  // 1.90：年度回顾
+  highlights: '年度大事', thanks: '致谢对象', thanksLine: '致谢的话', value: '数值',
 };

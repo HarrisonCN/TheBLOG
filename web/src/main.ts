@@ -768,6 +768,19 @@ async function loadExtra(route: Route): Promise<Extra> {
           }
           return;
         }
+        case 'year':
+          x.year = (await api.year().catch(() => ({ years: [] }))).years;
+          return;
+        case 'yearitem': {
+          if (route.name !== 'yearitem') return;
+          try {
+            x.yearitem = (await api.yearitem(route.slug)).year;
+          } catch (e) {
+            if (e instanceof ApiError && e.status === 404) return;
+            throw e;
+          }
+          return;
+        }
         case 'issueNav': {
           if (route.name !== 'issue') return;
           const list = (await api.magazine().catch(() => ({ issues: [] }))).issues;

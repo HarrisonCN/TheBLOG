@@ -205,6 +205,9 @@ export const api = {
   // L89 新人引导
   welcome: () => request<{ guides: import('@blog/core/welcome-core').Summary[] }>('/api/guides'),
   welcomeitem: (slug: string) => request<{ guide: import('@blog/core/welcome-core').Item }>(`/api/guides/${encodeURIComponent(slug)}`),
+  // L90 年度回顾
+  year: () => request<{ years: import('@blog/core/year-core').Summary[] }>('/api/years'),
+  yearitem: (slug: string) => request<{ year: import('@blog/core/year-core').Item }>(`/api/years/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

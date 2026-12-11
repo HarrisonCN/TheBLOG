@@ -65,6 +65,7 @@ import { routePublic as routePublicStudy } from './study';
 import { routePublic as routePublicQuiz } from './quiz';
 import { routePublic as routePublicDebate } from './debate';
 import { routePublic as routePublicWelcome } from './welcome';
+import { routePublic as routePublicYear } from './year';
 import { CONTENT_ADMIN } from './content-registry';
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
@@ -389,6 +390,11 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
   // ---------- L89 新人引导（公开：只有已发布） ----------
   if (path === '/api/guides' || path.startsWith('/api/guides/')) {
     const r = await routePublicWelcome(req, env, path);
+    if (r) return r;
+  }
+  // ---------- L90 年度回顾（公开：只有已发布） ----------
+  if (path === '/api/years' || path.startsWith('/api/years/')) {
+    const r = await routePublicYear(req, env, path);
     if (r) return r;
   }
   // @content:wk-public — L36+ 内容栏目挂载点（scaffold）
