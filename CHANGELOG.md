@@ -10,9 +10,17 @@ _L90 · 年度回顾_
 
 - **year:** 1.90 年度回顾（/year/） (1b94443)
 
+### 修复 Fixes
+
+- **year:** 栏目入口说明不超过 40 字（site-map 测试抓到） (83ddcdd)
+
 ### 测试 Tests
 
 - **year:** 年度回顾 /year/ 失败测试先行（L90） (66c6f4c)
+
+### 文档 Docs
+
+- **changelog:** 1.90.0 (bdd71cb)
 
 ### 杂项 Chores
 
