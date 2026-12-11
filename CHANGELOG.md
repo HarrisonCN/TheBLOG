@@ -2,6 +2,22 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.90.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.90.0) — 2026-12-11
+
+_L90 · 年度回顾_
+
+### 新功能 Features
+
+- **year:** 1.90 年度回顾（/year/） (1b94443)
+
+### 测试 Tests
+
+- **year:** 年度回顾 /year/ 失败测试先行（L90） (66c6f4c)
+
+### 杂项 Chores
+
+- **release:** 1.90.0 — L90 年度回顾 (29caa0f)
+
 ## [1.89.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.89.0) — 2026-12-11
 
 _L89 · 新人引导_
