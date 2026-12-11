@@ -56,6 +56,7 @@ import { seed as wishes } from '../src/demo/seed-wishes';
 import { seed as study } from '../src/demo/seed-study';
 import { seed as quiz } from '../src/demo/seed-quiz';
 import { seed as debate } from '../src/demo/seed-debate';
+import { seed as welcome } from '../src/demo/seed-welcome';
 
 export const SEEDS: Record<ContentSectionKey, () => unknown[]> = {
   magazine: () => magazineSeed('/').issues,
@@ -105,6 +106,7 @@ export const SEEDS: Record<ContentSectionKey, () => unknown[]> = {
   study: () => study('/').items,
   quiz: () => quiz('/').items,
   debate: () => debate('/').items,
+  welcome: () => welcome('/').items,
 };
 
 function build(): Record<string, { shape: unknown; optional: string[] }> {
@@ -115,7 +117,7 @@ function build(): Record<string, { shape: unknown; optional: string[] }> {
 }
 
 describe('新建条目的结构模板（1.63）', () => {
-  it('47 个栏目都有种子，且每个种子至少 1 条', () => {
+  it('48 个栏目都有种子，且每个种子至少 1 条', () => {
     for (const k of CONTENT_SECTION_KEYS) expect(SEEDS[k]().length, k).toBeGreaterThan(0);
   });
 

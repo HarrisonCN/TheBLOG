@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.89.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.89.0) — 2026-12-11
+
+_L89 · 新人引导_
+
+### 新功能 Features
+
+- **welcome:** 1.89 新人引导（/welcome/） (defcd96)
+
+### 测试 Tests
+
+- **welcome:** 1.89 新人引导（先写失败测试） (c11ae45)
+
+### 文档 Docs
+
+- **welcome:** README、ROADMAP 与 docs/welcome.md (dd9e831)
+
+### 杂项 Chores
+
+- **release:** 1.89.0 — L89 新人引导 (e0bbf91)
+
 ## [1.88.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.88.0) — 2026-12-11
 
 _L88 · 正反方辩论_
