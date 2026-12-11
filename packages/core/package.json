@@ -1,7 +1,7 @@
 {
   "name": "@blog/core",
   "private": true,
-  "version": "1.89.0",
+  "version": "1.90.0",
   "description": "web 与 worker 共用的纯函数核心（校验、排序、格式化…）：只有一份源码，两边都从 @blog/core/<模块> 导入",
   "type": "module",
   "exports": {
