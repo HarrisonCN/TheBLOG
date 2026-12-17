@@ -53,7 +53,7 @@ worker/                 Cloudflare Worker（TypeScript）
   migrations/           D1 迁移（0002 是种子：欢迎文章 + 占位资料 + 默认设置）
   scripts/hash-secret.mjs  生成密码哈希 / API token / JWT 密钥
   test/                 vitest：API、鉴权、MCP（真实本地 D1/R2，经 wrangler getPlatformProxy）
-packages/core/          @blog/core：web 与 worker 共用的纯函数核心（83 个模块：各栏目的校验 / 排序 / 格式化、content-kit、exif、内容栏目表与新建模板、MCP Apps 预览视图、AI 爬虫策略与 robots / llms.txt / Markdown 副本、C2PA 内容凭证…），只有一份源码，
+packages/core/          @blog/core：web 与 worker 共用的纯函数核心（84 个模块：各栏目的校验 / 排序 / 格式化、content-kit、exif、内容栏目表与新建模板、MCP Apps 预览视图、AI 爬虫策略与 robots / llms.txt / Markdown 副本、C2PA 内容凭证…），只有一份源码，
                         两边都从 @blog/core/<模块> 导入；零依赖，按 Workers 运行时做类型检查（1.61 起；以前 web/src 与 worker/src 各一份副本）
 web/                    前端（Vite + TypeScript，无框架）
   src/render.ts         纯函数视图（浏览器与构建期预渲染共用）；内容栏目的视图按路由懒加载（src/route-views.ts）
@@ -95,6 +95,7 @@ docs/quiz.md                 趣味测验（1.87）
 docs/debates.md              正反方辩论（1.88）
 docs/welcome.md              新人引导（1.89）
 docs/year.md                 年度回顾（1.90）
+docs/festivals.md            节日卡片边框与节日勋章（1.91）
 scripts/ops/            部署后冒烟、D1 备份 / 恢复、回滚脚本（backup.yml / rollback.yml / deploy.yml 调用）
 scripts/e2e.mjs         端到端测试
 ```
@@ -202,6 +203,7 @@ scripts/e2e.mjs         端到端测试
 - **趣味测验（L87 · 1.87.0）**：社区栏目新增 **趣味测验** `/quiz/`：社区出题的选择题，交卷即时判分、标出对错并展开解析；最好成绩与次数只记在本机，可复制成绩文字。出题人和题目全部虚构，不排行、不收集个人信息；举报与审核沿用社区守则。见 [docs/quiz.md](docs/quiz.md)。
 - **新人引导（L89 · 1.89.0）**：社区栏目新增 **新人引导** `/welcome/`：新成员的上手清单，每份 3–8 步、每步带说明、用时和去哪一页的站内链接，还有结伴人的一句话；可逐步勾选，显示完成进度与剩余时间，进度只记在本机，示例全部虚构。详见 [docs/welcome.md](docs/welcome.md)。
 - **年度回顾（L90 · 1.90.0）**：社区栏目新增 **年度回顾** `/year/`：社区的一年，3–6 条年度数据加 3–8 件按月份排的大事，每件带站内链接；可点「我也在」，只记在本机；示例全部虚构。详见 [docs/year.md](docs/year.md)。
+- **节日卡片边框与节日勋章（L91 · 1.91.0）**：节日期间首页卡片和瓷砖多一圈节日配色的细描边（圣诞、新春、月色、心动、万圣、烟火六种），大卡片挂一个小装饰，只在鼠标移上去时流动、减少动态效果时静止；节日日期支持农历 `L月-日` 每年自动换算；节日期间登录的好朋友领一枚当年的节日勋章（服务器按真实时间判断，永久保存）。D1 迁移 `0073` 只新增一张表。详见 [docs/festivals.md](docs/festivals.md)。
 - **正反方辩论（L88 · 1.88.0）**：社区栏目新增 **正反方辩论** `/debates/`：一个辩题，正方 / 反方两栏发言；读之前先投一次立场、读完再投一次，页面给出前后对比，发言可按时间或赞同排序。投票只记在本机，不统计。昵称和发言全部虚构；举报与审核沿用社区守则。见 [docs/debates.md](docs/debates.md)。
 - **MCP**：`/mcp`，工具 `list_posts` `get_post` `create_post` `update_post` `delete_post` `publish_post` `get_profile` `update_profile` `get_settings` `update_settings` `upload_image` 以及社区工具 `list_members` `grant_badge` `revoke_badge` `list_sticky_notes` `moderate_sticky_note` `list_inbox` `moderate_inbox` `get_festivals` `set_festivals` `set_projects`，以及 `update_section`（整体替换一个扩展栏目；`get_site_content` 可读取全部栏目）；L20 起还有按令牌作用域分级的开放工具 `whoami` `search_public_works` `get_public_work` `list_public_posts` `get_public_profile` `list_topics`（只读公开）、`list_my_works` `get_my_work` `create_my_work` `update_my_work` `publish_my_work` `delete_my_work`（作者）、`list_moderation_queue` `moderate_content` `list_webmentions` `moderate_webmention`（审核员）。详见 [docs/mcp-clients.md](docs/mcp-clients.md)。
 
