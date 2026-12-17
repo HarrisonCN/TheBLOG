@@ -13,7 +13,7 @@ import { createSectionSeed } from './sections-seed';
 import type { Album, Favorite, Friend, Post, Profile, Settings } from '../types';
 import credits from '../../demo-assets/photos/credits.json';
 import type { EssayExif, EssayPhoto, ShotNote } from '@blog/core/essay-core';
-import type { Festival, Project, Member, StickyNote, GuestbookItem } from './community-types';
+import type { Festival, FestivalBadge, Project, Member, StickyNote, GuestbookItem } from './community-types';
 
 export interface DemoDb {
   version: 2;
@@ -26,6 +26,8 @@ export interface DemoDb {
   favorites: Favorite[];
   projects: Project[];
   festivals: Festival[];
+  /** L91 节日勋章：memberId → 勋章（旧存档没有这个字段） */
+  festivalBadges?: Record<number, FestivalBadge[]>;
   guestbook: GuestbookItem[];
   notes: StickyNote[];
   members: Member[];
@@ -722,19 +724,21 @@ ${credit('baltic-view')}`,
       { name: 'mcp-gateway', title: 'mcp-gateway', version: '11.0.0', author: 'Winston', engine: '^10.0.0', downloads: 0, url: 'https://github.com/HarrisonCN', description: '可自行托管的 MCP 网关，把博客的 MCP 端点接给更多客户端。' },
       { name: 'the-blog', title: 'TheBLOG', version: '0.3.0', author: 'Winston', engine: '^10.0.0', downloads: 0, url: 'https://github.com/HarrisonCN/TheBLOG', description: '你正在看的博客：静态前端 + Cloudflare Worker + MCP。' },
     ],
+    // L91：农历节日写 L月-日（每年自动换算），frame 是卡片边框
     festivals: [
       { id: 'new-year', name: '元旦', date: '01-01', days: 1, theme: 'fireworks', message: '新年快乐！愿新的一年拍到更多喜欢的照片' },
-      { id: 'valentine', name: '情人节', date: '02-14', days: 1, theme: 'fireworks', message: '情人节快乐' },
-      { id: 'spring-2027', name: '春节', date: '2027-02-06', days: 7, theme: 'lunar', message: '新春快乐，万事顺意' },
-      { id: 'lantern-2027', name: '元宵节', date: '2027-02-20', days: 1, theme: 'lunar', message: '元宵节快乐，记得吃汤圆' },
+      { id: 'valentine', name: '情人节', date: '02-14', days: 1, theme: 'fireworks', frame: 'love', message: '情人节快乐' },
+      { id: 'spring', name: '春节', date: 'L12-30', days: 8, theme: 'lunar', message: '新春快乐，万事顺意' },
+      { id: 'lantern', name: '元宵节', date: 'L01-15', days: 1, theme: 'lunar', frame: 'moon', message: '元宵节快乐，记得吃汤圆' },
       { id: 'labour', name: '劳动节', date: '05-01', days: 5, theme: 'fireworks', message: '劳动节快乐，好好休息' },
-      { id: 'dragon-boat-2027', name: '端午节', date: '2027-06-09', days: 1, theme: 'lunar', message: '端午安康' },
-      { id: 'qixi-2026', name: '七夕', date: '2026-08-19', days: 1, theme: 'lunar', message: '七夕快乐' },
-      { id: 'mid-autumn-2026', name: '中秋节', date: '2026-09-25', days: 3, theme: 'lunar', message: '中秋快乐，月圆人团圆' },
+      { id: 'dragon-boat', name: '端午节', date: 'L05-05', days: 1, theme: 'lunar', message: '端午安康' },
+      { id: 'qixi', name: '七夕', date: 'L07-07', days: 1, theme: 'lunar', frame: 'love', message: '七夕快乐' },
+      { id: 'mid-autumn', name: '中秋节', date: 'L08-15', days: 3, theme: 'lunar', frame: 'moon', message: '中秋快乐，月圆人团圆' },
       { id: 'national', name: '国庆节', date: '10-01', days: 7, theme: 'fireworks', message: '国庆快乐' },
       { id: 'halloween', name: '万圣节', date: '10-31', days: 1, theme: 'halloween', message: 'Happy Halloween' },
       { id: 'christmas', name: '圣诞节', date: '12-24', days: 3, theme: 'xmas', message: '圣诞快乐' },
     ],
+    festivalBadges: { 1: [{ festivalId: 'mid-autumn', name: '中秋节', year: 2026, frame: 'moon', grantedAt: day('2026-09-25T12:00:00Z') }] },
     guestbook: [
       { id: 1, name: '小林', content: '照片好好看！夜景那篇学到了，回去试试压曝光。', website: '', status: 'approved', createdAt: day('2026-10-02T12:00:00Z') },
       { id: 2, name: 'Momo', content: '页面动效很舒服，不会晕 😆', website: '', status: 'approved', createdAt: day('2026-10-05T08:30:00Z') },

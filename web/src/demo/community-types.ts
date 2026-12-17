@@ -31,7 +31,16 @@ export interface Festival {
   days: number;
   theme: 'lunar' | 'xmas' | 'halloween' | 'fireworks';
   message: string;
+  /** L91 卡片边框（不填按 theme） */
+  frame?: 'xmas' | 'lunar' | 'moon' | 'love' | 'halloween' | 'fireworks';
+  /** L91 节日期间登录是否发勋章（不填 = 发） */
+  badge?: boolean;
+  /** L91 服务端换算好的开始日期（去年 / 今年 / 明年；农历节日靠它） */
+  occurrences?: string[];
 }
+/** L91 节日勋章 */
+export interface FestivalBadge { festivalId: string; name: string; year: number; frame: NonNullable<Festival['frame']>; grantedAt: string }
+export const festivalFrame = (f: Pick<Festival, 'frame' | 'theme'>): NonNullable<Festival['frame']> => f.frame ?? (f.theme === 'lunar' || f.theme === 'xmas' || f.theme === 'halloween' ? f.theme : 'fireworks');
 export interface Project {
   name: string;
   title: string;
@@ -96,21 +105,17 @@ export interface Viewer {
   page: string;
 }
 
-/** 某天是否在节日范围内（date 为 MM-DD 或 YYYY-MM-DD，持续 days 天）。 */
+/** 某天是否在节日范围内：优先用服务端换算好的 occurrences（农历节日只有它）；旧数据按 MM-DD / YYYY-MM-DD 自己算。持续 days 天。 */
 export function activeFestival(list: Festival[], now: Date): Festival | null {
-  const ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const y = today.getFullYear();
   for (const f of list) {
-    const years = /^\d{4}-/.test(f.date) ? [Number(f.date.slice(0, 4))] : [today.getFullYear() - 1, today.getFullYear()];
-    for (const y of years) {
-      const md = /^\d{4}-/.test(f.date) ? f.date.slice(5) : f.date;
-      const [m, d] = md.split('-').map(Number);
-      if (!m || !d) continue;
-      const start = new Date(y, m - 1, d);
-      const end = new Date(y, m - 1, d + Math.max(1, f.days));
-      if (today >= start && today < end) return f;
+    const starts = f.occurrences?.length ? f.occurrences : /^\d{4}-/.test(f.date) ? [f.date] : [`${y - 1}-${f.date}`, `${y}-${f.date}`];
+    for (const s of starts) {
+      const [sy, m, d] = s.split('-').map(Number);
+      if (!sy || !m || !d) continue;
+      if (today >= new Date(sy, m - 1, d) && today < new Date(sy, m - 1, d + Math.max(1, f.days))) return f;
     }
   }
-  void ymd;
   return null;
 }

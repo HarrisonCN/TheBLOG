@@ -1061,11 +1061,31 @@ function audioDuration(file: File): Promise<number> {
 
 async function renderFestivals(): Promise<void> {
   const { festivals } = await optional(adminFetch<{ festivals: Festival[] }>('/api/admin/festivals'), { festivals: [] });
-  mount(listTile('list', 'sparkles', `节日（${festivals.length}）`, '日期写 MM-DD 表示每年，写 YYYY-MM-DD 表示只在那一年（农历节日）。节日期间首页出现节日瓷砖和顶部横幅；祝福语里的 emoji 会被换成图标。'));
-  listEditor<Festival & Record<string, unknown>>({
-    id: 'list', items: festivals as never, blank: { id: '', name: '', date: '', days: 1, theme: 'fireworks', message: '' }, title: (x) => `${x.name} · ${x.date}${x.days > 1 ? ` 起 ${x.days} 天` : ''}`, save: (list) => put('/api/admin/festivals', { festivals: list }),
+  mount(listTile('list', 'sparkles', `节日（${festivals.length}）`, '日期写 MM-DD 表示每年，写 YYYY-MM-DD 表示只在那一年；农历节日写 L月-日（如中秋 L08-15、除夕 L12-30），每年自动换算成公历。节日期间首页出现节日瓷砖、顶部横幅和节日卡片边框；已登录的好朋友会领到一枚当年的节日勋章（永久保存）。祝福语里的 emoji 会被换成图标。'));
+  // 后台列表里下拉框只能存字符串：frame '' = 按主题，badge 'false' = 不发勋章
+  const save = (list: (Festival & Record<string, unknown>)[]) =>
+    put('/api/admin/festivals', { festivals: list.map((x) => ({ ...x, frame: x.frame || undefined, badge: String(x.badge) === 'false' ? false : undefined })) });
+  const ed = listEditor<Festival & Record<string, unknown>>({
+    id: 'list', items: festivals as never, blank: { id: '', name: '', date: '', days: 1, theme: 'fireworks', message: '' }, title: (x) => `${x.name} · ${x.date}${x.days > 1 ? ` 起 ${x.days} 天` : ''}`, save,
     preview: (x) => `<span class="adm-fest adm-fest--${e(x.theme)}">${festivalText(x)}</span>`,
-    fields: [{ key: 'name', label: '名称' }, { key: 'id', label: 'id（小写字母-数字）' }, { key: 'date', label: '日期', placeholder: '10-01 或 2027-02-06' }, { key: 'days', label: '持续天数', type: 'number' }, { key: 'theme', label: '主题', type: 'select', options: ['lunar', 'xmas', 'halloween', 'fireworks'] }, { key: 'message', label: '祝福语', wide: true }],
+    fields: [
+      { key: 'name', label: '名称' }, { key: 'id', label: 'id（小写字母-数字）' }, { key: 'date', label: '日期', placeholder: '12-24 / 2027-02-06 / L08-15' }, { key: 'days', label: '持续天数', type: 'number' },
+      { key: 'theme', label: '横幅主题', type: 'select', options: ['lunar', 'xmas', 'halloween', 'fireworks'] },
+      { key: 'frame', label: '卡片边框', type: 'select', options: ['', 'xmas', 'lunar', 'moon', 'love', 'halloween', 'fireworks'], optionLabels: { '': '按主题', xmas: '圣诞（松绿 + 金 + 莓红）', lunar: '新春（朱红 + 金）', moon: '月色（银 + 淡金）', love: '心动（玫瑰粉）', halloween: '万圣（南瓜橙 + 炭灰）', fireworks: '烟火（冰蓝 + 钴蓝）' } },
+      { key: 'badge', label: '节日勋章', type: 'select', options: ['true', 'false'], optionLabels: { true: '节日期间登录发勋章', false: '不发' } },
+      { key: 'message', label: '祝福语', wide: true },
+    ],
+  });
+  // 一键补上推荐节日日历（含农历自动换算）：只加还没有的 id，不动已有的
+  const head = root.querySelector('[data-add="list"]')?.parentElement;
+  head?.insertAdjacentHTML('afterbegin', `<button class="btn btn--soft btn--sm" type="button" data-fest-defaults>${icon('sparkles')}补全推荐节日</button>`);
+  root.querySelector('[data-fest-defaults]')?.addEventListener('click', async () => {
+    const { DEFAULT_FESTIVALS } = await import('@blog/core/festival-core');
+    const have = new Set(festivals.map((f) => f.id.replace(/-\d{4}$/, '')));
+    const add = DEFAULT_FESTIVALS.filter((f) => !have.has(f.id));
+    if (!add.length) return void msg('推荐节日都已经在列表里了');
+    for (const f of add) await ed.add({ message: '', ...f } as never);
+    msg(`已加上 ${add.length} 个节日并保存`);
   });
 }
 

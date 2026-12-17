@@ -17,6 +17,7 @@ import { card, notify, relation, type UserCard } from './social';
 import { accessOf, loadWork, requirePoster, standing, toWorks, type Work, type WorkRow } from './ugc';
 import { HIDE_RELATED_SQL, VISIBLE_SQL } from './ugc-sql';
 import { excerptOf } from '@blog/core/ugc-core';
+import { listFestivalBadges } from './festival';
 import {
   checkCollection,
   checkCollectionItem,
@@ -634,6 +635,8 @@ export async function memberBadges(env: Env, memberId: number) {
       return { code: c, ...COMMUNITY_BADGE_INFO[c], count: r.n, firstAt: r.first_at };
     }),
     verified: v ? { label: v.label, verifiedAt: v.verified_at } : null,
+    /** L91 节日勋章（还没跑 0073 迁移时为空） */
+    festival: await listFestivalBadges(env, memberId).catch(() => []),
   };
 }
 /** 作品作者把自己作品下别人的评论标记为「有帮助」→ 评论作者获得「热心解答」；取消标记则收回这一枚。 */

@@ -810,7 +810,7 @@ function previewFestival(list: Festival[]): Festival[] {
   if (!id) return list;
   const now = new Date();
   const today = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-  return list.map((f) => (f.id === id ? { ...f, date: today, days: Math.max(1, f.days) } : f));
+  return list.map((f) => (f.id === id ? { ...f, date: today, days: Math.max(1, f.days), occurrences: [`${now.getFullYear()}-${today}`] } : f));
 }
 
 // ---------------------------------------------------------------- 绘制
@@ -1291,6 +1291,9 @@ function mountChrome(refresh = false): void {
     document.getElementById('nav')?.insertAdjacentHTML('afterend', festivalBanner(fest));
     document.querySelector('.festival--top')?.addEventListener('usa:dismiss', () => sessionStorage.setItem(`festival-dismissed:${fest.id}`, '1'));
   }
+  // L91 节日卡片边框 + 节日勋章（按需加载）
+  if (fest) void loadFest().then((m) => m.mountFestival(fest, notify));
+  else delete document.documentElement.dataset.festFrame;
   paintMember();
   if (chromeMounted && refresh) return void defineUsed(document.body);
   chromeMounted = true;
@@ -1448,7 +1451,16 @@ function syncSocialChrome(offer: boolean): void {
   // L30：登录后阅读进度 + 稍后读跨设备同步（按需加载；未登录不下载）
   void import('./sync-client').then((m) => m.startReadingSync());
 }
-document.addEventListener('blog:member', () => syncSocialChrome(true));
+// L91：登录后领节日勋章；「加入好朋友」页显示我的节日勋章
+function loadFest() {
+  return import('./festival-client');
+}
+document.addEventListener('blog:member', () => {
+  syncSocialChrome(true);
+  const fest = activeFestival(festivals, new Date());
+  const box = document.querySelector<HTMLElement>('.js-join-fest');
+  if (fest || box) void loadFest().then((m) => (fest && m.claimFor(fest, notify), box && m.paintMyMedals(box)));
+});
 document.addEventListener('blog:bookmark', (ev) => {
   const d = (ev as CustomEvent<{ slug: string; on: boolean; title: string }>).detail;
   if (d && currentMember()) void import('./social-client').then((m) => m.syncBookmark(d.slug, d.on, d.title, { notify: (msg, t) => void notify(msg, t) }));

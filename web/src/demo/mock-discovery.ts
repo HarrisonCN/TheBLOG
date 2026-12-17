@@ -32,7 +32,7 @@ import { excerptOf } from '@blog/core/ugc-core';
 import type { Post } from '../types';
 import { SocialError, type MockSocial } from './mock-social';
 import type { DemoWork, DiscoveryHooks, MockUgc } from './mock-ugc';
-import type { Member } from './community-types';
+import type { FestivalBadge, Member } from './community-types';
 
 interface DemoTopic { id: number; slug: string; name: string; intro: string; sort: number; createdAt: string }
 interface DemoEvent {
@@ -147,6 +147,8 @@ export interface DiscoveryHost {
   optionalMember(headers: Record<string, string>): Member | null;
   members(): Member[];
   now(): Date;
+  /** L91 节日勋章（演示站存在 db.festivalBadges） */
+  festivalBadges?(memberId: number): FestivalBadge[];
 }
 
 const bad = (path: string, message: string) => new SocialError(400, 'validation_error', '参数校验失败', [{ path, message }]);
@@ -683,6 +685,7 @@ export class MockDiscovery implements DiscoveryHooks {
         return { code: c, ...COMMUNITY_BADGE_INFO[c], count: mine.length, firstAt: mine.map((r) => r.grantedAt).sort()[0]! };
       }),
       verified: v ? { label: v.label, verifiedAt: v.verifiedAt } : null,
+      festival: this.h.festivalBadges?.(memberId) ?? [],
     };
   }
   markHelpful(headers: Record<string, string>, cid: number, on: boolean) {

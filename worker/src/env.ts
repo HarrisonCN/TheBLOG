@@ -25,6 +25,8 @@ export interface Env {
   GOOGLE_REDIRECT_URI?: string;
   /** Google 登录完成后跳回的博客地址，例如 https://blog.example.com */
   SITE_URL?: string;
+  /** L91 节日按哪个时区的「今天」算（公开接口里的节日日期），默认 Asia/Shanghai */
+  SITE_TZ?: string;
   SESSION_TTL_SECONDS?: string;
   COOKIE_SECURE?: string;
   /** L19 私信实时层：Durable Object 绑定（class DmHub）。未绑定时私信照常可用，浏览器退回轮询 */

@@ -2,6 +2,22 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.91.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.91.0) — 2026-12-17
+
+_L91 · 节日边框与节日勋章_
+
+### 新功能 Features
+
+- **festival:** 1.91 节日卡片边框、农历节日自动换算与节日勋章 (f02fb9d)
+
+### 测试 Tests
+
+- **festival:** 节日边框与节日勋章失败测试先行（L91） (471ba4f)
+
+### 杂项 Chores
+
+- **release:** 1.91.0 — L91 节日边框与节日勋章 (a24c4d9)
+
 ## [1.90.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.90.0) — 2026-12-11
 
 _L90 · 年度回顾_

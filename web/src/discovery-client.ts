@@ -8,6 +8,8 @@
 import './discovery.css';
 import { ApiError, DEMO, request } from './api';
 import { currentMember } from './community';
+import { medalsHtml } from './festival-client';
+import type { FestivalBadge } from './demo/community-types';
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { postPath, url, userPath } from './render';
@@ -23,7 +25,7 @@ interface Entry { id: number; note: string; credit: string; picked: boolean; vot
 interface EventMe { entries: { id: number; workId: number; note: string; credit: string }[]; vote: number | null; canSubmit: string | null; canVote: string | null }
 interface Collection { id: number; title: string; description: string; visibility: 'public' | 'private'; owner: Card; itemCount: number; updatedAt: string; contains?: boolean }
 interface CItem { kind: CollectionKind; ref: string; title: string; addedAt: string; work?: Work; unavailable?: boolean }
-interface Badges { community: { code: string; label: string; desc: string; icon: string; count: number; firstAt: string }[]; verified: { label: string; verifiedAt: string } | null }
+interface Badges { community: { code: string; label: string; desc: string; icon: string; count: number; firstAt: string }[]; verified: { label: string; verifiedAt: string } | null; festival?: FestivalBadge[] }
 
 // ---------------------------------------------------------------- 请求
 const auth = (): Record<string, string> => {
@@ -499,6 +501,7 @@ export async function profileExtras(box: HTMLElement, username: string, self: bo
   const sec = document.createElement('div');
   sec.className = 'disc-profile';
   sec.innerHTML = `${b.verified || b.community.length ? `<section class="tile tile--full disc-cbadges" aria-labelledby="cb-h"><h2 class="soc-h" id="cb-h">${icon('verified')}社区徽章</h2>${b.verified ? `<p class="disc-verified disc-verified--lg">${icon('verified')}<span>认证创作者：${e(b.verified.label)}</span></p>` : ''}${b.community.length ? `<ul class="disc-blist">${b.community.map((x) => `<li class="disc-badge"><span class="disc-badge__ic" aria-hidden="true">${x.icon}</span><span><b>${e(x.label)}</b>${x.count > 1 ? ` <span class="muted small">×${x.count}</span>` : ''}<small class="muted">${e(x.desc)}</small></span></li>`).join('')}</ul>` : ''}<p class="muted small">社区徽章纪念第一次发布、参加活动、被精选和帮助别人；不按点赞或票数发放，也没有签到。</p></section>` : ''}
+${b.festival?.length ? `<section class="tile tile--full" aria-labelledby="fb-h"><h2 class="soc-h" id="fb-h">${icon('sparkles')}节日勋章</h2>${medalsHtml(b.festival)}<p class="muted small">节日期间登录网站领到的纪念勋章，一个节日一年一枚，永久保存。</p></section>` : ''}
 ${cols.collections.length || self ? `<section class="tile tile--full" aria-labelledby="pc-h"><h2 class="soc-h" id="pc-h">${icon('folder')}${self ? '我的合集' : '公开合集'}</h2>${cols.collections.length ? `<ul class="disc-clist">${cols.collections.map((c) => `<li><a href="${collectionPath(c.id)}"><b>${e(c.title)}</b></a><span class="muted small">${c.visibility === 'private' ? `${icon('lock')}仅自己 · ` : ''}${c.itemCount} 项</span></li>`).join('')}</ul>` : '<p class="muted small">还没有合集。</p>'}</section>` : ''}`;
   anchor.after(sec);
 }

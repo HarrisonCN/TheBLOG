@@ -15,7 +15,8 @@ import { isSectionKey, SECTION_KEYS, validateSection } from '../sections';
 import { isDefaultStyle, validateNoteStyle } from '@blog/core/note-style';
 import { legacyDesign, normalizeBadgeDesign, validateBadgeDesign } from '@blog/core/badge-design';
 import { isCommentAction, resolveParent, validateComment, type CommentStatus, type PostComment } from '@blog/core/comment-core';
-import type { Badge, Festival, Member, PublicMember, StickyNote, Viewer } from './community-types';
+import type { Badge, Festival, FestivalBadge, Member, PublicMember, StickyNote, Viewer } from './community-types';
+import { badgeFestivalNow, badgeYear, FESTIVAL_FRAMES, frameOf, todayIn, validFestivalDate, withOccurrences, type FestivalLike } from '@blog/core/festival-core';
 import { MockSocial, SocialError, socialSeed, type SocialState } from './mock-social';
 import { MockUgc, ugcSeed } from './mock-ugc';
 import { discoverySeed, MockDiscovery } from './mock-discovery';
@@ -337,6 +338,7 @@ export class DemoBackend {
       ugc: this.ugc,
       social: this.social,
       posts: () => this.db().posts,
+      festivalBadges: (id) => this.db().festivalBadges?.[id] ?? [],
       members: () => this.db().members,
       memberFrom: (h) => this.memberFrom(h),
       optionalMember: (h) => (/^Bearer\s+\S/i.test(h.authorization ?? '') ? this.memberFromOrNull(h) : null),
@@ -1436,7 +1438,8 @@ export class DemoBackend {
       const mcm = /^\/api\/posts\/([a-z0-9-]{1,80})\/comments$/.exec(path);
       if (mcm) return ok(this.listComments(mcm[1]!));
       if (path === '/api/guestbook') return ok({ entries: this.db().guestbook.filter((g) => g.status === 'approved').sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1)) });
-      if (path === '/api/festivals') return ok({ festivals: this.db().festivals });
+      if (path === '/api/festivals') return ok({ festivals: withOccurrences(this.db().festivals as FestivalLike[], todayIn('Asia/Shanghai', this.now())) });
+      if (path === '/api/members/me/festival-badges') return ok({ badges: this.db().festivalBadges?.[this.memberFrom(headers).id] ?? [] });
       if (path === '/api/projects') return ok({ items: this.db().projects });
       if (path === '/api/members') return ok({ members: this.db().members.map((x) => publicMember(this.withDesigns(x))) });
       if (path === '/api/notes') return ok({ notes: this.db().notes.filter((n) => !n.hidden) });
@@ -1460,6 +1463,11 @@ export class DemoBackend {
       if (path === '/api/presence') return ok(this.presence(body));
       if (path === '/api/members/register') return ok(this.register(body));
       if (path === '/api/members/verify') return ok(this.verify(body));
+      if (path === '/api/members/me/festival-badges/claim') {
+        const me = this.memberFrom(headers);
+        const r = this.grantFestivalBadge(me.id);
+        return ok({ granted: r?.granted ?? false, badge: r?.badge ?? null, badges: this.db().festivalBadges?.[me.id] ?? [] });
+      }
       if (path === '/api/members/uploads') return ok(this.upload(headers, body), 201);
       if (path === '/api/members/voice') return ok(this.voiceMsg(headers, body), 201);
     }
@@ -2274,6 +2282,7 @@ export class DemoBackend {
     }
     const token = this.issueMemberToken(m.id);
     this.security.onLogin(token, m.id, 'email');
+    this.grantFestivalBadge(m.id);
     return { member: publicMember(this.withDesigns(m)), token };
   }
 
@@ -2363,17 +2372,36 @@ export class DemoBackend {
       const o = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
       const id = isStr(o.id) && SLUG.test(o.id) ? o.id : `f-${i}`;
       const date = isStr(o.date) ? o.date.trim() : '';
-      if (!/^(\d{4}-)?\d{2}-\d{2}$/.test(date)) issues.push({ path: `${i}.date`, message: '日期格式为 MM-DD 或 YYYY-MM-DD' });
+      if (!validFestivalDate(date)) issues.push({ path: `${i}.date`, message: '日期格式为 MM-DD、YYYY-MM-DD 或农历 L月-日（如 L08-15）' });
       if (!themes.includes(o.theme as string)) issues.push({ path: `${i}.theme`, message: '主题只能是 lunar / xmas / halloween / fireworks' });
+      if (o.frame !== undefined && !(FESTIVAL_FRAMES as readonly unknown[]).includes(o.frame)) issues.push({ path: `${i}.frame`, message: '边框只能是 xmas / lunar / moon / love / halloween / fireworks' });
       const name = isStr(o.name) ? o.name.trim().slice(0, 20) : '';
       if (!name) issues.push({ path: `${i}.name`, message: '必填' });
-      return { id, name, date, days: Math.min(30, Math.max(1, Number(o.days) || 1)), theme: o.theme as Festival['theme'], message: isStr(o.message) ? o.message.trim().slice(0, 120) : '' };
+      const f: Festival = { id, name, date, days: Math.min(30, Math.max(1, Number(o.days) || 1)), theme: o.theme as Festival['theme'], message: isStr(o.message) ? o.message.trim().slice(0, 120) : '' };
+      if (o.frame !== undefined) f.frame = o.frame as Festival['frame'];
+      if (typeof o.badge === 'boolean') f.badge = o.badge;
+      return f;
     });
     check(issues);
     const db = structuredClone(this.db());
     db.festivals = out;
     this.save(db);
     return out;
+  }
+
+  /** L91 节日勋章：和 Worker 一样按此刻的时间判断（UTC-12 到 UTC+14 任一地还在过节就算），一人一个节日一年一枚。 */
+  private grantFestivalBadge(memberId: number): { badge: FestivalBadge; granted: boolean } | null {
+    const hit = badgeFestivalNow(this.db().festivals as FestivalLike[], this.now());
+    if (!hit) return null;
+    const year = badgeYear(hit.start);
+    const have = this.db().festivalBadges?.[memberId]?.find((b) => b.festivalId === hit.festival.id && b.year === year);
+    if (have) return { badge: have, granted: false };
+    const badge: FestivalBadge = { festivalId: hit.festival.id, name: hit.festival.name, year, frame: frameOf(hit.festival), grantedAt: this.now().toISOString() };
+    const db = structuredClone(this.db());
+    db.festivalBadges ??= {};
+    (db.festivalBadges[memberId] ??= []).unshift(badge);
+    this.save(db);
+    return { badge, granted: true };
   }
 
   private setProjects(input: unknown) {
