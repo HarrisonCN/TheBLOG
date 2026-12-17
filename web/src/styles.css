@@ -414,6 +414,8 @@ a.tile:hover, .tile--hover:hover { box-shadow: var(--shadow-hover); transform: t
 .sticky-wall:not(:defined) p { width: 140px; padding: 0.8rem; background: #fff3a8; color: #3b3200; box-shadow: var(--shadow); margin: 0; }
 .sticky-wall p small { display: block; margin-top: 0.4rem; opacity: 0.7; font-size: 0.78rem; }
 .fest-tile { display: grid; gap: 0.6rem; align-content: start; }
+/* L93 没有祝福语的节日（纪念日、美国选举见证者）只换边框 / 只发勋章：不出横幅和节日瓷砖 */
+:is(.festival, .fest-tile):has(.fest-msg > span:empty) { display: none; }
 .fest-tile .festival--tile { display: block; position: static; width: 100%; border-radius: 16px; overflow: hidden; }
 .fest__row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; }
 .fest__name { font-size: 1.5rem; color: var(--heading); letter-spacing: -0.02em; }
