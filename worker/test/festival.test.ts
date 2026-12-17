@@ -9,6 +9,9 @@ let admin: { cookie: string; csrf: string };
 beforeAll(async () => {
   env = await setupEnv({ EMAIL_PROVIDER: 'memory' });
   admin = await login(env, '10.9.0.91');
+  // L91 的用例只测站长自己写的节日：先关掉 L92 内置日历，免得测试那天正好是内置节日
+  const r0 = await setCalendar({ builtin: false });
+  expect(r0.status).toBe(200);
 });
 afterAll(disposeEnv);
 
@@ -20,6 +23,7 @@ async function join(email: string, n: number): Promise<{ token: string; member: 
   return (await v.json()) as { token: string; member: { id: number } };
 }
 const ymd = (d: Date) => d.toISOString().slice(0, 10);
+const setCalendar = (calendar: unknown) => call(env, '/api/admin/festival-calendar', { method: 'PUT', body: { calendar }, cookie: admin.cookie, csrf: admin.csrf });
 const setFestivals = (festivals: unknown[]) => call(env, '/api/admin/festivals', { method: 'PUT', body: { festivals }, cookie: admin.cookie, csrf: admin.csrf });
 
 describe('L91 节日：农历日期 / 边框 / 公开接口', () => {
@@ -99,5 +103,44 @@ describe('L91 节日勋章', () => {
     expect((await grantFestivalBadge(env, c.member.id, new Date('2027-12-24T10:00:00Z')))?.granted).toBe(true);
     const list = ((await (await call(env, '/api/members/me/festival-badges', { token: c.token })).json()) as any).badges;
     expect(list.map((b: any) => b.year).sort()).toEqual([2026, 2027]);
+  });
+});
+
+describe('L92 内置节日日历与美国选举见证者勋章', () => {
+  it('内置日历默认全开：公开接口带上美国节日、节气和选举日；后台可以关掉其中几个', async () => {
+    await setFestivals([]);
+    expect((await setCalendar({})).status).toBe(200);
+    const pub = (await (await call(env, '/api/festivals')).json()) as any;
+    const ids = pub.festivals.map((f: any) => f.id);
+    for (const id of ['thanksgiving', 'memorial-day', 'christmas-eve', 'dongzhi', 'qingming', 'chongyang', 'us-election']) expect(ids).toContain(id);
+    expect(pub.festivals.find((f: any) => f.id === 'thanksgiving').occurrences).toContain('2026-11-26');
+    expect(pub.festivals.find((f: any) => f.id === 'dongzhi').occurrences).toContain('2026-12-22');
+    expect(pub.festivals.find((f: any) => f.id === 'us-election')).toMatchObject({ kind: 'witness' });
+    const r = await setCalendar({ off: ['thanksgiving', 'not-a-festival'] });
+    expect(((await r.json()) as any).calendar).toMatchObject({ builtin: true, off: ['thanksgiving'], electionDate: '' });
+    expect(((await (await call(env, '/api/festivals')).json()) as any).festivals.some((f: any) => f.id === 'thanksgiving')).toBe(false);
+    expect((await setCalendar({ electionDate: '2028-02-30' })).status).toBe(400);
+    const admin2 = (await (await call(env, '/api/admin/festival-calendar', { cookie: admin.cookie })).json()) as any;
+    expect(admin2.calendar.off).toEqual(['thanksgiving']);
+    expect(admin2.builtins.length).toBeGreaterThan(25);
+  });
+
+  it('选举日当天登录发「见证者」勋章（名字按年份），不补发；同一天的几个节日都发', async () => {
+    await setFestivals([]);
+    await setCalendar({});
+    const d = await join('fest-d@example.com', 4);
+    expect(await grantFestivalBadge(env, d.member.id, new Date('2028-11-01T12:00:00Z'))).toBeNull();
+    const r = await grantFestivalBadge(env, d.member.id, new Date('2028-11-07T20:00:00Z'));
+    expect(r).toMatchObject({ granted: true, badge: { festivalId: 'us-election', name: '2028 美国大选见证者', year: 2028, frame: 'civic' } });
+    expect(await grantFestivalBadge(env, d.member.id, new Date('2028-11-09T00:00:00Z'))).toBeNull(); // 过了选举日不补发
+    const mid = await grantFestivalBadge(env, d.member.id, new Date('2030-11-05T20:00:00Z'));
+    expect(mid?.badge.name).toBe('2030 美国中期选举见证者');
+    // 2025-10-06：中秋在国庆假期里，两枚都发
+    const both = await grantFestivalBadge(env, d.member.id, new Date('2025-10-06T04:00:00Z'));
+    expect(both?.fresh.map((b) => b.festivalId).sort()).toEqual(['mid-autumn', 'national']);
+    // 站长指定选举日后，只在那天发
+    await setCalendar({ electionDate: '2027-03-02' });
+    expect((await grantFestivalBadge(env, d.member.id, new Date('2027-03-02T18:00:00Z')))?.badge).toMatchObject({ festivalId: 'us-election', name: '2027 美国中期选举见证者' });
+    await setCalendar({ builtin: false });
   });
 });
