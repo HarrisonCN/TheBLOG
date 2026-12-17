@@ -32,9 +32,13 @@ export interface Festival {
   theme: 'lunar' | 'xmas' | 'halloween' | 'fireworks';
   message: string;
   /** L91 卡片边框（不填按 theme） */
-  frame?: 'xmas' | 'lunar' | 'moon' | 'love' | 'halloween' | 'fireworks';
+  frame?: 'xmas' | 'lunar' | 'moon' | 'love' | 'halloween' | 'fireworks' | 'winter' | 'harvest' | 'solemn' | 'spring' | 'civic';
   /** L91 节日期间登录是否发勋章（不填 = 发） */
   badge?: boolean;
+  /** L92 witness = 只发见证者勋章，不出边框和横幅 */
+  kind?: 'festival' | 'witness';
+  /** L92 图标名 */
+  icon?: string;
   /** L91 服务端换算好的开始日期（去年 / 今年 / 明年；农历节日靠它） */
   occurrences?: string[];
 }

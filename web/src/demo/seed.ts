@@ -28,6 +28,8 @@ export interface DemoDb {
   festivals: Festival[];
   /** L91 节日勋章：memberId → 勋章（旧存档没有这个字段） */
   festivalBadges?: Record<number, FestivalBadge[]>;
+  /** L92 内置节日日历设置（旧存档没有 = 全开） */
+  festivalCalendar?: import('@blog/core/festival-core').FestivalCalendar;
   guestbook: GuestbookItem[];
   notes: StickyNote[];
   members: Member[];

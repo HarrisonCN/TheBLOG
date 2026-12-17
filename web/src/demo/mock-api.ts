@@ -16,7 +16,7 @@ import { isDefaultStyle, validateNoteStyle } from '@blog/core/note-style';
 import { legacyDesign, normalizeBadgeDesign, validateBadgeDesign } from '@blog/core/badge-design';
 import { isCommentAction, resolveParent, validateComment, type CommentStatus, type PostComment } from '@blog/core/comment-core';
 import type { Badge, Festival, FestivalBadge, Member, PublicMember, StickyNote, Viewer } from './community-types';
-import { badgeFestivalNow, badgeYear, FESTIVAL_FRAMES, frameOf, todayIn, validFestivalDate, withOccurrences, type FestivalLike } from '@blog/core/festival-core';
+import { badgeFestivalsNow, badgeId, badgeName, badgeYear, BUILTIN_FESTIVALS, effectiveFestivals, FESTIVAL_FRAMES, frameOf, todayIn, validFestivalDate, withOccurrences, type FestivalCalendar, type FestivalLike } from '@blog/core/festival-core';
 import { MockSocial, SocialError, socialSeed, type SocialState } from './mock-social';
 import { MockUgc, ugcSeed } from './mock-ugc';
 import { discoverySeed, MockDiscovery } from './mock-discovery';
@@ -1438,7 +1438,7 @@ export class DemoBackend {
       const mcm = /^\/api\/posts\/([a-z0-9-]{1,80})\/comments$/.exec(path);
       if (mcm) return ok(this.listComments(mcm[1]!));
       if (path === '/api/guestbook') return ok({ entries: this.db().guestbook.filter((g) => g.status === 'approved').sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1)) });
-      if (path === '/api/festivals') return ok({ festivals: withOccurrences(this.db().festivals as FestivalLike[], todayIn('Asia/Shanghai', this.now())) });
+      if (path === '/api/festivals') return ok({ festivals: withOccurrences(this.siteFestivals(), todayIn('Asia/Shanghai', this.now())) });
       if (path === '/api/members/me/festival-badges') return ok({ badges: this.db().festivalBadges?.[this.memberFrom(headers).id] ?? [] });
       if (path === '/api/projects') return ok({ items: this.db().projects });
       if (path === '/api/members') return ok({ members: this.db().members.map((x) => publicMember(this.withDesigns(x))) });
@@ -1466,7 +1466,7 @@ export class DemoBackend {
       if (path === '/api/members/me/festival-badges/claim') {
         const me = this.memberFrom(headers);
         const r = this.grantFestivalBadge(me.id);
-        return ok({ granted: r?.granted ?? false, badge: r?.badge ?? null, badges: this.db().festivalBadges?.[me.id] ?? [] });
+        return ok({ granted: r?.granted ?? false, badge: r?.badge ?? null, fresh: r?.fresh ?? [], badges: this.db().festivalBadges?.[me.id] ?? [] });
       }
       if (path === '/api/members/uploads') return ok(this.upload(headers, body), 201);
       if (path === '/api/members/voice') return ok(this.voiceMsg(headers, body), 201);
@@ -1711,6 +1711,10 @@ export class DemoBackend {
       if (sub === '/notes' && m === 'GET') return ok({ notes: this.db().notes });
       mt = /^\/notes\/(\d+)$/.exec(sub);
       if (mt && m === 'POST') return ok(this.moderate('notes', Number(mt[1]), (body as { action?: unknown } | null)?.action));
+      if (sub === '/festival-calendar') {
+        if (m === 'GET') return ok({ calendar: this.db().festivalCalendar ?? {}, builtins: BUILTIN_FESTIVALS });
+        if (m === 'PUT') return ok({ calendar: this.setFestivalCalendar((body as { calendar?: unknown } | null)?.calendar) });
+      }
       if (sub === '/festivals') {
         if (m === 'GET') return ok({ festivals: this.db().festivals });
         if (m === 'PUT') return ok({ festivals: this.setFestivals((body as { festivals?: unknown } | null)?.festivals) });
@@ -2372,14 +2376,18 @@ export class DemoBackend {
       const o = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
       const id = isStr(o.id) && SLUG.test(o.id) ? o.id : `f-${i}`;
       const date = isStr(o.date) ? o.date.trim() : '';
-      if (!validFestivalDate(date)) issues.push({ path: `${i}.date`, message: '日期格式为 MM-DD、YYYY-MM-DD 或农历 L月-日（如 L08-15）' });
+      if (!validFestivalDate(date)) issues.push({ path: `${i}.date`, message: '日期格式为 MM-DD、YYYY-MM-DD、农历 L月-日（如 L08-15）、N月-第几个-星期几（如 N11-4-4）、S节气（如 S冬至）或 E（美国选举日）' });
       if (!themes.includes(o.theme as string)) issues.push({ path: `${i}.theme`, message: '主题只能是 lunar / xmas / halloween / fireworks' });
-      if (o.frame !== undefined && !(FESTIVAL_FRAMES as readonly unknown[]).includes(o.frame)) issues.push({ path: `${i}.frame`, message: '边框只能是 xmas / lunar / moon / love / halloween / fireworks' });
+      if (o.frame !== undefined && !(FESTIVAL_FRAMES as readonly unknown[]).includes(o.frame)) issues.push({ path: `${i}.frame`, message: `边框只能是 ${FESTIVAL_FRAMES.join(' / ')}` });
+      if (o.kind !== undefined && o.kind !== 'festival' && o.kind !== 'witness') issues.push({ path: `${i}.kind`, message: 'kind 只能是 festival / witness' });
+      if (o.icon !== undefined && !(isStr(o.icon) && /^[a-zA-Z][a-zA-Z0-9-]{0,29}$/.test(o.icon))) issues.push({ path: `${i}.icon`, message: '图标名只能包含字母、数字和连字符' });
       const name = isStr(o.name) ? o.name.trim().slice(0, 20) : '';
       if (!name) issues.push({ path: `${i}.name`, message: '必填' });
       const f: Festival = { id, name, date, days: Math.min(30, Math.max(1, Number(o.days) || 1)), theme: o.theme as Festival['theme'], message: isStr(o.message) ? o.message.trim().slice(0, 120) : '' };
       if (o.frame !== undefined) f.frame = o.frame as Festival['frame'];
       if (typeof o.badge === 'boolean') f.badge = o.badge;
+      if (o.kind === 'festival' || o.kind === 'witness') f.kind = o.kind;
+      if (isStr(o.icon)) f.icon = o.icon;
       return f;
     });
     check(issues);
@@ -2389,19 +2397,48 @@ export class DemoBackend {
     return out;
   }
 
-  /** L91 节日勋章：和 Worker 一样按此刻的时间判断（UTC-12 到 UTC+14 任一地还在过节就算），一人一个节日一年一枚。 */
-  private grantFestivalBadge(memberId: number): { badge: FestivalBadge; granted: boolean } | null {
-    const hit = badgeFestivalNow(this.db().festivals as FestivalLike[], this.now());
-    if (!hit) return null;
-    const year = badgeYear(hit.start);
-    const have = this.db().festivalBadges?.[memberId]?.find((b) => b.festivalId === hit.festival.id && b.year === year);
-    if (have) return { badge: have, granted: false };
-    const badge: FestivalBadge = { festivalId: hit.festival.id, name: hit.festival.name, year, frame: frameOf(hit.festival), grantedAt: this.now().toISOString() };
+  /** L92 站点实际用的节日表 = 站长写的 + 内置日历（和 Worker 一样）。 */
+  private siteFestivals(): FestivalLike[] {
+    return effectiveFestivals(this.db().festivals as FestivalLike[], this.db().festivalCalendar ?? {});
+  }
+
+  private setFestivalCalendar(input: unknown): FestivalCalendar {
+    const o = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>;
+    const issues: Issue[] = [];
+    const electionDate = isStr(o.electionDate) ? o.electionDate.trim() : '';
+    if (electionDate && !(/^\d{4}-\d{2}-\d{2}$/.test(electionDate) && validFestivalDate(electionDate))) issues.push({ path: 'electionDate', message: '选举日写 YYYY-MM-DD' });
+    if (o.off !== undefined && !Array.isArray(o.off)) issues.push({ path: 'off', message: '必须是数组' });
+    check(issues);
+    const ids = new Set(BUILTIN_FESTIVALS.map((f) => f.id));
+    const cal: FestivalCalendar = { builtin: o.builtin !== false, off: [...new Set((Array.isArray(o.off) ? o.off : []).filter((x): x is string => isStr(x) && ids.has(x)))], electionDate };
+    const db = structuredClone(this.db());
+    db.festivalCalendar = cal;
+    this.save(db);
+    return cal;
+  }
+
+  /** L91 节日勋章：和 Worker 一样按此刻的时间判断（UTC-12 到 UTC+14 任一地还在过节就算），一人一个节日一年一枚；L92 撞在同一天的都发。 */
+  private grantFestivalBadge(memberId: number): { badge: FestivalBadge; granted: boolean; fresh: FestivalBadge[] } | null {
+    const hits = badgeFestivalsNow(this.siteFestivals(), this.now()).slice(0, 6);
+    if (!hits.length) return null;
     const db = structuredClone(this.db());
     db.festivalBadges ??= {};
-    (db.festivalBadges[memberId] ??= []).unshift(badge);
-    this.save(db);
-    return { badge, granted: true };
+    const mine = (db.festivalBadges[memberId] ??= []);
+    const fresh: FestivalBadge[] = [];
+    const kept: FestivalBadge[] = [];
+    for (const { festival: f, start } of hits) {
+      const year = badgeYear(start);
+      const have = mine.find((b) => b.festivalId === badgeId(f.id) && b.year === year);
+      if (have) {
+        kept.push(have);
+        continue;
+      }
+      const badge: FestivalBadge = { festivalId: badgeId(f.id), name: badgeName(f, start), year, frame: frameOf(f), grantedAt: this.now().toISOString() };
+      mine.unshift(badge);
+      fresh.push(badge);
+    }
+    if (fresh.length) this.save(db);
+    return { badge: fresh[0] ?? kept[0]!, granted: fresh.length > 0, fresh };
   }
 
   private setProjects(input: unknown) {

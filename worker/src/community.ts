@@ -12,7 +12,7 @@ import { validate } from './service';
 import { isDefaultStyle, validateNoteStyle, type NoteStyle } from '@blog/core/note-style';
 import { legacyDesign, normalizeBadgeDesign, validateBadgeDesign, type BadgeDesign } from '@blog/core/badge-design';
 import { recordLogin } from './security';
-import { DATE_RE, FESTIVAL_FRAMES, FESTIVAL_THEMES, todayIn, validFestivalDate, withOccurrences, type FestivalLike } from '@blog/core/festival-core';
+import { BUILTIN_FESTIVALS, DATE_RE, effectiveFestivals, FESTIVAL_FRAMES, FESTIVAL_KINDS, FESTIVAL_THEMES, todayIn, validFestivalDate, withOccurrences, type FestivalCalendar, type FestivalLike } from '@blog/core/festival-core';
 import { grantOnLogin, routeFestivalBadges } from './festival';
 
 const nowIso = () => new Date().toISOString();
@@ -591,7 +591,8 @@ export const festivalSchema = z.object({
   id: z.string().trim().min(1).max(40).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'id 只能包含小写字母、数字和连字符'),
   name: text(20).min(1),
   // L91：L 开头是农历（L08-15 = 中秋，L12-30 = 除夕，小月自动取廿九），每年自动换算成公历
-  date: z.string().trim().regex(DATE_RE, '日期格式为 MM-DD、YYYY-MM-DD 或农历 L月-日（如 L08-15）').refine(validFestivalDate, '没有这一天'),
+  // L92：N月-第几个-星期几（感恩节 N11-4-4，最后一个用 L：N05-L-1）、S节气（S立春 / S清明 / S冬至）、E（美国联邦选举日）
+  date: z.string().trim().regex(DATE_RE, '日期格式为 MM-DD、YYYY-MM-DD、农历 L月-日（如 L08-15）、N月-第几个-星期几（如 N11-4-4）、S节气（如 S冬至）或 E（美国选举日）').refine(validFestivalDate, '没有这一天'),
   days: z.number().int().min(1).max(30).optional().default(1),
   theme: z.enum(FESTIVAL_THEMES),
   message: text(120).optional().default(''),
@@ -599,6 +600,16 @@ export const festivalSchema = z.object({
   frame: z.enum(FESTIVAL_FRAMES).optional(),
   /** L91 节日期间登录是否发勋章；不填 = 发 */
   badge: z.boolean().optional(),
+  /** L92 witness = 只发「见证者」勋章，不出边框和横幅 */
+  kind: z.enum(FESTIVAL_KINDS).optional(),
+  /** L92 图标名（站点图标库） */
+  icon: z.string().trim().regex(/^[a-zA-Z][a-zA-Z0-9-]{0,29}$/, '图标名只能包含字母、数字和连字符').optional(),
+});
+/** L92 内置节日日历的设置 */
+export const festivalCalendarSchema = z.object({
+  builtin: z.boolean().optional().default(true),
+  off: z.array(z.string().trim().max(40)).max(80).optional().default([]).transform((a) => [...new Set(a)].filter((id) => BUILTIN_FESTIVALS.some((f) => f.id === id))),
+  electionDate: z.union([z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/, '选举日写 YYYY-MM-DD').refine(validFestivalDate, '没有这一天'), z.literal('')]).optional().default(''),
 });
 export const festivalsSchema = z.array(festivalSchema).max(60).refine((a) => new Set(a.map((f) => f.id)).size === a.length, '节日 id 不能重复');
 export const projectSchema = z.object({
@@ -624,6 +635,28 @@ export async function getCommunity(env: Env, key: CommunityKey): Promise<unknown
   }
 }
 
+/** L92 内置节日日历设置（没设置过 = 全开、选举日自动）。 */
+export async function getFestivalCalendar(env: Env): Promise<FestivalCalendar> {
+  try {
+    const r = await env.DB.prepare('SELECT data FROM festival_calendar WHERE id = 1').first<{ data: string }>();
+    return r ? (JSON.parse(r.data) as FestivalCalendar) : {};
+  } catch {
+    return {}; // 还没跑 0074 迁移：当作全开
+  }
+}
+export async function setFestivalCalendar(env: Env, input: unknown): Promise<FestivalCalendar> {
+  const cal = validate(festivalCalendarSchema, input);
+  await env.DB.prepare('INSERT INTO festival_calendar (id, data, updated_at) VALUES (1, ?, ?) ON CONFLICT(id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at')
+    .bind(JSON.stringify(cal), nowIso())
+    .run();
+  return cal;
+}
+/** 站点实际用的节日表 = 站长写的 + 内置日历。 */
+export async function siteFestivals(env: Env): Promise<FestivalLike[]> {
+  const [custom, cal] = await Promise.all([getCommunity(env, 'festivals'), getFestivalCalendar(env)]);
+  return effectiveFestivals(custom as FestivalLike[], cal);
+}
+
 export async function setCommunity(env: Env, key: CommunityKey, input: unknown): Promise<unknown[]> {
   const items = validate((key === 'festivals' ? festivalsSchema : projectsSchema) as z.ZodType<unknown[]>, input);
   await env.DB.prepare('INSERT INTO community_content (key, data, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at')
@@ -643,7 +676,7 @@ export async function routePublic(req: Request, env: Env, path: string, url: URL
   if (path.startsWith('/api/members/me/festival-badges')) return routeFestivalBadges(req, env, path);
   if (m === 'GET' || m === 'HEAD') {
     // L91：附上每个节日去年 / 今年 / 明年的开始日期（农历已换算），前端不用带农历表
-    if (path === '/api/festivals') return json({ festivals: withOccurrences((await getCommunity(env, 'festivals')) as FestivalLike[], todayIn(env.SITE_TZ)) }, { headers: PUBLIC });
+    if (path === '/api/festivals') return json({ festivals: withOccurrences(await siteFestivals(env), todayIn(env.SITE_TZ)) }, { headers: PUBLIC });
     if (path === '/api/projects') return json({ items: await getCommunity(env, 'projects') }, { headers: PUBLIC });
     if (path === '/api/members') return json({ members: (await listMembers(env)).map(toPublic), google: googleEnabled(env) }, { headers: PUBLIC });
     if (path === '/api/notes') return json(await listNotes(env), { headers: NO_STORE });
@@ -679,6 +712,10 @@ export async function routeAdmin(req: Request, env: Env, sub: string, body: () =
   if (sub === '/notes' && m === 'GET') return json(await listNotes(env, { all: true }), { headers: NO_STORE });
   if ((mt = /^\/notes\/(\d+)$/.exec(sub)) && m === 'POST') return json(await moderateNote(env, { id: Number(mt[1]), action: await action() }), { headers: NO_STORE });
   if ((mt = /^\/notes\/(\d+)$/.exec(sub)) && m === 'DELETE') return json(await moderateNote(env, { id: Number(mt[1]), action: 'delete' }), { headers: NO_STORE });
+  if (sub === '/festival-calendar') {
+    if (m === 'GET') return json({ calendar: await getFestivalCalendar(env), builtins: BUILTIN_FESTIVALS }, { headers: NO_STORE });
+    if (m === 'PUT') return json({ calendar: await setFestivalCalendar(env, ((await body()) as { calendar?: unknown } | null)?.calendar) }, { headers: NO_STORE });
+  }
   if (sub === '/festivals') {
     if (m === 'GET') return json({ festivals: await getCommunity(env, 'festivals') }, { headers: NO_STORE });
     if (m === 'PUT') return json({ festivals: await setCommunity(env, 'festivals', ((await body()) as { festivals?: unknown } | null)?.festivals) }, { headers: NO_STORE });
