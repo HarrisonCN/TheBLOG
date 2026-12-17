@@ -109,7 +109,7 @@ try {
   await modern.connect(mcpTransport());
   assert(modern.getProtocolEra() === 'modern' && modern.getNegotiatedProtocolVersion() === '2026-07-28', `2026-07-28 修订：server/discover 成功（${modern.getProtocolEra()} / ${modern.getNegotiatedProtocolVersion()}）`);
   const modernTools = (await modern.listTools()).tools;
-  assert(modernTools.length === 49, `2026 修订 tools/list 返回 ${modernTools.length} 个工具`);
+  assert(modernTools.length === 51, `2026 修订 tools/list 返回 ${modernTools.length} 个工具`);
   const prof = await modern.callTool({ name: 'get_profile', arguments: {} });
   assert(!prof.isError && typeof prof.structuredContent === 'object', '2026 修订 tools/call（get_profile）');
   await modern.close();
@@ -158,7 +158,7 @@ try {
   assert(client.getServerVersion()?.name === 'winston-blog' && client.getProtocolEra() === 'legacy', `initialize 成功，协议 ${client.getNegotiatedProtocolVersion() ?? '(未知)'}`);
   const { tools } = await client.listTools();
   // 站长令牌 = admin 作用域：29 个站长工具 + L20 的 16 个分级开放工具 + 1.63 的 4 个内容栏目工具
-  assert(tools.length === 49, `tools/list 返回 ${tools.length} 个工具（站长令牌 = 全部）`);
+  assert(tools.length === 51, `tools/list 返回 ${tools.length} 个工具（站长令牌 = 全部）`);
 
   const slug = 'e2e-hello-mcp';
   let r = await client.callTool({ name: 'create_post', arguments: { title: 'E2E 初稿', slug, contentMd: '初稿内容', tags: ['e2e'] } });
@@ -244,7 +244,7 @@ try {
     oc = new Client({ name: 'blog-e2e-oauth', version: '1.0.0' });
     await oc.connect(oauthTransport());
     const oTools = (await oc.listTools()).tools;
-    assert(oTools.length === 49, `OAuth 连接的 tools/list 返回 ${oTools.length} 个工具（站长授权 = 全部）`);
+    assert(oTools.length === 51, `OAuth 连接的 tools/list 返回 ${oTools.length} 个工具（站长授权 = 全部）`);
     const lp = await oc.callTool({ name: 'list_posts', arguments: {} });
     assert(!lp.isError && lp.structuredContent?.posts?.some((p) => p.slug === slug), 'OAuth 连接调用 list_posts 读到刚才的文章');
     await oc.close();
