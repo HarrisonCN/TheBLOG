@@ -2376,11 +2376,11 @@ export class DemoBackend {
       const o = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
       const id = isStr(o.id) && SLUG.test(o.id) ? o.id : `f-${i}`;
       const date = isStr(o.date) ? o.date.trim() : '';
-      if (!validFestivalDate(date)) issues.push({ path: `${i}.date`, message: '日期格式为 MM-DD、YYYY-MM-DD、农历 L月-日（如 L08-15）、N月-第几个-星期几（如 N11-4-4）、S节气（如 S冬至）或 E（美国选举日）' });
+      if (!validFestivalDate(date)) issues.push({ path: `${i}.date`, message: '日期写法：MM-DD、YYYY-MM-DD、L08-15、N11-4-4、S冬至 或 E' });
       if (!themes.includes(o.theme as string)) issues.push({ path: `${i}.theme`, message: '主题只能是 lunar / xmas / halloween / fireworks' });
       if (o.frame !== undefined && !(FESTIVAL_FRAMES as readonly unknown[]).includes(o.frame)) issues.push({ path: `${i}.frame`, message: `边框只能是 ${FESTIVAL_FRAMES.join(' / ')}` });
       if (o.kind !== undefined && o.kind !== 'festival' && o.kind !== 'witness') issues.push({ path: `${i}.kind`, message: 'kind 只能是 festival / witness' });
-      if (o.icon !== undefined && !(isStr(o.icon) && /^[a-zA-Z][a-zA-Z0-9-]{0,29}$/.test(o.icon))) issues.push({ path: `${i}.icon`, message: '图标名只能包含字母、数字和连字符' });
+      if (o.icon !== undefined && !(isStr(o.icon) && /^[a-zA-Z][a-zA-Z0-9-]{0,29}$/.test(o.icon))) issues.push({ path: `${i}.icon`, message: '图标名不合法' });
       const name = isStr(o.name) ? o.name.trim().slice(0, 20) : '';
       if (!name) issues.push({ path: `${i}.name`, message: '必填' });
       const f: Festival = { id, name, date, days: Math.min(30, Math.max(1, Number(o.days) || 1)), theme: o.theme as Festival['theme'], message: isStr(o.message) ? o.message.trim().slice(0, 120) : '' };
