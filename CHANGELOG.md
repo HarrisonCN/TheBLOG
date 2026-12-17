@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.92.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.92.0) — 2026-12-17
+
+_L92 · Claude 连接器（MCP OAuth）_
+
+### 新功能 Features
+
+- **mcp:** 1.92 Claude 连接器：/mcp 支持 MCP 授权规范的 OAuth 2.1（站长密码 + 二次验证授权、PKCE、令牌轮换与重放吊销、后台撤销） (1bdc40f)
+
+### 测试 Tests
+
+- **mcp:** MCP OAuth 2.1 失败测试先行（L92） (6e01cd3)
+
+### 文档 Docs
+
+- **mcp:** Claude 连接器与 MCP OAuth 说明 (cc70085)
+
+### 杂项 Chores
+
+- **release:** 1.92.0 — L92 Claude 连接器（MCP OAuth） (aede66a)
+
 ## [1.91.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.91.0) — 2026-12-17
 
 _L91 · 节日边框与节日勋章_
