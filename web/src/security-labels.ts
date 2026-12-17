@@ -22,13 +22,18 @@ export const EVENT_LABEL: Record<string, string> = {
   admin_2fa_disabled: '关闭了二次验证',
   admin_recovery_used: '使用了恢复码登录',
   admin_recovery_regenerated: '重新生成了恢复码',
+  oauth_authorized: '允许了一个 AI 应用连接（MCP）',
+  oauth_denied: '拒绝了一个 AI 应用的连接请求',
+  oauth_revoked: '撤销了 AI 应用的连接',
+  oauth_token_reuse: 'AI 应用的令牌被重复使用，已自动撤销',
 };
 export const METHOD: Record<string, string> = { email: '邮箱验证码', google: 'Google', passkey: 'Passkey', password: '密码', totp: '验证器', recovery: '恢复码' };
-export const WARN = new Set(['new_device', 'new_network', 'passkey_counter', 'deletion_requested', 'admin_login_failed', 'admin_2fa_failed', 'admin_2fa_disabled']);
+export const WARN = new Set(['new_device', 'new_network', 'passkey_counter', 'deletion_requested', 'admin_login_failed', 'admin_2fa_failed', 'admin_2fa_disabled', 'oauth_token_reuse']);
 export function eventText(ev: { kind: string; detail: string }): string {
   const base = EVENT_LABEL[ev.kind];
   if (!base) return ev.kind;
   if ((ev.kind === 'login' || ev.kind === 'admin_login') && METHOD[ev.detail]) return `${base}（${METHOD[ev.detail]}）`;
+  if (ev.kind.startsWith('oauth_') && ev.detail) return `${base}：${ev.detail}`;
   if ((ev.kind === 'passkey_added' || ev.kind === 'passkey_removed' || ev.kind === 'passkey_renamed') && ev.detail) return `${base}「${ev.detail}」`;
   return base;
 }

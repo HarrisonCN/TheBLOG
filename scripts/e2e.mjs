@@ -44,7 +44,9 @@ const vars = {
 };
 
 step(`启动 wrangler dev :${PORT}`);
-const dev = spawn(process.execPath, [join(root, 'node_modules/wrangler/bin/wrangler.js'), 'dev', '--port', String(PORT), '--ip', '127.0.0.1', '--persist-to', state, ...Object.entries(vars).flatMap(([k, v]) => ['--var', `${k}:${v}`])], {
+const dev = spawn(process.execPath, [join(root, 'node_modules/wrangler/bin/wrangler.js'), 'dev', '--port', String(PORT), '--ip', '127.0.0.1', '--persist-to', state,
+  // 1.92：wrangler.jsonc 里有 routes 时，dev 默认把请求的 URL 改写成线上域名；OAuth 的 issuer / resource 取自请求 URL，要保持本地地址
+  '--local-upstream', `127.0.0.1:${PORT}`, '--upstream-protocol', 'http', ...Object.entries(vars).flatMap(([k, v]) => ['--var', `${k}:${v}`])], {
   cwd: workerDir,
   env,
   stdio: ['ignore', 'pipe', 'pipe'],
@@ -193,6 +195,67 @@ try {
   r = await client.callTool({ name: 'get_content', arguments: { section: 'glossary', slug: 'e2e-term' } });
   assert(r.isError, '删除后 get_content 读不到');
   await client.close();
+
+  step('1.92 MCP OAuth：官方 SDK 客户端走 401 → 元数据发现 → 动态注册 → PKCE → 站长同意页 → 令牌 → 自动刷新');
+  {
+    const cb = 'http://127.0.0.1:53682/callback';
+    const store = { client: undefined, tokens: undefined, verifier: '', authUrl: null, discovery: undefined };
+    const provider = {
+      get redirectUrl() {
+        return cb;
+      },
+      get clientMetadata() {
+        return { client_name: 'Blog E2E OAuth', redirect_uris: [cb], grant_types: ['authorization_code', 'refresh_token'], response_types: ['code'], token_endpoint_auth_method: 'none' };
+      },
+      state: () => 'e2e-state',
+      clientInformation: () => store.client,
+      saveClientInformation: (c) => void (store.client = c),
+      tokens: () => store.tokens,
+      saveTokens: (t) => void (store.tokens = t),
+      redirectToAuthorization: (u) => void (store.authUrl = new URL(u)),
+      saveCodeVerifier: (v) => void (store.verifier = v),
+      codeVerifier: () => store.verifier,
+      saveDiscoveryState: (d) => void (store.discovery = d),
+      discoveryState: () => store.discovery,
+    };
+    const oauthTransport = () => new StreamableHTTPClientTransport(new URL(`${BASE}/mcp`), { authProvider: provider });
+    let oc = new Client({ name: 'blog-e2e-oauth', version: '1.0.0' });
+    let unauthorized = false;
+    try {
+      await oc.connect(oauthTransport());
+    } catch (e) {
+      unauthorized = /unauthori[sz]ed/i.test(`${e?.name} ${e?.message}`);
+      if (!unauthorized) console.error('OAuth 连接出错：', e);
+    }
+    assert(unauthorized && store.authUrl && store.client?.client_id?.startsWith('dcr_'), '首次连接 401 → SDK 发现元数据、动态注册，拿到授权页地址');
+    assert(store.authUrl.searchParams.get('code_challenge_method') === 'S256' && store.authUrl.searchParams.get('resource') === `${BASE}/mcp`, '授权请求带 PKCE S256 和 resource');
+    // 模拟站长在浏览器里打开授权页、输入后台密码、点「允许连接」
+    const page = await fetch(store.authUrl);
+    const html = await page.text();
+    const req = /name="req" value="([^"]+)"/.exec(html)?.[1]?.replace(/&amp;/g, '&');
+    assert(page.status === 200 && req && html.includes('Blog E2E OAuth') && html.includes('name="password"'), '授权页显示应用名，要求输入后台密码');
+    const wrong = await fetch(`${BASE}/api/oauth/authorize`, { method: 'POST', redirect: 'manual', headers: { 'content-type': 'application/x-www-form-urlencoded', origin: BASE }, body: new URLSearchParams({ req, password: 'wrong', action: 'allow' }) });
+    assert(wrong.status === 401 && !wrong.headers.get('location'), '密码错不发授权码、不跳转');
+    const consent = await fetch(`${BASE}/api/oauth/authorize`, { method: 'POST', redirect: 'manual', headers: { 'content-type': 'application/x-www-form-urlencoded', origin: BASE }, body: new URLSearchParams({ req, password: PASSWORD, action: 'allow', scope: 'admin' }) });
+    const back = new URL(consent.headers.get('location') ?? 'http://invalid/');
+    assert(consent.status === 303 && back.origin + back.pathname === cb && back.searchParams.get('state') === 'e2e-state' && back.searchParams.get('iss') === BASE, '确认后带着授权码、state、iss 跳回应用');
+    await oauthTransport().finishAuth(back.searchParams);
+    assert(store.tokens?.access_token?.startsWith('oat_') && store.tokens?.refresh_token?.startsWith('ort_'), 'SDK 用授权码 + PKCE 换到访问令牌和刷新令牌');
+    oc = new Client({ name: 'blog-e2e-oauth', version: '1.0.0' });
+    await oc.connect(oauthTransport());
+    const oTools = (await oc.listTools()).tools;
+    assert(oTools.length === 49, `OAuth 连接的 tools/list 返回 ${oTools.length} 个工具（站长授权 = 全部）`);
+    const lp = await oc.callTool({ name: 'list_posts', arguments: {} });
+    assert(!lp.isError && lp.structuredContent?.posts?.some((p) => p.slug === slug), 'OAuth 连接调用 list_posts 读到刚才的文章');
+    await oc.close();
+    // 访问令牌失效（模拟过期）→ SDK 自动用刷新令牌续期，刷新令牌轮换
+    const oldRefresh = store.tokens.refresh_token;
+    store.tokens = { ...store.tokens, access_token: 'oat_' + 'x'.repeat(43) };
+    oc = new Client({ name: 'blog-e2e-oauth', version: '1.0.0' });
+    await oc.connect(oauthTransport());
+    assert((await oc.listTools()).tools.length === 49 && store.tokens.refresh_token !== oldRefresh, '访问令牌失效时 SDK 自动刷新，刷新令牌已轮换');
+    await oc.close();
+  }
 
   step('后台 REST：密码登录 → Cookie 会话 + CSRF');
   const login = await fetch(`${BASE}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: PASSWORD }) });

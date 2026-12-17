@@ -61,7 +61,8 @@ export type SecurityEventKind =
   | 'login' | 'new_device' | 'new_network' | 'logout_device' | 'logout_others' | 'logout_all'
   | 'passkey_added' | 'passkey_renamed' | 'passkey_removed' | 'passkey_counter'
   | 'export' | 'deletion_requested' | 'deletion_cancelled' | 'privacy_changed'
-  | 'admin_login' | 'admin_login_failed' | 'admin_2fa_enabled' | 'admin_2fa_disabled' | 'admin_2fa_failed' | 'admin_recovery_used' | 'admin_recovery_regenerated' | 'account_purged';
+  | 'admin_login' | 'admin_login_failed' | 'admin_2fa_enabled' | 'admin_2fa_disabled' | 'admin_2fa_failed' | 'admin_recovery_used' | 'admin_recovery_regenerated' | 'account_purged'
+  | 'oauth_authorized' | 'oauth_denied' | 'oauth_revoked' | 'oauth_token_reuse';
 
 // ============================================================ 指纹 / 记录
 export async function fingerprint(req: Request, env: Env): Promise<{ device: string; ipPrefix: string }> {
@@ -539,6 +540,17 @@ async function checkSecondFactor(env: Env, row: TotpRow, code: string): Promise<
 async function totpRateLimit(req: Request, env: Env): Promise<void> {
   await rateLimit(env, 'totp-ip', await ipKey(req, env), 5, 900, '验证码尝试太多，请 15 分钟后再试');
   await rateLimit(env, 'totp-all', 'admin', 30, 900, '验证码尝试太多，请 15 分钟后再试');
+}
+
+/**
+ * 1.92 OAuth 同意页：校验站长的二次验证码，和登录第二步用同一套限流、防重放（last_step 条件更新）与恢复码消耗。
+ * 二次验证没开启 → 'off'；验证码不对 → null。
+ */
+export async function verifyAdminSecondFactor(req: Request, env: Env, code: string): Promise<'off' | 'totp' | 'recovery' | null> {
+  const row = await totpRow(env);
+  if (!row?.enabled_at) return 'off';
+  await totpRateLimit(req, env);
+  return checkSecondFactor(env, row, code);
 }
 
 /** POST /api/auth/2fa：登录第二步。 */
