@@ -2,6 +2,22 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.92.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.92.0) — 2026-12-17
+
+_L92 · 节日日历扩充与选举见证者勋章_
+
+### 新功能 Features
+
+- **festival:** 1.92 内置 30 个节日日历、节气与美国节日换算、选举见证者勋章 (2f293e6)
+
+### 测试 Tests
+
+- **festival:** 内置节日日历与选举见证者勋章的测试（L92） (dc004db)
+
+### 杂项 Chores
+
+- **release:** 1.92.0 — L92 节日日历扩充与选举见证者勋章 (897abd4)
+
 ## [1.91.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.91.0) — 2026-12-17
 
 _L91 · 节日边框与节日勋章_
