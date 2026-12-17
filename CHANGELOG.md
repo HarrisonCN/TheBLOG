@@ -2,6 +2,22 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.94.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.94.0) — 2026-12-17
+
+_L94 · 节日日历扩充与选举见证者勋章_
+
+### 新功能 Features
+
+- **festival:** 1.94 内置 30 个节日日历、节气与美国节日换算、选举见证者勋章 (75e1aae)
+
+### 测试 Tests
+
+- **festival:** 内置节日日历与选举见证者勋章的测试（L94） (ccad1d4)
+
+### 杂项 Chores
+
+- **release:** 1.94.0 — L94 节日日历扩充与选举见证者勋章 (fa03618)
+
 ## [1.93.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.93.0) — 2026-12-17
 
 _L93 · Motionary 18 与 Sigilrail 18_

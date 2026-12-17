@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import type { ToolDef } from './mcp';
 import * as c from './community';
+import { BUILTIN_FESTIVALS } from '@blog/core/festival-core';
 
 const memberId = z.number().int().positive().describe('好朋友 ID');
 
@@ -67,7 +68,7 @@ export const COMMUNITY_TOOLS: ToolDef[] = [
   {
     name: 'get_festivals',
     title: '查看节日',
-    description: '列出节日配置（日期 MM-DD 每年 / YYYY-MM-DD 仅当年 / 农历 L月-日 每年自动换算，持续天数，主题，卡片边框 frame，是否发节日勋章 badge）。',
+    description: '列出站长自己写的节日（日期 MM-DD 每年 / YYYY-MM-DD 仅当年 / 农历 L月-日 / N月-第几个-星期几 / S节气 / E 美国选举日，持续天数，主题，卡片边框 frame，是否发节日勋章 badge）。内置节日日历另见 get_festival_calendar。',
     input: z.object({}),
     annotations: { readOnlyHint: true, openWorldHint: false },
     run: async (env) => ({ festivals: await c.getCommunity(env, 'festivals') }),
@@ -75,10 +76,26 @@ export const COMMUNITY_TOOLS: ToolDef[] = [
   {
     name: 'set_festivals',
     title: '设置节日',
-    description: '整体替换节日列表（最多 60 个）。日期：MM-DD、YYYY-MM-DD 或农历 L08-15（除夕写 L12-30）。主题：lunar / xmas / halloween / fireworks；卡片边框 frame：xmas / lunar / moon / love / halloween / fireworks（不填按主题）；badge=false 时节日期间登录不发勋章。',
+    description: '整体替换站长自己写的节日列表（最多 60 个；同 id 或同名会覆盖内置节日）。日期：MM-DD、YYYY-MM-DD、农历 L08-15（除夕写 L12-30）、N11-4-4（11 月第 4 个星期四，最后一个写 L）、S立春 / S清明 / S冬至、E（美国联邦选举日）。主题：lunar / xmas / halloween / fireworks；卡片边框 frame：xmas / lunar / moon / love / halloween / fireworks / winter / harvest / solemn / spring / civic（不填按主题）；kind=witness 只发见证者勋章；badge=false 时节日期间登录不发勋章。',
     input: z.object({ festivals: c.festivalsSchema }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     run: async (env, a) => ({ festivals: await c.setCommunity(env, 'festivals', a.festivals) }),
+  },
+  {
+    name: 'get_festival_calendar',
+    title: '查看内置节日日历',
+    description: '内置节日日历的设置（builtin 是否启用、off 关掉的内置节日 id、electionDate 指定的选举日）和全部内置节日。',
+    input: z.object({}),
+    annotations: { readOnlyHint: true, openWorldHint: false },
+    run: async (env) => ({ calendar: await c.getFestivalCalendar(env), builtins: BUILTIN_FESTIVALS }),
+  },
+  {
+    name: 'set_festival_calendar',
+    title: '设置内置节日日历',
+    description: '整体替换内置节日日历设置：builtin=false 关掉整个内置日历；off 列出要关掉的内置节日 id；electionDate（YYYY-MM-DD）指定发「美国选举见证者」勋章的那一天，留空 = 每次美国联邦选举日。',
+    input: z.object({ calendar: c.festivalCalendarSchema }),
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    run: async (env, a) => ({ calendar: await c.setFestivalCalendar(env, a.calendar) }),
   },
   {
     name: 'set_projects',

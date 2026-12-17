@@ -45,7 +45,7 @@
 ### 删除 / 覆盖前确认（2026-07-28 多轮请求 + elicitation）
 
 - 带 `destructiveHint` 的工具执行前先请用户确认：`delete_post`、`delete_content`、`update_friends` / `update_gallery` / `update_favorites` / `update_section`（整表替换）、
-  `revoke_badge`、`set_festivals`、`set_projects`、`delete_my_work`（作者令牌删自己的作品）；`moderate_guestbook` / `moderate_sticky_note` / `moderate_inbox` 只有 `action: "delete"` 时确认。
+  `revoke_badge`、`set_festivals`、`set_festival_calendar`、`set_projects`、`delete_my_work`（作者令牌删自己的作品）；`moderate_guestbook` / `moderate_sticky_note` / `moderate_inbox` 只有 `action: "delete"` 时确认。
 - 条件：2026 修订的请求，且客户端在 `_meta["io.modelcontextprotocol/clientCapabilities"]` 里声明了表单式 `elicitation`（`{}` 或 `{ form: {} }`）。
 - 过程：`tools/call` 先返回 `resultType: "input_required"`，`inputRequests.confirm` 是一个 `elicitation/create` 表单（一个 `confirm` 布尔字段，提示里写明删什么）；
   客户端带 `inputResponses.confirm` 重试同一个调用。`action: "accept"` 且 `confirm: true` 才执行；拒绝、取消、没勾选都返回
