@@ -48,7 +48,7 @@ export function pngToIco(png, size) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const svg = appIconSvg();
   if (process.argv.includes('--check')) {
-    const ok = readFileSync(join(pub, 'favicon.svg'), 'utf8') === svg;
+    const ok = readFileSync(join(pub, 'favicon.svg'), 'utf8').replace(/\r\n/g, '\n') === svg;
     console.log(ok ? '[app-icons] ✓ favicon.svg 与几何一致' : '[app-icons] ✖ favicon.svg 与几何不一致：运行 node web/scripts/app-icons.mjs');
     process.exit(ok ? 0 : 1);
   }

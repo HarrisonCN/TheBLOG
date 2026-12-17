@@ -15,7 +15,7 @@
  */
 import { cpSync, mkdirSync, readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'vite';
 import { createHash } from 'node:crypto';
 import { fetchAllPosts, isStrict, verifyCounts } from './prerender-lib.mjs';
@@ -31,7 +31,7 @@ const FIXTURE_POSTS = Number(process.env.DEMO_FIXTURE_POSTS ?? 0) || 0;
 const fail = (msg) => {
   console.error(`\n[prerender] ✖ 严格模式失败：${msg}\n`);
   if (existsSync(ssrOut)) rmSync(ssrOut, { recursive: true, force: true });
-  process.exit(1);
+  throw new Error('Prerender failed: ' + msg);
 };
 const loud = (msg) => console.warn(`\n${'!'.repeat(72)}\n[prerender] ⚠ ${msg}\n[prerender] ⚠ 宽松模式（仅本地开发）：生成空壳 / 跳过失败页，构建不会失败。\n[prerender] ⚠ 正式构建请设置 PRERENDER_STRICT=1（或 NODE_ENV=production / --strict）。\n${'!'.repeat(72)}\n`);
 console.log(`[prerender] 模式：${STRICT ? '严格（任何失败都会让构建失败）' : '宽松（本地开发）'}${DEMO ? '，演示版' : ''}${FIXTURE_POSTS ? `，夹具文章 ${FIXTURE_POSTS} 篇` : ''}`);
@@ -52,13 +52,13 @@ await build({
     rollupOptions: { input: { render: join(root, 'src/render.ts'), agent: join(root, 'src/agent-files.ts'), ...(DEMO ? { mock: join(root, 'src/demo/mock-api.ts') } : {}) } },
   },
 });
-const R = await import(join(ssrOut, 'render.js'));
+const R = await import(pathToFileURL(join(ssrOut, 'render.js')).href);
 /** 1.65：robots.txt / llms.txt / Markdown 副本 */
-const A = await import(join(ssrOut, 'agent.js'));
+const A = await import(pathToFileURL(join(ssrOut, 'agent.js')).href);
 R.setBasePath(BASE);
 // 1.60：内容栏目视图按路由懒加载（浏览器里按需 import()）；预渲染一次全部加载，之后 renderRoute 同步渲染任何路由
 await R.loadAllRouteViews();
-const backend = DEMO ? new (await import(join(ssrOut, 'mock.js'))).DemoBackend({ base: BASE, fixturePosts: FIXTURE_POSTS }) : null;
+const backend = DEMO ? new (await import(pathToFileURL(join(ssrOut, 'mock.js')).href)).DemoBackend({ base: BASE, fixturePosts: FIXTURE_POSTS }) : null;
 
 async function get(path) {
   if (backend) {

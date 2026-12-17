@@ -32,7 +32,7 @@ rmSync(join(root, '.e2e'), { recursive: true, force: true });
 mkdirSync(state, { recursive: true });
 
 step('应用 D1 迁移（本地）');
-execFileSync('npx', ['wrangler', 'd1', 'migrations', 'apply', 'blog', '--local', '--persist-to', state], { cwd: workerDir, env, stdio: 'pipe' });
+execFileSync(process.execPath, [join(root, 'node_modules/wrangler/bin/wrangler.js'), 'd1', 'migrations', 'apply', 'blog', '--local', '--persist-to', state], { cwd: workerDir, env, stdio: 'pipe' });
 
 const salt = randomBytes(16);
 const pwHash = `pbkdf2$100000$${salt.toString('base64')}$${pbkdf2Sync(PASSWORD, salt, 100_000, 32, 'sha256').toString('base64')}`;
@@ -44,7 +44,7 @@ const vars = {
 };
 
 step(`启动 wrangler dev :${PORT}`);
-const dev = spawn('npx', ['wrangler', 'dev', '--port', String(PORT), '--ip', '127.0.0.1', '--persist-to', state, ...Object.entries(vars).flatMap(([k, v]) => ['--var', `${k}:${v}`])], {
+const dev = spawn(process.execPath, [join(root, 'node_modules/wrangler/bin/wrangler.js'), 'dev', '--port', String(PORT), '--ip', '127.0.0.1', '--persist-to', state, ...Object.entries(vars).flatMap(([k, v]) => ['--var', `${k}:${v}`])], {
   cwd: workerDir,
   env,
   stdio: ['ignore', 'pipe', 'pipe'],

@@ -30,7 +30,7 @@ if (!reason) {
 }
 const acc = process.env.CLOUDFLARE_ACCOUNT_ID;
 const lines = [`| mode | ${execute ? '**EXECUTE**' : 'dry run（加 --execute 才会执行）'} |`, `| reason | ${reason.replace(/\|/g, '/')} |`];
-const wrangler = (args) => execFileSync('npx', ['wrangler', ...args], { cwd: join(repo, 'worker'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, CI: '1', WRANGLER_SEND_METRICS: 'false' } });
+const wrangler = (args) => execFileSync(process.execPath, [join(repo, 'node_modules/wrangler/bin/wrangler.js'), ...args], { cwd: join(repo, 'worker'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, CI: '1', WRANGLER_SEND_METRICS: 'false' } });
 
 if (target === 'worker' || target === 'both') {
   let current = '';

@@ -155,7 +155,21 @@ describe('prerender.mjs：严格 / 宽松', () => {
     writeFileSync(join(dist, 'index.html'), template);
     const child = spawn(process.execPath, ['scripts/prerender.mjs', ...args], {
       cwd: webRoot,
-      env: { PATH: process.env.PATH ?? '', HOME: process.env.HOME ?? '', PRERENDER_DIST: dist, PRERENDER_SSR_OUT: ssr, ...env },
+      env: {
+      ...process.env,
+      NODE_ENV: '',
+      BLOG_API_URL: '',
+      BLOG_SITE_URL: '',
+      BLOG_BASE: '',
+      VITE_API_BASE: '',
+      PRERENDER_STRICT: '',
+      DEMO_FIXTURE_POSTS: '',
+      PRERENDER_DIST: dist,
+      PRERENDER_SSR_OUT: ssr,
+      NO_PROXY: '127.0.0.1,localhost',
+      no_proxy: '127.0.0.1,localhost',
+      ...env,
+    },
     });
     let out = '';
     child.stdout.on('data', (d) => (out += d));
@@ -187,24 +201,24 @@ describe('prerender.mjs：严格 / 宽松', () => {
   }, 150_000);
   it('严格 + API 不可达 → 构建失败', async () => {
     const r = await run({ BLOG_API_URL: 'http://127.0.0.1:9' }, ['--strict']);
-    expect(r.code).toBe(1);
+    expect(r.code, r.out).toBe(1);
     expect(r.out).toContain('严格模式失败');
   }, 150_000);
   it('严格 + 数量对不上（total 多报）→ 构建失败', async () => {
     mode = 'short';
     const r = await run({ BLOG_API_URL: `http://127.0.0.1:${port}`, NODE_ENV: 'production' });
-    expect(r.code).toBe(1);
+    expect(r.code, r.out).toBe(1);
     expect(r.out).toMatch(/数量不一致/);
   }, 150_000);
   it('严格 + 某篇文章页失败 → 构建失败', async () => {
     mode = 'post500';
     const r = await run({ BLOG_API_URL: `http://127.0.0.1:${port}`, PRERENDER_STRICT: '1' });
-    expect(r.code).toBe(1);
+    expect(r.code, r.out).toBe(1);
     expect(r.out).toContain('fixture-123');
   }, 150_000);
   it('严格 + 没有 BLOG_API_URL → 构建失败', async () => {
     const r = await run({ PRERENDER_STRICT: '1' });
-    expect(r.code).toBe(1);
+    expect(r.code, r.out).toBe(1);
   }, 150_000);
   it('宽松（本地开发）+ API 不可达 → 空壳 + 大声警告，构建成功', async () => {
     const r = await run({ BLOG_API_URL: 'http://127.0.0.1:9' });

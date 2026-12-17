@@ -10,6 +10,7 @@ import type { AddressInfo } from 'node:net';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import * as core from '@blog/core/ops-core';
 import { EXPECTED_MIGRATION as LATEST } from '../src/version';
 
@@ -29,12 +30,12 @@ function run(script: string, args: string[], extraEnv: Record<string, string> = 
   });
 }
 const d1 = (persist: string, sql: string) => {
-  const out = execFileSync('npx', ['wrangler', 'd1', 'execute', 'blog', '--local', '--persist-to', persist, '--json', '--command', sql], { cwd: join(repo, 'worker'), env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  const out = execFileSync(process.execPath, [join(repo, 'node_modules/wrangler/bin/wrangler.js'), 'd1', 'execute', 'blog', '--local', '--persist-to', persist, '--json', '--command', sql], { cwd: join(repo, 'worker'), env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
   return JSON.parse(out.slice(out.indexOf('[')))[0].results as Record<string, unknown>[];
 };
 
 beforeAll(async () => {
-  lib = await import(LIB);
+  lib = await import(pathToFileURL(LIB).href);
 });
 afterAll(() => rmSync(tmp, { recursive: true, force: true }));
 
@@ -78,7 +79,7 @@ describe('恢复演练（本地 D1）', () => {
   const dst = join(tmp, 'dst-db');
   const out = join(tmp, 'backups');
   it('迁移 + 种子 → 备份 → 恢复到空库 → 表 / 行数 / 迁移级别一致；完整性检查通过', async () => {
-    execFileSync('npx', ['wrangler', 'd1', 'migrations', 'apply', 'blog', '--local', '--persist-to', src], { cwd: join(repo, 'worker'), env, stdio: 'pipe' });
+    execFileSync(process.execPath, [join(repo, 'node_modules/wrangler/bin/wrangler.js'), 'd1', 'migrations', 'apply', 'blog', '--local', '--persist-to', src], { cwd: join(repo, 'worker'), env, stdio: 'pipe' });
     d1(src, "INSERT INTO error_events (source, kind, message, fingerprint, first_seen, last_seen) VALUES ('worker', 'drill', '恢复演练 ''引号'' 与 emoji 📷', 'drill', '2026-10-11T00:00:00Z', '2026-10-11T00:00:00Z')");
     const b = await run('backup.mjs', ['--local', '--persist-to', src, '--out', out], { GITHUB_STEP_SUMMARY: join(tmp, 'sum-backup.md') });
     expect(b.code, b.err).toBe(0);

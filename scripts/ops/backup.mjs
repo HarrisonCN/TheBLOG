@@ -30,7 +30,7 @@ const stamp = new Date().toISOString().replace(/[:.]/g, '-').replace(/-\d{3}Z$/,
 mkdirSync(out, { recursive: true });
 
 const wrangler = (args, opts = {}) =>
-  execFileSync('npx', ['wrangler', ...args], { cwd: worker, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, CI: '1', WRANGLER_SEND_METRICS: 'false' }, maxBuffer: 256 * 1024 * 1024, ...opts });
+  execFileSync(process.execPath, [join(repo, 'node_modules/wrangler/bin/wrangler.js'), ...args], { cwd: worker, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, CI: '1', WRANGLER_SEND_METRICS: 'false' }, maxBuffer: 256 * 1024 * 1024, ...opts });
 
 // ---------------------------------------------------------------- 1) D1 导出
 const sqlPath = join(out, `d1-${db}-${stamp}.sql`);
@@ -42,7 +42,7 @@ if (!remote && a['persist-to']) {
   tmpCfg = mkdtempSync(join(tmpdir(), 'blog-backup-cfg-'));
   copyFileSync(join(worker, 'wrangler.jsonc'), join(tmpCfg, 'wrangler.jsonc'));
   mkdirSync(join(tmpCfg, '.wrangler'), { recursive: true });
-  symlinkSync(resolve(String(a['persist-to'])), join(tmpCfg, '.wrangler', 'state'), 'dir');
+  symlinkSync(resolve(String(a['persist-to'])), join(tmpCfg, '.wrangler', 'state'), process.platform === 'win32' ? 'junction' : 'dir');
   target = ['--local', '--config', join(tmpCfg, 'wrangler.jsonc')];
 }
 try {

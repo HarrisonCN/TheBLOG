@@ -12,7 +12,7 @@ import type { Env } from '../src/env';
 
 const SRC = pjoin(__dirname, '../src');
 const files = readdirSync(SRC).filter((f) => f.endsWith('.ts'));
-const read = (f: string) => readFileSync(pjoin(SRC, f), 'utf8');
+const read = (f: string) => readFileSync(pjoin(SRC, f), 'utf8').replace(/\r\n/g, '\n');
 
 /** 从 routeAdmin* / routeAiStudioAdmin 函数体与 index.ts 的后台分支里收集静态子路由 */
 export function adminRoutes(): string[] {

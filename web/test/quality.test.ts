@@ -106,7 +106,7 @@ describe('使用指南 /guide/', () => {
 
 describe('浏览器矩阵与质量文档', () => {
   it('CI 有 browser 任务：chromium / firefox / webkit，跑 browser-e2e 与性能预算', () => {
-    const ci = read('.github/workflows/ci.yml');
+    const ci = read('.github/workflows/ci.yml').replace(/\r\n/g, '\n');
     expect(ci).toMatch(/\n  browser:\n/);
     for (const b of ['chromium', 'firefox', 'webkit']) expect(ci).toContain(b);
     expect(ci).toContain('scripts/browser-e2e.mjs');
