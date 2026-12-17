@@ -719,7 +719,9 @@ usa-festival-banner .usa-fb-bat {
 .photo { border-radius: 16px; }
 .pager__num { border-radius: 10px; background: var(--tile); border: 1px solid var(--hairline); box-shadow: none; }
 .pager__num[aria-current="page"] { background: var(--accent); color: #fff; border-color: var(--accent); }
-usa-pagination { --usa-accent: var(--accent); --usa-pg-c: var(--accent); }
+/* 1.93：组件自带的 CSS 在元素上写了紫色默认值，用 :root 前缀压过去，统一成站点的钴蓝 */
+:root usa-pagination { --usa-accent: var(--accent); --usa-pg-c: var(--accent); }
+:root usa-date-picker { --usa-dp-c: var(--accent); }
 .search__panel { border-radius: 18px; }
 .search mark { color: var(--accent); }
 .ctxmenu { border-radius: 14px; }

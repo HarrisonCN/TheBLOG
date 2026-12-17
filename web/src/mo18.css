@@ -1,0 +1,73 @@
+/* 1.93 · Motionary 18 全站点缀（mo18.ts）的样式。跟着 mo18 按需加载，不进首屏。
+   配色只用一种强调色：冰蓝（#cfe6ff / #7cc4ff）到钴蓝（#2563eb / #1d4ed8）。 */
+
+/* 首页轮播：透明玻璃「阅读全文」 */
+.mo18-cta { margin-top: 0.4rem; --usa-glass-ink: #fff; }
+
+/* 个人卡滚动数字：沿用原来 <b> 的字号 */
+.pc__stats mo-odometer { display: inline-block; font-size: 1.12rem; font-weight: 700; color: var(--heading); line-height: 1.2; }
+
+/* 首页侧栏：MCP 写作台 */
+.mo18-mcp-beam { display: block; margin-bottom: var(--gap, 16px); }
+.mo18-mcp-beam > .usa-beam { --pad: 2px; background: transparent; box-shadow: none; }
+.mo18-mcp { margin: 0; display: grid; gap: 0.7rem; border-color: transparent; }
+.mo18-mcp__head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.mo18-mcp__head .sec-head__title { margin: 0; }
+.mo18-mcp__lede, .mo18-mcp__note { margin: 0; color: var(--muted); }
+.mo18-mcp__note { font-size: 0.74rem; }
+.mo18-mcp__run { --usa-agent-run-accent: var(--accent); display: block; max-width: 100%; }
+.mo18-mcp mo-pixel-status { --usa-pixel-status-accent: var(--accent); --usa-pixel-status-ink: var(--muted); flex: none; }
+
+/* 文章页文末：读完放烟花 */
+.mo18-done { display: grid; justify-items: center; gap: 0.6rem; margin: 2.4rem auto 0.6rem; padding: 1.4rem 1rem; border-top: 1px solid var(--hairline); text-align: center; }
+.mo18-done__t { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.mo18-done mo-celebrate { --usa-celebrate-button: var(--accent); }
+
+/* 归档页头部：写作热力图 */
+.head-tile:has(.mo18-side) { grid-template-columns: minmax(0, 1fr) minmax(0, auto); column-gap: 2rem; align-items: end; }
+.head-tile:has(.mo18-side) > .head-tile__body { grid-column: 1; }
+.mo18-side { grid-column: 2; grid-row: 1 / span 9; align-self: center; }
+.mo18-heat { display: grid; gap: 0.4rem; overflow-x: auto; max-width: 100%; }
+.mo18-heat__t { margin: 0; color: var(--muted); }
+
+/* 标签页头部：浮动标签云 */
+.mo18-cloud { display: block; width: min(520px, 100%); color: var(--accent); }
+
+/* 404：小兔子 + 玻璃按钮 */
+.mo18-bunny { display: block; margin: 0 auto 0.6rem; }
+.mo18-home { margin-top: 0.8rem; }
+
+/* 关于页：地球 + 动效橱窗 */
+.mo18-globe { position: absolute; right: clamp(1rem, 4vw, 2.4rem); top: 50%; translate: 0 -50%; pointer-events: none; }
+.head-tile:has(.mo18-globe) { position: relative; }
+.mo18-shelf-wrap { margin-top: var(--gap, 16px); }
+.mo18-shelf { display: grid; gap: 1.2rem; }
+.mo18-shelf__head .sec-head__title { margin: 0 0 0.2rem; }
+.mo18-shelf__head p { margin: 0; color: var(--muted); }
+.mo18-shelf__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
+.mo18-shelf__grid figure { margin: 0; display: grid; justify-items: center; align-content: center; gap: 0.6rem; min-height: 150px; padding: 1rem 0.6rem; border-radius: 16px; background: color-mix(in srgb, var(--accent) 4%, var(--tile)); border: 1px solid var(--hairline); }
+.mo18-shelf__grid figcaption { font-size: 0.76rem; color: var(--muted); }
+.mo18-shelf__grid mo-tick-gauge { width: 100%; }
+
+/* 页脚：回到顶部 */
+.mo18-foot { display: flex; justify-content: flex-end; margin-bottom: 0.8rem; }
+
+@media (max-width: 900px) {
+  .head-tile:has(.mo18-side) { grid-template-columns: minmax(0, 1fr); }
+  .mo18-side { grid-column: 1; grid-row: auto; margin-bottom: 1rem; }
+}
+@media (max-width: 720px) {
+  .mo18-globe { display: none; }
+  .mo18-foot { justify-content: flex-start; }
+}
+
+/* 动效关掉时（站点设置或系统「减少动态效果」）这些点缀都不会被加上；这里再保险一次 */
+:root[data-motion="off"] .mo18-mcp-beam, :root[data-motion="off"] .mo18-done, :root[data-motion="off"] .mo18-shelf-wrap { display: none; }
+
+/* 动效橱窗里各组件自带的暖色，统一换成冰蓝到钴蓝 */
+.mo18-shelf .usa-tg { --tg-accent: #3b82f6; }
+.mo18-shelf mo-jelly-switch { --js-on: linear-gradient(135deg, #7cc4ff, #2563eb); }
+.mo18-shelf mo-drop-control { --dc-water: #3b82f6; }
+.mo18-shelf mo-line-loop { --usa-line-loop-accent: var(--accent); --usa-line-loop-ink: var(--heading); --usa-line-loop-glass: var(--accent-soft); }
+.mo18-shelf mo-moment-tile { --usa-moment-accent: var(--accent); }
+.mo18-shelf__grid figure:first-child { grid-column: span 2; }

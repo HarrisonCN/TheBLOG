@@ -124,25 +124,25 @@ claude mcp add --transport http blog https://blog.example.com/mcp --header "Auth
 { "mcpServers": { "blog": { "url": "https://blog.example.com/mcp", "headers": { "Authorization": "Bearer blog_xxxxxxxx" } } } }
 ```
 
-## 方式二：经由 mcp-gateway
+## 方式二：经由 Sigilrail（原 mcp-gateway）
 
-[`@winstonsayno/mcp-gateway`](https://www.npmjs.com/package/@winstonsayno/mcp-gateway)（v17，Node ≥ 24）是 Node 服务，不能跑在 Workers 里——把它跑在本机或服务器上，把博客作为 HTTP 上游接入，就能和其他 MCP 服务器一起统一鉴权、限流、审计。
+[Sigilrail](https://www.npmjs.com/package/@winstonsayno/sigilrail)（`@winstonsayno/sigilrail` 18，原名 `@winstonsayno/mcp-gateway`，旧包名仍同步发布；Node ≥ 24）是 Node 服务，不能跑在 Workers 里——把它跑在本机或服务器上，把博客作为 HTTP 上游接入，就能和其他 MCP 服务器一起统一鉴权、限流、审计。
 
 示例配置：[`gateway/gateway.config.yaml`](../gateway/gateway.config.yaml)（config schema `version: 13`，`transport: streamable-http`，`headers.Authorization` 用 `${BLOG_MCP_TOKEN}` 从环境变量注入）。CI 用 Node 24 跑 `validate --strict`。
 
 ```bash
-npx @winstonsayno/mcp-gateway@17 gen-key       # key 给客户端，hash 填进 auth.apiKeys
+npx @winstonsayno/sigilrail@18 gen-key       # key 给客户端，hash 填进 auth.apiKeys
 # 编辑 gateway.config.yaml：servers[0].url 改成你的 https://<域名>/mcp
 export BLOG_MCP_TOKEN=blog_xxxxxxxx            # 博客 token 只留在网关这一侧
-npx @winstonsayno/mcp-gateway@17 validate --strict -c gateway/gateway.config.yaml
-npx @winstonsayno/mcp-gateway@17 start -c gateway/gateway.config.yaml
+npx @winstonsayno/sigilrail@18 validate --strict -c gateway/gateway.config.yaml
+npx @winstonsayno/sigilrail@18 start -c gateway/gateway.config.yaml
 ```
 
-**从 v11 升级**：v17 只读 schema v13，并要求 Node 24。用网关自带的迁移命令（每步留一份 `.bak`，`config rollback` 可撤销）：
+**从 v11 升级**：v17 起只读 schema v13，并要求 Node 24。用网关自带的迁移命令（每步留一份 `.bak`，`config rollback` 可撤销）：
 
 ```bash
-npx @winstonsayno/mcp-gateway@17 config migrate --to v12 --in-place -c gateway/gateway.config.yaml
-npx @winstonsayno/mcp-gateway@17 config migrate --to v13 --in-place -c gateway/gateway.config.yaml
+npx @winstonsayno/sigilrail@18 config migrate --to v12 --in-place -c gateway/gateway.config.yaml
+npx @winstonsayno/sigilrail@18 config migrate --to v13 --in-place -c gateway/gateway.config.yaml
 ```
 
 本仓库的示例迁移时只有 `version` 一行变化。暂时不能升 Node 24：固定 `@winstonsayno/mcp-gateway@v14-lts`（14.9.x 维护线），保留 v12 配置。

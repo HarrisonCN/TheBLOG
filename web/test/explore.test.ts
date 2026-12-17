@@ -78,7 +78,7 @@ describe('explore-core', () => {
     const list = C.newSections();
     // 1.82：1.81（粒子成员卡片）改进的是成员主页，没有新增栏目——登记在 NO_SECTION_RELEASES，不算缺口；别的缺口照样报
     expect(list.map((s) => s.since)).toEqual([...Array.from({ length: 14 }, (_, i) => `1.${67 + i}`), '1.82', '1.83', '1.84', '1.85', '1.86', '1.87', '1.88', '1.89', '1.90']);
-    expect(Object.keys(C.NO_SECTION_RELEASES)).toEqual(['1.81', '1.91']); // 1.91 节日边框与勋章也没有新增栏目
+    expect(Object.keys(C.NO_SECTION_RELEASES)).toEqual(['1.81', '1.91', '1.92', '1.93']); // 1.91 节日边框与勋章、1.92 Claude 连接器、1.93 Motionary 18 全站动效也没有新增栏目
     expect(C.versionGaps(list, Object.keys(C.NO_SECTION_RELEASES))).toEqual({ missing: [], duplicated: [] });
     expect(C.versionGaps(list)).toEqual({ missing: ['1.81'], duplicated: [] });
     for (const v of Object.keys(C.NO_SECTION_RELEASES)) expect(list.some((s) => s.since === v), v).toBe(false);

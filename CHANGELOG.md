@@ -2,6 +2,27 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.93.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.93.0) — 2026-12-17
+
+_L93 · Motionary 18 与 Sigilrail 18_
+
+### 新功能 Features
+
+- **motion:** 1.93 Motionary 18.5 与全站液态玻璃、热力图、标签云等 18 个按需组件 (d5bbc73)
+
+### 测试 Tests
+
+- **mo18:** Motionary 18 全站点缀的纯函数与动效关闭时不加载（L93） (d651344)
+
+### 文档 Docs
+
+- **gateway:** mcp-gateway 改名 Sigilrail，示例配置与 CI 改用 @winstonsayno/sigilrail@18 (606a77d)
+
+### 杂项 Chores
+
+- **release:** 1.93.0 — L93 Motionary 18 与 Sigilrail 18 (3e73a17)
+- **mo18:** 注释与性能预算说明改记为 1.93（1.92 已由 Claude 连接器发布） (9803c4d)
+
 ## [1.92.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.92.0) — 2026-12-17
 
 _L92 · Claude 连接器（MCP OAuth）_

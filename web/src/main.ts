@@ -843,6 +843,18 @@ function afterPaint(page: Page, full: boolean): void {
   applyMotion(rt, site.settings.animation);
   bindPage(page);
   onScroll();
+  scheduleMo18(rt);
+}
+
+/** 1.93：Motionary 18 的全站点缀（mo18.ts），空闲时按需加载，不进首屏 */
+type Mo18 = typeof import('./mo18');
+let mo18: Promise<Mo18> | null = null;
+const loadMo18 = (): Promise<Mo18> => (mo18 ??= import('./mo18'));
+function scheduleMo18(rt: HTMLElement): void {
+  if (document.documentElement.dataset.motion === 'off') return;
+  const run = () => void loadMo18().then((m) => rt.isConnected && m.enhance(rt, site)).catch((err: unknown) => console.warn('[mo18]', err));
+  if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 1500 });
+  else setTimeout(run, 300);
 }
 
 function updateNavCurrent(route: Route): void {
@@ -1273,6 +1285,9 @@ export async function notify(msg: string, type: 'success' | 'error' | 'info' | '
   if (msg === lastToast.msg && now - lastToast.at < 1500) return;
   lastToast.msg = msg;
   lastToast.at = now;
+  const duration = type === 'error' || type === 'warning' ? 5000 : 2800;
+  // 1.93：先用 Motionary 18 的液态玻璃提示，600ms 内没准备好就用原来的提示
+  if (await loadMo18().then((m) => m.glassNotify(msg, type, duration)).catch(() => false)) return;
   const { toast } = await loadFeedback();
   const h = toast(msg, { type, duration: type === 'error' || type === 'warning' ? 5000 : 2800 } as never);
   upgradeToastIcon(h?.element ?? null, type);
