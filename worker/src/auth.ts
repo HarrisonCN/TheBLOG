@@ -46,7 +46,7 @@ function requireSecrets(env: Env, ...names: (keyof Env)[]): void {
   }
 }
 
-async function checkRateLimit(env: Env, ip: string, now: number): Promise<void> {
+export async function checkRateLimit(env: Env, ip: string, now: number): Promise<void> {
   const row = await env.DB.prepare('SELECT failures, window_start FROM login_attempts WHERE ip = ?').bind(ip).first<{ failures: number; window_start: number }>();
   if (row && now - row.window_start < LOGIN_WINDOW_SECONDS && row.failures >= LOGIN_MAX_FAILURES) {
     const retry = LOGIN_WINDOW_SECONDS - (now - row.window_start);
@@ -54,7 +54,7 @@ async function checkRateLimit(env: Env, ip: string, now: number): Promise<void> 
   }
 }
 
-async function recordFailure(env: Env, ip: string, now: number): Promise<void> {
+export async function recordFailure(env: Env, ip: string, now: number): Promise<void> {
   await env.DB.prepare(
     `INSERT INTO login_attempts (ip, failures, window_start) VALUES (?, 1, ?)
      ON CONFLICT(ip) DO UPDATE SET

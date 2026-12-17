@@ -817,7 +817,8 @@ export async function tokenAudit(req: Request, env: Env) {
   const { results } = await env.DB.prepare('SELECT a.id, a.token_id AS tokenId, t.name AS tokenName, a.method, a.tool, a.ok, a.code, a.created_at AS createdAt FROM mcp_audit a LEFT JOIN mcp_tokens t ON t.id = a.token_id WHERE a.member_id = ? ORDER BY a.id DESC LIMIT 50').bind(me.id).all();
   return { audit: results.map((r) => ({ ...r, ok: !!(r as { ok: number }).ok })) };
 }
-export interface McpAuth { scope: McpScope; memberId: number | null; tokenId: number | null }
+/** grantId：1.92 起，经 OAuth（Claude 连接器等）授权的站长连接；tokenId / memberId 为 null。 */
+export interface McpAuth { scope: McpScope; memberId: number | null; tokenId: number | null; grantId?: number }
 /** /mcp 鉴权：会员令牌（mcp_…）→ 按作用域；环境变量里的站长令牌 → admin。返回 null = 无效。 */
 export async function verifyMcpToken(req: Request, env: Env): Promise<McpAuth | null> {
   const m = /^Bearer\s+(mcp_[A-Za-z0-9_-]{32,64})$/i.exec(req.headers.get('authorization') ?? '');
@@ -834,6 +835,10 @@ export async function verifyMcpToken(req: Request, env: Env): Promise<McpAuth | 
   return { scope: effective, memberId: row.member_id, tokenId: row.id };
 }
 export async function auditMcp(env: Env, auth: McpAuth, method: string, tool: string, ok: boolean, code: string): Promise<void> {
+  if (auth.grantId) {
+    await env.DB.prepare('INSERT INTO oauth_audit (grant_id, method, tool, ok, code, created_at) VALUES (?, ?, ?, ?, ?, ?)').bind(auth.grantId, method, tool, ok ? 1 : 0, code.slice(0, 60), Math.floor(Date.now() / 1000)).run();
+    return;
+  }
   if (auth.tokenId === null) return;
   await env.DB.prepare('INSERT INTO mcp_audit (token_id, member_id, method, tool, ok, code, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(auth.tokenId, auth.memberId, method, tool, ok ? 1 : 0, code, nowIso()).run();
 }

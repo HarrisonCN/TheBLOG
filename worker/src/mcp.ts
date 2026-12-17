@@ -392,7 +392,8 @@ async function extensionMethod(env: Env, method: unknown, params: any, ctx: McpC
 
 function instructionsFor(ctx: McpCtx): string {
   return ctx.scope === 'admin'
-    ? '这是 Winston 个人博客的管理接口。文章用 slug 标识；create_post 默认存为草稿，确认后用 publish_post 发布。正文为 Markdown。'
+    ? '这是 Winston 个人博客的管理接口。文章用 slug 标识；create_post 默认存为草稿，确认后用 publish_post 发布。正文为 Markdown。' +
+        (ctx.grantId ? '你是通过 OAuth 连接器（例如 Claude）接入的：发布或撤回文章、删除内容、给读者或会员发消息、改站点设置之前，先把要做的事和全文告诉 Winston，等他明确同意再调用。' : '')
     : `这是 Winston 个人博客的 MCP 接口，当前令牌权限：${SCOPE_LABEL[ctx.scope]}（${ctx.scope}）。tools/list 只列出这个令牌能用的工具；作者工具只能操作令牌所属会员自己的作品，create_my_work 默认存为草稿。`;
 }
 

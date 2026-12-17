@@ -114,6 +114,8 @@ const PRIVACY_BOOLS = ['discoverable', 'showFollows', 'readReceipts', 'showPrese
 
 export class MockSecurity {
   constructor(private h: SecurityHost) {}
+  /** 1.92 演示：示例 MCP 授权是否已被撤销 */
+  private oauthRevoked = false;
   private sec = () => Math.floor(this.h.now().getTime() / 1000);
   private st = () => this.h.state();
 
@@ -534,8 +536,19 @@ export class MockSecurity {
     return true;
   }
   async routeAdmin(m: string, sub: string, q: URLSearchParams, body: unknown): Promise<R | null> {
-    if (!sub.startsWith('/security/')) return null;
     const ok = (b: unknown): R => ({ status: 200, body: b });
+    // 1.92 已连接的 MCP 应用（演示：一条示例授权，撤销只在这个浏览器里生效）
+    if (sub === '/oauth/grants' && m === 'GET') {
+      const now = this.sec();
+      const grants = this.oauthRevoked ? [] : [{ id: 1, clientName: 'Claude', clientKind: 'dcr', redirectHost: 'claude.ai', scope: 'admin', scopeLabel: '站长（全部工具）', createdAt: now - 3 * 86_400, lastUsedAt: now - 1800, refreshExpiresAt: now + 30 * 86_400, active: true, revokedAt: null, revokedReason: '', calls: 42 }];
+      return ok({ grants, endpoint: typeof location === 'undefined' ? null : `${location.origin}/mcp`, demo: true });
+    }
+    if ((/^\/oauth\/grants\/\d+$/.test(sub) && m === 'DELETE') || (sub === '/oauth/grants/revoke-all' && m === 'POST')) {
+      const revoked = !this.oauthRevoked;
+      this.oauthRevoked = true;
+      return ok(sub.endsWith('revoke-all') ? { ok: true, revoked: revoked ? 1 : 0 } : { ok: true, revoked });
+    }
+    if (!sub.startsWith('/security/')) return null;
     const code = () => String((body as { code?: unknown } | null)?.code ?? '');
     const t = this.st().totp;
     if (sub === '/security/2fa' && m === 'GET') return ok({ enabled: !!t.enabledAt, enabledAt: t.enabledAt, pending: !!t.pending && !t.enabledAt, recoveryRemaining: t.enabledAt ? t.recovery.length : 0, ...this.events(null, q), demo: true });

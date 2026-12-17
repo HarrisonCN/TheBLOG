@@ -74,6 +74,7 @@ import { MCP_LIMITS } from '@blog/core/open-core';
 import { reportUnhandled, routeAdminOps, routeOps, scheduledOps } from './ops';
 import { routeAdminEditor, routeEditorPublic, scheduledEditor } from './editor';
 import { adminAudit, adminTotpEnabled, handleSecondFactor, routeAdminSecurity, routeSecurity, scheduledSecurity } from './security';
+import { bearerChallenge, routeAdminOAuth, routeOAuth, scheduledOAuth, verifyOAuthToken } from './oauth';
 export { DmHub } from './dm-hub';
 
 const PUBLIC_CACHE = { 'cache-control': 'public, max-age=30, s-maxage=60' };
@@ -93,8 +94,17 @@ function pageParams(url: URL, schema: z.ZodType<ListQuery>): { cursor: PageCurso
 
 function corsHeaders(req: Request, env: Env, path: string): Record<string, string> {
   const origin = req.headers.get('origin');
+  // 1.92 OAuth：元数据 / 令牌 / 注册 / 撤销接口给任何来源（不带凭据；浏览器里的 MCP 客户端也要能走 OAuth）。授权页不开 CORS。
+  if (path.startsWith('/.well-known/oauth-') || path === '/api/oauth/token' || path === '/api/oauth/register' || path === '/api/oauth/revoke') {
+    return {
+      'access-control-allow-origin': '*',
+      'access-control-allow-headers': 'content-type, authorization, mcp-protocol-version',
+      'access-control-allow-methods': 'GET, POST, OPTIONS',
+      'access-control-max-age': '600',
+    };
+  }
   // 公开只读接口：任何来源可读，不带凭据
-  if (req.method === 'GET' && path.startsWith('/api/') && !path.startsWith('/api/admin') && !path.startsWith('/api/auth')) {
+  if (req.method === 'GET' && path.startsWith('/api/') && !path.startsWith('/api/admin') && !path.startsWith('/api/auth') && !path.startsWith('/api/oauth')) {
     return { 'access-control-allow-origin': '*' };
   }
   if (origin && allowedOrigins(env).includes(origin)) {
@@ -120,15 +130,31 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
   const m = req.method;
   let match: RegExpExecArray | null;
 
+  // ---------- 1.92 MCP OAuth：授权服务器元数据 / 授权页 / 令牌 / 注册 / 撤销 ----------
+  if (path.startsWith('/.well-known/oauth-') || path.startsWith('/api/oauth/')) {
+    const oa = await routeOAuth(req, env, path, url);
+    if (oa) return oa;
+  }
+
   // ---------- MCP ----------
   if (path === '/mcp') {
     checkOrigin(req, env); // 防 DNS rebinding
     // 站长环境令牌 = admin；L20 会员分层令牌（mcp_…）= 令牌的作用域，按令牌限流
     if (await verifyBearer(req, env)) return handleMcp(req, env);
-    const auth = await verifyMcpToken(req, env);
-    if (!auth) throw new HttpError(401, 'unauthorized', '需要有效的 Bearer token', { 'www-authenticate': 'Bearer realm="blog-mcp"' });
-    await rateLimit(env, 'mcp', String(auth.tokenId), MCP_LIMITS.callsPerMinute, 60, 'MCP 调用太频繁，请稍后再试');
-    return handleMcp(req, env, auth);
+    const member = await verifyMcpToken(req, env);
+    if (member) {
+      await rateLimit(env, 'mcp', String(member.tokenId), MCP_LIMITS.callsPerMinute, 60, 'MCP 调用太频繁，请稍后再试');
+      return handleMcp(req, env, member);
+    }
+    // 1.92：OAuth 访问令牌（Claude 连接器等），按授权限流
+    const oauth = await verifyOAuthToken(req, env, url);
+    if (oauth) {
+      await rateLimit(env, 'mcp', `oauth-${oauth.grantId}`, MCP_LIMITS.callsPerMinute, 60, 'MCP 调用太频繁，请稍后再试');
+      return handleMcp(req, env, oauth);
+    }
+    // 401 + RFC 9728 的 resource_metadata：MCP 客户端据此发现授权服务器并发起 OAuth
+    const hadToken = /^Bearer\s+\S/i.test(req.headers.get('authorization') ?? '');
+    throw new HttpError(401, 'unauthorized', '需要有效的 Bearer token', { 'www-authenticate': bearerChallenge(url, hadToken ? 'invalid_token' : undefined) });
   }
 
   // ---------- L20 开放网络：Webmention / 订阅源 / 开放接口 / h-entry 页面 / 退订 ----------
@@ -519,6 +545,9 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
     const edAdmin = await routeAdminEditor(req, env, sub, url, () => readJson(req, 512 * 1024));
     if (edAdmin) return edAdmin;
     // L22 管理员二次验证
+    // 1.92 已连接的 MCP 应用（OAuth 授权）：列表 / 撤销
+    const oauthAdmin = await routeAdminOAuth(req, env, sub, url);
+    if (oauthAdmin) return oauthAdmin;
     const secAdmin = await routeAdminSecurity(req, env, sub, url, () => readJson(req, 4096));
     if (secAdmin) return secAdmin;
     if (sub === '/posts' && m === 'GET') {
@@ -601,6 +630,6 @@ export default {
   // L22：security = 清理过期 challenge / 超期安全记录 + 清除冷静期已满的注销账号
   // L21：每次触发先记录健康检查，再跑各个任务；每个任务的最近一次运行写进 ops_runs（状态页显示）
   async scheduled(_c: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
-    ctx.waitUntil(scheduledOps(env, { open: () => scheduledOpen(env), security: () => scheduledSecurity(env), editor: () => scheduledEditor(env), webhooks: () => scheduledWebhooks(env) }));
+    ctx.waitUntil(scheduledOps(env, { open: () => scheduledOpen(env), security: async () => { const r = await scheduledSecurity(env); await scheduledOAuth(env); return r; }, editor: () => scheduledEditor(env), webhooks: () => scheduledWebhooks(env) }));
   },
 } satisfies ExportedHandler<Env>;

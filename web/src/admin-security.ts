@@ -14,6 +14,22 @@ interface Host {
   msg: (text: string, err?: boolean) => void;
   errText: (err: unknown) => string;
 }
+/** 1.92 已连接的 MCP 应用（OAuth 授权，例如 Claude 连接器） */
+interface Grant { id: number; clientName: string; clientKind: 'dcr' | 'cimd' | null; redirectHost: string; scope: string; scopeLabel: string; createdAt: number; lastUsedAt: number | null; active: boolean; revokedAt: number | null; revokedReason?: string; calls: number }
+interface Grants { grants: Grant[]; endpoint: string | null; demo?: boolean }
+const REVOKED: Record<string, string> = { admin: '你撤销的', admin_all: '你撤销的', client: '应用自己断开', code_reuse: '授权码被重复使用，已自动撤销', refresh_reuse: '刷新令牌被重复使用，已自动撤销' };
+export function grantsHtml(g: Grants | null): string {
+  if (!g) return '';
+  const act = g.grants.filter((x) => x.active);
+  const old = g.grants.filter((x) => !x.active).slice(0, 5);
+  const row = (x: Grant) =>
+    `<li><b>${e(x.clientName)}</b><span class="muted small">返回 ${e(x.redirectHost)} · ${e(x.scopeLabel)} · 授权于 ${e(fmt(x.createdAt))}${x.lastUsedAt ? ` · 最近使用 ${e(fmt(x.lastUsedAt))}` : ''} · 调用 ${x.calls} 次${x.active ? '' : ` · ${e(REVOKED[x.revokedReason ?? ''] ?? '已失效')}`}</span>${x.active ? `<button class="btn btn--danger btn--sm" type="button" data-sec="oauth-revoke" data-id="${x.id}">${icon('close')}撤销</button>` : ''}</li>`;
+  return `<h3 class="adm-sec-h3">已连接的 AI 应用（MCP）</h3>
+<p class="muted small">Claude 等应用通过「连接器」接入时，要你在授权页输入后台密码（开了二次验证还要验证码）才会出现在这里。撤销后它立刻断开，需要重新授权才能再连。${g.endpoint ? `连接地址：<code>${e(g.endpoint)}</code>` : ''}</p>
+${act.length ? `<ul class="adm-sec-evs">${act.map(row).join('')}</ul>${act.length > 1 ? `<button class="btn btn--soft btn--sm" type="button" data-sec="oauth-revoke-all">${icon('close')}全部撤销</button>` : ''}` : '<p class="muted">还没有连接任何应用。</p>'}
+${old.length ? `<details><summary class="muted small">最近断开的 ${old.length} 个</summary><ul class="adm-sec-evs">${old.map(row).join('')}</ul></details>` : ''}`;
+}
+
 interface Status { enabled: boolean; enabledAt: number | null; pending: boolean; recoveryRemaining: number; events: EventItem[]; nextBefore: number | null; demo?: boolean }
 
 /** 二维码 → SVG（每个模块 1 个单位，路径合并成一条；带白底，深色模式下也能被扫描） */
@@ -36,7 +52,8 @@ export async function mountAdminSecurity(box: HTMLElement, h: Host): Promise<voi
   let setup: { secret: string; otpauth: string } | null = null;
   let codes: string[] | null = null;
   const render = async () => {
-    const s = await h.fetch<Status>('/api/admin/security/2fa?limit=20');
+    // 旧版 Worker 没有 /api/admin/oauth：拿不到就不显示这一块
+    const [s, grants] = await Promise.all([h.fetch<Status>('/api/admin/security/2fa?limit=20'), h.fetch<Grants>('/api/admin/oauth/grants').catch(() => null)]);
     const evs = s.events.length
       ? `<ul class="adm-sec-evs">${s.events.map((v) => `<li><b>${e(eventText(v))}</b><span class="muted small">${e(fmt(v.createdAt))}${v.device ? ` · ${e(v.device)}` : ''}</span></li>`).join('')}</ul>`
       : '<p class="muted">还没有后台安全记录。</p>';
@@ -56,7 +73,7 @@ ${codes ? codesHtml(codes) : ''}
       main = `<p class="adm-sec-state">${icon('lock')}<span>二次验证未开启。开启后，就算后台密码泄露，没有你的手机也登录不了。</span></p>
 <button class="btn btn--primary btn--sm" type="button" data-sec="setup">${icon('plus')}开启二次验证</button>`;
     }
-    box.innerHTML = `<h2 class="adm-sec-h">${icon('lock')}管理员二次验证（TOTP）</h2>${main}${s.demo ? '<p class="muted small">演示站：密钥只保存在这个浏览器里；真实站点用服务器端密钥派生的加密密钥加密后存进 D1。</p>' : ''}<h3 class="adm-sec-h3">后台安全记录</h3>${evs}`;
+    box.innerHTML = `<h2 class="adm-sec-h">${icon('lock')}管理员二次验证（TOTP）</h2>${main}${s.demo ? '<p class="muted small">演示站：密钥只保存在这个浏览器里；真实站点用服务器端密钥派生的加密密钥加密后存进 D1。</p>' : ''}${grantsHtml(grants)}<h3 class="adm-sec-h3">后台安全记录</h3>${evs}`;
     box.setAttribute('aria-busy', 'false');
   };
   const run = async (fn: () => Promise<void>, focusSel?: string) => {
@@ -77,6 +94,18 @@ ${codes ? codesHtml(codes) : ''}
         setup = await h.fetch('/api/admin/security/2fa/setup', { method: 'POST', body: '{}' });
       }, '#sec-on');
     if (a === 'copy-key' && setup) void navigator.clipboard?.writeText(setup.secret).then(() => h.msg('已复制密钥'), () => h.msg('复制失败，请手动选择', true));
+    if (a === 'oauth-revoke')
+      void run(async () => {
+        if (!confirm('撤销这个应用的连接？它会立刻断开。')) return;
+        await h.fetch(`/api/admin/oauth/grants/${Number(b.dataset.id)}`, { method: 'DELETE' });
+        h.msg('已撤销');
+      });
+    if (a === 'oauth-revoke-all')
+      void run(async () => {
+        if (!confirm('撤销所有已连接的 AI 应用？')) return;
+        await h.fetch('/api/admin/oauth/grants/revoke-all', { method: 'POST', body: '{}' });
+        h.msg('已全部撤销');
+      });
     if (a === 'copy' && codes) void navigator.clipboard?.writeText(codes.join('\n')).then(() => h.msg('已复制恢复码'), () => h.msg('复制失败，请手动选择', true));
   });
   box.addEventListener('submit', (ev) => {

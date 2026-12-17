@@ -53,6 +53,10 @@
     {
       "pattern": "blog.sigilrail.shop/mcp",
       "zone_name": "sigilrail.shop"
+    },
+    {
+      "pattern": "blog.sigilrail.shop/.well-known/oauth-*",
+      "zone_name": "sigilrail.shop"
     }
   ]
 }
