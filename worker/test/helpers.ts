@@ -25,6 +25,9 @@ export async function setupEnv(overrides: Partial<Env> = {}): Promise<Env> {
     API_TOKEN_HASH: createHash('sha256').update(API_TOKEN).digest('hex'),
     COOKIE_SECURE: 'true',
     ALLOWED_ORIGINS: 'http://localhost:5173',
+    SITE_URL: undefined,
+    WEBAUTHN_RP_ID: undefined,
+    WEBAUTHN_ORIGINS: undefined,
     SESSION_TTL_SECONDS: '3600',
     // getPlatformProxy 不运行主脚本里的 Durable Object 类：默认不绑定（= 轮询模式），dm.test.ts 注入假 hub，dm-ws.test.ts 用 Miniflare 跑真的 DO
     DM_HUB: undefined,

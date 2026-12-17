@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const ci = readFileSync(join(__dirname, '../../.github/workflows/ci.yml'), 'utf8');
+const ci = readFileSync(join(__dirname, '../../.github/workflows/ci.yml'), 'utf8').replace(/\r\n/g, '\n');
 const browserJob = ci.slice(ci.indexOf('\n  browser:'));
 const semver = (v: string) => v.split('.').map(Number) as [number, number, number];
 const atLeast = (v: string, min: string) => {

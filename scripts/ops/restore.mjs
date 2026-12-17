@@ -54,7 +54,7 @@ const sqlPath = join(work, 'restore.sql');
 writeFileSync(sqlPath, sql);
 
 const target = remote ? ['--remote'] : ['--local', ...(a['persist-to'] ? ['--persist-to', resolve(String(a['persist-to']))] : [])];
-const wrangler = (args) => execFileSync('npx', ['wrangler', ...args], { cwd: worker, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, CI: '1', WRANGLER_SEND_METRICS: 'false' }, maxBuffer: 256 * 1024 * 1024 });
+const wrangler = (args) => execFileSync(process.execPath, [join(repo, 'node_modules/wrangler/bin/wrangler.js'), ...args], { cwd: worker, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, CI: '1', WRANGLER_SEND_METRICS: 'false' }, maxBuffer: 256 * 1024 * 1024 });
 const query = (sqlText) => {
   const outp = wrangler(['d1', 'execute', db, ...target, '--json', '--command', sqlText]);
   return JSON.parse(outp.slice(outp.indexOf('[')))[0]?.results ?? [];

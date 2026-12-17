@@ -103,7 +103,7 @@ describe('App 图标（1.59 方向 A：路径 W）', () => {
     const { appIconSvg } = await import('../scripts/app-icons.mjs');
     const svg = readFileSync(join(PUB, 'favicon.svg'), 'utf8');
     expect(svg).not.toContain('<text');
-    expect(svg).toBe(appIconSvg());
+    expect(svg.replace(/\r\n/g, '\n')).toBe(appIconSvg());
   });
 
   it('位图尺寸：192 / 512 / 512 maskable / apple-touch 180；favicon.ico 内嵌 32 × 32 PNG', () => {

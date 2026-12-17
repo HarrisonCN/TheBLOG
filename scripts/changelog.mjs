@@ -130,7 +130,7 @@ export function check() {
   if (topChangelogVersion(cl) !== v.root) problems.push(`CHANGELOG.md 顶部版本 ${topChangelogVersion(cl)} ≠ ${v.root}（运行 node scripts/changelog.mjs --write）`);
   for (const r of meta.releases) if (!cl.includes(`## [${r.version}]`)) problems.push(`CHANGELOG.md 缺少 ${r.version}`);
   const readme = readFileSync(join(root, 'README.md'), 'utf8');
-  const block = BADGE_RE.exec(readme)?.[0];
+  const block = BADGE_RE.exec(readme)?.[0]?.replace(/\r\n/g, '\n');
   if (block !== badgeBlock(v)) problems.push('README 版本徽章与 package.json / package-lock 不一致（运行 node scripts/changelog.mjs --write）');
   // README 正文里不允许手写 Motionary 版本号（只能出现在生成的徽章块里）
   const body = readme.replace(BADGE_RE, '');
