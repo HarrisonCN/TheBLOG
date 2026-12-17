@@ -2,6 +2,22 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.93.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.93.0) — 2026-12-17
+
+_L93 · 节日日历扩充与选举见证者勋章_
+
+### 新功能 Features
+
+- **festival:** 1.93 内置 30 个节日日历、节气与美国节日换算、选举见证者勋章 (f75f354)
+
+### 测试 Tests
+
+- **festival:** 内置节日日历与选举见证者勋章的测试（L93） (fa93b4a)
+
+### 杂项 Chores
+
+- **release:** 1.93.0 — L93 节日日历扩充与选举见证者勋章 (ca368d2)
+
 ## [1.92.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.92.0) — 2026-12-17
 
 _L92 · Claude 连接器（MCP OAuth）_
