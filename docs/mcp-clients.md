@@ -18,6 +18,7 @@
   `versionNegotiation: { mode: 'auto' }`（先探测 `server/discover`，不行再回退）或 `{ mode: { pin: '2026-07-28' } }`。
   `npm run e2e` 两种都跑。
 - 鉴权：`Authorization: Bearer <API token>`。Worker 里只存 token 的 SHA-256（`API_TOKEN_HASH`），明文 token 只交给客户端或网关。
+  1.92 起还支持 **OAuth 2.1**（MCP 授权规范）：Claude 网页 / 桌面 / 手机的「自定义连接器」只填地址，站长在授权页输入后台密码（和二次验证码）后连上，见 [mcp-oauth.md](mcp-oauth.md)。
 - 浏览器发来的跨站请求（`Origin` 不是本站且不在 `ALLOWED_ORIGINS`）会被拒绝（防 DNS rebinding）。
 
 ## 工具
@@ -74,6 +75,18 @@
 - 只对站长令牌（admin 作用域）可见；其他令牌的 `resources/list` 只有预览视图。
 - Tasks 扩展这一版没有做：官方 SDK 2.4 对 2026 修订还没有 Tasks 的运行时，没法用官方客户端验收；Worker 上的长任务还需要 Durable Object 或队列。
   见 [architecture-followups.md](architecture-followups.md)。
+
+## 方式零（1.92 起，推荐给 Claude）：自定义连接器 + OAuth
+
+不用生成、复制任何令牌：
+
+1. Claude（网页 claude.ai、桌面或手机 App）→ 设置 → 连接器（Connectors）→ 添加自定义连接器（Add custom connector）。
+2. 名字随便填（例如「我的博客」），地址填 `https://<你的域名>/mcp`，高级设置里的 OAuth Client ID / Secret 留空。
+3. 点「连接」→ 跳到博客的授权页：核对「完成后返回 claude.ai」，输入后台密码（开了二次验证还要验证码），权限选「站长（全部工具）」，点「允许连接」。
+4. 回到 Claude，就能说「帮我写一篇关于 … 的文章，先存成草稿」。发布、删除、改设置之前，服务端说明会要求 Claude 先问你。
+
+Claude Code 也能这样连：`claude mcp add --transport http blog https://<你的域名>/mcp`，然后在 `/mcp` 里选它点 Authenticate。
+已连接的应用在后台「二次验证」页能看到、能撤销。细节和安全设计见 [mcp-oauth.md](mcp-oauth.md)。
 
 ## 方式一：客户端直连 Worker
 
