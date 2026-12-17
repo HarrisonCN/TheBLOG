@@ -67,7 +67,7 @@ export const COMMUNITY_TOOLS: ToolDef[] = [
   {
     name: 'get_festivals',
     title: '查看节日',
-    description: '列出节日配置（日期 MM-DD 每年 / YYYY-MM-DD 仅当年，持续天数，主题）。',
+    description: '列出节日配置（日期 MM-DD 每年 / YYYY-MM-DD 仅当年 / 农历 L月-日 每年自动换算，持续天数，主题，卡片边框 frame，是否发节日勋章 badge）。',
     input: z.object({}),
     annotations: { readOnlyHint: true, openWorldHint: false },
     run: async (env) => ({ festivals: await c.getCommunity(env, 'festivals') }),
@@ -75,7 +75,7 @@ export const COMMUNITY_TOOLS: ToolDef[] = [
   {
     name: 'set_festivals',
     title: '设置节日',
-    description: '整体替换节日列表（最多 60 个）。主题：lunar / xmas / halloween / fireworks。',
+    description: '整体替换节日列表（最多 60 个）。日期：MM-DD、YYYY-MM-DD 或农历 L08-15（除夕写 L12-30）。主题：lunar / xmas / halloween / fireworks；卡片边框 frame：xmas / lunar / moon / love / halloween / fireworks（不填按主题）；badge=false 时节日期间登录不发勋章。',
     input: z.object({ festivals: c.festivalsSchema }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     run: async (env, a) => ({ festivals: await c.setCommunity(env, 'festivals', a.festivals) }),
