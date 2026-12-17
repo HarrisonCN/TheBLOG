@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// 1.92 · Motionary 18 全站点缀（mo18.ts）：纯函数与「动效关闭时什么都不加」
+// 1.93 · Motionary 18 全站点缀（mo18.ts）：纯函数与「动效关闭时什么都不加」
 import { afterEach, describe, expect, it } from 'vitest';
 import { dailyCounts, enhance, glassNotify, heatStart, monthlyCounts, MO_TAGS, motionOn, parseStat } from '../src/mo18';
 import type { SiteData } from '../src/types';

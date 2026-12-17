@@ -1,7 +1,7 @@
 /**
  * 动效：全部来自 Winston 自己的 Motionary（motionary/core + motionary/runtime）。
  * - motionary/core 的 createMotion().reveal()：卡片 / 区块滚动入场（自带 reduced-motion 处理）
- * - motionary/runtime/text 的 splitText()：标题逐字入场（normal / high）。1.92 起按需加载（不进首屏），
+ * - motionary/runtime/text 的 splitText()：标题逐字入场（normal / high）。1.93 起按需加载（不进首屏），
  *   加载超过 TEXT_WAIT_MS 就不做逐字入场，标题保持静态，避免先显示再隐藏的闪烁。
  * - 阅读进度条：<usa-scroll-progress>；滚动场景：<usa-scroll-scene>（见 render.ts / usa/）
  * prefers-reduced-motion 或设置为 off 时完全不启用。

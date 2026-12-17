@@ -846,7 +846,7 @@ function afterPaint(page: Page, full: boolean): void {
   scheduleMo18(rt);
 }
 
-/** 1.92：Motionary 18 的全站点缀（mo18.ts），空闲时按需加载，不进首屏 */
+/** 1.93：Motionary 18 的全站点缀（mo18.ts），空闲时按需加载，不进首屏 */
 type Mo18 = typeof import('./mo18');
 let mo18: Promise<Mo18> | null = null;
 const loadMo18 = (): Promise<Mo18> => (mo18 ??= import('./mo18'));
@@ -1286,7 +1286,7 @@ export async function notify(msg: string, type: 'success' | 'error' | 'info' | '
   lastToast.msg = msg;
   lastToast.at = now;
   const duration = type === 'error' || type === 'warning' ? 5000 : 2800;
-  // 1.92：先用 Motionary 18 的液态玻璃提示，600ms 内没准备好就用原来的提示
+  // 1.93：先用 Motionary 18 的液态玻璃提示，600ms 内没准备好就用原来的提示
   if (await loadMo18().then((m) => m.glassNotify(msg, type, duration)).catch(() => false)) return;
   const { toast } = await loadFeedback();
   const h = toast(msg, { type, duration: type === 'error' || type === 'warning' ? 5000 : 2800 } as never);
