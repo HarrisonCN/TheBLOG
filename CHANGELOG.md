@@ -16,10 +16,12 @@ _L93 · 节日日历扩充与选举见证者勋章_
 
 ### 测试 Tests
 
+- **e2e:** MCP 工具数 49 → 51（get_festival_calendar / set_festival_calendar，L93） (902fcdd)
 - **festival:** 内置节日日历与选举见证者勋章的测试（L93） (fa93b4a)
 
 ### 文档 Docs
 
+- **changelog:** 1.93.0 性能预算说明 (c9ccb8c)
 - **changelog:** 1.93.0 (c70ccc5)
 
 ### 杂项 Chores

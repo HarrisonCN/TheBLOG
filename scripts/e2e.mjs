@@ -253,7 +253,7 @@ try {
     store.tokens = { ...store.tokens, access_token: 'oat_' + 'x'.repeat(43) };
     oc = new Client({ name: 'blog-e2e-oauth', version: '1.0.0' });
     await oc.connect(oauthTransport());
-    assert((await oc.listTools()).tools.length === 49 && store.tokens.refresh_token !== oldRefresh, '访问令牌失效时 SDK 自动刷新，刷新令牌已轮换');
+    assert((await oc.listTools()).tools.length === 51 && store.tokens.refresh_token !== oldRefresh, '访问令牌失效时 SDK 自动刷新，刷新令牌已轮换');
     await oc.close();
   }
 
