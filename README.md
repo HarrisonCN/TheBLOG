@@ -95,7 +95,7 @@ docs/quiz.md                 趣味测验（1.87）
 docs/debates.md              正反方辩论（1.88）
 docs/welcome.md              新人引导（1.89）
 docs/year.md                 年度回顾（1.90）
-docs/festivals.md            节日卡片边框与节日勋章（1.91）
+docs/festivals.md            节日卡片边框与节日勋章（1.91）、内置节日日历与选举见证者勋章（1.94）
 docs/mcp-oauth.md            Claude 连接器：MCP OAuth 2.1（1.92）
 docs/motionary-18.md         Motionary 18 全站点缀的放置方案（1.93）
 scripts/ops/            部署后冒烟、D1 备份 / 恢复、回滚脚本（backup.yml / rollback.yml / deploy.yml 调用）
@@ -208,8 +208,9 @@ scripts/e2e.mjs         端到端测试
 - **节日卡片边框与节日勋章（L91 · 1.91.0）**：节日期间首页卡片和瓷砖多一圈节日配色的细描边（圣诞、新春、月色、心动、万圣、烟火六种），大卡片挂一个小装饰，只在鼠标移上去时流动、减少动态效果时静止；节日日期支持农历 `L月-日` 每年自动换算；节日期间登录的好朋友领一枚当年的节日勋章（服务器按真实时间判断，永久保存）。D1 迁移 `0073` 只新增一张表。详见 [docs/festivals.md](docs/festivals.md)。
 - **Claude 连接器（L92 · 1.92.0）**：`/mcp` 支持 MCP 授权规范的 OAuth 2.1。在 Claude（网页 / 桌面 / 手机）里添加自定义连接器，只填 `https://<域名>/mcp`，跳到博客授权页输入后台密码（开了二次验证还要验证码）就能连上，之后可以让 Claude 写草稿、管理网站；发布、删除前它会先问你。PKCE、令牌 1 小时 + 刷新轮换、重放自动吊销，后台「二次验证」页能看到并撤销已连接的应用。原来的 Bearer 令牌照常可用。D1 迁移 `0074` 只新增表。详见 [docs/mcp-oauth.md](docs/mcp-oauth.md)。
 - **Motionary 18 与 Sigilrail 18（L93 · 1.93.0）**：**Motionary 升到 18.5**，全站按需加 18 个组件：液态玻璃提示和玻璃按钮（首页大图、404、页脚回到顶部）、个人卡滚动数字、首页侧栏「MCP 写作台」（边框光 + 像素小人 + AI 写稿流程演示）、文末小烟花、归档热力图、标签云、404 小兔子、关于页线框地球和「动效橱窗」；都在快进入视口时才加载，首屏 JS 不变，动效关闭或减少动态效果时一个都不加。归档日期选择和分页的紫色统一成钴蓝。**mcp-gateway 改名 Sigilrail**，示例配置和 CI 改用 `@winstonsayno/sigilrail@18`（schema v13 不变）。见 [docs/motionary-18.md](docs/motionary-18.md)。
+- **内置节日日历与选举见证者勋章（L94 · 1.94.0）**：内置 30 个节日默认全开——中国传统节日（含龙抬头、重阳、腊八、小年）、节气（立春、清明、冬至，2000–2100 按北京时间）、美国与西方节日（平安夜、感恩节、阵亡将士纪念日、独立日、退伍军人节等，支持「11 月第 4 个星期四」这类写法）；访客电脑到哪天就显示哪天的边框；新增冬日、丰收、纪念、新绿四种边框，纪念日只换安静的灰银描边、不放动画也不出横幅；同一天撞上几个节日勋章都发；美国联邦选举日当天登录领一枚中立的「美国中期选举 / 大选见证者」勋章，选举日后台可改。D1 迁移 `0075` 只新增一张设置表。详见 [docs/festivals.md](docs/festivals.md)。
 - **正反方辩论（L88 · 1.88.0）**：社区栏目新增 **正反方辩论** `/debates/`：一个辩题，正方 / 反方两栏发言；读之前先投一次立场、读完再投一次，页面给出前后对比，发言可按时间或赞同排序。投票只记在本机，不统计。昵称和发言全部虚构；举报与审核沿用社区守则。见 [docs/debates.md](docs/debates.md)。
-- **MCP**：`/mcp`，工具 `list_posts` `get_post` `create_post` `update_post` `delete_post` `publish_post` `get_profile` `update_profile` `get_settings` `update_settings` `upload_image` 以及社区工具 `list_members` `grant_badge` `revoke_badge` `list_sticky_notes` `moderate_sticky_note` `list_inbox` `moderate_inbox` `get_festivals` `set_festivals` `set_projects`，以及 `update_section`（整体替换一个扩展栏目；`get_site_content` 可读取全部栏目）；L20 起还有按令牌作用域分级的开放工具 `whoami` `search_public_works` `get_public_work` `list_public_posts` `get_public_profile` `list_topics`（只读公开）、`list_my_works` `get_my_work` `create_my_work` `update_my_work` `publish_my_work` `delete_my_work`（作者）、`list_moderation_queue` `moderate_content` `list_webmentions` `moderate_webmention`（审核员）。详见 [docs/mcp-clients.md](docs/mcp-clients.md)。
+- **MCP**：`/mcp`，工具 `list_posts` `get_post` `create_post` `update_post` `delete_post` `publish_post` `get_profile` `update_profile` `get_settings` `update_settings` `upload_image` 以及社区工具 `list_members` `grant_badge` `revoke_badge` `list_sticky_notes` `moderate_sticky_note` `list_inbox` `moderate_inbox` `get_festivals` `set_festivals` `get_festival_calendar` `set_festival_calendar` `set_projects`，以及 `update_section`（整体替换一个扩展栏目；`get_site_content` 可读取全部栏目）；L20 起还有按令牌作用域分级的开放工具 `whoami` `search_public_works` `get_public_work` `list_public_posts` `get_public_profile` `list_topics`（只读公开）、`list_my_works` `get_my_work` `create_my_work` `update_my_work` `publish_my_work` `delete_my_work`（作者）、`list_moderation_queue` `moderate_content` `list_webmentions` `moderate_webmention`（审核员）。详见 [docs/mcp-clients.md](docs/mcp-clients.md)。
 
 ## API
 
