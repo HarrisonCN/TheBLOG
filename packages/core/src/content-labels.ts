@@ -86,4 +86,6 @@ export const LABELS: Record<string, string> = {
   dest: '目的地', stay: '住处', spend: '花费', budget: '花费档', ride: '出行方式', spot: '去了哪',
   // 1.104：运动记录（place / felt / fit 沿用已有的名称）
   aim: '目标', intensity: '强度', slot: '时段', move: '动作', reps: '量', sets: '训练',
+  // 1.105：养宠小记（felt / fit / intro 沿用已有的名称）
+  pet: '宠物名字', nest: '住处', temper: '性格', feed: '喂养方式', happening: '事件', care: '照料', diary: '小记',
 };

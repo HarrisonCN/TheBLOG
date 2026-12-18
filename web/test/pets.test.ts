@@ -64,7 +64,7 @@ describe('pets-core', () => {
     expect(paths(base({ diary: [entry({ date: '2026-10-05' }), entry({ date: '2026-10-05' }), entry({ date: '2026-10-01' })] as never }))).toEqual(['diary.2.date']);
     expect(C.diaryOrderIssues([{ date: '2026-01-02' }, { date: '2026-01-01' }])[0]!.message).toContain('早于上一次');
   });
-  it('量（去重保序）、跨度天数、读出', () => {
+  it('照料（去重保序）、跨度天数、读出', () => {
     const it_ = base();
     expect(C.cares(it_.diary)).toEqual(['一小时', '五分钟']);
     expect(C.spanDays(it_.diary)).toBe(40);
@@ -73,7 +73,7 @@ describe('pets-core', () => {
     expect(C.diaryLine(it_.diary)).toBe('累计 2 条照料，跨度 40 天，最近一次 2026-11-10');
     expect(C.diaryLine([entry({ happening: '读书' })])).toBe('累计 1 条照料，最近一次 2026-10-01');
   });
-  it('摘要有天数、照料的条数和最近一次、没有正文；一行文字；公开与排序', () => {
+  it('摘要有篇数、照料的条数和最近一次、没有正文；一行文字；公开与排序', () => {
     const s = summarize(base());
     expect(s).toMatchObject({ author: '松子', pet: '小橘猫', temper: 'gentle', category: 'cat', diary: 3, cares: 2, last: '2026-11-10' });
     expect('intro' in s).toBe(false);
@@ -139,13 +139,13 @@ describe('路由与页面', () => {
     expect(p.main).toContain('href="/guidelines/"');
     expect(p.main).toContain('不要在公开页面写私人电话');
   });
-  it('列表页：卡片带名字 / 住处 / 性格 / 组数 / 最近一次；标签默认隐藏；空列表与 404', () => {
+  it('列表页：卡片带名字 / 住处 / 性格 / 篇数 / 最近一次；标签默认隐藏；空列表与 404', () => {
     const a = summarize(base({ slug: 'one', title: '<x>' }));
     const b = summarize(base({ slug: 'two', temper: 'calm', category: 'small' }));
     const l = renderRoute({ name: 'pets' } as never, site, { pets: [a, b] } as never);
     expect((l.main.match(/class="ck-card"/g) ?? []).length).toBe(2);
-    expect(l.main).toContain('小橘猫 · 阳台小窝 · 温和 · 3 篇小记 · 跑步 · 最近一次 2026-11-10');
-    expect(l.main).toContain('安静 · 3 篇小记 · 拉伸');
+    expect(l.main).toContain('小橘猫 · 阳台小窝 · 温和 · 3 篇小记 · 猫 · 最近一次 2026-11-10');
+    expect(l.main).toContain('安静 · 3 篇小记 · 小宠');
     expect(l.main).toContain('&lt;x&gt;');
     expect(l.main).not.toContain('<x>');
     expect(l.main).toContain('data-pets');

@@ -88,6 +88,7 @@ const core = {
   playlists: () => import('@blog/core/playlists-core'),
   trips: () => import('@blog/core/trips-core'),
   fitness: () => import('@blog/core/fitness-core'),
+  pets: () => import('@blog/core/pets-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -176,6 +177,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   playlists: { detail: 'playlistsitem', validator: std(core.playlists), schema: withSchema(core.playlists) },
   trips: { detail: 'tripsitem', validator: std(core.trips), schema: withSchema(core.trips) },
   fitness: { detail: 'fitnessitem', validator: std(core.fitness), schema: withSchema(core.fitness) },
+  pets: { detail: 'petsitem', validator: std(core.pets), schema: withSchema(core.pets) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };

@@ -1603,5 +1603,32 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       ]
     },
     "optional": []
+  },
+  "pets": {
+    "shape": {
+      "fictional": false,
+      "status": "",
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "date": "",
+      "author": "",
+      "pet": "",
+      "nest": "",
+      "category": "",
+      "temper": "",
+      "feed": "",
+      "intro": "",
+      "fit": "",
+      "diary": [
+        {
+          "date": "",
+          "happening": "",
+          "care": "",
+          "felt": ""
+        }
+      ]
+    },
+    "optional": []
   }
 };

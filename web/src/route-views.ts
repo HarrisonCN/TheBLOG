@@ -67,6 +67,7 @@ export const VIEW_LOADERS = {
   playlists: () => import('./playlists-view'),
   trips: () => import('./trips-view'),
   fitness: () => import('./fitness-view'),
+  pets: () => import('./pets-view'),
 };
 export type ViewKey = keyof typeof VIEW_LOADERS;
 export type Views = { [K in ViewKey]: Awaited<ReturnType<(typeof VIEW_LOADERS)[K]>> };
@@ -131,6 +132,7 @@ export const ROUTE_VIEW: Partial<Record<Route['name'], ViewKey>> = {
   playlists: 'playlists', playlistsitem: 'playlists',
   trips: 'trips', tripsitem: 'trips',
   fitness: 'fitness', fitnessitem: 'fitness',
+  pets: 'pets', petsitem: 'pets',
 };
 
 const loaded: Partial<Views> = {};
