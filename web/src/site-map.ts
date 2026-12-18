@@ -178,7 +178,7 @@ export const SITE_SECTIONS: SiteSection[] = [
       { id: 'bookdrift', label: '图书漂流', icon: 'box', desc: '一本书在书友间传递：每站留下城市和一句话，想接力只记在本机', href: '/bookdrift/', routes: ['bookdrift', 'bookdriftitem'] },
       { id: 'shopnotes', label: '探店笔记', icon: 'mapPin', desc: '一家店去了几次、点了什么、值不值得再去：带人均和避雷提醒，想去只记在本机', href: '/shopnotes/', routes: ['shopnotes', 'shopnoteitem'] },
       { id: 'retro', label: '每周复盘', icon: 'history', desc: '按周写下做了什么、学到什么、下周打算；收藏只存在本机', href: '/retro/', routes: ['retro', 'retroitem'] },
-      { id: 'howto', label: '经验帖', icon: 'sparkles', desc: '一件事怎么做成的：步骤、结果、最大的坑，带难度和效果；「有用清单」只存在你的浏览器里', href: '/howto/', routes: ['howto', 'howtoitem'] },
+      { id: 'howto', label: '经验帖', icon: 'signpost', desc: '一件事怎么做成：步骤、结果、最大的坑；有用清单只存本机', href: '/howto/', routes: ['howto', 'howtoitem'] },
       { id: 'critique', label: '作品点评', icon: 'critique', desc: '按构图、光线、色彩、叙事四个维度的结构化点评', href: '/critique/', routes: ['critique', 'critiquework'] },
       { id: 'events', label: '摄影活动', icon: 'flag', desc: '每日一图、每周主题与投稿投票', href: '/events/', routes: ['events', 'event'] },
       { id: 'challenges', label: '52 周挑战', icon: 'target', desc: '每周一个拍摄主题，按 ISO 周排好，完成进度只存在本机', href: '/challenges/', routes: ['challenges', 'challenge'] },
