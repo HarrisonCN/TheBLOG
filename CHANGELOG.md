@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.96.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.96.0) — 2026-12-18
+
+_L96 · 图书漂流_
+
+### 新功能 Features
+
+- **bookdrift:** 1.96 图书漂流（/bookdrift/）：漂流记录、日期不倒退校验、本机「我想接力」；/explore/ 登记 1.91–1.95 没有新增栏目 (861a105)
+
+### 测试 Tests
+
+- **bookdrift:** 图书漂流失败测试先行（L96） (80b7a3a)
+
+### 文档 Docs
+
+- **bookdrift:** 图书漂流说明 (0db4620)
+
+### 杂项 Chores
+
+- **release:** 1.96.0 — L96 图书漂流 (9bff0a6)
+
 ## [1.95.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.95.0) — 2026-12-18
 
 _L95 · 账号安全修补_
