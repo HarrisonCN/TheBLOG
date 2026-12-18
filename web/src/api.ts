@@ -244,6 +244,9 @@ export const api = {
   // L107 志愿与公益
   volunteer: () => request<{ gigs: import('@blog/core/volunteer-core').Summary[] }>('/api/volunteer'),
   volunteeritem: (slug: string) => request<{ gig: import('@blog/core/volunteer-core').Item }>(`/api/volunteer/${encodeURIComponent(slug)}`),
+  // L108 实习求职经验
+  careers: () => request<{ tales: import('@blog/core/careers-core').Summary[] }>('/api/careers'),
+  careersitem: (slug: string) => request<{ tale: import('@blog/core/careers-core').Item }>(`/api/careers/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

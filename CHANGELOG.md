@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.108.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.108.0) — 2026-12-18
+
+_L108 · 实习求职经验_
+
+### 新功能 Features
+
+- **careers:** L108 实习求职经验 /careers/ (5601b9a)
+
+### 修复 Fixes
+
+- **careers:** L108 修正转换遗留的文案与测试夹具 (f6b9b78)
+
+### 测试 Tests
+
+- **careers:** L108 实习求职经验 先写失败测试 (0b7ef53)
+
+### 杂项 Chores
+
+- **release:** 1.108.0 — L108 实习求职经验（预算均未调） (6cc8ee3)
+
 ## [1.107.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.107.0) — 2026-12-18
 
 _L107 · 志愿与公益_

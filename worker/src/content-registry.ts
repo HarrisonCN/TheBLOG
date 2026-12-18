@@ -67,6 +67,7 @@ import { routeAdmin as fitness } from './fitness';
 import { routeAdmin as pets } from './pets';
 import { routeAdmin as poems } from './poems';
 import { routeAdmin as volunteer } from './volunteer';
+import { routeAdmin as careers } from './careers';
 
 export type AdminRoute = (req: Request, env: Env, sub: string, body: () => Promise<unknown>) => Promise<Response | null>;
 
@@ -132,6 +133,7 @@ const ROUTES: Record<ContentSectionKey, AdminRoute> = {
   pets,
   poems,
   volunteer,
+  careers,
 };
 
 /** 按上线顺序（与 CONTENT_SECTIONS 一致）。 */
