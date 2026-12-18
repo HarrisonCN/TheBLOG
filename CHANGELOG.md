@@ -12,6 +12,7 @@ _L98 · 每周复盘_
 
 ### 修复 Fixes
 
+- **worker:** 恢复演练测试里迁移输出同样超过 1 MiB（ENOBUFS），放宽 maxBuffer (ee66b36)
 - **worker:** 测试全局准备的迁移输出超过 1 MiB 缓冲（ENOBUFS），放宽 maxBuffer (85eec02)
 - **retro:** 入口图标与每日一问不重复（icons 门禁） (4d848fd)
 
@@ -21,6 +22,7 @@ _L98 · 每周复盘_
 
 ### 文档 Docs
 
+- **changelog:** 1.98.0（含迁移输出缓冲修复） (645110c)
 - **changelog:** 1.98.0（含图标修复） (45595bb)
 - **changelog:** 1.98.0 (7c1d7ac)
 
