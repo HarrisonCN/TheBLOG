@@ -2,6 +2,23 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.109.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.109.0) — 2026-12-18
+
+_L109 · 线下约局_
+
+### 新功能 Features
+
+- **pickup:** L109 线下约局 /pickup/ (c5b1648)
+
+### 测试 Tests
+
+- **pickup:** L109 线下约局 先写失败测试 (647585b)
+
+### 杂项 Chores
+
+- **perf:** 预算调整 JS 总量 1080→1130（实测 1081.8）、最大懒加载块 175→180（实测 173.9）；首屏 JS 197.1/202 未调 (3411957)
+- **release:** 1.109.0 — L109 线下约局 (3d1cffb)
+
 ## [1.108.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.108.0) — 2026-12-18
 
 _L108 · 实习求职经验_
