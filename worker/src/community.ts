@@ -144,6 +144,16 @@ export const registerSchema = z.object({
 });
 export const OTP_TTL_SECONDS = 600;
 export const OTP_MAX_TRIES = 5;
+/** L95：验证码输错次数的总上限（与重发无关）：同一邮箱 24 小时最多错 10 次，同一 IP 1 小时最多错 20 次。 */
+export const OTP_FAIL_LIMITS = { email: { limit: 10, windowSec: 86_400 }, ip: { limit: 20, windowSec: 3600 } };
+
+async function failuresIn(env: Env, bucket: string, key: string, windowSec: number): Promise<number> {
+  const r = await env.DB.prepare('SELECT count, window_start FROM rate_limits WHERE bucket = ? AND key = ?').bind(bucket, key).first<{ count: number; window_start: number }>();
+  return r && nowSec() - r.window_start < windowSec ? r.count : 0;
+}
+async function recordFailure(env: Env, bucket: string, key: string, windowSec: number): Promise<void> {
+  await rateLimit(env, bucket, key, Number.MAX_SAFE_INTEGER, windowSec);
+}
 const SESSION_DAYS = 30;
 
 async function otpHash(env: Env, email: string, code: string): Promise<string> {
@@ -194,6 +204,12 @@ export const verifySchema = z.object({ email: z.string().trim().toLowerCase().ma
 export async function verify(env: Env, input: unknown, req?: Request): Promise<{ member: PublicMember; token: string }> {
   needSecret(env);
   const v = validate(verifySchema, input);
+  // L95：输错次数按邮箱和 IP 累计，重发验证码不会清零，避免「重发 → 再试」慢慢猜中 6 位码
+  const ip = req ? await ipKey(req, env) : null;
+  const L = OTP_FAIL_LIMITS;
+  if ((await failuresIn(env, 'otp-fail-email', v.email, L.email.windowSec)) >= L.email.limit || (ip && (await failuresIn(env, 'otp-fail-ip', ip, L.ip.windowSec)) >= L.ip.limit)) {
+    throw new HttpError(429, 'too_many', '验证码输错次数太多，请稍后再试，或改用 Google / 通行密钥登录');
+  }
   const row = await env.DB.prepare('SELECT * FROM member_otps WHERE email = ?').bind(v.email).first<{ code_hash: string; name: string; bio: string; tries: number; expires_at: number }>();
   if (!row || row.expires_at < nowSec()) throw new HttpError(400, 'no_pending', '请先获取验证码');
   if (row.tries + 1 > OTP_MAX_TRIES) {
@@ -201,7 +217,11 @@ export async function verify(env: Env, input: unknown, req?: Request): Promise<{
     throw new HttpError(429, 'too_many', '尝试次数太多，请重新获取验证码');
   }
   await env.DB.prepare('UPDATE member_otps SET tries = tries + 1 WHERE email = ?').bind(v.email).run();
-  if (!timingSafeEqual(await otpHash(env, v.email, v.code), row.code_hash)) throw new HttpError(400, 'bad_code', '验证码不正确');
+  if (!timingSafeEqual(await otpHash(env, v.email, v.code), row.code_hash)) {
+    await recordFailure(env, 'otp-fail-email', v.email, L.email.windowSec);
+    if (ip) await recordFailure(env, 'otp-fail-ip', ip, L.ip.windowSec);
+    throw new HttpError(400, 'bad_code', '验证码不正确');
+  }
   await env.DB.prepare('DELETE FROM member_otps WHERE email = ?').bind(v.email).run();
   let m = await env.DB.prepare('SELECT * FROM members WHERE email = ?').bind(v.email).first<MemberRow>();
   if (!m) {

@@ -2,6 +2,18 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.95.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.95.0) — 2026-12-18
+
+_L95 · 账号安全修补_
+
+### 修复 Fixes
+
+- **security:** 被限制会员不能评论、验证码输错总上限、会员令牌不给站长全权限、留言板按 IP 限速 (1e74a39)
+
+### 测试 Tests
+
+- **security:** L95 安全修补的测试 (cf8815f)
+
 ## [1.94.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.94.0) — 2026-12-17
 
 _L94 · 节日日历扩充与选举见证者勋章_

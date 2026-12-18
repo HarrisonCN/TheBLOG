@@ -557,13 +557,18 @@ export const SCOPE_NOTE: Record<McpScope, string> = {
   'read-public': '只能读取公开文章、作品、话题和主页；不能写入任何东西。',
   author: '在只读之外，可以创建、修改、发布和删除你自己的作品；碰不到别人的内容。',
   moderator: '在作者权限之外，可以查看审核队列并处理作品 / 评论 / Webmention。需要站长授予审核员身份。',
-  admin: '全部站长工具（文章、设置、站点内容）。需要站长身份。',
+  admin: '全部站长工具（文章、设置、站点内容）。只能由站长在后台用密码 + 二次验证授权的连接器获得，会员令牌拿不到。',
 };
 export const scopeRank = (s: McpScope) => MCP_SCOPES.indexOf(s);
 export const scopeAllows = (have: McpScope, need: McpScope) => scopeRank(have) >= scopeRank(need);
 export type MemberRole = 'member' | 'moderator' | 'admin';
 export const ROLE_LABEL: Record<MemberRole, string> = { member: '好朋友', moderator: '审核员', admin: '站长' };
-export const maxScopeFor = (role: MemberRole): McpScope => (role === 'admin' ? 'admin' : role === 'moderator' ? 'moderator' : 'author');
+/**
+ * 会员令牌（mcp_…）能拿到的最高权限。L95：会员只靠邮箱验证码登录，不能因此拿到站长全权限，
+ * 所以 admin 角色的会员令牌最高也只到「社区审核」；站长全权限只来自后台登录（密码 + 二次验证）后授权的 OAuth 连接器。
+ * 旧的 admin 级会员令牌在鉴权时自动降为 moderator。
+ */
+export const maxScopeFor = (role: MemberRole): McpScope => (role === 'admin' || role === 'moderator' ? 'moderator' : 'author');
 export const scopesFor = (role: MemberRole): McpScope[] => MCP_SCOPES.filter((s) => scopeAllows(maxScopeFor(role), s));
 export const MCP_TOKEN_RE = /^mcp_[A-Za-z0-9_-]{32,64}$/;
 export const MCP_LIMITS = { active: 10, createPerDay: 10, callsPerMinute: 60, auditKeep: 200 };
