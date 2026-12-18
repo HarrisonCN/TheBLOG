@@ -1,7 +1,8 @@
 {
   "$comment": "SemVer ↔ 里程碑：Lnn = 1.nn.0，修补版本 = 1.nn.x。scripts/changelog.mjs 读这里生成 CHANGELOG.md；已发布版本的段落一旦写入就冻结（squash 合并后提交明细会丢失）。",
   "releases": [
-    { "version": "1.105.0", "milestone": "L105", "from": "e451d42333970fbbf90bc2a6e2afad02caacf2d6", "date": "2026-12-18", "title": "L105 养宠小记" },
+    { "version": "1.106.0", "milestone": "L106", "from": "752852df35ab87a58b8ec5bb9c39ae1c047e7ea6", "date": "2026-12-18", "title": "L106 诗歌角" },
+    { "version": "1.105.0", "milestone": "L105", "sha": "752852df35ab87a58b8ec5bb9c39ae1c047e7ea6", "from": "e451d42333970fbbf90bc2a6e2afad02caacf2d6", "date": "2026-12-18", "title": "L105 养宠小记" },
     { "version": "1.104.0", "milestone": "L104", "sha": "e451d42333970fbbf90bc2a6e2afad02caacf2d6", "from": "2451247d2b95932c7c186621e878cc15619127de", "date": "2026-12-18", "title": "L104 运动记录" },
     { "version": "1.103.0", "milestone": "L103", "sha": "2451247d2b95932c7c186621e878cc15619127de", "from": "15fe42f", "date": "2026-12-18", "title": "L103 旅行小账" },
     { "version": "1.102.0", "milestone": "L102", "sha": "15fe42f", "from": "6b3f601", "date": "2026-12-18", "title": "歌单分享" },

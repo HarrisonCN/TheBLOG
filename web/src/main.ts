@@ -911,6 +911,19 @@ async function loadExtra(route: Route): Promise<Extra> {
           }
           return;
         }
+        case 'poems':
+          x.poems = (await api.poems().catch(() => ({ verses: [] }))).verses;
+          return;
+        case 'poemsitem': {
+          if (route.name !== 'poemsitem') return;
+          try {
+            x.poemsitem = (await api.poemsitem(route.slug)).verse;
+          } catch (e) {
+            if (e instanceof ApiError && e.status === 404) return;
+            throw e;
+          }
+          return;
+        }
         case 'issueNav': {
           if (route.name !== 'issue') return;
           const list = (await api.magazine().catch(() => ({ issues: [] }))).issues;

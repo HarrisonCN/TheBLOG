@@ -88,4 +88,6 @@ export const LABELS: Record<string, string> = {
   aim: '目标', intensity: '强度', slot: '时段', move: '动作', reps: '量', sets: '训练',
   // 1.105：养宠小记（felt / fit / intro 沿用已有的名称）
   pet: '宠物名字', nest: '住处', temper: '性格', feed: '喂养方式', happening: '事件', care: '照料', diary: '小记',
+  // 1.106：诗歌角（theme / place / mood / felt / fit / intro 沿用已有的名称）
+  rhyme: '韵脚', couplet: '诗句', imagery: '意象', stanzas: '诗节',
 };

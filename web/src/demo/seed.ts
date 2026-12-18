@@ -176,6 +176,8 @@ export interface DemoDb {
   fitness?: import('./mock-fitness').State;
   /** L105 养宠小记 */
   pets?: import('./mock-pets').State;
+  /** L106 诗歌角 */
+  poems?: import('./mock-poems').State;
   // @content:db — L36+ 内容栏目挂载点（scaffold）
   /** L30 跨设备同步（阅读进度 + 稍后读） */
   readingSync?: import('./mock-sync').SyncState;

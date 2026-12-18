@@ -238,6 +238,9 @@ export const api = {
   // L105 养宠小记
   pets: () => request<{ pals: import('@blog/core/pets-core').Summary[] }>('/api/pets'),
   petsitem: (slug: string) => request<{ pal: import('@blog/core/pets-core').Item }>(`/api/pets/${encodeURIComponent(slug)}`),
+  // L106 诗歌角
+  poems: () => request<{ verses: import('@blog/core/poems-core').Summary[] }>('/api/poems'),
+  poemsitem: (slug: string) => request<{ verse: import('@blog/core/poems-core').Item }>(`/api/poems/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),
