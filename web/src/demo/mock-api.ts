@@ -134,6 +134,8 @@ import { Mock as MockTrips } from './mock-trips';
 import { seed as tripsSeed } from './seed-trips';
 import { Mock as MockFitness } from './mock-fitness';
 import { seed as fitnessSeed } from './seed-fitness';
+import { Mock as MockPets } from './mock-pets';
+import { seed as petsSeed } from './seed-pets';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -1020,6 +1022,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.pets = new MockPets({
+      state: () => this.db().pets ?? petsSeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.pets ??= petsSeed(this.base);
+        mutate(db.pets);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -1148,6 +1159,7 @@ export class DemoBackend {
   private playlists: MockPlaylists;
   private trips: MockTrips;
   private fitness: MockFitness;
+  private pets: MockPets;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1530,6 +1542,11 @@ export class DemoBackend {
       const r = this.fitness.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L105 养宠小记（公开：只有已发布）----
+    if (path === '/api/pets' || path.startsWith('/api/pets/')) {
+      const r = this.pets.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1841,6 +1858,9 @@ export class DemoBackend {
       // L104 运动记录
       const aL104 = this.fitness.routeAdmin(m, sub, body);
       if (aL104) return aL104;
+      // L105 养宠小记
+      const aL105 = this.pets.routeAdmin(m, sub, body);
+      if (aL105) return aL105;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;

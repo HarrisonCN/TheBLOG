@@ -235,6 +235,9 @@ export const api = {
   // L104 运动记录
   fitness: () => request<{ workouts: import('@blog/core/fitness-core').Summary[] }>('/api/fitness'),
   fitnessitem: (slug: string) => request<{ workout: import('@blog/core/fitness-core').Item }>(`/api/fitness/${encodeURIComponent(slug)}`),
+  // L105 养宠小记
+  pets: () => request<{ pals: import('@blog/core/pets-core').Summary[] }>('/api/pets'),
+  petsitem: (slug: string) => request<{ pal: import('@blog/core/pets-core').Item }>(`/api/pets/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

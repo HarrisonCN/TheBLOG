@@ -116,4 +116,5 @@ export const KEYWORDS: Record<string, string> = {
   'playlists': 'playlists playlist music songs mix 歌单 音乐 分享 通勤 背景音乐',
   'trips': 'trips trip travel budget cost tips 旅行 小账 花费 攻略 避坑 预算',
   'fitness': 'fitness workout exercise run strength training 运动 健身 跑步 力量 训练 记录',
+  'pets': 'pets pet cat dog rabbit care diary 宠物 养宠 小记 猫 狗 兔子 照料',
 };
