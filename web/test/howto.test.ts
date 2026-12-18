@@ -13,7 +13,7 @@ import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';
 import { DEMO_PASSWORD } from '../src/demo/seed';
 
-const step = (over: Record<string, unknown> = {}) => ({ date: '2026-10-01', method: '清空滚筒并擦橡胶圈', outcome: '异味明显变淡', tip: '每月做一次。', ...over });
+const step = (over: Record<string, unknown> = {}) => ({ date: '2026-10-01', doing: '清空滚筒并擦橡胶圈', outcome: '异味明显变淡', hint: '每月做一次。', ...over });
 const base = (over: Partial<Item> = {}): Item =>
   ({
     slug: 'test-x',
@@ -23,14 +23,14 @@ const base = (over: Partial<Item> = {}): Item =>
     date: '2026-12-01',
     status: 'published',
     author: '松子',
-    topic: '洗衣机除味',
+    theme: '洗衣机除味',
     scene: '厨房与阳台',
     category: 'home',
     effort: 'medium',
     verdict: 'mixed',
     intro: '写作理由。',
     pitfall: '别一次倒太多清洁剂。',
-    steps: [step(), step({ date: '2026-10-21', method: '加半杯白醋空转一次', outcome: '除味效果更持久' }), step({ date: '2026-11-10', method: '敞开门晾干', outcome: '异味明显变淡' })],
+    steps: [step(), step({ date: '2026-10-21', doing: '加半杯白醋空转一次', outcome: '除味效果更持久' }), step({ date: '2026-11-10', doing: '敞开门晾干', outcome: '异味明显变淡' })],
     ...over,
   }) as Item;
 const site = { settings: { siteTitle: 't', siteDescription: '', postsPerPage: 10 }, profile: {}, posts: [], total: 0, tags: [], categories: [] } as never;
@@ -49,7 +49,7 @@ describe('howto-core', () => {
     expect(paths(base({ category: 'poem' as never }))).toEqual(['category']);
     expect(paths(base({ effort: 'sprint' as never }))).toEqual(['effort']);
     expect(paths(base({ verdict: 'sad' as never }))).toEqual(['verdict']);
-    expect(paths(base({ topic: 'x'.repeat(41) }))).toEqual(['topic']);
+    expect(paths(base({ theme: 'x'.repeat(41) }))).toEqual(['theme']);
     expect(paths(base({ scene: '' }))).toEqual(['scene']);
     expect(paths(base({ intro: 'x'.repeat(201) }))).toEqual(['intro']);
     expect(paths(base({ pitfall: 'x'.repeat(121) }))).toEqual(['pitfall']);
@@ -58,9 +58,9 @@ describe('howto-core', () => {
     expect(paths(base({ steps: [] as never }))).toEqual(['steps']);
     expect(paths(base({ steps: Array.from({ length: 13 }, () => step()) as never }))).toEqual(['steps']);
     expect(paths(base({ steps: [step({ date: '2026/10/01' })] as never }))).toEqual(['steps.0.date']);
-    expect(paths(base({ steps: [step({ method: '' })] as never }))).toEqual(['steps.0.method']);
+    expect(paths(base({ steps: [step({ doing: '' })] as never }))).toEqual(['steps.0.doing']);
     expect(paths(base({ steps: [step({ outcome: 'x'.repeat(41) })] as never }))).toEqual(['steps.0.outcome']);
-    expect(paths(base({ steps: [step({ tip: 'x'.repeat(81) })] as never }))).toEqual(['steps.0.tip']);
+    expect(paths(base({ steps: [step({ hint: 'x'.repeat(81) })] as never }))).toEqual(['steps.0.hint']);
     expect(paths(base({ steps: [step({ date: '2026-10-05' }), step({ date: '2026-10-05' }), step({ date: '2026-10-01' })] as never }))).toEqual(['steps.2.date']);
     expect(C.stepOrderIssues([{ date: '2026-01-02' }, { date: '2026-01-01' }])[0]!.message).toContain('早于上一次');
   });
@@ -71,14 +71,14 @@ describe('howto-core', () => {
     expect(C.spanDays([step()])).toBe(0);
     expect(C.spanDays([])).toBe(0);
     expect(C.stepLine(it_.steps)).toBe('累计 2 条结果，跨度 40 天，最近一次 2026-11-10');
-    expect(C.stepLine([step({ method: '读书' })])).toBe('累计 1 条结果，最近一次 2026-10-01');
+    expect(C.stepLine([step({ doing: '读书' })])).toBe('累计 1 条结果，最近一次 2026-10-01');
   });
   it('摘要有步数、结果条数和最近一次、没有正文；一行文字；公开与排序', () => {
     const s = summarize(base());
-    expect(s).toMatchObject({ author: '松子', topic: '洗衣机除味', effort: 'medium', category: 'home', steps: 3, outcomes: 2, last: '2026-11-10' });
+    expect(s).toMatchObject({ author: '松子', theme: '洗衣机除味', effort: 'medium', category: 'home', steps: 3, outcomes: 2, last: '2026-11-10' });
     expect('intro' in s).toBe(false);
     expect('pitfall' in s).toBe(false);
-    expect(C.howtoLine(s)).toBe('洗衣机除味 · 家居 · 适中 · 3 步做法');
+    expect(C.howtoLine(s)).toBe('洗衣机除味 · 厨房与阳台 · 适中 · 3 步做法');
     expect(C.allCategories([{ category: 'a' }, { category: 'b' }, { category: 'b' }])).toEqual(['b', 'a']);
     expect(C.isPublic(base())).toBe(true);
     expect(C.isPublic(base({ status: 'draft' }))).toBe(false);
@@ -121,7 +121,7 @@ describe('路由与页面', () => {
     expect(findEntry('community', 'howto' as never)?.href).toBe('/howto/');
   });
   it('详情：转义；做法记录按步编号、带日期；「有用」区默认隐藏；提醒指向社区守则', () => {
-    const p = renderRoute({ name: 'howtoitem', slug: 'test-x' } as never, site, { howtoitem: base({ intro: '说明<i>x', pitfall: '规则<b>', topic: '主题<u>', steps: [step({ method: '城<s>' }), step({ date: '2026-10-09', tip: '一句<q>话', outcome: '收获<z>' })] as never }) } as never);
+    const p = renderRoute({ name: 'howtoitem', slug: 'test-x' } as never, site, { howtoitem: base({ intro: '说明<i>x', pitfall: '规则<b>', theme: '主题<u>', steps: [step({ doing: '城<s>' }), step({ date: '2026-10-09', hint: '一句<q>话', outcome: '收获<z>' })] as never }) } as never);
     expect(p.main).toContain('ck-note');
     expect(p.main).toContain('说明&lt;i&gt;x');
     expect(p.main).toContain('规则&lt;b&gt;');
@@ -144,7 +144,7 @@ describe('路由与页面', () => {
     const b = summarize(base({ slug: 'two', effort: 'easy', category: 'work' }));
     const l = renderRoute({ name: 'howto' } as never, site, { howto: [a, b] } as never);
     expect((l.main.match(/class="ck-card"/g) ?? []).length).toBe(2);
-    expect(l.main).toContain('洗衣机除味 · 家居 · 适中 · 3 步做法 · 学习 · 最近一次 2026-11-10');
+    expect(l.main).toContain('洗衣机除味 · 厨房与阳台 · 适中 · 3 步做法 · 家居 · 最近一次 2026-11-10');
     expect(l.main).toContain('容易 · 3 步做法 · 职场');
     expect(l.main).toContain('&lt;x&gt;');
     expect(l.main).not.toContain('<x>');
@@ -161,10 +161,10 @@ describe('演示 mock /api/howto', () => {
     const b = api();
     const r = await b.handle('GET', '/api/howto');
     const l = r.body as { posts: { slug: string; steps: number; outcomes: number; last: string }[] };
-    expect(l.posts.map((x) => x.slug)).toEqual(['exam-prep-howto', 'side-project-howto', 'life-rhythm-howto']);
-    expect(l.posts[0]).toMatchObject({ steps: 3, outcomes: 3, last: '2026-11-29' });
-    expect(l.posts[1]).toMatchObject({ steps: 4, outcomes: 4, last: '2026-12-06' });
-    expect(l.posts[2]).toMatchObject({ steps: 2, outcomes: 2, last: '2026-11-29' });
+    expect(l.posts.map((x) => x.slug)).toEqual(['washer-smell', 'ten-minute-notes', 'remote-meeting']);
+    expect(l.posts[0]).toMatchObject({ steps: 3, outcomes: 3, last: '2026-11-03' });
+    expect(l.posts[1]).toMatchObject({ steps: 3, outcomes: 3, last: '2026-11-09' });
+    expect(l.posts[2]).toMatchObject({ steps: 2, outcomes: 2, last: '2026-11-09' });
     expect(JSON.stringify(r.body)).not.toContain('每月做一次');
     expect((await b.handle('GET', '/api/howto/draft-post')).status).toBe(404);
   });
@@ -172,7 +172,7 @@ describe('演示 mock /api/howto', () => {
     const b = api();
     const list = (await b.handle('GET', '/api/howto')).body as { posts: { slug: string }[] };
     for (const s of list.posts) expect(validateItem(((await b.handle('GET', `/api/howto/${s.slug}`)).body as { post: Item }).post).issues).toEqual([]);
-    const d = (await b.handle('GET', '/api/howto/exam-prep-howto')).body as { post: Item };
+    const d = (await b.handle('GET', '/api/howto/washer-smell')).body as { post: Item };
     expect(d.post.fictional).toBe(true);
     expect(d.post.steps).toHaveLength(3);
     expect((await b.handle('PUT', '/api/admin/howto/test-x', base())).status).toBe(401);

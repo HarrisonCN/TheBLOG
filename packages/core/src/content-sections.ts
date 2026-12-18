@@ -80,6 +80,7 @@ export const CONTENT_SECTIONS = [
   { key: 'bookdrift', entry: 'bookdrift', label: '图书漂流', path: '/bookdrift/', api: 'bookdrifts', list: 'drifts', item: 'drift', kb: 64, since: '1.96', schema: true },
   { key: 'shopnotes', entry: 'shopnotes', label: '探店笔记', path: '/shopnotes/', api: 'shopnotes', list: 'places', item: 'place', kb: 64, since: '1.97', schema: true },
   { key: 'retro', entry: 'retro', label: '每周复盘', path: '/retro/', api: 'retro', list: 'notebooks', item: 'notebook', kb: 64, since: '1.98', schema: true },
+  { key: 'howto', entry: 'howto', label: '经验帖', path: '/howto/', api: 'howto', list: 'posts', item: 'post', kb: 64, since: '1.99', schema: true },
 ] as const satisfies readonly ContentSection[];
 
 export type ContentSectionKey = (typeof CONTENT_SECTIONS)[number]['key'];

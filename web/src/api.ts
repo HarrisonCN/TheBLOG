@@ -217,6 +217,9 @@ export const api = {
   // L98 每周复盘
   retro: () => request<{ notebooks: import('@blog/core/retro-core').Summary[] }>('/api/retro'),
   retroitem: (slug: string) => request<{ notebook: import('@blog/core/retro-core').Item }>(`/api/retro/${encodeURIComponent(slug)}`),
+  // L99 经验帖
+  howto: () => request<{ posts: import('@blog/core/howto-core').Summary[] }>('/api/howto'),
+  howtoitem: (slug: string) => request<{ post: import('@blog/core/howto-core').Item }>(`/api/howto/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

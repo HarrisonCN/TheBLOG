@@ -1323,3 +1323,15 @@ html[data-theme="dark"] .mb-cards--photo { --mb-paper: #1c1e22; --mb-ink: #e8e4d
 .rt-line { font-weight: 600; margin: 0.2rem 0 0.5rem; }
 .rt-chip { color: var(--text); font-weight: 600; }
 .rt-want[hidden], .rt-chip[hidden] { display: none; }
+/* L99 经验帖 */
+.ht-info, .ht-route, .ht-want, .ht-act { margin: 0 0 1rem; }
+.ht-facts { list-style: none; margin: 0.3rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
+.ht-pitfall { padding-left: 0.8rem; border-left: 4px solid var(--accent); }
+.ht-steps { list-style: none; margin: 0; padding: 0; }
+.ht-step { display: flex; gap: 0.7rem; border: 1px solid var(--hairline); border-radius: 10px; padding: 0.6rem 0.9rem; margin: 0 0 0.6rem; }
+.ht-step h3 { font-size: 1rem; margin: 0 0 0.2rem; }
+.ht-step p { margin: 0.15rem 0; }
+.ht-step__n { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; border: 2px solid var(--text); color: var(--text); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+.ht-line { font-weight: 600; margin: 0.2rem 0 0.5rem; }
+.ht-chip { color: var(--text); font-weight: 600; }
+.ht-want[hidden], .ht-chip[hidden] { display: none; }

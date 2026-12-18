@@ -61,6 +61,7 @@ export const VIEW_LOADERS = {
   bookdrift: () => import('./bookdrift-view'),
   shopnotes: () => import('./shopnotes-view'),
   retro: () => import('./retro-view'),
+  howto: () => import('./howto-view'),
 };
 export type ViewKey = keyof typeof VIEW_LOADERS;
 export type Views = { [K in ViewKey]: Awaited<ReturnType<(typeof VIEW_LOADERS)[K]>> };
@@ -119,6 +120,7 @@ export const ROUTE_VIEW: Partial<Record<Route['name'], ViewKey>> = {
   bookdrift: 'bookdrift', bookdriftitem: 'bookdrift',
   shopnotes: 'shopnotes', shopnoteitem: 'shopnotes',
   retro: 'retro', retroitem: 'retro',
+  howto: 'howto', howtoitem: 'howto',
 };
 
 const loaded: Partial<Views> = {};

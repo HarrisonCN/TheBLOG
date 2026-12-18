@@ -73,4 +73,6 @@ export const LABELS: Record<string, string> = {
   venue: '店名', price: '人均档位', vibe: '氛围', visits: '到店记录', dish: '点了什么', who: '同行',
   // 1.98：每周复盘（pace / mood / weeks 沿用已有的名称）
   goal: '复盘主题', scope: '范围', reminder: '给自己的提醒', done: '这周做了什么', learned: '收获', next: '下周打算',
+  // 1.99：经验帖（steps / hint / category 沿用已有的名称）
+  scene: '场景', effort: '难度', verdict: '效果', pitfall: '最大的坑', doing: '怎么做的', outcome: '结果',
 };

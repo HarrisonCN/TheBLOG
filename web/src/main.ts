@@ -820,6 +820,19 @@ async function loadExtra(route: Route): Promise<Extra> {
           }
           return;
         }
+        case 'howto':
+          x.howto = (await api.howto().catch(() => ({ posts: [] }))).posts;
+          return;
+        case 'howtoitem': {
+          if (route.name !== 'howtoitem') return;
+          try {
+            x.howtoitem = (await api.howtoitem(route.slug)).post;
+          } catch (e) {
+            if (e instanceof ApiError && e.status === 404) return;
+            throw e;
+          }
+          return;
+        }
         case 'issueNav': {
           if (route.name !== 'issue') return;
           const list = (await api.magazine().catch(() => ({ issues: [] }))).issues;

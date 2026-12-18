@@ -15,7 +15,7 @@ afterAll(async () => {
   await disposeEnv();
 });
 
-const step = (over: Record<string, unknown> = {}) => ({ date: '2026-10-01', method: '清空滚筒并擦橡胶圈', outcome: '异味明显变淡', tip: '每月做一次。', ...over });
+const step = (over: Record<string, unknown> = {}) => ({ date: '2026-10-01', doing: '清空滚筒并擦橡胶圈', outcome: '异味明显变淡', hint: '每月做一次。', ...over });
 const mk = (slug: string, date: string, over: Record<string, unknown> = {}) => ({
   slug,
   title: '一篇经验帖',
@@ -24,14 +24,14 @@ const mk = (slug: string, date: string, over: Record<string, unknown> = {}) => (
   date,
   status: 'published',
   author: '松子',
-  topic: '洗衣机除味',
+  theme: '洗衣机除味',
   scene: '厨房与阳台',
   category: 'home',
   effort: 'medium',
   verdict: 'mixed',
   intro: '写下一件事怎么做成的。',
   pitfall: '别一次倒太多清洁剂。',
-  steps: [step(), step({ date: '2026-10-20', method: '加半杯白醋空转一次', outcome: '除味效果更持久' })],
+  steps: [step(), step({ date: '2026-10-20', doing: '加半杯白醋空转一次', outcome: '除味效果更持久' })],
   ...over,
 });
 const J = async (r: Response) => (await r.json()) as any;

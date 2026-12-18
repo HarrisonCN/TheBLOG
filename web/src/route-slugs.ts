@@ -64,4 +64,5 @@ export const ROUTE_SLUG = {
   bookdrift: ITEM_SLUG_RE,
   shopnotes: ITEM_SLUG_RE,
   retro: ITEM_SLUG_RE,
+  howto: ITEM_SLUG_RE,
 } satisfies Record<ViewKey, RegExp>;
