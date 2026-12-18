@@ -79,4 +79,6 @@ export const LABELS: Record<string, string> = {
   scale: '分量', did: '做了什么', felt: '感受', plan: '下一步',
   // 1.101：学习搭子（subject / place / pace / mode / did / plan 沿用或新增）
   offer: '我能带给搭子的', gain: '收获',
+  // 1.102：歌单分享（theme / scene / vibe / next 沿用已有的名称）
+  song: '曲名', pitch: '适合谁听', energy: '热度', moment: '时刻', tracks: '曲目',
 };

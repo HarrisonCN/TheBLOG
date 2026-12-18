@@ -72,6 +72,7 @@ import { routePublic as routePublicRetro } from './retro';
 import { routePublic as routePublicHowto } from './howto';
 import { routePublic as routePublicMilestones } from './milestones';
 import { routePublic as routePublicStudybuddy } from './studybuddy';
+import { routePublic as routePublicPlaylists } from './playlists';
 import { CONTENT_ADMIN } from './content-registry';
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
@@ -457,6 +458,11 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
   // ---------- L101 学习搭子（公开：只有已发布） ----------
   if (path === '/api/studybuddy' || path.startsWith('/api/studybuddy/')) {
     const r = await routePublicStudybuddy(req, env, path);
+    if (r) return r;
+  }
+  // ---------- L102 歌单分享（公开：只有已发布） ----------
+  if (path === '/api/playlists' || path.startsWith('/api/playlists/')) {
+    const r = await routePublicPlaylists(req, env, path);
     if (r) return r;
   }
   // @content:wk-public — L36+ 内容栏目挂载点（scaffold）

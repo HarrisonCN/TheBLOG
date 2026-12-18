@@ -31,7 +31,7 @@ const mk = (slug: string, date: string, over: Record<string, unknown> = {}) => (
   moment: 'desk',
   intro: '写下这张歌单想讲什么。',
   pitch: '适合通勤的人。',
-  tracks: [track(), track({ date: '2026-10-20', song: '步行街（虚构）', vibe: '脚步不自觉变快' })],
+  tracks: [track(), track({ date: '2026-10-20', song: '步行街（虚构）', vibe: '刚好够走到公司' })],
   ...over,
 });
 const J = async (r: Response) => (await r.json()) as any;

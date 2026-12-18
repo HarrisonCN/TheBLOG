@@ -128,6 +128,8 @@ import { Mock as MockMilestones } from './mock-milestones';
 import { seed as milestonesSeed } from './seed-milestones';
 import { Mock as MockStudybuddy } from './mock-studybuddy';
 import { seed as studybuddySeed } from './seed-studybuddy';
+import { Mock as MockPlaylists } from './mock-playlists';
+import { seed as playlistsSeed } from './seed-playlists';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -987,6 +989,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.playlists = new MockPlaylists({
+      state: () => this.db().playlists ?? playlistsSeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.playlists ??= playlistsSeed(this.base);
+        mutate(db.playlists);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -1112,6 +1123,7 @@ export class DemoBackend {
   private howto: MockHowto;
   private milestones: MockMilestones;
   private studybuddy: MockStudybuddy;
+  private playlists: MockPlaylists;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1479,6 +1491,11 @@ export class DemoBackend {
       const r = this.studybuddy.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L102 歌单分享（公开：只有已发布）----
+    if (path === '/api/playlists' || path.startsWith('/api/playlists/')) {
+      const r = this.playlists.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1781,6 +1798,9 @@ export class DemoBackend {
       // L101 学习搭子
       const aL101 = this.studybuddy.routeAdmin(m, sub, body);
       if (aL101) return aL101;
+      // L102 歌单分享
+      const aL102 = this.playlists.routeAdmin(m, sub, body);
+      if (aL102) return aL102;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;

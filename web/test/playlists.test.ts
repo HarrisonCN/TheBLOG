@@ -30,7 +30,7 @@ const base = (over: Partial<Item> = {}): Item =>
     moment: 'desk',
     intro: '写下这张歌单想讲什么。',
     pitch: '适合通勤的人。',
-    tracks: [track(), track({ date: '2026-10-21', song: '步行街（虚构）', vibe: '脚步不自觉变快' }), track({ date: '2026-11-10', song: '准点到站（虚构）', vibe: '脚步不自觉变快' })],
+    tracks: [track(), track({ date: '2026-10-21', song: '步行街（虚构）', vibe: '脚步不自觉变快' }), track({ date: '2026-11-10', song: '准点到站（虚构）', vibe: '刚好够走到公司' })],
     ...over,
   }) as Item;
 const site = { settings: { siteTitle: 't', siteDescription: '', postsPerPage: 10 }, profile: {}, mixes: [], total: 0, tags: [], categories: [] } as never;
@@ -47,7 +47,7 @@ describe('playlists-core', () => {
     expect(paths(base({ slug: 'Bad Slug' }))).toEqual(['slug']);
     expect(paths(base({ status: 'x' as never }))).toEqual(['status']);
     expect(paths(base({ category: 'poem' as never }))).toEqual(['category']);
-    expect(paths(base({ energy: 'lively' as never }))).toEqual(['energy']);
+    expect(paths(base({ energy: 'loud' as never }))).toEqual(['energy']);
     expect(paths(base({ moment: 'sad' as never }))).toEqual(['moment']);
     expect(paths(base({ theme: 'x'.repeat(41) }))).toEqual(['theme']);
     expect(paths(base({ scene: '' }))).toEqual(['scene']);
@@ -62,11 +62,11 @@ describe('playlists-core', () => {
     expect(paths(base({ tracks: [track({ vibe: 'x'.repeat(41) })] as never }))).toEqual(['tracks.0.vibe']);
     expect(paths(base({ tracks: [track({ next: 'x'.repeat(81) })] as never }))).toEqual(['tracks.0.next']);
     expect(paths(base({ tracks: [track({ date: '2026-10-05' }), track({ date: '2026-10-05' }), track({ date: '2026-10-01' })] as never }))).toEqual(['tracks.2.date']);
-    expect(C.trackOrderIssues([{ date: '2026-01-02' }, { date: '2026-01-01' }])[0]!.message).toContain('早于上一次');
+    expect(C.trackOrderIssues([{ date: '2026-01-02' }, { date: '2026-01-01' }])[0]!.message).toContain('早于上一首');
   });
   it('感觉（去重保序）、跨度天数、读出', () => {
     const it_ = base();
-    expect(C.vibes(it_.tracks)).toEqual(['脚步不自觉变快', '脚步不自觉变快']);
+    expect(C.vibes(it_.tracks)).toEqual(['脚步不自觉变快', '刚好够走到公司']);
     expect(C.spanDays(it_.tracks)).toBe(40);
     expect(C.spanDays([track()])).toBe(0);
     expect(C.spanDays([])).toBe(0);

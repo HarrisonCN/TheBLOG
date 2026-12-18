@@ -859,6 +859,19 @@ async function loadExtra(route: Route): Promise<Extra> {
           }
           return;
         }
+        case 'playlists':
+          x.playlists = (await api.playlists().catch(() => ({ mixes: [] }))).mixes;
+          return;
+        case 'playlistsitem': {
+          if (route.name !== 'playlistsitem') return;
+          try {
+            x.playlistsitem = (await api.playlistsitem(route.slug)).mix;
+          } catch (e) {
+            if (e instanceof ApiError && e.status === 404) return;
+            throw e;
+          }
+          return;
+        }
         case 'issueNav': {
           if (route.name !== 'issue') return;
           const list = (await api.magazine().catch(() => ({ issues: [] }))).issues;

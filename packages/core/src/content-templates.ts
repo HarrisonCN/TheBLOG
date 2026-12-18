@@ -1522,5 +1522,32 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       ]
     },
     "optional": []
+  },
+  "playlists": {
+    "shape": {
+      "fictional": false,
+      "status": "",
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "date": "",
+      "author": "",
+      "theme": "",
+      "scene": "",
+      "category": "",
+      "energy": "",
+      "moment": "",
+      "intro": "",
+      "pitch": "",
+      "tracks": [
+        {
+          "date": "",
+          "song": "",
+          "vibe": "",
+          "next": ""
+        }
+      ]
+    },
+    "optional": []
   }
 };
