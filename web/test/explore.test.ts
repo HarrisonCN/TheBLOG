@@ -83,7 +83,7 @@ describe('explore-core', () => {
     expect(C.versionGaps(list)).toEqual({ missing: ['1.81', '1.91', '1.92', '1.93', '1.94', '1.95'], duplicated: [] });
     for (const v of Object.keys(C.NO_SECTION_RELEASES)) expect(list.some((s) => s.since === v), v).toBe(false);
     expect(list[0]).toMatchObject({ key: 'profiles', path: '/members/', since: '1.67' });
-    expect(list.at(-1)).toMatchObject({ key: 'poems', path: '/poems/', since: '1.106' });
+    expect(list.at(-1)).toMatchObject({ key: 'volunteer', path: '/volunteer/', since: '1.107' });
     for (const s of list) expect(CONTENT_SECTIONS.find((c) => c.key === s.key)?.schema, s.key).toBe(true);
   });
   it('版本缺口与重复都能被发现', () => {
@@ -144,14 +144,14 @@ describe('路由与页面', () => {
     expect(p.main).toContain('成员主页与成就');
     expect(p.main).toContain('/swap/');
   });
-  it('列表页：路线卡片带方向；新增栏目一览 34 项、版本从 1.67 到 1.106（1.81 没有新增栏目，页面写明）；交互区默认隐藏；空列表与 404', () => {
+  it('列表页：路线卡片带方向；新增栏目一览 35 项、版本从 1.67 到 1.107（1.81 没有新增栏目，页面写明）；交互区默认隐藏；空列表与 404', () => {
     const l = renderRoute({ name: 'explore' } as never, site, { explore: [summarize(base()), summarize(base({ slug: 'u', interest: 'life' }))] } as never);
     expect(l.main).toContain('/explore/test-x/');
     expect(l.main).toContain('data-interest="social"');
     expect(l.main).toContain('data-interest="life"');
     expect(l.main).toContain('认识人 · 约 30 分钟 · 4 站 · 从「成员主页与成就」开始');
-    expect((l.main.match(/data-since="/g) ?? []).length).toBe(34);
-    expect(l.main.indexOf('data-since="1.67"')).toBeLessThan(l.main.indexOf('data-since="1.106"'));
+    expect((l.main.match(/data-since="/g) ?? []).length).toBe(35);
+    expect(l.main.indexOf('data-since="1.67"')).toBeLessThan(l.main.indexOf('data-since="1.107"'));
     expect(l.main).toContain('1.81 粒子成员卡片');
     expect(l.main).not.toContain('每个版本新增一个栏目，从');
     expect(l.main).toContain('data-ex-chips hidden');
