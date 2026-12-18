@@ -102,6 +102,7 @@ export function bindSections(root: ParentNode, ctx: Ctx): void {
   if (root.querySelector('[data-pets], [data-petsitem]')) void import('./pets-client').then((m) => m.bind(root));
   if (root.querySelector('[data-poems], [data-poemsitem]')) void import('./poems-client').then((m) => m.bind(root));
   if (root.querySelector('[data-volunteer], [data-volunteeritem]')) void import('./volunteer-client').then((m) => m.bind(root));
+  if (root.querySelector('[data-careers], [data-careersitem]')) void import('./careers-client').then((m) => m.bind(root));
   // @content:clients — L36+ 内容栏目挂载点（scaffold）
   // L28：小组（按需加载）
   if (root.querySelector('[data-groups], [data-group]')) void import('./groups-client').then((m) => m.bindGroups(root, ctx));

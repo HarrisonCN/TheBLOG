@@ -92,4 +92,6 @@ export const LABELS: Record<string, string> = {
   rhyme: '韵脚', couplet: '诗句', imagery: '意象', stanzas: '诗节',
   // 1.107：志愿与公益（place / pace / felt / fit / intro 沿用已有的名称）
   cause: '事由', bring: '物资', task: '任务', skill: '技能', shifts: '班次',
+  // 1.108：实习求职经验（role / result / felt / fit / intro 沿用已有的名称）
+  field: '行业', stage: '阶段', lesson: '收获',
 };

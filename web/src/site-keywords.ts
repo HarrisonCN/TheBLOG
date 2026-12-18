@@ -119,4 +119,5 @@ export const KEYWORDS: Record<string, string> = {
   'pets': 'pets pet cat dog rabbit care diary 宠物 养宠 小记 猫 狗 兔子 照料',
   'poems': 'poems poem poetry haiku verse 诗歌 诗 现代诗 绝句 俳句 歌词',
   'volunteer': 'volunteer charity service community 志愿 公益 义工 志愿者 助人',
+  'careers': 'careers internship job interview 实习 求职 面试 校招 经验',
 };

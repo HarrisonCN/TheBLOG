@@ -937,6 +937,19 @@ async function loadExtra(route: Route): Promise<Extra> {
           }
           return;
         }
+        case 'careers':
+          x.careers = (await api.careers().catch(() => ({ tales: [] }))).tales;
+          return;
+        case 'careersitem': {
+          if (route.name !== 'careersitem') return;
+          try {
+            x.careersitem = (await api.careersitem(route.slug)).tale;
+          } catch (e) {
+            if (e instanceof ApiError && e.status === 404) return;
+            throw e;
+          }
+          return;
+        }
         case 'issueNav': {
           if (route.name !== 'issue') return;
           const list = (await api.magazine().catch(() => ({ issues: [] }))).issues;

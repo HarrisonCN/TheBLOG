@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import * as C from '@blog/core/careers-core';
 import { sortItems, summarize, validateItem, type Item } from '@blog/core/careers-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
-import { findStep, sectionOf } from '../src/site-map';
+import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';
 import { DEMO_PASSWORD } from '../src/demo/seed';
 
@@ -118,7 +118,7 @@ describe('路由与页面', () => {
     expect(parseRoute('/careers/commute-corner-cafe/')).toEqual({ name: 'careersitem', slug: 'commute-corner-cafe' });
     expect(routePath({ name: 'careersitem', slug: 'x' } as never)).toBe('/careers/x/');
     expect(sectionOf('careers' as never)?.id).toBe('product');
-    expect(findStep('product', 'careers' as never)?.href).toBe('/careers/');
+    expect(findEntry('product', 'careers' as never)?.href).toBe('/careers/');
   });
   it('详情：转义；环节按序编号、带日期；「收藏」区默认隐藏；提醒指向产品守则', () => {
     const p = renderRoute({ name: 'careersitem', slug: 'test-x' } as never, site, { careersitem: base({ intro: '说明<i>x', fit: '规则<b>', role: '岗位<u>', steps: [entry({ doing: '城<s>' }), entry({ date: '2026-10-09', felt: '一句<q>话', lesson: '量<z>' })] as never }) } as never);
