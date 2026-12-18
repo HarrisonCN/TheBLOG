@@ -48,7 +48,7 @@ const TABLE: Record<string, Motion> = {
   swatch: swing, light: pop, split: slide, calendarPhoto: pop, magazine: swing, hall: pop, thirds: redraw, route: redraw, stack: nudgeUp, story: redraw,
   question: wiggle, hash: redraw, critique: pop, note: swing, circles: spin, pulse: redraw, relay: redraw, ticket: wiggle, target: pop, bars: redraw, feed: nudgeUp,
   bookOpen: pop, cap: nudgeUp, glossary: pop, mic: wiggle, quote: pop, exposure: redraw, depth: slide, film: redraw, clipboard: redraw, inspect: M('search'),
-  layers: nudgeUp, commit: redraw, signpost: swing, eyeOff: pop,
+  layers: nudgeUp, commit: redraw, signpost: swing, lantern: swing, eyeOff: pop,
   // 栏目 / 入口上一直用默认动作的几个，补上自己的
   compass: spin, flag: swing, tool: wiggle, grid: pop, shield: pop, bell: M('bell'), userPlus: pop,
 };
