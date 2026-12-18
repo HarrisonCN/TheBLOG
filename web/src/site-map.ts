@@ -148,6 +148,7 @@ export const SITE_SECTIONS: SiteSection[] = [
       { id: 'community', label: '社区首页', icon: 'users', desc: '社区里的全部功能', href: '/community/', routes: ['community'], listed: false },
       { id: 'discover', label: '发现', icon: 'compass', desc: '从话题、精选创作者和活动开始逛', href: '/discover/', routes: ['discover', 'user', 'collection'] },
       { id: 'explore', label: '社区导航', icon: 'route', desc: '按兴趣逛社区：导览路线，加上 1.67 起新增的所有栏目', href: '/explore/', routes: ['explore', 'exploreroute'] },
+      { id: 'foryou', label: '为你推荐', icon: 'eye', desc: '按兴趣和逛过的栏目，每天推荐 3 个社区栏目', href: '/for-you/', routes: ['foryou'] },
       { id: 'feed', label: '社区动态', icon: 'feed', desc: '关注的人和最新的作品', href: '/feed/', routes: ['feed', 'work'] },
       { id: 'topics', label: '话题', icon: 'tag', desc: '摄影、编程、硬件、设计和日常', href: '/t/', routes: ['topics', 'topic'] },
       { id: 'groups', label: '小组', icon: 'users', desc: '按兴趣组队：加入小组、分享作品、看公告', href: '/groups/', routes: ['groups', 'group'] },

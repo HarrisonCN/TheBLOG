@@ -1455,3 +1455,8 @@ html[data-theme="dark"] .mb-cards--photo { --mb-paper: #1c1e22; --mb-ink: #e8e4d
 .pk-line { font-weight: 600; margin: 0.2rem 0 0.5rem; }
 .pk-chip { color: var(--text); font-weight: 600; }
 .pk-want[hidden], .pk-chip[hidden] { display: none; }
+
+/* L110 为你推荐 */
+.fy-list, .fy-today { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: center; }
+.fy-today li { display: inline-flex; gap: 0.4rem; align-items: center; }
+.fy-h { margin: 0 0 0.25rem; }

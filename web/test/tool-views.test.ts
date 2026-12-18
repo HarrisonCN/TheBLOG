@@ -26,7 +26,7 @@ describe('摄影工具视图懒加载（L96）', () => {
   it('四个工具路由都登记为懒加载；没加载时未就绪并报错，加载后可同步渲染', async () => {
     vi.resetModules();
     const rv = await import('../src/route-views');
-    expect(Object.keys(rv.TOOL_ROUTE).sort()).toEqual(['dof', 'exifviewer', 'exposure', 'goldenhour']);
+    expect(Object.keys(rv.TOOL_ROUTE).sort()).toEqual(['dof', 'exifviewer', 'exposure', 'foryou', 'goldenhour']);
     expect(rv.routeViewReady({ name: 'exposure' })).toBe(false);
     expect(() => rv.toolView('phototools')).toThrow(/loadRouteView/);
     await rv.loadRouteView({ name: 'dof' });

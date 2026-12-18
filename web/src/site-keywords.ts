@@ -40,6 +40,7 @@ export const KEYWORDS: Record<string, string> = {
   'gear': 'gear 器材 相机',
   'discover': 'discover 发现 创作者 合集',
   'explore': 'explore guide routes interests navigation 社区导航 导览 路线 兴趣 新栏目 入口',
+  'foryou': 'for you recommend interests 为你推荐 个性化 今日 推荐 兴趣 栏目',
   'feed': 'feed 动态 作品',
   'topics': 'topic 话题 订阅',
   'groups': 'group 小组 兴趣 社群 组队',

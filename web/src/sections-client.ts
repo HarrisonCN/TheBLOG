@@ -80,6 +80,7 @@ export function bindSections(root: ParentNode, ctx: Ctx): void {
   if (root.querySelector('[data-prompts], [data-prompt]')) void import('./prompts-client').then((m) => m.bind(root));
   if (root.querySelector('[data-reclists], [data-reclist]')) void import('./lists-client').then((m) => m.bind(root));
   if (root.querySelector('[data-capsules], [data-capsule]')) void import('./capsule-client').then((m) => m.bind(root));
+  if (root.querySelector('[data-foryou]')) void import('./foryou-client').then((m) => m.bind(root));
   if (root.querySelector('[data-explore]')) void import('./explore-client').then((m) => m.bind(root));
   if (root.querySelector('[data-penpals], [data-penletter]')) void import('./penpals-client').then((m) => m.bind(root));
   if (root.querySelector('[data-watchlog], [data-watchitem]')) void import('./watchlog-client').then((m) => m.bind(root));
