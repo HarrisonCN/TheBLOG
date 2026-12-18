@@ -65,4 +65,5 @@ export const ROUTE_SLUG = {
   shopnotes: ITEM_SLUG_RE,
   retro: ITEM_SLUG_RE,
   howto: ITEM_SLUG_RE,
+  milestones: ITEM_SLUG_RE,
 } satisfies Record<ViewKey, RegExp>;

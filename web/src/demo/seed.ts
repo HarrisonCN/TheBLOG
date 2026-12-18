@@ -164,6 +164,8 @@ export interface DemoDb {
   retro?: import('./mock-retro').State;
   /** L99 经验帖 */
   howto?: import('./mock-howto').State;
+  /** L100 里程碑墙 */
+  milestones?: import('./mock-milestones').State;
   // @content:db — L36+ 内容栏目挂载点（scaffold）
   /** L30 跨设备同步（阅读进度 + 稍后读） */
   readingSync?: import('./mock-sync').SyncState;

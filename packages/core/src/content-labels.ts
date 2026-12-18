@@ -75,4 +75,6 @@ export const LABELS: Record<string, string> = {
   goal: '复盘主题', scope: '范围', reminder: '给自己的提醒', done: '这周做了什么', learned: '收获', next: '下周打算',
   // 1.99：经验帖（steps / hint / category 沿用已有的名称）
   scene: '场景', effort: '难度', verdict: '效果', pitfall: '最大的坑', doing: '怎么做的', outcome: '结果',
+  // 1.100：里程碑墙（mood / thanks / intro / theme / scene 沿用已有的名称）
+  scale: '分量', did: '做了什么', felt: '感受', plan: '下一步',
 };

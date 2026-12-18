@@ -62,6 +62,7 @@ export const VIEW_LOADERS = {
   shopnotes: () => import('./shopnotes-view'),
   retro: () => import('./retro-view'),
   howto: () => import('./howto-view'),
+  milestones: () => import('./milestones-view'),
 };
 export type ViewKey = keyof typeof VIEW_LOADERS;
 export type Views = { [K in ViewKey]: Awaited<ReturnType<(typeof VIEW_LOADERS)[K]>> };
@@ -121,6 +122,7 @@ export const ROUTE_VIEW: Partial<Record<Route['name'], ViewKey>> = {
   shopnotes: 'shopnotes', shopnoteitem: 'shopnotes',
   retro: 'retro', retroitem: 'retro',
   howto: 'howto', howtoitem: 'howto',
+  milestones: 'milestones', milestoneitem: 'milestones',
 };
 
 const loaded: Partial<Views> = {};
