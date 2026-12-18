@@ -65,6 +65,7 @@ import { seed as howto } from '../src/demo/seed-howto';
 import { seed as milestones } from '../src/demo/seed-milestones';
 import { seed as studybuddy } from '../src/demo/seed-studybuddy';
 import { seed as playlists } from '../src/demo/seed-playlists';
+import { seed as trips } from '../src/demo/seed-trips';
 
 export const SEEDS: Record<ContentSectionKey, () => unknown[]> = {
   magazine: () => magazineSeed('/').issues,
@@ -123,6 +124,7 @@ export const SEEDS: Record<ContentSectionKey, () => unknown[]> = {
   milestones: () => milestones('/').items,
   studybuddy: () => studybuddy('/').items,
   playlists: () => playlists('/').items,
+  trips: () => trips('/').items,
 };
 
 function build(): Record<string, { shape: unknown; optional: string[] }> {
@@ -133,7 +135,7 @@ function build(): Record<string, { shape: unknown; optional: string[] }> {
 }
 
 describe('新建条目的结构模板（1.63）', () => {
-  it('56 个栏目都有种子，且每个种子至少 1 条', () => {
+  it('57 个栏目都有种子，且每个种子至少 1 条', () => {
     for (const k of CONTENT_SECTION_KEYS) expect(SEEDS[k]().length, k).toBeGreaterThan(0);
   });
 
