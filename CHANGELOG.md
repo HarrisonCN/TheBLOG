@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.100.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.100.0) — 2026-12-18
+
+_L100 · 里程碑墙_
+
+### 新功能 Features
+
+- **milestones:** L100 里程碑墙 /milestones/ — 栏目实现（懒加载、鼓掌清单只在本机） (572a8d2)
+
+### 修复 Fixes
+
+- **milestones:** 入口图标改 star（同栏目图标不重复门禁）；docs/milestones.md (092eb1e)
+
+### 测试 Tests
+
+- **milestones:** L100 里程碑墙 — 失败测试先行 (ac441bf)
+
+### 杂项 Chores
+
+- **release:** 1.100.0 — L100 里程碑墙 (0e04aba)
+
 ## [1.99.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.99.0) — 2026-12-18
 
 _L99 · 经验帖_
