@@ -117,8 +117,8 @@ describe('路由与页面', () => {
     expect(parseRoute('/pickup/')).toEqual({ name: 'pickup' });
     expect(parseRoute('/pickup/commute-corner-cafe/')).toEqual({ name: 'pickupitem', slug: 'commute-corner-cafe' });
     expect(routePath({ name: 'pickupitem', slug: 'x' } as never)).toBe('/pickup/x/');
-    expect(sectionOf('pickup' as never)?.id).toBe('board');
-    expect(findEntry('board', 'pickup' as never)?.href).toBe('/pickup/');
+    expect(sectionOf('pickup' as never)?.id).toBe('community');
+    expect(findEntry('community', 'pickup' as never)?.href).toBe('/pickup/');
   });
   it('详情：转义；场次按序编号、带日期；「收藏」区默认隐藏；提醒指向社区守则', () => {
     const p = renderRoute({ name: 'pickupitem', slug: 'test-x' } as never, site, { pickupitem: base({ intro: '说明<i>x', fit: '规则<b>', activity: '玩什么<u>', meets: [entry({ play: '城<s>' }), entry({ date: '2026-10-09', felt: '一句<q>话', bring: '量<z>' })] as never }) } as never);
