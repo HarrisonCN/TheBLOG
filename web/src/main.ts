@@ -885,6 +885,19 @@ async function loadExtra(route: Route): Promise<Extra> {
           }
           return;
         }
+        case 'fitness':
+          x.fitness = (await api.fitness().catch(() => ({ workouts: [] }))).workouts;
+          return;
+        case 'fitnessitem': {
+          if (route.name !== 'fitnessitem') return;
+          try {
+            x.fitnessitem = (await api.fitnessitem(route.slug)).workout;
+          } catch (e) {
+            if (e instanceof ApiError && e.status === 404) return;
+            throw e;
+          }
+          return;
+        }
         case 'issueNav': {
           if (route.name !== 'issue') return;
           const list = (await api.magazine().catch(() => ({ issues: [] }))).issues;

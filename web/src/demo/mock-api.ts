@@ -132,6 +132,8 @@ import { Mock as MockPlaylists } from './mock-playlists';
 import { seed as playlistsSeed } from './seed-playlists';
 import { Mock as MockTrips } from './mock-trips';
 import { seed as tripsSeed } from './seed-trips';
+import { Mock as MockFitness } from './mock-fitness';
+import { seed as fitnessSeed } from './seed-fitness';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -1009,6 +1011,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.fitness = new MockFitness({
+      state: () => this.db().fitness ?? fitnessSeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.fitness ??= fitnessSeed(this.base);
+        mutate(db.fitness);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -1136,6 +1147,7 @@ export class DemoBackend {
   private studybuddy: MockStudybuddy;
   private playlists: MockPlaylists;
   private trips: MockTrips;
+  private fitness: MockFitness;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1513,6 +1525,11 @@ export class DemoBackend {
       const r = this.trips.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L104 运动记录（公开：只有已发布）----
+    if (path === '/api/fitness' || path.startsWith('/api/fitness/')) {
+      const r = this.fitness.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1821,6 +1838,9 @@ export class DemoBackend {
       // L103 旅行小账
       const aL103 = this.trips.routeAdmin(m, sub, body);
       if (aL103) return aL103;
+      // L104 运动记录
+      const aL104 = this.fitness.routeAdmin(m, sub, body);
+      if (aL104) return aL104;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;

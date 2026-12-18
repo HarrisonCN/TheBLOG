@@ -84,4 +84,6 @@ export const LABELS: Record<string, string> = {
   // 1.103：旅行小账（tip / days / day / who 沿用已有的名称）
   warn: '避坑提示', fit: '适合谁去', legs: '行程',
   dest: '目的地', stay: '住处', spend: '花费', budget: '花费档', ride: '出行方式', spot: '去了哪',
+  // 1.104：运动记录（place / felt / fit 沿用已有的名称）
+  aim: '目标', intensity: '强度', slot: '时段', move: '动作', reps: '量', sets: '训练',
 };

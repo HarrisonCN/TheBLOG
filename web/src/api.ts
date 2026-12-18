@@ -232,6 +232,9 @@ export const api = {
   // L103 旅行小账
   trips: () => request<{ journeys: import('@blog/core/trips-core').Summary[] }>('/api/trips'),
   tripsitem: (slug: string) => request<{ journey: import('@blog/core/trips-core').Item }>(`/api/trips/${encodeURIComponent(slug)}`),
+  // L104 运动记录
+  fitness: () => request<{ workouts: import('@blog/core/fitness-core').Summary[] }>('/api/fitness'),
+  fitnessitem: (slug: string) => request<{ workout: import('@blog/core/fitness-core').Item }>(`/api/fitness/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

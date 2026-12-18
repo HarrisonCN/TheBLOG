@@ -1576,5 +1576,32 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       ]
     },
     "optional": []
+  },
+  "fitness": {
+    "shape": {
+      "fictional": false,
+      "status": "",
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "date": "",
+      "author": "",
+      "aim": "",
+      "place": "",
+      "category": "",
+      "intensity": "",
+      "slot": "",
+      "intro": "",
+      "fit": "",
+      "sets": [
+        {
+          "date": "",
+          "move": "",
+          "reps": "",
+          "felt": ""
+        }
+      ]
+    },
+    "optional": []
   }
 };

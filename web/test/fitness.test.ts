@@ -139,13 +139,13 @@ describe('路由与页面', () => {
     expect(p.main).toContain('href="/guidelines/"');
     expect(p.main).toContain('不要在公开页面写私人电话');
   });
-  it('列表页：卡片带目标 / 地点 / 强度 / 天数 / 最近一次；标签默认隐藏；空列表与 404', () => {
+  it('列表页：卡片带目标 / 地点 / 强度 / 组数 / 最近一次；标签默认隐藏；空列表与 404', () => {
     const a = summarize(base({ slug: 'one', title: '<x>' }));
     const b = summarize(base({ slug: 'two', intensity: 'easy', category: 'flex' }));
     const l = renderRoute({ name: 'fitness' } as never, site, { fitness: [a, b] } as never);
     expect((l.main.match(/class="ck-card"/g) ?? []).length).toBe(2);
-    expect(l.main).toContain('周末慢跑 · 小区绿道 · 适中 · 3 组训练 · 城市 · 最近一次 2026-11-10');
-    expect(l.main).toContain('轻松 · 3 组训练 · 美食');
+    expect(l.main).toContain('周末慢跑 · 小区绿道 · 适中 · 3 组训练 · 跑步 · 最近一次 2026-11-10');
+    expect(l.main).toContain('轻松 · 3 组训练 · 拉伸');
     expect(l.main).toContain('&lt;x&gt;');
     expect(l.main).not.toContain('<x>');
     expect(l.main).toContain('data-fitness');
