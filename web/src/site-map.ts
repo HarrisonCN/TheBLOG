@@ -182,7 +182,7 @@ export const SITE_SECTIONS: SiteSection[] = [
       { id: 'milestones', label: '里程碑墙', icon: 'star', desc: '个人里程碑：怎么走到这一步、想感谢谁；鼓掌清单只存在你的浏览器里', href: '/milestones/', routes: ['milestones', 'milestoneitem'] },
       { id: 'studybuddy', label: '学习搭子', icon: 'userPlus', desc: '找学习搭子：学什么、节奏和方式、碰面记录；想约清单只存在你的浏览器里', href: '/studybuddy/', routes: ['studybuddy', 'studybuddyitem'] },
       { id: 'playlists', label: '歌单分享', icon: 'music', desc: '分享歌单：主题、场景、曲目和感觉；收藏清单只存在你的浏览器里', href: '/playlists/', routes: ['playlists', 'playlistsitem'] },
-      { id: 'trips', label: '旅行小账', icon: 'compass', desc: '旅行小账：目的地、住处、每天的花费和避坑提示；收藏清单只存在你的浏览器里', href: '/trips/', routes: ['trips', 'tripsitem'] },
+      { id: 'trips', label: '旅行小账', icon: 'briefcase', desc: '旅行小账：目的地、住处、每天的花费和避坑提示；收藏清单只存在你的浏览器里', href: '/trips/', routes: ['trips', 'tripsitem'] },
       { id: 'critique', label: '作品点评', icon: 'critique', desc: '按构图、光线、色彩、叙事四个维度的结构化点评', href: '/critique/', routes: ['critique', 'critiquework'] },
       { id: 'events', label: '摄影活动', icon: 'flag', desc: '每日一图、每周主题与投稿投票', href: '/events/', routes: ['events', 'event'] },
       { id: 'challenges', label: '52 周挑战', icon: 'target', desc: '每周一个拍摄主题，按 ISO 周排好，完成进度只存在本机', href: '/challenges/', routes: ['challenges', 'challenge'] },
