@@ -22,7 +22,7 @@ export function seed(_base = '/'): State {
     }),
     mk({
       slug: 'strength-log', title: '在家练力量的运动记录', summary: '虚构示例：每周练三次，深蹲和俯卧撑怎么加量。', date: '2026-12-10', author: '云朵',
-      aim: '居家力量（虚构）', place: '客厅', category: 'flex', intensity: 'steady', slot: 'night',
+      aim: '居家力量（虚构）', place: '客厅', category: 'strength', intensity: 'steady', slot: 'night',
       intro: '虚构的运动记录。想练得稳又不受伤。',
       fit: '适合想在家练力量的人。',
       sets: [
@@ -33,7 +33,7 @@ export function seed(_base = '/'): State {
     }),
     mk({
       slug: 'ball-log', title: '周末打球的运动记录', summary: '虚构示例：周末打两小时球，热身和休息怎么安排。', date: '2026-12-06', author: '北辰',
-      aim: '周末羽毛球（虚构）', place: '社区球馆', category: 'strength', intensity: 'steady', slot: 'noon',
+      aim: '周末羽毛球（虚构）', place: '社区球馆', category: 'ball', intensity: 'steady', slot: 'noon',
       intro: '虚构的运动记录。打完球总腿酸，想记下来调整。',
       fit: '适合周末约球、想少受伤的人。',
       sets: [
