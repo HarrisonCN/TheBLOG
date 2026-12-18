@@ -10,9 +10,17 @@ _L101 · 学习搭子_
 
 - **studybuddy:** L101 学习搭子 /studybuddy/ (79a8e6d)
 
+### 性能 Performance
+
+- **budget:** JS 总量预算 1040 → 1080（实测 1041.6，+3.7%） (0432bda)
+
 ### 测试 Tests
 
 - **studybuddy:** L101 学习搭子 — 失败测试先行 (1f9b41a)
+
+### 文档 Docs
+
+- **changelog:** 1.101.0 (4c006b0)
 
 ### 杂项 Chores
 
