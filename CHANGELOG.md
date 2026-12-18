@@ -2,6 +2,27 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.103.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.103.0) — 2026-12-18
+
+_L103 · L103 旅行小账_
+
+### 新功能 Features
+
+- **trips:** L103 旅行小账 /trips/ (d947016)
+
+### 修复 Fixes
+
+- **trips:** 入口图标改 briefcase（栏目内不重复） (4a580ae)
+
+### 测试 Tests
+
+- **trips:** 修正 worker 夹具花费不重复 (510b7b1)
+- **trips:** L103 旅行小账 — 失败测试先行 (6119a2f)
+
+### 杂项 Chores
+
+- **release:** 1.103.0 — L103 旅行小账（预算均未调） (5fa203d)
+
 ## [1.102.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.102.0) — 2026-12-18
 
 _L102 · 歌单分享_
