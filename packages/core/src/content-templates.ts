@@ -1495,5 +1495,32 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       ]
     },
     "optional": []
+  },
+  "studybuddy": {
+    "shape": {
+      "fictional": false,
+      "status": "",
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "date": "",
+      "author": "",
+      "subject": "",
+      "place": "",
+      "category": "",
+      "pace": "",
+      "mode": "",
+      "intro": "",
+      "offer": "",
+      "steps": [
+        {
+          "date": "",
+          "did": "",
+          "gain": "",
+          "plan": ""
+        }
+      ]
+    },
+    "optional": []
   }
 };

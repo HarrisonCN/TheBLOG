@@ -1347,3 +1347,15 @@ html[data-theme="dark"] .mb-cards--photo { --mb-paper: #1c1e22; --mb-ink: #e8e4d
 .mw-line { font-weight: 600; margin: 0.2rem 0 0.5rem; }
 .mw-chip { color: var(--text); font-weight: 600; }
 .mw-want[hidden], .mw-chip[hidden] { display: none; }
+/* L101 搭子帖 */
+.sb-info, .sb-route, .sb-want, .sb-act { margin: 0 0 1rem; }
+.sb-facts { list-style: none; margin: 0.3rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
+.sb-offer { padding-left: 0.8rem; border-left: 4px solid var(--accent); }
+.sb-steps { list-style: none; margin: 0; padding: 0; }
+.sb-step { display: flex; gap: 0.7rem; border: 1px solid var(--hairline); border-radius: 10px; padding: 0.6rem 0.9rem; margin: 0 0 0.6rem; }
+.sb-step h3 { font-pace: 1rem; margin: 0 0 0.2rem; }
+.sb-step p { margin: 0.15rem 0; }
+.sb-step__n { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; border: 2px solid var(--text); color: var(--text); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+.sb-line { font-weight: 600; margin: 0.2rem 0 0.5rem; }
+.sb-chip { color: var(--text); font-weight: 600; }
+.sb-want[hidden], .sb-chip[hidden] { display: none; }

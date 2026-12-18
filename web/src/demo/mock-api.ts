@@ -126,6 +126,8 @@ import { Mock as MockHowto } from './mock-howto';
 import { seed as howtoSeed } from './seed-howto';
 import { Mock as MockMilestones } from './mock-milestones';
 import { seed as milestonesSeed } from './seed-milestones';
+import { Mock as MockStudybuddy } from './mock-studybuddy';
+import { seed as studybuddySeed } from './seed-studybuddy';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -976,6 +978,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.studybuddy = new MockStudybuddy({
+      state: () => this.db().studybuddy ?? studybuddySeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.studybuddy ??= studybuddySeed(this.base);
+        mutate(db.studybuddy);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -1100,6 +1111,7 @@ export class DemoBackend {
   private retro: MockRetro;
   private howto: MockHowto;
   private milestones: MockMilestones;
+  private studybuddy: MockStudybuddy;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1462,6 +1474,11 @@ export class DemoBackend {
       const r = this.milestones.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L101 学习搭子（公开：只有已发布）----
+    if (path === '/api/studybuddy' || path.startsWith('/api/studybuddy/')) {
+      const r = this.studybuddy.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1761,6 +1778,9 @@ export class DemoBackend {
       // L100 里程碑墙
       const aL100 = this.milestones.routeAdmin(m, sub, body);
       if (aL100) return aL100;
+      // L101 学习搭子
+      const aL101 = this.studybuddy.routeAdmin(m, sub, body);
+      if (aL101) return aL101;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;

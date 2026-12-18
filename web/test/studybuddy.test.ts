@@ -30,7 +30,7 @@ const base = (over: Partial<Item> = {}): Item =>
     mode: 'chat',
     intro: '写下想一起学什么。',
     offer: '整理好的错题表。',
-    steps: [step(), step({ date: '2026-10-21', did: '共读一章并互相提问', gain: '发现自己漏了两个知识点' }), step({ date: '2026-11-10', did: '做一套模拟题', gain: '发现自己漏了两个知识点' })],
+    steps: [step(), step({ date: '2026-10-21', did: '共读一章并互相提问', gain: '互相提问后记得更牢' }), step({ date: '2026-11-10', did: '做一套模拟题', gain: '时间分配心里有数了' })],
     ...over,
   }) as Item;
 const site = { settings: { siteTitle: 't', siteDescription: '', postsPerPage: 10 }, profile: {}, pacts: [], total: 0, tags: [], categories: [] } as never;
@@ -47,7 +47,7 @@ describe('studybuddy-core', () => {
     expect(paths(base({ slug: 'Bad Slug' }))).toEqual(['slug']);
     expect(paths(base({ status: 'x' as never }))).toEqual(['status']);
     expect(paths(base({ category: 'poem' as never }))).toEqual(['category']);
-    expect(paths(base({ pace: 'sprint' as never }))).toEqual(['pace']);
+    expect(paths(base({ pace: 'fast' as never }))).toEqual(['pace']);
     expect(paths(base({ mode: 'sad' as never }))).toEqual(['mode']);
     expect(paths(base({ subject: 'x'.repeat(41) }))).toEqual(['subject']);
     expect(paths(base({ place: '' }))).toEqual(['place']);
@@ -66,16 +66,16 @@ describe('studybuddy-core', () => {
   });
   it('收获（去重保序）、跨度天数、读出', () => {
     const it_ = base();
-    expect(C.gains(it_.steps)).toEqual(['发现自己漏了两个知识点', '发现自己漏了两个知识点']);
+    expect(C.gains(it_.steps)).toEqual(['发现自己漏了两个知识点', '互相提问后记得更牢', '时间分配心里有数了']);
     expect(C.spanDays(it_.steps)).toBe(40);
     expect(C.spanDays([step()])).toBe(0);
     expect(C.spanDays([])).toBe(0);
-    expect(C.stepLine(it_.steps)).toBe('累计 2 条收获，跨度 40 天，最近一次 2026-11-10');
+    expect(C.stepLine(it_.steps)).toBe('累计 3 条收获，跨度 40 天，最近一次 2026-11-10');
     expect(C.stepLine([step({ did: '读书' })])).toBe('累计 1 条收获，最近一次 2026-10-01');
   });
   it('摘要有次数、收获条数和最近一次、没有正文；一行文字；公开与排序', () => {
     const s = summarize(base());
-    expect(s).toMatchObject({ author: '松子', subject: '备考', pace: 'steady', category: 'exam', steps: 3, gains: 2, last: '2026-11-10' });
+    expect(s).toMatchObject({ author: '松子', subject: '备考', pace: 'steady', category: 'exam', steps: 3, gains: 3, last: '2026-11-10' });
     expect('intro' in s).toBe(false);
     expect('offer' in s).toBe(false);
     expect(C.studybuddyLine(s)).toBe('备考 · 线上自习室 · 稳步 · 3 次碰面');

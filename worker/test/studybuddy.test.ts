@@ -31,7 +31,7 @@ const mk = (slug: string, date: string, over: Record<string, unknown> = {}) => (
   mode: 'chat',
   intro: '写下想一起学什么。',
   offer: '整理好的错题表。',
-  steps: [step(), step({ date: '2026-10-20', did: '共读一章并互相提问', gain: '发现自己漏了两个知识点' })],
+  steps: [step(), step({ date: '2026-10-20', did: '共读一章并互相提问', gain: '互相提问后记得更牢' })],
   ...over,
 });
 const J = async (r: Response) => (await r.json()) as any;
