@@ -92,6 +92,7 @@ const core = {
   poems: () => import('@blog/core/poems-core'),
   volunteer: () => import('@blog/core/volunteer-core'),
   careers: () => import('@blog/core/careers-core'),
+  pickup: () => import('@blog/core/pickup-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -184,6 +185,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   poems: { detail: 'poemsitem', validator: std(core.poems), schema: withSchema(core.poems) },
   volunteer: { detail: 'volunteeritem', validator: std(core.volunteer), schema: withSchema(core.volunteer) },
   careers: { detail: 'careersitem', validator: std(core.careers), schema: withSchema(core.careers) },
+  pickup: { detail: 'pickupitem', validator: std(core.pickup), schema: withSchema(core.pickup) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };
