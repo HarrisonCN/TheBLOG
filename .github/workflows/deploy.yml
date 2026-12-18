@@ -73,6 +73,16 @@ jobs:
         run: |
           sed -i "s/00000000-0000-0000-0000-000000000000/${DB}/" wrangler.jsonc
           if [ -n "$ORIGIN" ]; then sed -i "s|\"ALLOWED_ORIGINS\": \"[^\"]*\"|\"ALLOWED_ORIGINS\": \"${ORIGIN}\"|" wrangler.jsonc; fi
+      # L95：迁移之前先把线上 D1 整库导出一份（gzip + sha256 + manifest）。导出失败 → 整个部署停下，迁移不会在没有备份的情况下执行。
+      #      备份作为 Actions artifact 保存 30 天，恢复见 docs/ops.md「从备份恢复」。
+      - name: Backup D1 before migrations
+        run: node scripts/ops/backup.mjs --remote --out backups-predeploy
+      - name: Keep the pre-deploy backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: predeploy-backup-${{ github.run_id }}
+          path: backups-predeploy/
+          retention-days: 30
       - name: D1 migrations
         working-directory: worker
         run: npx wrangler d1 migrations apply blog --remote

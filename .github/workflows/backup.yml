@@ -2,9 +2,10 @@ name: Backup (D1 + R2 manifest)
 
 # L21：每天备份一次 D1（wrangler d1 export → gzip + sha256 + manifest）和 R2 图片桶的对象清单。
 #   - 没有 CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID / D1_DATABASE_ID 时自动跳过（摘要写明 SKIPPED，什么都没备份）。
-#   - 设置了仓库变量 BACKUP_BUCKET（R2 桶名，例如 blog-backups）时上传到 d1/<时间>/，并按保留策略清理
-#     （默认每天 14 份 / 每周 8 份 / 每月 6 份，可用变量 BACKUP_KEEP_DAILY / _WEEKLY / _MONTHLY 修改）；
-#     没设置时备份只作为 Actions artifact 保存 14 天。
+#   - 上传到 R2 备份桶 d1/<时间>/，并按保留策略清理（默认每天 14 份 / 每周 8 份 / 每月 6 份，
+#     可用变量 BACKUP_KEEP_DAILY / _WEEKLY / _MONTHLY 修改）。桶名取仓库变量 BACKUP_BUCKET，
+#     L95 起没设置时默认 blog-backups，桶不存在会先创建；令牌没有 R2 权限、建桶失败时退回只保存 Actions artifact（30 天）并在摘要里警告。
+#   - 每次都另存一份 Actions artifact（30 天），R2 出问题时也有一份可用。
 #   - IMAGES_BUCKET（默认 blog-images）：生成对象清单，R2 没有对象版本，靠每天的清单对比找出被删 / 被改的图片。
 #   恢复：scripts/ops/restore.mjs（说明见 docs/ops.md）。
 on:
@@ -64,9 +65,24 @@ jobs:
         env:
           DB: ${{ vars.D1_DATABASE_ID }}
         run: sed -i "s/00000000-0000-0000-0000-000000000000/${DB}/" wrangler.jsonc
+      - name: Make sure the backup bucket exists
+        id: bucket
+        working-directory: worker
+        env:
+          BUCKET: ${{ vars.BACKUP_BUCKET || 'blog-backups' }}
+        run: |
+          if out=$(npx wrangler r2 bucket create "$BUCKET" 2>&1) || echo "$out" | grep -qi 'already exists'; then
+            echo "name=$BUCKET" >> "$GITHUB_OUTPUT"
+            echo "R2 备份桶 $BUCKET 可用"
+          else
+            echo "$out"
+            echo "name=" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Backup: R2 unavailable::建不了 / 用不了 R2 桶 $BUCKET（令牌可能没有 R2 权限），这次只保存 Actions artifact。"
+            echo "### ⚠️ R2 备份桶 $BUCKET 不可用，这次只保存为 Actions artifact（30 天）" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Backup
         env:
-          BUCKET: ${{ vars.BACKUP_BUCKET }}
+          BUCKET: ${{ steps.bucket.outputs.name }}
         run: |
           ARGS="--remote --out backups --images-bucket ${{ vars.IMAGES_BUCKET || 'blog-images' }}"
           if [ -n "$BUCKET" ]; then
@@ -77,7 +93,7 @@ jobs:
         with:
           name: backup-${{ github.run_id }}
           path: backups/
-          retention-days: 14
+          retention-days: 30
 
   skipped:
     name: "Backup status: SKIPPED (no Cloudflare credentials, nothing backed up)"
