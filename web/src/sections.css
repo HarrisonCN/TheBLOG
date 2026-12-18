@@ -1170,6 +1170,7 @@ a.repo-mini__a:hover { background: var(--accent-soft); color: var(--fg); }
 .ex-stop__a { font-weight: 600; }
 .ex-stop__why { margin: 0.2rem 0 0; overflow-wrap: anywhere; }
 .ex-news { margin: 0 0 1rem; padding: 0 0 0 1.4rem; display: grid; gap: 0.25rem; }
+.ex-news a { text-decoration: underline; text-underline-offset: 0.15em; }
 /* L81 / v1.81.0 粒子成员卡片：/members/ 有头像时的照片卡片（错落高度、右下箭头）。没有 JS / 减少动态效果时就是静态照片；
    粒子 canvas（.mb-photo__pc）由 particle-card.ts 按需加上，盖在照片上，--mb-paper / --mb-ink 是网点的底色与墨色（深色主题反相）。 */
 .mb-cards--photo { --mb-paper: #f3f0ea; --mb-ink: #1a1a1a; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); align-items: start; }
