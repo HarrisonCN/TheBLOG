@@ -31,7 +31,7 @@ const mk = (slug: string, date: string, over: Record<string, unknown> = {}) => (
   ride: 'car',
   intro: '写下这次旅行想讲什么。',
   fit: '适合短途的人。',
-  legs: [day(), day({ date: '2026-10-20', spot: '海边步道（虚构）', spend: '免费，风很大' })],
+  legs: [day(), day({ date: '2026-10-20', spot: '海边步道（虚构）', spend: '车票 46 元' })],
   ...over,
 });
 const J = async (r: Response) => (await r.json()) as any;
