@@ -77,6 +77,7 @@ import { routePublic as routePublicTrips } from './trips';
 import { routePublic as routePublicFitness } from './fitness';
 import { routePublic as routePublicPets } from './pets';
 import { routePublic as routePublicPoems } from './poems';
+import { routePublic as routePublicVolunteer } from './volunteer';
 import { CONTENT_ADMIN } from './content-registry';
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
@@ -487,6 +488,11 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
   // ---------- L106 诗歌角（公开：只有已发布） ----------
   if (path === '/api/poems' || path.startsWith('/api/poems/')) {
     const r = await routePublicPoems(req, env, path);
+    if (r) return r;
+  }
+  // ---------- L107 志愿与公益（公开：只有已发布） ----------
+  if (path === '/api/volunteer' || path.startsWith('/api/volunteer/')) {
+    const r = await routePublicVolunteer(req, env, path);
     if (r) return r;
   }
   // @content:wk-public — L36+ 内容栏目挂载点（scaffold）

@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import * as C from '@blog/core/volunteer-core';
 import { sortItems, summarize, validateItem, type Item } from '@blog/core/volunteer-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
-import { findShift, sectionOf } from '../src/site-map';
+import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';
 import { DEMO_PASSWORD } from '../src/demo/seed';
 
@@ -118,7 +118,7 @@ describe('路由与页面', () => {
     expect(parseRoute('/volunteer/commute-corner-cafe/')).toEqual({ name: 'volunteeritem', slug: 'commute-corner-cafe' });
     expect(routePath({ name: 'volunteeritem', slug: 'x' } as never)).toBe('/volunteer/x/');
     expect(sectionOf('volunteer' as never)?.id).toBe('community');
-    expect(findShift('community', 'volunteer' as never)?.href).toBe('/volunteer/');
+    expect(findEntry('community', 'volunteer' as never)?.href).toBe('/volunteer/');
   });
   it('详情：转义；班次按序编号、带日期；「收藏」区默认隐藏；提醒指向社区守则', () => {
     const p = renderRoute({ name: 'volunteeritem', slug: 'test-x' } as never, site, { volunteeritem: base({ intro: '说明<i>x', fit: '规则<b>', cause: '事由<u>', shifts: [entry({ task: '城<s>' }), entry({ date: '2026-10-09', felt: '一句<q>话', skill: '量<z>' })] as never }) } as never);

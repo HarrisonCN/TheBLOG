@@ -178,6 +178,8 @@ export interface DemoDb {
   pets?: import('./mock-pets').State;
   /** L106 诗歌角 */
   poems?: import('./mock-poems').State;
+  /** L107 志愿与公益 */
+  volunteer?: import('./mock-volunteer').State;
   // @content:db — L36+ 内容栏目挂载点（scaffold）
   /** L30 跨设备同步（阅读进度 + 稍后读） */
   readingSync?: import('./mock-sync').SyncState;
