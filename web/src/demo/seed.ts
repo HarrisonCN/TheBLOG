@@ -162,6 +162,8 @@ export interface DemoDb {
   shopnotes?: import('./mock-shopnotes').State;
   /** L98 每周复盘 */
   retro?: import('./mock-retro').State;
+  /** L99 经验帖 */
+  howto?: import('./mock-howto').State;
   // @content:db — L36+ 内容栏目挂载点（scaffold）
   /** L30 跨设备同步（阅读进度 + 稍后读） */
   readingSync?: import('./mock-sync').SyncState;
