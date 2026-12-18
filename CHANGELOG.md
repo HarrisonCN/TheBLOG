@@ -2,6 +2,22 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.101.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.101.0) — 2026-12-18
+
+_L101 · 学习搭子_
+
+### 新功能 Features
+
+- **studybuddy:** L101 学习搭子 /studybuddy/ (79a8e6d)
+
+### 测试 Tests
+
+- **studybuddy:** L101 学习搭子 — 失败测试先行 (1f9b41a)
+
+### 杂项 Chores
+
+- **release:** 1.101.0 — L101 学习搭子（预算：JS 总量 1040 → 1080） (03771e8)
+
 ## [1.100.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.100.0) — 2026-12-18
 
 _L100 · 里程碑墙_
