@@ -32,7 +32,7 @@ rmSync(join(root, '.e2e'), { recursive: true, force: true });
 mkdirSync(state, { recursive: true });
 
 step('应用 D1 迁移（本地）');
-execFileSync(process.execPath, [join(root, 'node_modules/wrangler/bin/wrangler.js'), 'd1', 'migrations', 'apply', 'blog', '--local', '--persist-to', state], { cwd: workerDir, env, stdio: 'pipe' });
+execFileSync(process.execPath, [join(root, 'node_modules/wrangler/bin/wrangler.js'), 'd1', 'migrations', 'apply', 'blog', '--local', '--persist-to', state], { cwd: workerDir, env, stdio: 'pipe', maxBuffer: 64 * 1024 * 1024 });
 
 const salt = randomBytes(16);
 const pwHash = `pbkdf2$100000$${salt.toString('base64')}$${pbkdf2Sync(PASSWORD, salt, 100_000, 32, 'sha256').toString('base64')}`;
