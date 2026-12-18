@@ -79,7 +79,7 @@ describe('恢复演练（本地 D1）', () => {
   const dst = join(tmp, 'dst-db');
   const out = join(tmp, 'backups');
   it('迁移 + 种子 → 备份 → 恢复到空库 → 表 / 行数 / 迁移级别一致；完整性检查通过', async () => {
-    execFileSync(process.execPath, [join(repo, 'node_modules/wrangler/bin/wrangler.js'), 'd1', 'migrations', 'apply', 'blog', '--local', '--persist-to', src], { cwd: join(repo, 'worker'), env, stdio: 'pipe' });
+    execFileSync(process.execPath, [join(repo, 'node_modules/wrangler/bin/wrangler.js'), 'd1', 'migrations', 'apply', 'blog', '--local', '--persist-to', src], { cwd: join(repo, 'worker'), env, stdio: 'pipe', maxBuffer: 64 * 1024 * 1024 });
     d1(src, "INSERT INTO error_events (source, kind, message, fingerprint, first_seen, last_seen) VALUES ('worker', 'drill', '恢复演练 ''引号'' 与 emoji 📷', 'drill', '2026-10-11T00:00:00Z', '2026-10-11T00:00:00Z')");
     const b = await run('backup.mjs', ['--local', '--persist-to', src, '--out', out], { GITHUB_STEP_SUMMARY: join(tmp, 'sum-backup.md') });
     expect(b.code, b.err).toBe(0);
