@@ -208,7 +208,7 @@ const sitemap = [];
 /** L23：栏目注册表给出的固定路由（render）和其中进 sitemap 的（index）；详情页里公开的照旧进 sitemap */
 const SITEMAP = R.sitemapRoutes();
 const INDEX = new Set(SITEMAP.index);
-const DETAIL_INDEX = new Set(['tag', 'category', 'album', 'user', 'work', 'topic', 'event', 'collection', 'project', 'feature', 'seriesdetail', 'month', 'shelfyear', 'group', 'issue', 'av', 'hall', 'term', 'retouchcase', 'checklist', 'calendarmonth', 'course', 'critiquework', 'walk', 'colorstudy', 'interview', 'challenge', 'filmroll', 'compositionstudy', 'call', 'behindwork', 'portfolioset', 'circle', 'question', 'poll', 'stream', 'relaystory', 'meetup', 'clubbook', 'thread', 'memberprofile', 'weeklyissue', 'bookmark', 'treenote', 'swapitem', 'lifepost', 'guideline', 'habit', 'wikientry', 'localboard', 'dailyprompt', 'reclist', 'capsuleletter', 'exploreroute', 'penletter', 'watchitem', 'squaditem', 'wishitem', 'studyroom', 'quizset', 'debateitem', 'welcomeitem', 'yearitem', 'bookdriftitem', 'shopnoteitem', 'retroitem', 'howtoitem', 'milestoneitem', 'studybuddyitem', 'playlistsitem', 'tripsitem', 'fitnessitem', 'petsitem', 'poemsitem']);
+const DETAIL_INDEX = new Set(['tag', 'category', 'album', 'user', 'work', 'topic', 'event', 'collection', 'project', 'feature', 'seriesdetail', 'month', 'shelfyear', 'group', 'issue', 'av', 'hall', 'term', 'retouchcase', 'checklist', 'calendarmonth', 'course', 'critiquework', 'walk', 'colorstudy', 'interview', 'challenge', 'filmroll', 'compositionstudy', 'call', 'behindwork', 'portfolioset', 'circle', 'question', 'poll', 'stream', 'relaystory', 'meetup', 'clubbook', 'thread', 'memberprofile', 'weeklyissue', 'bookmark', 'treenote', 'swapitem', 'lifepost', 'guideline', 'habit', 'wikientry', 'localboard', 'dailyprompt', 'reclist', 'capsuleletter', 'exploreroute', 'penletter', 'watchitem', 'squaditem', 'wishitem', 'studyroom', 'quizset', 'debateitem', 'welcomeitem', 'yearitem', 'bookdriftitem', 'shopnoteitem', 'retroitem', 'howtoitem', 'milestoneitem', 'studybuddyitem', 'playlistsitem', 'tripsitem', 'fitnessitem', 'petsitem', 'poemsitem', 'volunteeritem']);
 const shell = template.replace('<!--blog:app-->', '').replace('<!--blog:data-->', '');
 const soft = (p, fallback) => get(p).catch(() => fallback);
 /** L20：演示版有静态订阅源的对象（公开主页 / 话题 / 公开项目） */
@@ -351,6 +351,8 @@ if (API || DEMO) {
     extra.pets = (await soft('/api/pets', { pals: [] })).pals ?? [];
     // L106：诗歌角
     extra.poems = (await soft('/api/poems', { verses: [] })).verses ?? [];
+    // L107：志愿与公益
+    extra.volunteer = (await soft('/api/volunteer', { gigs: [] })).gigs ?? [];
     // @content:pre-extra — L36+ 内容栏目挂载点（scaffold）
     // 每个页面只嵌入它需要的额外数据；单页失败：严格模式记下来最后让构建失败，宽松模式跳过
     const emit = async (route, loadX, loadShare) => {
@@ -1051,6 +1053,16 @@ if (API || DEMO) {
       nL106++;
     }
     console.log(`[prerender] L106：诗歌角 ${nL106} 条`);
+    // L107：志愿与公益（详情页全文都在静态 HTML 里）
+    let nL107 = 0;
+    for (const s of extra.volunteer) {
+      if (!/^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$/.test(s.slug)) continue;
+      const d = await soft(`/api/volunteer/${s.slug}`, null);
+      if (!d?.gig) continue;
+      await emit({ name: 'volunteeritem', slug: s.slug }, async () => ({ volunteeritem: d.gig }), async () => ({ title: `${s.title} · 志愿与公益`, description: s.summary || s.title, image: s.cover?.src || '', type: 'article' }));
+      nL107++;
+    }
+    console.log(`[prerender] L107：志愿与公益 ${nL107} 条`);
     // @content:pre-emit — L36+ 内容栏目挂载点（scaffold）
     // L16：公开作品 / 作者主页的静态外壳（只有标题和加载占位，内容在浏览器端按权限加载），让 /w/:id/、/u/:name/ 在 Pages 上返回 200。
     // 旧 Worker 没有 /api/social/works 时跳过（不算预渲染失败）。

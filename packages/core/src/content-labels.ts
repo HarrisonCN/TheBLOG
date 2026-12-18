@@ -90,4 +90,6 @@ export const LABELS: Record<string, string> = {
   pet: '宠物名字', nest: '住处', temper: '性格', feed: '喂养方式', happening: '事件', care: '照料', diary: '小记',
   // 1.106：诗歌角（theme / place / mood / felt / fit / intro 沿用已有的名称）
   rhyme: '韵脚', couplet: '诗句', imagery: '意象', stanzas: '诗节',
+  // 1.107：志愿与公益（place / pace / felt / fit / intro 沿用已有的名称）
+  cause: '事由', bring: '物资', task: '任务', skill: '技能', shifts: '班次',
 };

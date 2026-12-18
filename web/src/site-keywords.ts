@@ -118,4 +118,5 @@ export const KEYWORDS: Record<string, string> = {
   'fitness': 'fitness workout exercise run strength training 运动 健身 跑步 力量 训练 记录',
   'pets': 'pets pet cat dog rabbit care diary 宠物 养宠 小记 猫 狗 兔子 照料',
   'poems': 'poems poem poetry haiku verse 诗歌 诗 现代诗 绝句 俳句 歌词',
+  'volunteer': 'volunteer charity service community 志愿 公益 义工 志愿者 助人',
 };

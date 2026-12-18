@@ -241,6 +241,9 @@ export const api = {
   // L106 诗歌角
   poems: () => request<{ verses: import('@blog/core/poems-core').Summary[] }>('/api/poems'),
   poemsitem: (slug: string) => request<{ verse: import('@blog/core/poems-core').Item }>(`/api/poems/${encodeURIComponent(slug)}`),
+  // L107 志愿与公益
+  volunteer: () => request<{ gigs: import('@blog/core/volunteer-core').Summary[] }>('/api/volunteer'),
+  volunteeritem: (slug: string) => request<{ gig: import('@blog/core/volunteer-core').Item }>(`/api/volunteer/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

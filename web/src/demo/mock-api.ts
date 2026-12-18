@@ -138,6 +138,8 @@ import { Mock as MockPets } from './mock-pets';
 import { seed as petsSeed } from './seed-pets';
 import { Mock as MockPoems } from './mock-poems';
 import { seed as poemsSeed } from './seed-poems';
+import { Mock as MockVolunteer } from './mock-volunteer';
+import { seed as volunteerSeed } from './seed-volunteer';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -1042,6 +1044,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.volunteer = new MockVolunteer({
+      state: () => this.db().volunteer ?? volunteerSeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.volunteer ??= volunteerSeed(this.base);
+        mutate(db.volunteer);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -1172,6 +1183,7 @@ export class DemoBackend {
   private fitness: MockFitness;
   private pets: MockPets;
   private poems: MockPoems;
+  private volunteer: MockVolunteer;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1564,6 +1576,11 @@ export class DemoBackend {
       const r = this.poems.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L107 志愿与公益（公开：只有已发布）----
+    if (path === '/api/volunteer' || path.startsWith('/api/volunteer/')) {
+      const r = this.volunteer.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1881,6 +1898,9 @@ export class DemoBackend {
       // L106 诗歌角
       const aL106 = this.poems.routeAdmin(m, sub, body);
       if (aL106) return aL106;
+      // L107 志愿与公益
+      const aL107 = this.volunteer.routeAdmin(m, sub, body);
+      if (aL107) return aL107;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;

@@ -2,6 +2,22 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.107.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.107.0) — 2026-12-18
+
+_L107 · 志愿与公益_
+
+### 新功能 Features
+
+- **volunteer:** L107 志愿与公益 /volunteer/ (0005ac8)
+
+### 测试 Tests
+
+- **volunteer:** L107 志愿与公益 先写失败测试（路由、core、mock、Worker、客户端、栏目计数） (f5e7972)
+
+### 杂项 Chores
+
+- **release:** 1.107.0 — L107 志愿与公益（预算均未调） (9dec4d3)
+
 ## [1.106.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.106.0) — 2026-12-18
 
 _L106 · L106 诗歌角_
