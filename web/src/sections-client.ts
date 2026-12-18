@@ -98,6 +98,7 @@ export function bindSections(root: ParentNode, ctx: Ctx): void {
   if (root.querySelector('[data-studybuddy], [data-studybuddyitem]')) void import('./studybuddy-client').then((m) => m.bind(root));
   if (root.querySelector('[data-playlists], [data-playlistsitem]')) void import('./playlists-client').then((m) => m.bind(root));
   if (root.querySelector('[data-trips], [data-tripsitem]')) void import('./trips-client').then((m) => m.bind(root));
+  if (root.querySelector('[data-fitness], [data-fitnessitem]')) void import('./fitness-client').then((m) => m.bind(root));
   // @content:clients — L36+ 内容栏目挂载点（scaffold）
   // L28：小组（按需加载）
   if (root.querySelector('[data-groups], [data-group]')) void import('./groups-client').then((m) => m.bindGroups(root, ctx));

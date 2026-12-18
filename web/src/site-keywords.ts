@@ -115,4 +115,5 @@ export const KEYWORDS: Record<string, string> = {
   'studybuddy': 'studybuddy study buddy partner 学习搭子 搭子 备考 共学 结对 互相督促',
   'playlists': 'playlists playlist music songs mix 歌单 音乐 分享 通勤 背景音乐',
   'trips': 'trips trip travel budget cost tips 旅行 小账 花费 攻略 避坑 预算',
+  'fitness': 'fitness workout exercise run strength training 运动 健身 跑步 力量 训练 记录',
 };

@@ -172,6 +172,8 @@ export interface DemoDb {
   playlists?: import('./mock-playlists').State;
   /** L103 旅行小账 */
   trips?: import('./mock-trips').State;
+  /** L104 运动记录 */
+  fitness?: import('./mock-fitness').State;
   // @content:db — L36+ 内容栏目挂载点（scaffold）
   /** L30 跨设备同步（阅读进度 + 稍后读） */
   readingSync?: import('./mock-sync').SyncState;

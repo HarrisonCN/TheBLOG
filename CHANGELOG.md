@@ -2,6 +2,22 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.104.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.104.0) — 2026-12-18
+
+_L104 · L104 运动记录_
+
+### 新功能 Features
+
+- **fitness:** L104 运动记录 /fitness/ (53fc1ed)
+
+### 测试 Tests
+
+- **fitness:** L104 运动记录 — 失败测试先行 (57cad28)
+
+### 杂项 Chores
+
+- **release:** 1.104.0 — L104 运动记录（预算均未调） (5768d88)
+
 ## [1.103.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.103.0) — 2026-12-18
 
 _L103 · L103 旅行小账_

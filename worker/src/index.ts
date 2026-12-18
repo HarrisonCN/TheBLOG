@@ -74,6 +74,7 @@ import { routePublic as routePublicMilestones } from './milestones';
 import { routePublic as routePublicStudybuddy } from './studybuddy';
 import { routePublic as routePublicPlaylists } from './playlists';
 import { routePublic as routePublicTrips } from './trips';
+import { routePublic as routePublicFitness } from './fitness';
 import { CONTENT_ADMIN } from './content-registry';
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
@@ -469,6 +470,11 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
   // ---------- L103 旅行小账（公开：只有已发布） ----------
   if (path === '/api/trips' || path.startsWith('/api/trips/')) {
     const r = await routePublicTrips(req, env, path);
+    if (r) return r;
+  }
+  // ---------- L104 运动记录（公开：只有已发布） ----------
+  if (path === '/api/fitness' || path.startsWith('/api/fitness/')) {
+    const r = await routePublicFitness(req, env, path);
     if (r) return r;
   }
   // @content:wk-public — L36+ 内容栏目挂载点（scaffold）
