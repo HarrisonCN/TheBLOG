@@ -10,6 +10,10 @@ _L96 · 图书漂流_
 
 - **bookdrift:** 1.96 图书漂流（/bookdrift/）：漂流记录、日期不倒退校验、本机「我想接力」；/explore/ 登记 1.91–1.95 没有新增栏目 (861a105)
 
+### 修复 Fixes
+
+- **explore:** 新增栏目一览的链接加下划线（axe link-in-text-block，1.95.0 实测在 /explore/ 报 3 处） (aaf71ac)
+
 ### 性能 Performance
 
 - **budget:** 最大懒加载块 160 → 168（实测 161.2，演示 mock 块）；首屏 JS 195 不动（实测 192.6） (62ec338)
@@ -17,11 +21,13 @@ _L96 · 图书漂流_
 
 ### 测试 Tests
 
+- **explore:** 新增栏目一览链接不靠颜色区分的失败测试先行（E2E axe link-in-text-block） (f1719d3)
 - **perf:** 摄影工具视图按路由懒加载的失败测试先行（L96 首屏 JS 195 KB 腾空间） (d93cf31)
 - **bookdrift:** 图书漂流失败测试先行（L96） (80b7a3a)
 
 ### 文档 Docs
 
+- **changelog:** 1.96.0 (perf) (6bfa9eb)
 - **bookdrift:** 记下本版首屏 JS 与懒加载块预算 (0b1cfa5)
 - **changelog:** 1.96.0 (0012868)
 - **bookdrift:** 图书漂流说明 (0db4620)
