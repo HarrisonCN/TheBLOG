@@ -130,6 +130,8 @@ import { Mock as MockStudybuddy } from './mock-studybuddy';
 import { seed as studybuddySeed } from './seed-studybuddy';
 import { Mock as MockPlaylists } from './mock-playlists';
 import { seed as playlistsSeed } from './seed-playlists';
+import { Mock as MockTrips } from './mock-trips';
+import { seed as tripsSeed } from './seed-trips';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -998,6 +1000,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.trips = new MockTrips({
+      state: () => this.db().trips ?? tripsSeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.trips ??= tripsSeed(this.base);
+        mutate(db.trips);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -1124,6 +1135,7 @@ export class DemoBackend {
   private milestones: MockMilestones;
   private studybuddy: MockStudybuddy;
   private playlists: MockPlaylists;
+  private trips: MockTrips;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1496,6 +1508,11 @@ export class DemoBackend {
       const r = this.playlists.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L103 旅行小账（公开：只有已发布）----
+    if (path === '/api/trips' || path.startsWith('/api/trips/')) {
+      const r = this.trips.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1801,6 +1818,9 @@ export class DemoBackend {
       // L102 歌单分享
       const aL102 = this.playlists.routeAdmin(m, sub, body);
       if (aL102) return aL102;
+      // L103 旅行小账
+      const aL103 = this.trips.routeAdmin(m, sub, body);
+      if (aL103) return aL103;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;

@@ -68,4 +68,5 @@ export const ROUTE_SLUG = {
   milestones: ITEM_SLUG_RE,
   studybuddy: ITEM_SLUG_RE,
   playlists: ITEM_SLUG_RE,
+  trips: ITEM_SLUG_RE,
 } satisfies Record<ViewKey, RegExp>;

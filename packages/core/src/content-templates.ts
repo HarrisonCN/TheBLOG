@@ -1549,5 +1549,32 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       ]
     },
     "optional": []
+  },
+  "trips": {
+    "shape": {
+      "fictional": false,
+      "status": "",
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "date": "",
+      "author": "",
+      "dest": "",
+      "stay": "",
+      "category": "",
+      "budget": "",
+      "ride": "",
+      "intro": "",
+      "fit": "",
+      "legs": [
+        {
+          "date": "",
+          "spot": "",
+          "spend": "",
+          "warn": ""
+        }
+      ]
+    },
+    "optional": []
   }
 };

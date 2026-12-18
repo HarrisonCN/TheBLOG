@@ -81,4 +81,7 @@ export const LABELS: Record<string, string> = {
   offer: '我能带给搭子的', gain: '收获',
   // 1.102：歌单分享（theme / scene / vibe / next 沿用已有的名称）
   song: '曲名', pitch: '适合谁听', energy: '热度', moment: '时刻', tracks: '曲目',
+  // 1.103：旅行小账（tip / days / day / who 沿用已有的名称）
+  warn: '避坑提示', fit: '适合谁去', legs: '行程',
+  dest: '目的地', stay: '住处', spend: '花费', budget: '花费档', ride: '出行方式', spot: '去了哪',
 };

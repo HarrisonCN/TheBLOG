@@ -13,7 +13,7 @@ import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';
 import { DEMO_PASSWORD } from '../src/demo/seed';
 
-const day = (over: Record<string, unknown> = {}) => ({ date: '2026-10-01', spot: '老街早市（虚构）', spend: '免费，风很大', tip: '提前订票更便宜。', ...over });
+const day = (over: Record<string, unknown> = {}) => ({ date: '2026-10-01', spot: '老街早市（虚构）', spend: '免费，风很大', warn: '提前订票更便宜。', ...over });
 const base = (over: Partial<Item> = {}): Item =>
   ({
     slug: 'test-x',
@@ -23,14 +23,14 @@ const base = (over: Partial<Item> = {}): Item =>
     date: '2026-12-01',
     status: 'published',
     author: '松子',
-    dest: '火车',
+    dest: '周末短途',
     stay: '青年旅舍',
     category: 'city',
     budget: 'normal',
     ride: 'car',
     intro: '写下这次旅行想讲什么。',
-    who: '适合火车的人。',
-    days: [day(), day({ date: '2026-10-21', spot: '海边步道（虚构）', spend: '免费，风很大' }), day({ date: '2026-11-10', spot: '返程火车站（虚构）', spend: '免费，风很大' })],
+    fit: '适合短途的人。',
+    legs: [day(), day({ date: '2026-10-21', spot: '海边步道（虚构）', spend: '免费，风很大' }), day({ date: '2026-11-10', spot: '返程火车站（虚构）', spend: '车票 46 元' })],
     ...over,
   }) as Item;
 const site = { settings: { siteTitle: 't', siteDescription: '', postsPerPage: 10 }, profile: {}, journeys: [], total: 0, tags: [], categories: [] } as never;
@@ -39,7 +39,7 @@ const paths = (x: unknown) => validateItem(x).issues.map((i) => i.path);
 describe('trips-core', () => {
   it('合法条目通过；12 天也通过', () => {
     expect(validateItem(base()).issues).toEqual([]);
-    expect(validateItem(base({ days: Array.from({ length: 12 }, () => day()) as never })).issues).toEqual([]);
+    expect(validateItem(base({ legs: Array.from({ length: 12 }, () => day()) as never })).issues).toEqual([]);
   });
   it('虚构声明、必填、地址、状态、类别 / 花费档 / 出行方式、长度', () => {
     expect(paths(base({ fictional: false as never }))).toEqual(['fictional']);
@@ -47,38 +47,38 @@ describe('trips-core', () => {
     expect(paths(base({ slug: 'Bad Slug' }))).toEqual(['slug']);
     expect(paths(base({ status: 'x' as never }))).toEqual(['status']);
     expect(paths(base({ category: 'poem' as never }))).toEqual(['category']);
-    expect(paths(base({ budget: 'splurge' as never }))).toEqual(['budget']);
+    expect(paths(base({ budget: 'loud' as never }))).toEqual(['budget']);
     expect(paths(base({ ride: 'sad' as never }))).toEqual(['ride']);
     expect(paths(base({ dest: 'x'.repeat(41) }))).toEqual(['dest']);
     expect(paths(base({ stay: '' }))).toEqual(['stay']);
     expect(paths(base({ intro: 'x'.repeat(201) }))).toEqual(['intro']);
-    expect(paths(base({ who: 'x'.repeat(121) }))).toEqual(['who']);
+    expect(paths(base({ fit: 'x'.repeat(121) }))).toEqual(['fit']);
   });
   it('行程：1–12 天、日期格式、去了哪 / 花费 / 避坑提示长度、日期不能倒退', () => {
-    expect(paths(base({ days: [] as never }))).toEqual(['days']);
-    expect(paths(base({ days: Array.from({ length: 13 }, () => day()) as never }))).toEqual(['days']);
-    expect(paths(base({ days: [day({ date: '2026/10/01' })] as never }))).toEqual(['days.0.date']);
-    expect(paths(base({ days: [day({ spot: '' })] as never }))).toEqual(['days.0.spot']);
-    expect(paths(base({ days: [day({ spend: 'x'.repeat(41) })] as never }))).toEqual(['days.0.spend']);
-    expect(paths(base({ days: [day({ tip: 'x'.repeat(81) })] as never }))).toEqual(['days.0.tip']);
-    expect(paths(base({ days: [day({ date: '2026-10-05' }), day({ date: '2026-10-05' }), day({ date: '2026-10-01' })] as never }))).toEqual(['days.2.date']);
+    expect(paths(base({ legs: [] as never }))).toEqual(['legs']);
+    expect(paths(base({ legs: Array.from({ length: 13 }, () => day()) as never }))).toEqual(['legs']);
+    expect(paths(base({ legs: [day({ date: '2026/10/01' })] as never }))).toEqual(['legs.0.date']);
+    expect(paths(base({ legs: [day({ spot: '' })] as never }))).toEqual(['legs.0.spot']);
+    expect(paths(base({ legs: [day({ spend: 'x'.repeat(41) })] as never }))).toEqual(['legs.0.spend']);
+    expect(paths(base({ legs: [day({ warn: 'x'.repeat(81) })] as never }))).toEqual(['legs.0.warn']);
+    expect(paths(base({ legs: [day({ date: '2026-10-05' }), day({ date: '2026-10-05' }), day({ date: '2026-10-01' })] as never }))).toEqual(['legs.2.date']);
     expect(C.dayOrderIssues([{ date: '2026-01-02' }, { date: '2026-01-01' }])[0]!.message).toContain('早于上一天');
   });
   it('花费（去重保序）、跨度天数、读出', () => {
     const it_ = base();
-    expect(C.spends(it_.days)).toEqual(['免费，风很大', '免费，风很大']);
-    expect(C.spanDays(it_.days)).toBe(40);
+    expect(C.spends(it_.legs)).toEqual(['免费，风很大', '车票 46 元']);
+    expect(C.spanDays(it_.legs)).toBe(40);
     expect(C.spanDays([day()])).toBe(0);
     expect(C.spanDays([])).toBe(0);
-    expect(C.dayLine(it_.days)).toBe('累计 2 条花费，跨度 40 天，最近一天 2026-11-10');
+    expect(C.dayLine(it_.legs)).toBe('累计 2 条花费，跨度 40 天，最近一天 2026-11-10');
     expect(C.dayLine([day({ spot: '读书' })])).toBe('累计 1 条花费，最近一天 2026-10-01');
   });
   it('摘要有天数、花费条数和最近一天、没有正文；一行文字；公开与排序', () => {
     const s = summarize(base());
-    expect(s).toMatchObject({ author: '松子', dest: '火车', budget: 'normal', category: 'city', days: 3, spends: 2, last: '2026-11-10' });
+    expect(s).toMatchObject({ author: '松子', dest: '周末短途', budget: 'normal', category: 'city', legs: 3, spends: 2, last: '2026-11-10' });
     expect('intro' in s).toBe(false);
-    expect('who' in s).toBe(false);
-    expect(C.tripsLine(s)).toBe('火车 · 青年旅舍 · 适中 · 3 天行程');
+    expect('fit' in s).toBe(false);
+    expect(C.tripsLine(s)).toBe('周末短途 · 青年旅舍 · 适中 · 3 天行程');
     expect(C.allCategories([{ category: 'a' }, { category: 'b' }, { category: 'b' }])).toEqual(['b', 'a']);
     expect(C.isPublic(base())).toBe(true);
     expect(C.isPublic(base({ status: 'draft' }))).toBe(false);
@@ -121,7 +121,7 @@ describe('路由与页面', () => {
     expect(findEntry('community', 'trips' as never)?.href).toBe('/trips/');
   });
   it('详情：转义；行程按天编号、带日期；「收藏」区默认隐藏；提醒指向社区守则', () => {
-    const p = renderRoute({ name: 'tripsitem', slug: 'test-x' } as never, site, { tripsitem: base({ intro: '说明<i>x', who: '规则<b>', dest: '目的地<u>', days: [day({ spot: '城<s>' }), day({ date: '2026-10-09', tip: '一句<q>话', spend: '花费<z>' })] as never }) } as never);
+    const p = renderRoute({ name: 'tripsitem', slug: 'test-x' } as never, site, { tripsitem: base({ intro: '说明<i>x', fit: '规则<b>', dest: '目的地<u>', legs: [day({ spot: '城<s>' }), day({ date: '2026-10-09', warn: '一句<q>话', spend: '花费<z>' })] as never }) } as never);
     expect(p.main).toContain('ck-note');
     expect(p.main).toContain('说明&lt;i&gt;x');
     expect(p.main).toContain('规则&lt;b&gt;');
@@ -144,7 +144,7 @@ describe('路由与页面', () => {
     const b = summarize(base({ slug: 'two', budget: 'thrifty', category: 'food' }));
     const l = renderRoute({ name: 'trips' } as never, site, { trips: [a, b] } as never);
     expect((l.main.match(/class="ck-card"/g) ?? []).length).toBe(2);
-    expect(l.main).toContain('火车 · 青年旅舍 · 适中 · 3 天行程 · 城市 · 最近一天 2026-11-10');
+    expect(l.main).toContain('周末短途 · 青年旅舍 · 适中 · 3 天行程 · 城市 · 最近一天 2026-11-10');
     expect(l.main).toContain('省钱 · 3 天行程 · 美食');
     expect(l.main).toContain('&lt;x&gt;');
     expect(l.main).not.toContain('<x>');
@@ -160,11 +160,11 @@ describe('演示 mock /api/trips', () => {
   it('示例：只有已发布、按发布日期倒序；摘要没有正文；草稿不公开', async () => {
     const b = api();
     const r = await b.handle('GET', '/api/trips');
-    const l = r.body as { journeys: { slug: string; days: number; spends: number; last: string }[] };
+    const l = r.body as { journeys: { slug: string; legs: number; spends: number; last: string }[] };
     expect(l.journeys.map((x) => x.slug)).toEqual(['city-trip', 'food-trip', 'nature-trip']);
-    expect(l.journeys[0]).toMatchObject({ days: 3, spends: 3, last: '2026-11-03' });
-    expect(l.journeys[1]).toMatchObject({ days: 3, spends: 3, last: '2026-11-09' });
-    expect(l.journeys[2]).toMatchObject({ days: 2, spends: 2, last: '2026-11-09' });
+    expect(l.journeys[0]).toMatchObject({ legs: 3, spends: 3, last: '2026-11-03' });
+    expect(l.journeys[1]).toMatchObject({ legs: 3, spends: 3, last: '2026-11-09' });
+    expect(l.journeys[2]).toMatchObject({ legs: 2, spends: 2, last: '2026-11-09' });
     expect(JSON.stringify(r.body)).not.toContain('每月做一次');
     expect((await b.handle('GET', '/api/trips/draft-trip')).status).toBe(404);
   });
@@ -174,14 +174,14 @@ describe('演示 mock /api/trips', () => {
     for (const s of list.journeys) expect(validateItem(((await b.handle('GET', `/api/trips/${s.slug}`)).body as { journey: Item }).journey).issues).toEqual([]);
     const d = (await b.handle('GET', '/api/trips/city-trip')).body as { journey: Item };
     expect(d.journey.fictional).toBe(true);
-    expect(d.journey.days).toHaveLength(3);
+    expect(d.journey.legs).toHaveLength(3);
     expect((await b.handle('PUT', '/api/admin/trips/test-x', base())).status).toBe(401);
     const adm = { 'x-csrf-token': ((await b.handle('POST', '/api/auth/login', { password: DEMO_PASSWORD })).body as any).csrfToken };
     expect((await b.handle('PUT', '/api/admin/trips/test-x', base(), adm)).status).toBe(200);
     expect((await b.handle('GET', '/api/trips/test-x')).status).toBe(200);
     expect((await b.handle('PUT', '/api/admin/trips/test-x', base({ status: 'draft' }), adm)).status).toBe(200);
     expect((await b.handle('GET', '/api/trips/test-x')).status).toBe(404);
-    expect((await b.handle('PUT', '/api/admin/trips/test-x', base({ days: [day({ date: '2026-11-01' }), day()] as never }), adm)).status).toBe(400);
+    expect((await b.handle('PUT', '/api/admin/trips/test-x', base({ legs: [day({ date: '2026-11-01' }), day()] as never }), adm)).status).toBe(400);
     expect(((await b.handle('GET', '/api/admin/trips', undefined, adm)).body as any).journeys.map((x: any) => x.slug)).toContain('draft-trip');
     expect((await b.handle('DELETE', '/api/admin/trips/test-x', undefined, adm)).status).toBe(200);
     expect((await b.handle('GET', '/api/admin/trips/test-x', undefined, adm)).status).toBe(404);

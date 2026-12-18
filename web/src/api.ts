@@ -229,6 +229,9 @@ export const api = {
   // L102 歌单分享
   playlists: () => request<{ mixes: import('@blog/core/playlists-core').Summary[] }>('/api/playlists'),
   playlistsitem: (slug: string) => request<{ mix: import('@blog/core/playlists-core').Item }>(`/api/playlists/${encodeURIComponent(slug)}`),
+  // L103 旅行小账
+  trips: () => request<{ journeys: import('@blog/core/trips-core').Summary[] }>('/api/trips'),
+  tripsitem: (slug: string) => request<{ journey: import('@blog/core/trips-core').Item }>(`/api/trips/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

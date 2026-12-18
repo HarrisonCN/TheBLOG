@@ -15,7 +15,7 @@ afterAll(async () => {
   await disposeEnv();
 });
 
-const day = (over: Record<string, unknown> = {}) => ({ date: '2026-10-01', spot: '老街早市（虚构）', spend: '免费，风很大', tip: '提前订票更便宜。', ...over });
+const day = (over: Record<string, unknown> = {}) => ({ date: '2026-10-01', spot: '老街早市（虚构）', spend: '免费，风很大', warn: '提前订票更便宜。', ...over });
 const mk = (slug: string, date: string, over: Record<string, unknown> = {}) => ({
   slug,
   title: '一份小账',
@@ -24,14 +24,14 @@ const mk = (slug: string, date: string, over: Record<string, unknown> = {}) => (
   date,
   status: 'published',
   author: '松子',
-  dest: '火车',
+  dest: '周末短途',
   stay: '青年旅舍',
   category: 'city',
   budget: 'normal',
   ride: 'car',
   intro: '写下这次旅行想讲什么。',
-  who: '适合火车的人。',
-  days: [day(), day({ date: '2026-10-20', spot: '海边步道（虚构）', spend: '免费，风很大' })],
+  fit: '适合短途的人。',
+  legs: [day(), day({ date: '2026-10-20', spot: '海边步道（虚构）', spend: '免费，风很大' })],
   ...over,
 });
 const J = async (r: Response) => (await r.json()) as any;
@@ -48,12 +48,12 @@ describe('/api/trips', () => {
     const r = await put('s-a', mk('s-a', '2020-01-01', { fictional: false }));
     expect(r.status).toBe(400);
     expect(JSON.stringify(await J(r))).toContain('fictional');
-    const r2 = await put('s-a', mk('s-a', '2020-01-01', { days: [] }));
+    const r2 = await put('s-a', mk('s-a', '2020-01-01', { legs: [] }));
     expect(r2.status).toBe(400);
-    expect(JSON.stringify(await J(r2))).toContain('days');
-    const r3 = await put('s-a', mk('s-a', '2020-01-01', { days: [day({ date: '2026-11-01' }), day()] }));
+    expect(JSON.stringify(await J(r2))).toContain('legs');
+    const r3 = await put('s-a', mk('s-a', '2020-01-01', { legs: [day({ date: '2026-11-01' }), day()] }));
     expect(r3.status).toBe(400);
-    expect(JSON.stringify(await J(r3))).toContain('days.1.date');
+    expect(JSON.stringify(await J(r3))).toContain('legs.1.date');
     expect((await put('s-a', mk('s-b', '2020-01-01'))).status).toBe(400);
   });
   it('公开接口：已发布的摘要有天数 / 花费条数没有正文、详情有；草稿只有后台', async () => {
@@ -61,11 +61,11 @@ describe('/api/trips', () => {
     expect((await put('s-two', mk('s-two', '2020-02-01', { budget: 'thrifty' }))).status).toBe(200);
     expect((await put('s-draft', mk('s-draft', '2020-03-01', { status: 'draft' }))).status).toBe(200);
     const l = await J(await call(env, '/api/trips'));
-    expect(l.journeys.map((x: any) => `${x.slug}:${x.budget}:${x.days}/${x.spends}:${x.last}`)).toEqual(['s-two:thrifty:2/2:2026-10-20', 's-one:normal:2/2:2026-10-20']);
+    expect(l.journeys.map((x: any) => `${x.slug}:${x.budget}:${x.legs}/${x.spends}:${x.last}`)).toEqual(['s-two:thrifty:2/2:2026-10-20', 's-one:normal:2/2:2026-10-20']);
     expect(JSON.stringify(l)).not.toContain('每月做一次');
     const one = await J(await call(env, '/api/trips/s-one'));
     expect(one.journey).toMatchObject({ fictional: true, summary: '简介 & <b>' });
-    expect(one.journey.days).toHaveLength(2);
+    expect(one.journey.legs).toHaveLength(2);
     expect((await call(env, '/api/trips/s-draft')).status).toBe(404);
     const a = await J(await call(env, '/api/admin/trips', { cookie: admin.cookie }));
     expect(a.journeys.map((x: any) => `${x.slug}:${x.status}`)).toEqual(['s-draft:draft', 's-two:published', 's-one:published']);
