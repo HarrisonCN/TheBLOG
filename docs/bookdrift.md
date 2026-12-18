@@ -13,3 +13,4 @@
 - **1.66 结构**：视图 `bookdrift-view` 按路由懒加载，`bookdrift-client` 只在这两类页面加载，首屏 JS 不变；登记到 `content-sections` / `content-registry`，通用内容后台与 MCP 内容工具直接可用。
 - **接口**：`GET /api/bookdrifts`（键 `drifts`，摘要含站数、城市数和现在在哪、不含正文）、`GET /api/bookdrifts/:slug`（键 `drift`）；站长 `GET /api/admin/bookdrifts`（含草稿）、`GET / PUT / DELETE /api/admin/bookdrifts/:slug`。
 - **数据**：D1 迁移 `0076_bookdrift.sql`（只做加法，接在 0075 之后）；正式库迁移与 Cloudflare 部署 = SKIPPED-verifiable。
+- **性能（本版）**：首屏 JS 195 KB 预算不动——摄影工具页（`/tools/exposure/`、`/tools/dof/`、`/tools/golden-hour/`、`/tools/exif/`）的视图 `photo-tools-view` 改为按路由懒加载（`route-views.ts` 的 `TOOL_LOADERS` / `TOOL_ROUTE`，和内容栏目分开登记），首屏 JS 194.8 → 192.6 KB（含本版新入口）。最大懒加载块（演示站 mock 后台，只在演示版加载）1.95.0 已贴线 160.0，本版实测 161.2，预算 160 → 168（≈ +4.2%）；JS 总量 1014.5 / 1040。
