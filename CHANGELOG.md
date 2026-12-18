@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.102.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.102.0) — 2026-12-18
+
+_L102 · 歌单分享_
+
+### 新功能 Features
+
+- **playlists:** L102 歌单分享 /playlists/ (ec56d1a)
+
+### 性能 Performance
+
+- **budget:** 首屏 JS 195→202、最大懒加载块 168→175 (48e388a)
+
+### 测试 Tests
+
+- **playlists:** L102 歌单分享 — 失败测试先行 (282e475)
+
+### 杂项 Chores
+
+- **release:** 1.102.0 — L102 歌单分享（预算：首屏 JS 195 → 202，最大懒加载块 168 → 175） (7e964bc)
+
 ## [1.101.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.101.0) — 2026-12-18
 
 _L101 · 学习搭子_

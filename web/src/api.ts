@@ -226,6 +226,9 @@ export const api = {
   // L101 学习搭子
   studybuddy: () => request<{ pacts: import('@blog/core/studybuddy-core').Summary[] }>('/api/studybuddy'),
   studybuddyitem: (slug: string) => request<{ pact: import('@blog/core/studybuddy-core').Item }>(`/api/studybuddy/${encodeURIComponent(slug)}`),
+  // L102 歌单分享
+  playlists: () => request<{ mixes: import('@blog/core/playlists-core').Summary[] }>('/api/playlists'),
+  playlistsitem: (slug: string) => request<{ mix: import('@blog/core/playlists-core').Item }>(`/api/playlists/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

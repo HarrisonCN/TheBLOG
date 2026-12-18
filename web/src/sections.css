@@ -1359,3 +1359,15 @@ html[data-theme="dark"] .mb-cards--photo { --mb-paper: #1c1e22; --mb-ink: #e8e4d
 .sb-line { font-weight: 600; margin: 0.2rem 0 0.5rem; }
 .sb-chip { color: var(--text); font-weight: 600; }
 .sb-want[hidden], .sb-chip[hidden] { display: none; }
+/* L102 歌单 */
+.pl-info, .pl-route, .pl-want, .pl-act { margin: 0 0 1rem; }
+.pl-facts { list-style: none; margin: 0.3rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
+.pl-pitch { padding-left: 0.8rem; border-left: 4px solid var(--accent); }
+.pl-tracks { list-style: none; margin: 0; padding: 0; }
+.pl-track { display: flex; gap: 0.7rem; border: 1px solid var(--hairline); border-radius: 10px; padding: 0.6rem 0.9rem; margin: 0 0 0.6rem; }
+.pl-track h3 { font-size: 1rem; margin: 0 0 0.2rem; }
+.pl-track p { margin: 0.15rem 0; }
+.pl-track__n { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; border: 2px solid var(--text); color: var(--text); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+.pl-line { font-weight: 600; margin: 0.2rem 0 0.5rem; }
+.pl-chip { color: var(--text); font-weight: 600; }
+.pl-want[hidden], .pl-chip[hidden] { display: none; }

@@ -168,6 +168,8 @@ export interface DemoDb {
   milestones?: import('./mock-milestones').State;
   /** L101 学习搭子 */
   studybuddy?: import('./mock-studybuddy').State;
+  /** L102 歌单分享 */
+  playlists?: import('./mock-playlists').State;
   // @content:db — L36+ 内容栏目挂载点（scaffold）
   /** L30 跨设备同步（阅读进度 + 稍后读） */
   readingSync?: import('./mock-sync').SyncState;
