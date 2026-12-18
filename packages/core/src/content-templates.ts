@@ -1630,5 +1630,32 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       ]
     },
     "optional": []
+  },
+  "poems": {
+    "shape": {
+      "fictional": false,
+      "status": "",
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "date": "",
+      "author": "",
+      "theme": "",
+      "place": "",
+      "category": "",
+      "mood": "",
+      "rhyme": "",
+      "intro": "",
+      "fit": "",
+      "stanzas": [
+        {
+          "date": "",
+          "couplet": "",
+          "imagery": "",
+          "felt": ""
+        }
+      ]
+    },
+    "optional": []
   }
 };

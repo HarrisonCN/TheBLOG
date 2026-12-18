@@ -1407,3 +1407,15 @@ html[data-theme="dark"] .mb-cards--photo { --mb-paper: #1c1e22; --mb-ink: #e8e4d
 .pn-line { font-weight: 600; margin: 0.2rem 0 0.5rem; }
 .pn-chip { color: var(--text); font-weight: 600; }
 .pn-want[hidden], .pn-chip[hidden] { display: none; }
+/* L106 诗歌角 */
+.pm-info, .pm-route, .pm-want, .pm-act { margin: 0 0 1rem; }
+.pm-facts { list-style: none; margin: 0.3rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
+.pm-fit { padding-left: 0.8rem; border-left: 4px solid var(--accent); }
+.pm-stanzas { list-style: none; margin: 0; padding: 0; }
+.pm-entry { display: flex; gap: 0.7rem; border: 1px solid var(--hairline); border-radius: 10px; padding: 0.6rem 0.9rem; margin: 0 0 0.6rem; }
+.pm-entry h3 { font-size: 1rem; margin: 0 0 0.2rem; }
+.pm-entry p { margin: 0.15rem 0; }
+.pm-day__n { small: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; border: 2px solid var(--text); color: var(--text); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+.pm-line { font-weight: 600; margin: 0.2rem 0 0.5rem; }
+.pm-chip { color: var(--text); font-weight: 600; }
+.pm-want[hidden], .pm-chip[hidden] { display: none; }

@@ -136,6 +136,8 @@ import { Mock as MockFitness } from './mock-fitness';
 import { seed as fitnessSeed } from './seed-fitness';
 import { Mock as MockPets } from './mock-pets';
 import { seed as petsSeed } from './seed-pets';
+import { Mock as MockPoems } from './mock-poems';
+import { seed as poemsSeed } from './seed-poems';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -1031,6 +1033,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.poems = new MockPoems({
+      state: () => this.db().poems ?? poemsSeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.poems ??= poemsSeed(this.base);
+        mutate(db.poems);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -1160,6 +1171,7 @@ export class DemoBackend {
   private trips: MockTrips;
   private fitness: MockFitness;
   private pets: MockPets;
+  private poems: MockPoems;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1547,6 +1559,11 @@ export class DemoBackend {
       const r = this.pets.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L106 诗歌角（公开：只有已发布）----
+    if (path === '/api/poems' || path.startsWith('/api/poems/')) {
+      const r = this.poems.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1861,6 +1878,9 @@ export class DemoBackend {
       // L105 养宠小记
       const aL105 = this.pets.routeAdmin(m, sub, body);
       if (aL105) return aL105;
+      // L106 诗歌角
+      const aL106 = this.poems.routeAdmin(m, sub, body);
+      if (aL106) return aL106;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;

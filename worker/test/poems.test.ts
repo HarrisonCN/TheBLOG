@@ -15,7 +15,7 @@ afterAll(async () => {
   await disposeEnv();
 });
 
-const entry = (over: Record<string, unknown> = {}) => ({ date: '2026-10-01', couplet: '雨落在窗台（虚构）', image: '一小时', felt: '先写眼前的东西。', ...over });
+const entry = (over: Record<string, unknown> = {}) => ({ date: '2026-10-01', couplet: '雨落在窗台（虚构）', imagery: '一小时', felt: '先写眼前的东西。', ...over });
 const mk = (slug: string, date: string, over: Record<string, unknown> = {}) => ({
   slug,
   title: '一首诗',
@@ -31,7 +31,7 @@ const mk = (slug: string, date: string, over: Record<string, unknown> = {}) => (
   rhyme: 'free',
   intro: '写下这首诗想讲什么。',
   fit: '适合想读短诗的人。',
-  stanzas: [entry(), entry({ date: '2026-10-20', couplet: '玻璃上的水痕（虚构）', image: '灯光' })],
+  stanzas: [entry(), entry({ date: '2026-10-20', couplet: '玻璃上的水痕（虚构）', imagery: '灯光' })],
   ...over,
 });
 const J = async (r: Response) => (await r.json()) as any;

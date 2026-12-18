@@ -9,11 +9,11 @@ import { describe, expect, it } from 'vitest';
 import * as C from '@blog/core/poems-core';
 import { sortItems, summarize, validateItem, type Item } from '@blog/core/poems-core';
 import { parseRoute, renderRoute, routePath } from '../src/render';
-import { findStanza, sectionOf } from '../src/site-map';
+import { findEntry, sectionOf } from '../src/site-map';
 import { DemoBackend, memoryKV } from '../src/demo/mock-api';
 import { DEMO_PASSWORD } from '../src/demo/seed';
 
-const entry = (over: Record<string, unknown> = {}) => ({ date: '2026-10-01', couplet: '雨落在窗台（虚构）', image: '一小时', felt: '先写眼前的东西。', ...over });
+const entry = (over: Record<string, unknown> = {}) => ({ date: '2026-10-01', couplet: '雨落在窗台（虚构）', imagery: '一小时', felt: '先写眼前的东西。', ...over });
 const base = (over: Partial<Item> = {}): Item =>
   ({
     slug: 'test-x',
@@ -30,7 +30,7 @@ const base = (over: Partial<Item> = {}): Item =>
     rhyme: 'free',
     intro: '写下这首诗想讲什么。',
     fit: '适合想读短诗的人。',
-    stanzas: [entry(), entry({ date: '2026-10-21', couplet: '玻璃上的水痕（虚构）', image: '一小时' }), entry({ date: '2026-11-10', couplet: '灯亮了（虚构）', image: '灯光' })],
+    stanzas: [entry(), entry({ date: '2026-10-21', couplet: '玻璃上的水痕（虚构）', imagery: '一小时' }), entry({ date: '2026-11-10', couplet: '灯亮了（虚构）', imagery: '灯光' })],
     ...over,
   }) as Item;
 const site = { settings: { siteTitle: 't', siteDescription: '', postsPerPage: 10 }, profile: {}, verses: [], total: 0, tags: [], categories: [] } as never;
@@ -59,7 +59,7 @@ describe('poems-core', () => {
     expect(paths(base({ stanzas: Array.from({ length: 13 }, () => entry()) as never }))).toEqual(['stanzas']);
     expect(paths(base({ stanzas: [entry({ date: '2026/10/01' })] as never }))).toEqual(['stanzas.0.date']);
     expect(paths(base({ stanzas: [entry({ couplet: '' })] as never }))).toEqual(['stanzas.0.couplet']);
-    expect(paths(base({ stanzas: [entry({ image: 'x'.repeat(41) })] as never }))).toEqual(['stanzas.0.image']);
+    expect(paths(base({ stanzas: [entry({ imagery: 'x'.repeat(41) })] as never }))).toEqual(['stanzas.0.imagery']);
     expect(paths(base({ stanzas: [entry({ felt: 'x'.repeat(81) })] as never }))).toEqual(['stanzas.0.felt']);
     expect(paths(base({ stanzas: [entry({ date: '2026-10-05' }), entry({ date: '2026-10-05' }), entry({ date: '2026-10-01' })] as never }))).toEqual(['stanzas.2.date']);
     expect(C.stanzaOrderIssues([{ date: '2026-01-02' }, { date: '2026-01-01' }])[0]!.message).toContain('早于上一次');
@@ -118,10 +118,10 @@ describe('路由与页面', () => {
     expect(parseRoute('/poems/commute-corner-cafe/')).toEqual({ name: 'poemsitem', slug: 'commute-corner-cafe' });
     expect(routePath({ name: 'poemsitem', slug: 'x' } as never)).toBe('/poems/x/');
     expect(sectionOf('poems' as never)?.id).toBe('community');
-    expect(findStanza('community', 'poems' as never)?.href).toBe('/poems/');
+    expect(findEntry('community', 'poems' as never)?.href).toBe('/poems/');
   });
   it('详情：转义；诗节按节编号、带日期；「收藏」区默认隐藏；提醒指向社区守则', () => {
-    const p = renderRoute({ name: 'poemsitem', slug: 'test-x' } as never, site, { poemsitem: base({ intro: '说明<i>x', fit: '规则<b>', theme: '主题<u>', stanzas: [entry({ couplet: '城<s>' }), entry({ date: '2026-10-09', felt: '一句<q>话', image: '量<z>' })] as never }) } as never);
+    const p = renderRoute({ name: 'poemsitem', slug: 'test-x' } as never, site, { poemsitem: base({ intro: '说明<i>x', fit: '规则<b>', theme: '主题<u>', stanzas: [entry({ couplet: '城<s>' }), entry({ date: '2026-10-09', felt: '一句<q>话', imagery: '量<z>' })] as never }) } as never);
     expect(p.main).toContain('ck-note');
     expect(p.main).toContain('说明&lt;i&gt;x');
     expect(p.main).toContain('规则&lt;b&gt;');
