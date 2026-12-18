@@ -69,4 +69,6 @@ export const LABELS: Record<string, string> = {
   highlights: '年度大事', thanks: '致谢对象', thanksLine: '致谢的话', value: '数值',
   // 1.96：图书漂流
   book: '书名', bookAuthor: '作者', genre: '类别', condition: '品相', hops: '漂流记录', holder: '持书人', mode: '漂流方式',
+  // 1.97：探店笔记
+  venue: '店名', price: '人均档位', vibe: '氛围', visits: '到店记录', dish: '点了什么', who: '同行',
 };

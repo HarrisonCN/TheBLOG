@@ -176,6 +176,7 @@ export const SITE_SECTIONS: SiteSection[] = [
       { id: 'welcome', label: '新人引导', icon: 'check', desc: '新成员的上手清单：几步走完，每步带你去该去的页面，勾选的进度只存在你的浏览器里', href: '/welcome/', routes: ['welcome', 'welcomeitem'] },
       { id: 'year', label: '年度回顾', icon: 'globe', desc: '年度数据与按月份排的大事，可标记「我也在」', href: '/year/', routes: ['year', 'yearitem'] },
       { id: 'bookdrift', label: '图书漂流', icon: 'box', desc: '一本书在书友间传递：每站留下城市和一句话，想接力只记在本机', href: '/bookdrift/', routes: ['bookdrift', 'bookdriftitem'] },
+      { id: 'shopnotes', label: '探店笔记', icon: 'mapPin', desc: '一家店去了几次、点了什么、值不值得再去：带人均和避雷提醒，想去只记在本机', href: '/shopnotes/', routes: ['shopnotes', 'shopnoteitem'] },
       { id: 'critique', label: '作品点评', icon: 'critique', desc: '按构图、光线、色彩、叙事四个维度的结构化点评', href: '/critique/', routes: ['critique', 'critiquework'] },
       { id: 'events', label: '摄影活动', icon: 'flag', desc: '每日一图、每周主题与投稿投票', href: '/events/', routes: ['events', 'event'] },
       { id: 'challenges', label: '52 周挑战', icon: 'target', desc: '每周一个拍摄主题，按 ISO 周排好，完成进度只存在本机', href: '/challenges/', routes: ['challenges', 'challenge'] },
@@ -341,6 +342,6 @@ export function noindexRoute(route: RouteName): boolean {
   return SITE_SECTIONS.some((s) => s.entries.some((en) => en.index === false && en.routes.includes(route)));
 }
 /** 详情页（带参数的路由）：由各自的数据驱动预渲染 */
-const DETAIL = new Set<RouteName>(['post', 'tag', 'category', 'album', 'user', 'work', 'topic', 'event', 'collection', 'project', 'feature', 'conversation', 'seriesdetail', 'month', 'shelfyear', 'group', 'issue', 'av', 'hall', 'term', 'retouchcase', 'checklist', 'calendarmonth', 'course', 'critiquework', 'walk', 'colorstudy', 'interview', 'challenge', 'filmroll', 'compositionstudy', 'call', 'behindwork', 'portfolioset', 'circle', 'question', 'poll', 'stream', 'relaystory', 'meetup', 'clubbook', 'thread', 'memberprofile', 'weeklyissue', 'bookmark', 'treenote', 'swapitem', 'lifepost', 'guideline', 'habit', 'wikientry', 'localboard', 'dailyprompt', 'reclist', 'capsuleletter', 'exploreroute', 'penletter', 'watchitem', 'squaditem', 'wishitem', 'studyroom', 'quizset', 'debateitem', 'welcomeitem', 'yearitem', 'bookdriftitem', 'notfound']);
+const DETAIL = new Set<RouteName>(['post', 'tag', 'category', 'album', 'user', 'work', 'topic', 'event', 'collection', 'project', 'feature', 'conversation', 'seriesdetail', 'month', 'shelfyear', 'group', 'issue', 'av', 'hall', 'term', 'retouchcase', 'checklist', 'calendarmonth', 'course', 'critiquework', 'walk', 'colorstudy', 'interview', 'challenge', 'filmroll', 'compositionstudy', 'call', 'behindwork', 'portfolioset', 'circle', 'question', 'poll', 'stream', 'relaystory', 'meetup', 'clubbook', 'thread', 'memberprofile', 'weeklyissue', 'bookmark', 'treenote', 'swapitem', 'lifepost', 'guideline', 'habit', 'wikientry', 'localboard', 'dailyprompt', 'reclist', 'capsuleletter', 'exploreroute', 'penletter', 'watchitem', 'squaditem', 'wishitem', 'studyroom', 'quizset', 'debateitem', 'welcomeitem', 'yearitem', 'bookdriftitem', 'shopnoteitem', 'notfound']);
 /** 和条目同属一个 entry 但只属于个人的路由 */
 const NOINDEX = new Set<RouteName>(['msgrequests', 'msgsettings']);

@@ -108,4 +108,5 @@ export const KEYWORDS: Record<string, string> = {
   'welcome': 'welcome onboarding newcomer checklist buddy start guide 新人 引导 上手 清单 结伴 入门 欢迎 新成员',
   'year': 'year annual review recap highlights 2026 年度 回顾 总结 大事 数据 盘点 一年',
   'bookdrift': 'bookdrift book crossing swap relay lend 图书 漂流 换书 书单交换 接力 借书 送书 读书',
+  'shopnotes': 'shopnotes shop review cafe restaurant food 探店 笔记 咖啡 小馆 美食 人均 避雷 想去',
 };

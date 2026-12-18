@@ -1,7 +1,8 @@
 {
   "$comment": "SemVer ↔ 里程碑：Lnn = 1.nn.0，修补版本 = 1.nn.x。scripts/changelog.mjs 读这里生成 CHANGELOG.md；已发布版本的段落一旦写入就冻结（squash 合并后提交明细会丢失）。",
   "releases": [
-    { "version": "1.96.0", "milestone": "L96", "from": "83f1c6d", "date": "2026-12-18", "title": "图书漂流" },
+    { "version": "1.97.0", "milestone": "L97", "from": "3da91dd", "date": "2026-12-18", "title": "探店笔记" },
+    { "version": "1.96.0", "milestone": "L96", "sha": "3da91dd", "from": "83f1c6d", "date": "2026-12-18", "title": "图书漂流" },
     { "version": "1.95.0", "milestone": "L95", "sha": "83f1c6d", "from": "9a69b6d", "date": "2026-12-18", "title": "账号安全修补" },
     { "version": "1.94.0", "milestone": "L94", "sha": "9a69b6d", "from": "d2183e4", "date": "2026-12-17", "title": "节日日历扩充与选举见证者勋章" },
     { "version": "1.93.0", "milestone": "L93", "sha": "d2183e4", "from": "6b97d29", "date": "2026-12-17", "title": "Motionary 18 与 Sigilrail 18" },
