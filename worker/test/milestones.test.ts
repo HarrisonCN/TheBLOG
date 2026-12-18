@@ -27,11 +27,11 @@ const mk = (slug: string, date: string, over: Record<string, unknown> = {}) => (
   theme: '跑完十公里',
   scene: '城市公园',
   category: 'health',
-  size: 'medium',
+  scale: 'medium',
   mood: 'relieved',
   intro: '写下一件事怎么走到这一步。',
   thanks: '一起晨跑的邻居。',
-  steps: [step(), step({ date: '2026-10-20', did: '每周多跑一公里', felt: '喘得没那么厉害' })],
+  steps: [step(), step({ date: '2026-10-20', did: '每周多跑一公里', felt: '腿不酸了' })],
   ...over,
 });
 const J = async (r: Response) => (await r.json()) as any;
@@ -58,10 +58,10 @@ describe('/api/milestones', () => {
   });
   it('公开接口：已发布的摘要有段数 / 感受条数没有正文、详情有；草稿只有后台', async () => {
     expect((await put('s-one', mk('s-one', '2020-01-01'))).status).toBe(200);
-    expect((await put('s-two', mk('s-two', '2020-02-01', { size: 'small' }))).status).toBe(200);
+    expect((await put('s-two', mk('s-two', '2020-02-01', { scale: 'small' }))).status).toBe(200);
     expect((await put('s-draft', mk('s-draft', '2020-03-01', { status: 'draft' }))).status).toBe(200);
     const l = await J(await call(env, '/api/milestones'));
-    expect(l.marks.map((x: any) => `${x.slug}:${x.size}:${x.steps}/${x.feelings}:${x.last}`)).toEqual(['s-two:small:2/2:2026-10-20', 's-one:medium:2/2:2026-10-20']);
+    expect(l.marks.map((x: any) => `${x.slug}:${x.scale}:${x.steps}/${x.feelings}:${x.last}`)).toEqual(['s-two:small:2/2:2026-10-20', 's-one:medium:2/2:2026-10-20']);
     expect(JSON.stringify(l)).not.toContain('每月做一次');
     const one = await J(await call(env, '/api/milestones/s-one'));
     expect(one.mark).toMatchObject({ fictional: true, summary: '简介 & <b>' });

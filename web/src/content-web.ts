@@ -83,6 +83,7 @@ const core = {
   shopnotes: () => import('@blog/core/shopnotes-core'),
   retro: () => import('@blog/core/retro-core'),
   howto: () => import('@blog/core/howto-core'),
+  milestones: () => import('@blog/core/milestones-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -166,6 +167,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   shopnotes: { detail: 'shopnoteitem', validator: std(core.shopnotes), schema: withSchema(core.shopnotes) },
   retro: { detail: 'retroitem', validator: std(core.retro), schema: withSchema(core.retro) },
   howto: { detail: 'howtoitem', validator: std(core.howto), schema: withSchema(core.howto) },
+  milestones: { detail: 'milestoneitem', validator: std(core.milestones), schema: withSchema(core.milestones) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };

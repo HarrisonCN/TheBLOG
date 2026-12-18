@@ -26,11 +26,11 @@ const base = (over: Partial<Item> = {}): Item =>
     theme: '跑完十公里',
     scene: '城市公园',
     category: 'health',
-    size: 'medium',
+    scale: 'medium',
     mood: 'relieved',
     intro: '写下为什么这件事重要。',
     thanks: '一起晨跑的邻居。',
-    steps: [step(), step({ date: '2026-10-21', did: '每周多跑一公里', felt: '喘得没那么厉害' }), step({ date: '2026-11-10', did: '跑完拉伸十分钟', felt: '喘得没那么厉害' })],
+    steps: [step(), step({ date: '2026-10-21', did: '每周多跑一公里', felt: '腿不酸了' }), step({ date: '2026-11-10', did: '跑完拉伸十分钟', felt: '喘得没那么厉害' })],
     ...over,
   }) as Item;
 const site = { settings: { siteTitle: 't', siteDescription: '', postsPerPage: 10 }, profile: {}, marks: [], total: 0, tags: [], categories: [] } as never;
@@ -47,7 +47,7 @@ describe('milestones-core', () => {
     expect(paths(base({ slug: 'Bad Slug' }))).toEqual(['slug']);
     expect(paths(base({ status: 'x' as never }))).toEqual(['status']);
     expect(paths(base({ category: 'poem' as never }))).toEqual(['category']);
-    expect(paths(base({ size: 'sprint' as never }))).toEqual(['size']);
+    expect(paths(base({ scale: 'sprint' as never }))).toEqual(['scale']);
     expect(paths(base({ mood: 'sad' as never }))).toEqual(['mood']);
     expect(paths(base({ theme: 'x'.repeat(41) }))).toEqual(['theme']);
     expect(paths(base({ scene: '' }))).toEqual(['scene']);
@@ -66,7 +66,7 @@ describe('milestones-core', () => {
   });
   it('感受（去重保序）、跨度天数、读出', () => {
     const it_ = base();
-    expect(C.feelings(it_.steps)).toEqual(['喘得没那么厉害', '喘得没那么厉害']);
+    expect(C.feelings(it_.steps)).toEqual(['喘得没那么厉害', '腿不酸了']);
     expect(C.spanDays(it_.steps)).toBe(40);
     expect(C.spanDays([step()])).toBe(0);
     expect(C.spanDays([])).toBe(0);
@@ -75,7 +75,7 @@ describe('milestones-core', () => {
   });
   it('摘要有段数、感受条数和最近一次、没有正文；一行文字；公开与排序', () => {
     const s = summarize(base());
-    expect(s).toMatchObject({ author: '松子', theme: '跑完十公里', size: 'medium', category: 'health', steps: 3, feelings: 2, last: '2026-11-10' });
+    expect(s).toMatchObject({ author: '松子', theme: '跑完十公里', scale: 'medium', category: 'health', steps: 3, feelings: 2, last: '2026-11-10' });
     expect('intro' in s).toBe(false);
     expect('thanks' in s).toBe(false);
     expect(C.milestonesLine(s)).toBe('跑完十公里 · 城市公园 · 中等 · 3 段经过');
@@ -141,7 +141,7 @@ describe('路由与页面', () => {
   });
   it('列表页：卡片带主题 / 场景 / 分量 / 段数 / 最近一次；标签默认隐藏；空列表与 404', () => {
     const a = summarize(base({ slug: 'one', title: '<x>' }));
-    const b = summarize(base({ slug: 'two', size: 'small', category: 'work' }));
+    const b = summarize(base({ slug: 'two', scale: 'small', category: 'work' }));
     const l = renderRoute({ name: 'milestones' } as never, site, { milestones: [a, b] } as never);
     expect((l.main.match(/class="ck-card"/g) ?? []).length).toBe(2);
     expect(l.main).toContain('跑完十公里 · 城市公园 · 中等 · 3 段经过 · 健康 · 最近一次 2026-11-10');

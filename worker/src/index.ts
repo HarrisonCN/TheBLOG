@@ -70,6 +70,7 @@ import { routePublic as routePublicBookdrift } from './bookdrift';
 import { routePublic as routePublicShopnotes } from './shopnotes';
 import { routePublic as routePublicRetro } from './retro';
 import { routePublic as routePublicHowto } from './howto';
+import { routePublic as routePublicMilestones } from './milestones';
 import { CONTENT_ADMIN } from './content-registry';
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
@@ -445,6 +446,11 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
   // ---------- L99 经验帖（公开：只有已发布） ----------
   if (path === '/api/howto' || path.startsWith('/api/howto/')) {
     const r = await routePublicHowto(req, env, path);
+    if (r) return r;
+  }
+  // ---------- L100 里程碑墙（公开：只有已发布） ----------
+  if (path === '/api/milestones' || path.startsWith('/api/milestones/')) {
+    const r = await routePublicMilestones(req, env, path);
     if (r) return r;
   }
   // @content:wk-public — L36+ 内容栏目挂载点（scaffold）

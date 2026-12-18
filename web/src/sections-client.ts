@@ -94,6 +94,7 @@ export function bindSections(root: ParentNode, ctx: Ctx): void {
   if (root.querySelector('[data-shopnotes], [data-shopnoteitem]')) void import('./shopnotes-client').then((m) => m.bind(root));
   if (root.querySelector('[data-retro], [data-retroitem]')) void import('./retro-client').then((m) => m.bind(root));
   if (root.querySelector('[data-howto], [data-howtoitem]')) void import('./howto-client').then((m) => m.bind(root));
+  if (root.querySelector('[data-milestones], [data-milestoneitem]')) void import('./milestones-client').then((m) => m.bind(root));
   // @content:clients — L36+ 内容栏目挂载点（scaffold）
   // L28：小组（按需加载）
   if (root.querySelector('[data-groups], [data-group]')) void import('./groups-client').then((m) => m.bindGroups(root, ctx));
