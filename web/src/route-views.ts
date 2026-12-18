@@ -172,10 +172,11 @@ export function loadView<K extends ViewKey>(k: K): Promise<Views[K]> {
  */
 export const TOOL_LOADERS = {
   phototools: () => import('./photo-tools-view'),
+  foryou: () => import('./foryou-view'),
 };
 export type ToolKey = keyof typeof TOOL_LOADERS;
 export type Tools = { [K in ToolKey]: Awaited<ReturnType<(typeof TOOL_LOADERS)[K]>> };
-export const TOOL_ROUTE: Partial<Record<Route['name'], ToolKey>> = { exposure: 'phototools', dof: 'phototools', goldenhour: 'phototools', exifviewer: 'phototools' };
+export const TOOL_ROUTE: Partial<Record<Route['name'], ToolKey>> = { exposure: 'phototools', dof: 'phototools', goldenhour: 'phototools', exifviewer: 'phototools', foryou: 'foryou' };
 const toolsLoaded: Partial<Tools> = {};
 const toolsPending = new Map<ToolKey, Promise<unknown>>();
 function loadTool(k: ToolKey): Promise<unknown> {

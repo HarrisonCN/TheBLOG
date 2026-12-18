@@ -206,6 +206,7 @@ export type Route =
   | { name: 'dof' }
   | { name: 'goldenhour' }
   | { name: 'exifviewer' }
+  | { name: 'foryou' }
   | { name: 'guide' }
   | { name: 'magazine' }
   | { name: 'issue'; slug: string }
@@ -340,7 +341,7 @@ const ROUTE_NAME_SET: Record<Route['name'], 1> = {
   home: 1, post: 1, archives: 1, tags: 1, tag: 1, categories: 1, category: 1, gallery: 1, album: 1, favorites: 1, guestbook: 1, links: 1, about: 1, privacy: 1, join: 1, mailbox: 1,
   now: 1, works: 1, gear: 1, shelf: 1, timeline: 1, changelog: 1, opensource: 1, stats: 1, search: 1, subscribe: 1, map: 1, user: 1, notifications: 1, me: 1, feed: 1, compose: 1,
   work: 1, discover: 1, topics: 1, topic: 1, events: 1, event: 1, collection: 1, projects: 1, project: 1, features: 1, feature: 1, mystats: 1, security: 1, messages: 1,
-  msgrequests: 1, msgsettings: 1, conversation: 1, status: 1, community: 1, tools: 1, account: 1, sections: 1, essays: 1, series: 1, preview: 1, scheduled: 1, seriesdetail: 1, monthly: 1, month: 1, quotes: 1, shelfyear: 1, readinglist: 1, groups: 1, group: 1, exposure: 1, dof: 1, goldenhour: 1, exifviewer: 1, guide: 1, magazine: 1, issue: 1, avlist: 1, av: 1, halls: 1, hall: 1, glossary: 1, term: 1, retouch: 1, retouchcase: 1, checklists: 1, checklist: 1, calendar: 1, calendarmonth: 1, courses: 1, course: 1, critique: 1, critiquework: 1, walks: 1, walk: 1, colors: 1, colorstudy: 1, interviews: 1, interview: 1, challenges: 1, challenge: 1, film: 1, filmroll: 1, composition: 1, compositionstudy: 1, calls: 1, call: 1, behind: 1, behindwork: 1, portfolio: 1, portfolioset: 1, circles: 1, circle: 1, qa: 1, question: 1, polls: 1, poll: 1, activity: 1, stream: 1, relay: 1, relaystory: 1, meetups: 1, meetup: 1, bookclub: 1, clubbook: 1, threads: 1, thread: 1, profiles: 1, memberprofile: 1, weekly: 1, weeklyissue: 1, bookmarks: 1, bookmark: 1, treehole: 1, treenote: 1, swap: 1, swapitem: 1, life: 1, lifepost: 1, guidelines: 1, guideline: 1, habits: 1, habit: 1, wiki: 1, wikientry: 1, local: 1, localboard: 1, prompts: 1, dailyprompt: 1, lists: 1, reclist: 1, capsules: 1, capsuleletter: 1, explore: 1, exploreroute: 1, penpals: 1, penletter: 1, watchlog: 1, watchitem: 1, squads: 1, squaditem: 1, wishes: 1, wishitem: 1, study: 1, studyroom: 1, quiz: 1, quizset: 1, debates: 1, debateitem: 1, welcome: 1, welcomeitem: 1, year: 1, yearitem: 1, bookdrift: 1, bookdriftitem: 1, shopnotes: 1, shopnoteitem: 1, retro: 1, retroitem: 1, howto: 1, howtoitem: 1, milestones: 1, milestoneitem: 1, studybuddy: 1, studybuddyitem: 1, playlists: 1, playlistsitem: 1, trips: 1, tripsitem: 1, fitness: 1, fitnessitem: 1, pets: 1, petsitem: 1, poems: 1, poemsitem: 1, volunteer: 1, volunteeritem: 1, careers: 1, careersitem: 1, pickup: 1, pickupitem: 1, notfound: 1,
+  msgrequests: 1, msgsettings: 1, conversation: 1, status: 1, community: 1, tools: 1, account: 1, sections: 1, foryou: 1, essays: 1, series: 1, preview: 1, scheduled: 1, seriesdetail: 1, monthly: 1, month: 1, quotes: 1, shelfyear: 1, readinglist: 1, groups: 1, group: 1, exposure: 1, dof: 1, goldenhour: 1, exifviewer: 1, guide: 1, magazine: 1, issue: 1, avlist: 1, av: 1, halls: 1, hall: 1, glossary: 1, term: 1, retouch: 1, retouchcase: 1, checklists: 1, checklist: 1, calendar: 1, calendarmonth: 1, courses: 1, course: 1, critique: 1, critiquework: 1, walks: 1, walk: 1, colors: 1, colorstudy: 1, interviews: 1, interview: 1, challenges: 1, challenge: 1, film: 1, filmroll: 1, composition: 1, compositionstudy: 1, calls: 1, call: 1, behind: 1, behindwork: 1, portfolio: 1, portfolioset: 1, circles: 1, circle: 1, qa: 1, question: 1, polls: 1, poll: 1, activity: 1, stream: 1, relay: 1, relaystory: 1, meetups: 1, meetup: 1, bookclub: 1, clubbook: 1, threads: 1, thread: 1, profiles: 1, memberprofile: 1, weekly: 1, weeklyissue: 1, bookmarks: 1, bookmark: 1, treehole: 1, treenote: 1, swap: 1, swapitem: 1, life: 1, lifepost: 1, guidelines: 1, guideline: 1, habits: 1, habit: 1, wiki: 1, wikientry: 1, local: 1, localboard: 1, prompts: 1, dailyprompt: 1, lists: 1, reclist: 1, capsules: 1, capsuleletter: 1, explore: 1, exploreroute: 1, penpals: 1, penletter: 1, watchlog: 1, watchitem: 1, squads: 1, squaditem: 1, wishes: 1, wishitem: 1, study: 1, studyroom: 1, quiz: 1, quizset: 1, debates: 1, debateitem: 1, welcome: 1, welcomeitem: 1, year: 1, yearitem: 1, bookdrift: 1, bookdriftitem: 1, shopnotes: 1, shopnoteitem: 1, retro: 1, retroitem: 1, howto: 1, howtoitem: 1, milestones: 1, milestoneitem: 1, studybuddy: 1, studybuddyitem: 1, playlists: 1, playlistsitem: 1, trips: 1, tripsitem: 1, fitness: 1, fitnessitem: 1, pets: 1, petsitem: 1, poems: 1, poemsitem: 1, volunteer: 1, volunteeritem: 1, careers: 1, careersitem: 1, pickup: 1, pickupitem: 1, notfound: 1,
 };
 export const ROUTE_NAMES = Object.keys(ROUTE_NAME_SET) as Route['name'][];
 
@@ -404,6 +405,7 @@ const STATIC: Record<string, Route['name']> = {
   '/tools/dof': 'dof',
   '/tools/golden-hour': 'goldenhour',
   '/tools/exif': 'exifviewer',
+  '/for-you': 'foryou',
   // L32 平台质量基线
   '/guide': 'guide',
   // L33 视觉杂志
@@ -859,6 +861,8 @@ export function routePath(r: Route): string {
       return '/tools/golden-hour/';
     case 'exifviewer':
       return '/tools/exif/';
+    case 'foryou':
+      return '/for-you/';
     case 'guide':
       return '/guide/';
     case 'magazine':
@@ -2843,6 +2847,8 @@ export function renderRoute(route: Route, site: SiteData, x: Extra = {}): Page {
     case 'goldenhour':
     case 'exifviewer':
       return toolView('phototools').photoToolPage(site, route);
+    case 'foryou':
+      return toolView('foryou').foryouPage(site, route);
     case 'guide':
       return guidePage(site, route);
     case 'magazine':

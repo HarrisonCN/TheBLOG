@@ -78,9 +78,9 @@ describe('explore-core', () => {
     const list = C.newSections();
     // 1.82：1.81（粒子成员卡片）改进的是成员主页，没有新增栏目——登记在 NO_SECTION_RELEASES，不算缺口；别的缺口照样报
     expect(list.map((s) => s.since)).toEqual([...Array.from({ length: 14 }, (_, i) => `1.${67 + i}`), '1.82', '1.83', '1.84', '1.85', '1.86', '1.87', '1.88', '1.89', '1.90', '1.96', '1.97', '1.98', '1.99', '1.100', '1.101', '1.102', '1.103', '1.104', '1.105', '1.106', '1.107', '1.108', '1.109']);
-    expect(Object.keys(C.NO_SECTION_RELEASES)).toEqual(['1.81', '1.91', '1.92', '1.93', '1.94', '1.95']); // 1.91 节日边框与勋章、1.92 Claude 连接器、1.93 Motionary 18 全站动效、1.94 内置节日日历、1.95 账号安全修补也没有新增栏目
+    expect(Object.keys(C.NO_SECTION_RELEASES)).toEqual(['1.81', '1.91', '1.92', '1.93', '1.94', '1.95', '1.110']); // 1.110 为你推荐（/for-you/ 个性化推荐页，不新增内容栏目）； 1.91 节日边框与勋章、1.92 Claude 连接器、1.93 Motionary 18 全站动效、1.94 内置节日日历、1.95 账号安全修补也没有新增栏目
     expect(C.versionGaps(list, Object.keys(C.NO_SECTION_RELEASES))).toEqual({ missing: [], duplicated: [] });
-    expect(C.versionGaps(list)).toEqual({ missing: ['1.81', '1.91', '1.92', '1.93', '1.94', '1.95'], duplicated: [] });
+    expect(C.versionGaps(list)).toEqual({ missing: ['1.81', '1.91', '1.92', '1.93', '1.94', '1.95', '1.110'], duplicated: [] });
     for (const v of Object.keys(C.NO_SECTION_RELEASES)) expect(list.some((s) => s.since === v), v).toBe(false);
     expect(list[0]).toMatchObject({ key: 'profiles', path: '/members/', since: '1.67' });
     expect(list.at(-1)).toMatchObject({ key: 'pickup', path: '/pickup/', since: '1.109' });
