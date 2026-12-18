@@ -120,6 +120,8 @@ import { Mock as MockBookdrift } from './mock-bookdrift';
 import { seed as bookdriftSeed } from './seed-bookdrift';
 import { Mock as MockShopnotes } from './mock-shopnotes';
 import { seed as shopnotesSeed } from './seed-shopnotes';
+import { Mock as MockRetro } from './mock-retro';
+import { seed as retroSeed } from './seed-retro';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -943,6 +945,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.retro = new MockRetro({
+      state: () => this.db().retro ?? retroSeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.retro ??= retroSeed(this.base);
+        mutate(db.retro);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -1064,6 +1075,7 @@ export class DemoBackend {
   private year: MockYear;
   private bookdrift: MockBookdrift;
   private shopnotes: MockShopnotes;
+  private retro: MockRetro;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1411,6 +1423,11 @@ export class DemoBackend {
       const r = this.shopnotes.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L98 每周复盘（公开：只有已发布）----
+    if (path === '/api/retro' || path.startsWith('/api/retro/')) {
+      const r = this.retro.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1701,6 +1718,9 @@ export class DemoBackend {
       // L97 探店笔记
       const aL97 = this.shopnotes.routeAdmin(m, sub, body);
       if (aL97) return aL97;
+      // L98 每周复盘
+      const aL98 = this.retro.routeAdmin(m, sub, body);
+      if (aL98) return aL98;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;

@@ -2,6 +2,36 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.98.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.98.0) — 2026-12-18
+
+_L98 · 每周复盘_
+
+### 新功能 Features
+
+- **retro:** 1.98 每周复盘（/retro/）：复盘记录、日期不倒退校验、本机「复盘收藏」 (edb21b2)
+
+### 修复 Fixes
+
+- **e2e:** 本地 D1 迁移输出超过 1 MiB（ENOBUFS），放宽 maxBuffer (1ec0e27)
+- **worker:** 恢复演练测试里迁移输出同样超过 1 MiB（ENOBUFS），放宽 maxBuffer (ee66b36)
+- **worker:** 测试全局准备的迁移输出超过 1 MiB 缓冲（ENOBUFS），放宽 maxBuffer (85eec02)
+- **retro:** 入口图标与每日一问不重复（icons 门禁） (4d848fd)
+
+### 测试 Tests
+
+- **retro:** 每周复盘失败测试先行（L98） (d227322)
+
+### 文档 Docs
+
+- **changelog:** 1.98.0（含 ops 测试缓冲修复） (7e8e7bb)
+- **changelog:** 1.98.0（含迁移输出缓冲修复） (645110c)
+- **changelog:** 1.98.0（含图标修复） (45595bb)
+- **changelog:** 1.98.0 (7c1d7ac)
+
+### 杂项 Chores
+
+- **release:** 1.98.0 — L98 每周复盘 (d447fa5)
+
 ## [1.97.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.97.0) — 2026-12-18
 
 _L97 · 探店笔记_

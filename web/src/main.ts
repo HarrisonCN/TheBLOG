@@ -807,6 +807,19 @@ async function loadExtra(route: Route): Promise<Extra> {
           }
           return;
         }
+        case 'retro':
+          x.retro = (await api.retro().catch(() => ({ notebooks: [] }))).notebooks;
+          return;
+        case 'retroitem': {
+          if (route.name !== 'retroitem') return;
+          try {
+            x.retroitem = (await api.retroitem(route.slug)).notebook;
+          } catch (e) {
+            if (e instanceof ApiError && e.status === 404) return;
+            throw e;
+          }
+          return;
+        }
         case 'issueNav': {
           if (route.name !== 'issue') return;
           const list = (await api.magazine().catch(() => ({ issues: [] }))).issues;

@@ -109,4 +109,5 @@ export const KEYWORDS: Record<string, string> = {
   'year': 'year annual review recap highlights 2026 年度 回顾 总结 大事 数据 盘点 一年',
   'bookdrift': 'bookdrift book crossing swap relay lend 图书 漂流 换书 书单交换 接力 借书 送书 读书',
   'shopnotes': 'shopnotes shop review cafe restaurant food 探店 笔记 咖啡 小馆 美食 人均 避雷 想去',
+  'retro': 'retro weekly review reflection plan 每周复盘 周复盘 小结 收获 计划 复盘收藏',
 };

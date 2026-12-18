@@ -63,4 +63,5 @@ export const ROUTE_SLUG = {
   year: ITEM_SLUG_RE,
   bookdrift: ITEM_SLUG_RE,
   shopnotes: ITEM_SLUG_RE,
+  retro: ITEM_SLUG_RE,
 } satisfies Record<ViewKey, RegExp>;
