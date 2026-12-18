@@ -1414,5 +1414,32 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       ]
     },
     "optional": []
+  },
+  "retro": {
+    "shape": {
+      "fictional": false,
+      "status": "",
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "date": "",
+      "author": "",
+      "goal": "",
+      "scope": "",
+      "category": "",
+      "pace": "",
+      "mood": "",
+      "intro": "",
+      "reminder": "",
+      "weeks": [
+        {
+          "date": "",
+          "done": "",
+          "learned": "",
+          "next": ""
+        }
+      ]
+    },
+    "optional": []
   }
 };

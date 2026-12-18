@@ -68,6 +68,7 @@ import { routePublic as routePublicWelcome } from './welcome';
 import { routePublic as routePublicYear } from './year';
 import { routePublic as routePublicBookdrift } from './bookdrift';
 import { routePublic as routePublicShopnotes } from './shopnotes';
+import { routePublic as routePublicRetro } from './retro';
 import { CONTENT_ADMIN } from './content-registry';
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
@@ -433,6 +434,11 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
   // ---------- L97 探店笔记（公开：只有已发布） ----------
   if (path === '/api/shopnotes' || path.startsWith('/api/shopnotes/')) {
     const r = await routePublicShopnotes(req, env, path);
+    if (r) return r;
+  }
+  // ---------- L98 每周复盘（公开：只有已发布） ----------
+  if (path === '/api/retro' || path.startsWith('/api/retro/')) {
+    const r = await routePublicRetro(req, env, path);
     if (r) return r;
   }
   // @content:wk-public — L36+ 内容栏目挂载点（scaffold）

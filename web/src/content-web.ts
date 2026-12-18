@@ -81,6 +81,7 @@ const core = {
   year: () => import('@blog/core/year-core'),
   bookdrift: () => import('@blog/core/bookdrift-core'),
   shopnotes: () => import('@blog/core/shopnotes-core'),
+  retro: () => import('@blog/core/retro-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -162,6 +163,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   year: { detail: 'yearitem', validator: std(core.year), schema: withSchema(core.year) },
   bookdrift: { detail: 'bookdriftitem', validator: std(core.bookdrift), schema: withSchema(core.bookdrift) },
   shopnotes: { detail: 'shopnoteitem', validator: std(core.shopnotes), schema: withSchema(core.shopnotes) },
+  retro: { detail: 'retroitem', validator: std(core.retro), schema: withSchema(core.retro) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };

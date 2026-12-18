@@ -57,6 +57,7 @@ import { routeAdmin as welcome } from './welcome';
 import { routeAdmin as year } from './year';
 import { routeAdmin as bookdrift } from './bookdrift';
 import { routeAdmin as shopnotes } from './shopnotes';
+import { routeAdmin as retro } from './retro';
 
 export type AdminRoute = (req: Request, env: Env, sub: string, body: () => Promise<unknown>) => Promise<Response | null>;
 
@@ -112,6 +113,7 @@ const ROUTES: Record<ContentSectionKey, AdminRoute> = {
   year,
   bookdrift,
   shopnotes,
+  retro,
 };
 
 /** 按上线顺序（与 CONTENT_SECTIONS 一致）。 */
