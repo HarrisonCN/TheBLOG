@@ -59,7 +59,13 @@
 
 ## 4. 备份
 
-两层保护：**D1 Time Travel**（平台自带，见第 6 节）+ **每日导出**（`.github/workflows/backup.yml`，UTC 03:17）。
+三层保护：**D1 Time Travel**（平台自带，见第 6 节）+ **每日导出**（`.github/workflows/backup.yml`，UTC 03:17）+ **部署前导出**（L95，`deploy.yml`）。
+
+- **每日导出**：上传到 R2 备份桶 `d1/<时间>/`（桶名取仓库变量 `BACKUP_BUCKET`，没设置时默认 `blog-backups`，不存在会自动创建），
+  按保留策略清理；同时另存一份 Actions artifact（30 天）。令牌没有 R2 权限时退回只存 artifact，并在运行摘要里警告。
+  这个工作流必须是**启用**状态（GitHub → Actions → Backup (D1 + R2 manifest) → Enable workflow），定时任务才会跑。
+- **部署前导出**：每次合并到 main，`deploy.yml` 在执行 D1 迁移之前先整库导出一次，存为 Actions artifact
+  `predeploy-backup-<运行号>`（30 天）。导出失败时整个部署停下，迁移不会在没有备份的情况下执行。
 
 ```bash
 # 远程（正式库）→ backups/：d1-blog-<时间>.sql.gz + sha256 + manifest；可选 R2 图片清单与上传到备份桶
@@ -74,7 +80,7 @@ node scripts/ops/backup.mjs --local --persist-to .wrangler/state --out /tmp/bk
 - R2 没有对象版本：备份脚本每天写一份图片桶的**对象清单**（key / size / etag / 上传时间），用来对比哪些对象被删 / 被改。
   图片本身不复制（体积大、而且 R2 是 11 个 9 的持久性）；需要防误删时请给桶开启 Bucket Lock 或另行同步。
 - 保留策略（`--prune`）：最近 N 天每天一份 + 最近 N 周每周一份 + 最近 N 月每月一份，其余删除。
-- 每次迁移前仍然建议手动导出一次：`npx wrangler d1 export blog --remote --output backup-before-00NN.sql`。
+- 部署前导出已经自动做了；手动迁移（不走 deploy.yml）时仍然先导出一次：`npx wrangler d1 export blog --remote --output backup-before-00NN.sql`。
 
 ## 5. 恢复
 
@@ -89,6 +95,23 @@ node scripts/ops/restore.mjs --manifest backups/manifest-<时间>.json --local -
 # 3) 覆盖正在使用的库（危险，会先 DROP 所有表；只在新库方案不可行时）
 node scripts/ops/restore.mjs --manifest … --remote --database blog --yes --overwrite-production
 ```
+
+### 从备份恢复，一步一步
+
+最近 7 天（免费计划）/ 30 天（付费计划）内的误删误改，先用第 6 节的 Time Travel，最快。更早的问题，或想先在新库里看一眼，按下面做：
+
+1. **拿到备份文件**（三个来源任选一个，都包含 `manifest-<时间>.json` 和 `d1-blog-<时间>.sql.gz`）：
+   - R2 备份桶：Cloudflare 后台 → R2 → `blog-backups` → `d1/<时间>/`，把这一组文件下载到本地 `backups/`；
+     或者 `npx wrangler r2 object get blog-backups/d1/<时间>/<文件名> --file backups/<文件名> --remote`（每个文件一次）。
+   - 每日备份的 artifact：GitHub → Actions → Backup → 选一次运行 → Artifacts → `backup-<运行号>`，下载解压到 `backups/`。
+   - 部署前备份：GitHub → Actions → Deploy to Cloudflare → 选出问题之前那次部署 → Artifacts → `predeploy-backup-<运行号>`。
+2. **恢复到一个新库**（不动正在用的库）：
+   `npx wrangler d1 create blog-restore-<日期>`，然后
+   `node scripts/ops/restore.mjs --manifest backups/manifest-<时间>.json --remote --database blog-restore-<日期> --yes`。
+   脚本会先校验 sha256，最后跑完整性检查并核对表数量，任何一项不对就停下。
+3. **检查新库**：`npx wrangler d1 execute blog-restore-<日期> --remote --command "SELECT COUNT(*) FROM posts"` 等，确认数据是想要的那一版。
+4. **切换**：只想找回几行，就从新库查出来再写回正式库；要整库切换，把 GitHub 仓库变量 `D1_DATABASE_ID` 改成新库的 ID，
+   再手动运行一次 Deploy 工作流（它会补跑迁移、部署 Worker 并做冒烟检查）。旧库先别删，留着对照。
 
 恢复脚本：校验 sha256 → 解压 → 要求目标库为空（导出的 SQL 用 `CREATE TABLE`）→ `wrangler d1 execute --file`
 → `PRAGMA quick_check` + `PRAGMA foreign_key_check` → 表数量与 manifest 一致，任何一项失败退出码 1。
