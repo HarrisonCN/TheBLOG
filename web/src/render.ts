@@ -37,7 +37,6 @@ import { monthlyPage, monthPage, seriesDetailPage } from './series-view';
 import { quotesPage, readingListPage, shelfYearPage } from './reading-view';
 import type { QuoteCard } from '@blog/core/reading-core';
 import { groupPage, groupsPage } from './groups-view';
-import { photoToolPage } from './photo-tools-view';
 import { guidePage } from './guide-view';
 import type { Issue, IssueSummary } from '@blog/core/magazine-core';
 import type { AvSummary, AvWork } from '@blog/core/media-core';
@@ -91,7 +90,7 @@ import type { Item as YearItem, Summary as YearSummary } from '@blog/core/year-c
 import type { Item as BookdriftItem, Summary as BookdriftSummary } from '@blog/core/bookdrift-core';
 // @content:imports — L36+ 内容栏目挂载点（scaffold）
 import { GROUP_SLUG_RE } from '@blog/core/group-core';
-import { view } from './route-views';
+import { toolView, view } from './route-views';
 import { ROUTE_SLUG } from './route-slugs';
 /** 1.60：内容栏目视图按路由懒加载——渲染前先 await loadRouteView(route)（预渲染 / 单测：loadAllRouteViews()）。 */
 export { loadAllRouteViews, loadRouteView, routeViewReady } from './route-views';
@@ -2596,7 +2595,7 @@ export function renderRoute(route: Route, site: SiteData, x: Extra = {}): Page {
     case 'dof':
     case 'goldenhour':
     case 'exifviewer':
-      return photoToolPage(site, route);
+      return toolView('phototools').photoToolPage(site, route);
     case 'guide':
       return guidePage(site, route);
     case 'magazine':
