@@ -137,7 +137,7 @@ describe('路由与页面', () => {
     expect(p.main).toContain('氛围：安静');
     expect(p.main).toContain('跨度 8 天');
     expect(p.main).toContain('href="/guidelines/"');
-    expect(p.main).toContain('不要在公开页面留地址和电话');
+    expect(p.main).toContain('不要在公开页面留私人电话');
   });
   it('列表页：卡片带店名 / 街区 / 人均 / 次数 / 最近一次；标签默认隐藏；空列表与 404', () => {
     const a = summarize(base({ slug: 'one', title: '<x>' }));
@@ -181,7 +181,7 @@ describe('演示 mock /api/shopnotes', () => {
     expect((await b.handle('GET', '/api/shopnotes/test-x')).status).toBe(200);
     expect((await b.handle('PUT', '/api/admin/shopnotes/test-x', base({ status: 'draft' }), adm)).status).toBe(200);
     expect((await b.handle('GET', '/api/shopnotes/test-x')).status).toBe(404);
-    expect((await b.handle('PUT', '/api/admin/shopnotes/test-x', base({ visits: [visit({ date: '2026-02-01' }), visit()] as never }), adm)).status).toBe(400);
+    expect((await b.handle('PUT', '/api/admin/shopnotes/test-x', base({ visits: [visit({ date: '2026-11-01' }), visit()] as never }), adm)).status).toBe(400);
     expect(((await b.handle('GET', '/api/admin/shopnotes', undefined, adm)).body as any).places.map((x: any) => x.slug)).toContain('draft-place');
     expect((await b.handle('DELETE', '/api/admin/shopnotes/test-x', undefined, adm)).status).toBe(200);
     expect((await b.handle('GET', '/api/admin/shopnotes/test-x', undefined, adm)).status).toBe(404);

@@ -144,14 +144,14 @@ describe('路由与页面', () => {
     expect(p.main).toContain('成员主页与成就');
     expect(p.main).toContain('/swap/');
   });
-  it('列表页：路线卡片带方向；新增栏目一览 24 项、版本从 1.67 到 1.96（1.81 没有新增栏目，页面写明）；交互区默认隐藏；空列表与 404', () => {
+  it('列表页：路线卡片带方向；新增栏目一览 25 项、版本从 1.67 到 1.97（1.81 没有新增栏目，页面写明）；交互区默认隐藏；空列表与 404', () => {
     const l = renderRoute({ name: 'explore' } as never, site, { explore: [summarize(base()), summarize(base({ slug: 'u', interest: 'life' }))] } as never);
     expect(l.main).toContain('/explore/test-x/');
     expect(l.main).toContain('data-interest="social"');
     expect(l.main).toContain('data-interest="life"');
     expect(l.main).toContain('认识人 · 约 30 分钟 · 4 站 · 从「成员主页与成就」开始');
-    expect((l.main.match(/data-since="/g) ?? []).length).toBe(24);
-    expect(l.main.indexOf('data-since="1.67"')).toBeLessThan(l.main.indexOf('data-since="1.96"'));
+    expect((l.main.match(/data-since="/g) ?? []).length).toBe(25);
+    expect(l.main.indexOf('data-since="1.67"')).toBeLessThan(l.main.indexOf('data-since="1.97"'));
     expect(l.main).toContain('1.81 粒子成员卡片');
     expect(l.main).not.toContain('每个版本新增一个栏目，从');
     expect(l.main).toContain('data-ex-chips hidden');

@@ -211,6 +211,9 @@ export const api = {
   // L96 图书漂流
   bookdrift: () => request<{ drifts: import('@blog/core/bookdrift-core').Summary[] }>('/api/bookdrifts'),
   bookdriftitem: (slug: string) => request<{ drift: import('@blog/core/bookdrift-core').Item }>(`/api/bookdrifts/${encodeURIComponent(slug)}`),
+  // L97 探店笔记
+  shopnotes: () => request<{ places: import('@blog/core/shopnotes-core').Summary[] }>('/api/shopnotes'),
+  shopnoteitem: (slug: string) => request<{ place: import('@blog/core/shopnotes-core').Item }>(`/api/shopnotes/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

@@ -1387,5 +1387,32 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       ]
     },
     "optional": []
+  },
+  "shopnotes": {
+    "shape": {
+      "fictional": false,
+      "status": "",
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "date": "",
+      "author": "",
+      "venue": "",
+      "area": "",
+      "category": "",
+      "price": "",
+      "vibe": "",
+      "intro": "",
+      "tips": "",
+      "visits": [
+        {
+          "date": "",
+          "dish": "",
+          "who": "",
+          "note": ""
+        }
+      ]
+    },
+    "optional": []
   }
 };
