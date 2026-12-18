@@ -116,6 +116,8 @@ import { Mock as MockWelcome } from './mock-welcome';
 import { seed as welcomeSeed } from './seed-welcome';
 import { Mock as MockYear } from './mock-year';
 import { seed as yearSeed } from './seed-year';
+import { Mock as MockBookdrift } from './mock-bookdrift';
+import { seed as bookdriftSeed } from './seed-bookdrift';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -921,6 +923,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.bookdrift = new MockBookdrift({
+      state: () => this.db().bookdrift ?? bookdriftSeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.bookdrift ??= bookdriftSeed(this.base);
+        mutate(db.bookdrift);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -1040,6 +1051,7 @@ export class DemoBackend {
   private debate: MockDebate;
   private welcome: MockWelcome;
   private year: MockYear;
+  private bookdrift: MockBookdrift;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1377,6 +1389,11 @@ export class DemoBackend {
       const r = this.year.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L96 图书漂流（公开：只有已发布）----
+    if (path === '/api/bookdrifts' || path.startsWith('/api/bookdrifts/')) {
+      const r = this.bookdrift.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1661,6 +1678,9 @@ export class DemoBackend {
       // L90 年度回顾
       const aL90 = this.year.routeAdmin(m, sub, body);
       if (aL90) return aL90;
+      // L96 图书漂流
+      const aL96 = this.bookdrift.routeAdmin(m, sub, body);
+      if (aL96) return aL96;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;

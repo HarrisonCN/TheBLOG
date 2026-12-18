@@ -781,6 +781,19 @@ async function loadExtra(route: Route): Promise<Extra> {
           }
           return;
         }
+        case 'bookdrift':
+          x.bookdrift = (await api.bookdrift().catch(() => ({ drifts: [] }))).drifts;
+          return;
+        case 'bookdriftitem': {
+          if (route.name !== 'bookdriftitem') return;
+          try {
+            x.bookdriftitem = (await api.bookdriftitem(route.slug)).drift;
+          } catch (e) {
+            if (e instanceof ApiError && e.status === 404) return;
+            throw e;
+          }
+          return;
+        }
         case 'issueNav': {
           if (route.name !== 'issue') return;
           const list = (await api.magazine().catch(() => ({ issues: [] }))).issues;

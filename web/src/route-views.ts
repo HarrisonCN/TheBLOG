@@ -58,6 +58,7 @@ export const VIEW_LOADERS = {
   debate: () => import('./debate-view'),
   welcome: () => import('./welcome-view'),
   year: () => import('./year-view'),
+  bookdrift: () => import('./bookdrift-view'),
 };
 export type ViewKey = keyof typeof VIEW_LOADERS;
 export type Views = { [K in ViewKey]: Awaited<ReturnType<(typeof VIEW_LOADERS)[K]>> };
@@ -113,6 +114,7 @@ export const ROUTE_VIEW: Partial<Record<Route['name'], ViewKey>> = {
   debates: 'debate', debateitem: 'debate',
   welcome: 'welcome', welcomeitem: 'welcome',
   year: 'year', yearitem: 'year',
+  bookdrift: 'bookdrift', bookdriftitem: 'bookdrift',
 };
 
 const loaded: Partial<Views> = {};
@@ -138,20 +140,60 @@ export function loadView<K extends ViewKey>(k: K): Promise<Views[K]> {
   return p as Promise<Views[K]>;
 }
 
+/**
+ * L96：非内容栏目的大视图也按路由懒加载，给首屏 JS 195 KB 腾空间（预算不调高）。
+ * 目前是摄影工具页（曝光 / 景深 / 黄金时刻 / EXIF 查看器）；和内容栏目分开登记，不算栏目。
+ */
+export const TOOL_LOADERS = {
+  phototools: () => import('./photo-tools-view'),
+};
+export type ToolKey = keyof typeof TOOL_LOADERS;
+export type Tools = { [K in ToolKey]: Awaited<ReturnType<(typeof TOOL_LOADERS)[K]>> };
+export const TOOL_ROUTE: Partial<Record<Route['name'], ToolKey>> = { exposure: 'phototools', dof: 'phototools', goldenhour: 'phototools', exifviewer: 'phototools' };
+const toolsLoaded: Partial<Tools> = {};
+const toolsPending = new Map<ToolKey, Promise<unknown>>();
+function loadTool(k: ToolKey): Promise<unknown> {
+  if (toolsLoaded[k]) return Promise.resolve(toolsLoaded[k]);
+  let p = toolsPending.get(k);
+  if (!p) {
+    p = TOOL_LOADERS[k]().then(
+      (m) => {
+        (toolsLoaded as Record<string, unknown>)[k] = m;
+        return m;
+      },
+      (e: unknown) => {
+        toolsPending.delete(k);
+        throw e;
+      },
+    );
+    toolsPending.set(k, p);
+  }
+  return p;
+}
+/** renderRoute 内部用：工具视图还没加载说明调用方漏了 await loadRouteView(route)。 */
+export function toolView<K extends ToolKey>(k: K): Tools[K] {
+  const m = toolsLoaded[k];
+  if (!m) throw new Error(`页面视图「${k}」还没加载：渲染前先 await loadRouteView(route)`);
+  return m as Tools[K];
+}
+
 /** 渲染这个路由之前调用；不需要懒加载视图的路由立即返回。 */
 export async function loadRouteView(route: Pick<Route, 'name'>): Promise<void> {
   const k = ROUTE_VIEW[route.name];
   if (k) await loadView(k);
+  const t = TOOL_ROUTE[route.name];
+  if (t) await loadTool(t);
 }
 
 /** 预渲染与单测：一次加载全部视图，之后 renderRoute 对任何路由都能同步渲染。 */
 export async function loadAllRouteViews(): Promise<void> {
-  await Promise.all((Object.keys(VIEW_LOADERS) as ViewKey[]).map((k) => loadView(k)));
+  await Promise.all([...(Object.keys(VIEW_LOADERS) as ViewKey[]).map((k) => loadView(k)), ...(Object.keys(TOOL_LOADERS) as ToolKey[]).map((k) => loadTool(k))]);
 }
 
 export function routeViewReady(route: Pick<Route, 'name'>): boolean {
   const k = ROUTE_VIEW[route.name];
-  return !k || loaded[k] !== undefined;
+  const t = TOOL_ROUTE[route.name];
+  return (!k || loaded[k] !== undefined) && (!t || toolsLoaded[t] !== undefined);
 }
 
 /** renderRoute 内部用：视图还没加载说明调用方漏了 await loadRouteView(route)。 */

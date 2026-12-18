@@ -1360,5 +1360,32 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       "thanksLine": ""
     },
     "optional": []
+  },
+  "bookdrift": {
+    "shape": {
+      "fictional": false,
+      "status": "",
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "date": "",
+      "author": "",
+      "book": "",
+      "bookAuthor": "",
+      "genre": "",
+      "mode": "",
+      "condition": "",
+      "intro": "",
+      "rules": "",
+      "hops": [
+        {
+          "date": "",
+          "city": "",
+          "holder": "",
+          "note": ""
+        }
+      ]
+    },
+    "optional": []
   }
 };

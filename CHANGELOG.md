@@ -2,6 +2,40 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.96.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.96.0) — 2026-12-18
+
+_L96 · 图书漂流_
+
+### 新功能 Features
+
+- **bookdrift:** 1.96 图书漂流（/bookdrift/）：漂流记录、日期不倒退校验、本机「我想接力」；/explore/ 登记 1.91–1.95 没有新增栏目 (861a105)
+
+### 修复 Fixes
+
+- **explore:** 新增栏目一览的链接加下划线（axe link-in-text-block，1.95.0 实测在 /explore/ 报 3 处） (aaf71ac)
+
+### 性能 Performance
+
+- **budget:** 最大懒加载块 160 → 168（实测 161.2，演示 mock 块）；首屏 JS 195 不动（实测 192.6） (62ec338)
+- **web:** 摄影工具页视图按路由懒加载，移出首屏（首屏 JS 195 KB 不调高）；字段中文名去掉重复的 rules (1afb001)
+
+### 测试 Tests
+
+- **explore:** 新增栏目一览链接不靠颜色区分的失败测试先行（E2E axe link-in-text-block） (f1719d3)
+- **perf:** 摄影工具视图按路由懒加载的失败测试先行（L96 首屏 JS 195 KB 腾空间） (d93cf31)
+- **bookdrift:** 图书漂流失败测试先行（L96） (80b7a3a)
+
+### 文档 Docs
+
+- **changelog:** 1.96.0 (perf) (6bfa9eb)
+- **bookdrift:** 记下本版首屏 JS 与懒加载块预算 (0b1cfa5)
+- **changelog:** 1.96.0 (0012868)
+- **bookdrift:** 图书漂流说明 (0db4620)
+
+### 杂项 Chores
+
+- **release:** 1.96.0 — L96 图书漂流 (9bff0a6)
+
 ## [1.95.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.95.0) — 2026-12-18
 
 _L95 · 账号安全修补_

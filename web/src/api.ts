@@ -208,6 +208,9 @@ export const api = {
   // L90 年度回顾
   year: () => request<{ years: import('@blog/core/year-core').Summary[] }>('/api/years'),
   yearitem: (slug: string) => request<{ year: import('@blog/core/year-core').Item }>(`/api/years/${encodeURIComponent(slug)}`),
+  // L96 图书漂流
+  bookdrift: () => request<{ drifts: import('@blog/core/bookdrift-core').Summary[] }>('/api/bookdrifts'),
+  bookdriftitem: (slug: string) => request<{ drift: import('@blog/core/bookdrift-core').Item }>(`/api/bookdrifts/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

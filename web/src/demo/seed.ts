@@ -156,6 +156,8 @@ export interface DemoDb {
   welcome?: import('./mock-welcome').State;
   /** L90 年度回顾 */
   year?: import('./mock-year').State;
+  /** L96 图书漂流 */
+  bookdrift?: import('./mock-bookdrift').State;
   // @content:db — L36+ 内容栏目挂载点（scaffold）
   /** L30 跨设备同步（阅读进度 + 稍后读） */
   readingSync?: import('./mock-sync').SyncState;
