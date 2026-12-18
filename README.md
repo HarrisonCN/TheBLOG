@@ -53,7 +53,7 @@ worker/                 Cloudflare Worker（TypeScript）
   migrations/           D1 迁移（0002 是种子：欢迎文章 + 占位资料 + 默认设置）
   scripts/hash-secret.mjs  生成密码哈希 / API token / JWT 密钥
   test/                 vitest：API、鉴权、MCP（真实本地 D1/R2，经 wrangler getPlatformProxy）
-packages/core/          @blog/core：web 与 worker 共用的纯函数核心（84 个模块：各栏目的校验 / 排序 / 格式化、content-kit、exif、内容栏目表与新建模板、MCP Apps 预览视图、AI 爬虫策略与 robots / llms.txt / Markdown 副本、C2PA 内容凭证…），只有一份源码，
+packages/core/          @blog/core：web 与 worker 共用的纯函数核心（85 个模块：各栏目的校验 / 排序 / 格式化、content-kit、exif、内容栏目表与新建模板、MCP Apps 预览视图、AI 爬虫策略与 robots / llms.txt / Markdown 副本、C2PA 内容凭证…），只有一份源码，
                         两边都从 @blog/core/<模块> 导入；零依赖，按 Workers 运行时做类型检查（1.61 起；以前 web/src 与 worker/src 各一份副本）
 web/                    前端（Vite + TypeScript，无框架）
   src/render.ts         纯函数视图（浏览器与构建期预渲染共用）；内容栏目的视图按路由懒加载（src/route-views.ts）
