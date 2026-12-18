@@ -223,6 +223,9 @@ export const api = {
   // L100 里程碑墙
   milestones: () => request<{ marks: import('@blog/core/milestones-core').Summary[] }>('/api/milestones'),
   milestoneitem: (slug: string) => request<{ mark: import('@blog/core/milestones-core').Item }>(`/api/milestones/${encodeURIComponent(slug)}`),
+  // L101 学习搭子
+  studybuddy: () => request<{ pacts: import('@blog/core/studybuddy-core').Summary[] }>('/api/studybuddy'),
+  studybuddyitem: (slug: string) => request<{ pact: import('@blog/core/studybuddy-core').Item }>(`/api/studybuddy/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

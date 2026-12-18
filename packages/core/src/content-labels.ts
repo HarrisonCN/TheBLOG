@@ -77,4 +77,6 @@ export const LABELS: Record<string, string> = {
   scene: '场景', effort: '难度', verdict: '效果', pitfall: '最大的坑', doing: '怎么做的', outcome: '结果',
   // 1.100：里程碑墙（mood / thanks / intro / theme / scene 沿用已有的名称）
   scale: '分量', did: '做了什么', felt: '感受', plan: '下一步',
+  // 1.101：学习搭子（subject / place / pace / mode / did / plan 沿用或新增）
+  offer: '我能带给搭子的', gain: '收获',
 };

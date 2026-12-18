@@ -112,4 +112,5 @@ export const KEYWORDS: Record<string, string> = {
   'retro': 'retro weekly review reflection plan 每周复盘 周复盘 小结 收获 计划 复盘收藏',
   'howto': 'howto tips experience guide 经验帖 经验 做法 踩坑 步骤 有用清单',
   'milestones': 'milestones milestone achievement 里程碑 成就 纪念 鼓掌 感谢 第一次',
+  'studybuddy': 'studybuddy study buddy partner 学习搭子 搭子 备考 共学 结对 互相督促',
 };
