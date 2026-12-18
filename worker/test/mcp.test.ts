@@ -289,7 +289,7 @@ describe('MCP：分类 / 置顶 / 站点内容 / 留言', () => {
   });
 
   it('list_guestbook / moderate_guestbook', async () => {
-    const res = await call(env, '/api/guestbook', { body: { name: '路人', content: 'MCP 审核测试' } });
+    const res = await call(env, '/api/guestbook', { body: { name: '路人', content: 'MCP 审核测试' }, headers: { 'cf-connecting-ip': '203.0.113.95' } });
     const id = ((await res.json()) as any).id;
     const pending = await tool(env, 'list_guestbook');
     expect(pending.structuredContent.entries.some((e: any) => e.id === id)).toBe(true);
