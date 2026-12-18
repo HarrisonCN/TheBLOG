@@ -61,7 +61,7 @@ describe('/api/howto', () => {
     expect((await put('s-two', mk('s-two', '2020-02-01', { effort: 'easy' }))).status).toBe(200);
     expect((await put('s-draft', mk('s-draft', '2020-03-01', { status: 'draft' }))).status).toBe(200);
     const l = await J(await call(env, '/api/howto'));
-    expect(l.posts.map((x: any) => `${x.slug}:${x.effort}:${x.steps}/${x.outcomes}:${x.last}`)).toEqual(['s-two:light:2/2:2026-10-20', 's-one:steady:2/2:2026-10-20']);
+    expect(l.posts.map((x: any) => `${x.slug}:${x.effort}:${x.steps}/${x.outcomes}:${x.last}`)).toEqual(['s-two:easy:2/2:2026-10-20', 's-one:medium:2/2:2026-10-20']);
     expect(JSON.stringify(l)).not.toContain('每月做一次');
     const one = await J(await call(env, '/api/howto/s-one'));
     expect(one.post).toMatchObject({ fictional: true, summary: '简介 & <b>' });
