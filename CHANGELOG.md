@@ -2,6 +2,22 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.97.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.97.0) — 2026-12-18
+
+_L97 · 探店笔记_
+
+### 新功能 Features
+
+- **shopnotes:** 1.97 探店笔记（/shopnotes/）：到店记录、日期不倒退校验、本机「想去清单」 (90cc172)
+
+### 测试 Tests
+
+- **shopnotes:** 探店笔记失败测试先行（L97） (520ea28)
+
+### 文档 Docs
+
+- **shopnotes:** 探店笔记说明 (f8f871b)
+
 ## [1.96.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.96.0) — 2026-12-18
 
 _L96 · 图书漂流_
