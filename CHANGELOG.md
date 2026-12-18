@@ -2,6 +2,27 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.99.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.99.0) — 2026-12-18
+
+_L99 · 经验帖_
+
+### 新功能 Features
+
+- **howto:** L99 经验帖 /howto/ — 栏目实现（懒加载、有用清单只在本机） (9e45249)
+
+### 修复 Fixes
+
+- **howto:** 入口图标与说明长度门禁；docs/howto.md (075b186)
+
+### 测试 Tests
+
+- **howto:** worker 摘要断言用新枚举 (f793734)
+- **howto:** L99 经验帖 — 失败测试先行 (df3ebd8)
+
+### 杂项 Chores
+
+- **release:** 1.99.0 — L99 经验帖 (810ebf7)
+
 ## [1.98.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.98.0) — 2026-12-18
 
 _L98 · 每周复盘_
