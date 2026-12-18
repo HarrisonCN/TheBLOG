@@ -2,6 +2,22 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.110.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.110.0) — 2026-12-18
+
+_L110 · 为你推荐_
+
+### 新功能 Features
+
+- **foryou:** L110 为你推荐 /for-you/（纯前端，无迁移） (a36eb62)
+
+### 测试 Tests
+
+- **foryou:** L110 为你推荐测试先行 (f4860ce)
+
+### 杂项 Chores
+
+- **release:** 1.110.0 (3ee8012)
+
 ## [1.109.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.109.0) — 2026-12-18
 
 _L109 · 线下约局_
