@@ -3,7 +3,7 @@
  * - careers-core（web = worker 同一份）：字段表校验（虚构声明、类别 / 阶段 / 结果枚举、1–12 个环节、日期不倒退）、收获统计、跨度天数、
  *   一行文字、本机「收藏清单」（解析、加入 / 取消、上限、读出）；
  * - 演示 mock 与 Worker 同形状：GET /api/careers（只有已发布）、/api/careers/:slug、站长 PUT / DELETE；
- * - 新路由 /careers/（产品 › 实习求职经验）与 /careers/:slug/：转义、环节、「收藏」区默认隐藏（没有 JS 也能看）、404。
+ * - 新路由 /careers/（社区 › 实习求职经验）与 /careers/:slug/：转义、环节、「收藏」区默认隐藏（没有 JS 也能看）、404。
  */
 import { describe, expect, it } from 'vitest';
 import * as C from '@blog/core/careers-core';
@@ -23,7 +23,7 @@ const base = (over: Partial<Item> = {}): Item =>
     date: '2026-12-01',
     status: 'published',
     author: '松子',
-    role: '窗边的雨',
+    role: '产品实习生',
     field: '互联网行业',
     category: 'product',
     stage: 'campus',
@@ -75,10 +75,10 @@ describe('careers-core', () => {
   });
   it('摘要有篇数、收获的条数和最近一次、没有正文；一行文字；公开与排序', () => {
     const s = summarize(base());
-    expect(s).toMatchObject({ author: '松子', role: '窗边的雨', stage: 'campus', category: 'product', steps: 3, lessons: 2, last: '2026-11-10' });
+    expect(s).toMatchObject({ author: '松子', role: '产品实习生', stage: 'campus', category: 'product', steps: 3, lessons: 2, last: '2026-11-10' });
     expect('intro' in s).toBe(false);
     expect('fit' in s).toBe(false);
-    expect(C.careersLine(s)).toBe('窗边的雨 · 互联网行业 · 校招 · 3 个环节');
+    expect(C.careersLine(s)).toBe('产品实习生 · 互联网行业 · 校招 · 3 个环节');
     expect(C.allCategories([{ category: 'a' }, { category: 'b' }, { category: 'b' }])).toEqual(['b', 'a']);
     expect(C.isPublic(base())).toBe(true);
     expect(C.isPublic(base({ status: 'draft' }))).toBe(false);
@@ -113,14 +113,14 @@ describe('careers-core', () => {
 });
 
 describe('路由与页面', () => {
-  it('路由往返；产品 › 实习求职经验', () => {
+  it('路由往返；社区 › 实习求职经验', () => {
     expect(parseRoute('/careers/')).toEqual({ name: 'careers' });
     expect(parseRoute('/careers/commute-corner-cafe/')).toEqual({ name: 'careersitem', slug: 'commute-corner-cafe' });
     expect(routePath({ name: 'careersitem', slug: 'x' } as never)).toBe('/careers/x/');
-    expect(sectionOf('careers' as never)?.id).toBe('product');
-    expect(findEntry('product', 'careers' as never)?.href).toBe('/careers/');
+    expect(sectionOf('careers' as never)?.id).toBe('community');
+    expect(findEntry('community', 'careers' as never)?.href).toBe('/careers/');
   });
-  it('详情：转义；环节按序编号、带日期；「收藏」区默认隐藏；提醒指向产品守则', () => {
+  it('详情：转义；环节按序编号、带日期；「收藏」区默认隐藏；提醒指向社区守则', () => {
     const p = renderRoute({ name: 'careersitem', slug: 'test-x' } as never, site, { careersitem: base({ intro: '说明<i>x', fit: '规则<b>', role: '岗位<u>', steps: [entry({ doing: '城<s>' }), entry({ date: '2026-10-09', felt: '一句<q>话', lesson: '量<z>' })] as never }) } as never);
     expect(p.main).toContain('ck-note');
     expect(p.main).toContain('说明&lt;i&gt;x');
@@ -144,7 +144,7 @@ describe('路由与页面', () => {
     const b = summarize(base({ slug: 'two', stage: 'intern', category: 'ops' }));
     const l = renderRoute({ name: 'careers' } as never, site, { careers: [a, b] } as never);
     expect((l.main.match(/class="ck-card"/g) ?? []).length).toBe(2);
-    expect(l.main).toContain('窗边的雨 · 互联网行业 · 校招 · 3 个环节 · 产品 · 最近一次 2026-11-10');
+    expect(l.main).toContain('产品实习生 · 互联网行业 · 校招 · 3 个环节 · 产品 · 最近一次 2026-11-10');
     expect(l.main).toContain('实习 · 3 个环节 · 运营');
     expect(l.main).toContain('&lt;x&gt;');
     expect(l.main).not.toContain('<x>');

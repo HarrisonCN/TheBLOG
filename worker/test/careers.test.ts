@@ -24,7 +24,7 @@ const mk = (slug: string, date: string, over: Record<string, unknown> = {}) => (
   date,
   status: 'published',
   author: '松子',
-  role: '窗边的雨',
+  role: '产品实习生',
   field: '互联网行业',
   category: 'product',
   stage: 'campus',

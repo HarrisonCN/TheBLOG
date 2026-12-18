@@ -10,7 +10,7 @@ const v = (date: string, doing: string, lesson: string, felt: string): Step => (
 export function seed(_base = '/'): State {
   const items: Item[] = [
     mk({
-      slug: 'intern-product', title: '互联网产品实习面试复盘', summary: '虚构示例：一首写互联网产品实习面试复盘，收获怎么落到句子里。', date: '2026-12-15', author: '松子',
+      slug: 'intern-product', title: '互联网产品实习面试复盘', summary: '虚构示例：一次产品实习的求职过程，每个环节做了什么、学到什么。', date: '2026-12-15', author: '松子',
       role: '产品实习生（虚构）', field: '互联网行业', category: 'product', stage: 'intern', result: 'offered',
       intro: '虚构的求职复盘。把每个环节做的事和学到的东西都写下来。',
       fit: '适合第一次找实习的同学。',
@@ -32,7 +32,7 @@ export function seed(_base = '/'): State {
       ],
     }),
     mk({
-      slug: 'switch-ops', title: '社招转行做运营', summary: '虚构示例：一首社招转行做运营，十七音怎么取舍。', date: '2026-12-06', author: '北辰',
+      slug: 'switch-ops', title: '社招转行做运营', summary: '虚构示例：一次社招转行做运营，作品集和面试怎么安排。', date: '2026-12-06', author: '北辰',
       role: '内容运营（虚构）', field: '互联网行业', category: 'ops', stage: 'intern', result: 'waiting',
       intro: '虚构的求职复盘。刚开始做设计求职，想记下分工。',
       fit: '适合想转行做运营的人。',
