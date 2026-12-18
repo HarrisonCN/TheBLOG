@@ -2,6 +2,22 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.98.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.98.0) — 2026-12-18
+
+_L98 · 每周复盘_
+
+### 新功能 Features
+
+- **retro:** 1.98 每周复盘（/retro/）：复盘记录、日期不倒退校验、本机「复盘收藏」 (edb21b2)
+
+### 测试 Tests
+
+- **retro:** 每周复盘失败测试先行（L98） (d227322)
+
+### 杂项 Chores
+
+- **release:** 1.98.0 — L98 每周复盘 (d447fa5)
+
 ## [1.97.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.97.0) — 2026-12-18
 
 _L97 · 探店笔记_
