@@ -69,7 +69,7 @@ import { routePublic as routePublicYear } from './year';
 import { CONTENT_ADMIN } from './content-registry';
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
-import { rateLimit } from './community';
+import { ipKey, rateLimit } from './community';
 import { MCP_LIMITS } from '@blog/core/open-core';
 import { reportUnhandled, routeAdminOps, routeOps, scheduledOps } from './ops';
 import { routeAdminEditor, routeEditorPublic, scheduledEditor } from './editor';
@@ -489,6 +489,8 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
 
   if (path === '/api/guestbook' && m === 'POST') {
     checkOrigin(req, env);
+    // L95：留言板按 IP 限速（IP 只存加盐哈希），防止一个人刷满待审队列
+    await rateLimit(env, 'guestbook', await ipKey(req, env), svc.GUESTBOOK_RATE.limit, svc.GUESTBOOK_RATE.windowSec, '留言太频繁啦，10 分钟后再来');
     return json(await svc.createGuestbook(env, await readJson(req)), { status: 201, headers: NO_STORE });
   }
 

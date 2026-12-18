@@ -6,6 +6,7 @@ import type { Env } from './env';
 import { HttpError, json } from './http';
 import { ipKey, optionalMember, rateLimit } from './community';
 import { onCommentPublished } from './social';
+import { standing } from './ugc';
 import { isCommentAction, resolveParent, validateComment, type CommentStatus, type PostComment } from '@blog/core/comment-core';
 
 const NO_STORE = { 'cache-control': 'no-store' };
@@ -37,6 +38,8 @@ export async function createComment(req: Request, env: Env, slug: string, input:
     ({ parentId, replyTo } = resolveParent({ id: target.id, parentId: target.parent_id, name: target.name }));
   }
   const member = await optionalMember(req, env);
+  // L95：被站长限制的会员不能再发评论（和作品、小组等其他发布入口的 requirePoster 一致）
+  if (member && (await standing(env, member.id)).banned) throw new HttpError(403, 'banned', '你的账号已被限制发布与互动，如有疑问请联系站长');
   const status: CommentStatus = member ? 'approved' : 'pending';
   const row = await env.DB.prepare('INSERT INTO comments (slug, parent_id, reply_to, name, content, member_id, status, ip_hash, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *')
     .bind(slug, parentId, replyTo, member ? member.name : v.value.name, v.value.content, member?.id ?? null, status, who, new Date().toISOString())

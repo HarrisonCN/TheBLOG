@@ -437,6 +437,8 @@ interface GuestbookRow {
 }
 const toEntry = (r: GuestbookRow): GuestbookEntry => ({ id: r.id, name: r.name, content: r.content, website: r.website ?? '', status: r.status, createdAt: r.created_at });
 export const MAX_PENDING_GUESTBOOK = 200;
+/** L95：每个 IP 每 10 分钟最多 3 条留言 */
+export const GUESTBOOK_RATE = { limit: 3, windowSec: 600 };
 
 export async function listGuestbook(env: Env, opts: { status?: 'pending' | 'approved' | 'hidden' | 'all'; limit?: number } = {}): Promise<{ entries: GuestbookEntry[] }> {
   const status = opts.status ?? 'approved';
