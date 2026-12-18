@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.106.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.106.0) — 2026-12-18
+
+_L106 · L106 诗歌角_
+
+### 新功能 Features
+
+- **poems:** L106 诗歌角 /poems/ (29b9b2d)
+
+### 修复 Fixes
+
+- **icons:** lantern 图标补悬停动作（icons 测试发现） (10e909f)
+
+### 测试 Tests
+
+- **poems:** L106 诗歌角 先写失败测试（路由、core、mock、Worker、客户端、栏目计数） (5010f1b)
+
+### 杂项 Chores
+
+- **release:** 1.106.0 — L106 诗歌角（预算均未调） (f89be86)
+
 ## [1.105.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.105.0) — 2026-12-18
 
 _L105 · L105 养宠小记_
