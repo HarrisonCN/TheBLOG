@@ -82,6 +82,13 @@ L15 的「立即注销」接口（`POST /api/social/me/delete`）保留以兼容
 - **手机丢了又没有恢复码**：在 D1 里执行 `UPDATE admin_totp SET enabled_at = NULL WHERE id = 1;` 关闭二次验证（需要 Cloudflare 账号权限，这是有意的最后手段）。
 - `API_TOKEN`（脚本 / MCP 的 Bearer 令牌）不受二次验证影响：它本身就是独立的高强度密钥，请妥善保管并定期轮换。
 
+## 账号安全修补（L95 · 1.95.0）
+
+- **被限制的会员不能评论**：站长在后台限制某位好朋友后，`POST /api/comments` 对他返回 403 `banned`，和作品、小组等其他发布入口（`requirePoster`）一致。未登录的访客评论照旧走审核。
+- **邮箱验证码输错总上限**：每个验证码本身仍是 5 次机会；另外按邮箱累计输错次数（24 小时 10 次），按 IP（加盐哈希）累计（1 小时 20 次），重发验证码不清零。超过后返回 429，提示改用 Google 或通行密钥登录。计数存在已有的 `rate_limits` 表，没有新迁移。
+- **会员令牌不给站长全权限**：会员的 MCP 令牌最高作用域是 `moderator`，即使他的角色是 admin；创建 admin 作用域的会员令牌返回 400，已经发出的旧 admin 会员令牌在验证时自动降成 `moderator`。站长全部工具只来自两条路：后台密码 + 二次验证授权的 OAuth 连接器（见 [mcp-oauth.md](mcp-oauth.md)），或环境变量 `API_TOKEN`。
+- **留言板限速**：`POST /api/guestbook` 每个 IP 10 分钟最多 3 条，超过返回 429 并带 `retry-after`。
+
 ## 演示站
 
 GitHub Pages 演示站没有服务器，`mock-security.ts` 用同一份 `security-core.ts` 实现同样的接口和规则：
