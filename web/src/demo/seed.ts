@@ -182,6 +182,8 @@ export interface DemoDb {
   volunteer?: import('./mock-volunteer').State;
   /** L108 实习求职经验 */
   careers?: import('./mock-careers').State;
+  /** L109 线下约局 */
+  pickup?: import('./mock-pickup').State;
   // @content:db — L36+ 内容栏目挂载点（scaffold）
   /** L30 跨设备同步（阅读进度 + 稍后读） */
   readingSync?: import('./mock-sync').SyncState;

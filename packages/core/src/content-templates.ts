@@ -1711,5 +1711,32 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       ]
     },
     "optional": []
+  },
+  "pickup": {
+    "shape": {
+      "fictional": false,
+      "status": "",
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "date": "",
+      "author": "",
+      "activity": "",
+      "area": "",
+      "category": "",
+      "rhythm": "",
+      "seats": "",
+      "intro": "",
+      "fit": "",
+      "meets": [
+        {
+          "date": "",
+          "play": "",
+          "bring": "",
+          "felt": ""
+        }
+      ]
+    },
+    "optional": []
   }
 };

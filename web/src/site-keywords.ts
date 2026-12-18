@@ -120,4 +120,5 @@ export const KEYWORDS: Record<string, string> = {
   'poems': 'poems poem poetry haiku verse 诗歌 诗 现代诗 绝句 俳句 歌词',
   'volunteer': 'volunteer charity service community 志愿 公益 义工 志愿者 助人',
   'careers': 'careers internship job interview 实习 求职 面试 校招 经验',
+  'pickup': 'pickup meetup games casual 约局 桌游 夜跑 早午餐 线下',
 };

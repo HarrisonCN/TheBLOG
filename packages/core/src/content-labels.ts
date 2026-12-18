@@ -94,4 +94,6 @@ export const LABELS: Record<string, string> = {
   cause: '事由', bring: '物资', task: '任务', skill: '技能', shifts: '班次',
   // 1.108：实习求职经验（role / result / felt / fit / intro 沿用已有的名称）
   field: '行业', stage: '阶段', lesson: '收获',
+  // 1.109：线下约局（area / bring / felt / fit / intro 沿用已有的名称）
+  activity: '玩什么', rhythm: '频率', seats: '席位', play: '玩法', meets: '场次',
 };

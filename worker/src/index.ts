@@ -79,6 +79,7 @@ import { routePublic as routePublicPets } from './pets';
 import { routePublic as routePublicPoems } from './poems';
 import { routePublic as routePublicVolunteer } from './volunteer';
 import { routePublic as routePublicCareers } from './careers';
+import { routePublic as routePublicPickup } from './pickup';
 import { CONTENT_ADMIN } from './content-registry';
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
@@ -499,6 +500,11 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
   // ---------- L108 实习求职经验（公开：只有已发布） ----------
   if (path === '/api/careers' || path.startsWith('/api/careers/')) {
     const r = await routePublicCareers(req, env, path);
+    if (r) return r;
+  }
+  // ---------- L109 线下约局（公开：只有已发布） ----------
+  if (path === '/api/pickup' || path.startsWith('/api/pickup/')) {
+    const r = await routePublicPickup(req, env, path);
     if (r) return r;
   }
   // @content:wk-public — L36+ 内容栏目挂载点（scaffold）

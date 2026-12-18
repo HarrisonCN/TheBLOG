@@ -247,6 +247,9 @@ export const api = {
   // L108 实习求职经验
   careers: () => request<{ tales: import('@blog/core/careers-core').Summary[] }>('/api/careers'),
   careersitem: (slug: string) => request<{ tale: import('@blog/core/careers-core').Item }>(`/api/careers/${encodeURIComponent(slug)}`),
+  // L109 线下约局
+  pickup: () => request<{ games: import('@blog/core/pickup-core').Summary[] }>('/api/pickup'),
+  pickupitem: (slug: string) => request<{ game: import('@blog/core/pickup-core').Item }>(`/api/pickup/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

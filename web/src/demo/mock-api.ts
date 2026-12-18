@@ -142,6 +142,8 @@ import { Mock as MockVolunteer } from './mock-volunteer';
 import { seed as volunteerSeed } from './seed-volunteer';
 import { Mock as MockCareers } from './mock-careers';
 import { seed as careersSeed } from './seed-careers';
+import { Mock as MockPickup } from './mock-pickup';
+import { seed as pickupSeed } from './seed-pickup';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -1064,6 +1066,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.pickup = new MockPickup({
+      state: () => this.db().pickup ?? pickupSeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.pickup ??= pickupSeed(this.base);
+        mutate(db.pickup);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -1196,6 +1207,7 @@ export class DemoBackend {
   private poems: MockPoems;
   private volunteer: MockVolunteer;
   private careers: MockCareers;
+  private pickup: MockPickup;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1598,6 +1610,11 @@ export class DemoBackend {
       const r = this.careers.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L109 线下约局（公开：只有已发布）----
+    if (path === '/api/pickup' || path.startsWith('/api/pickup/')) {
+      const r = this.pickup.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1921,6 +1938,9 @@ export class DemoBackend {
       // L108 实习求职经验
       const aL108 = this.careers.routeAdmin(m, sub, body);
       if (aL108) return aL108;
+      // L109 线下约局
+      const aL109 = this.pickup.routeAdmin(m, sub, body);
+      if (aL109) return aL109;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;
