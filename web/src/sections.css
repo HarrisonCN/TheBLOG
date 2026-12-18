@@ -1285,3 +1285,16 @@ html[data-theme="dark"] .mb-cards--photo { --mb-paper: #1c1e22; --mb-ink: #e8e4d
 .yr-line { font-weight: 600; margin: 0.2rem 0; }
 .yr-bar { width: min(24rem, 100%); height: 0.7rem; vertical-align: middle; }
 .yr-prog[hidden], .yr-check[hidden], .yr-chip[hidden] { display: none; }
+/* L96 图书漂流 */
+.dr-info, .dr-route, .dr-want, .dr-act { margin: 0 0 1rem; }
+.dr-facts { list-style: none; margin: 0.3rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
+.dr-rules { padding-left: 0.8rem; border-left: 4px solid var(--accent); }
+.dr-hops { list-style: none; margin: 0; padding: 0; }
+.dr-hop { display: flex; gap: 0.7rem; border: 1px solid var(--hairline); border-radius: 10px; padding: 0.6rem 0.9rem; margin: 0 0 0.6rem; }
+.dr-hop h3 { font-size: 1rem; margin: 0 0 0.2rem; }
+.dr-hop p { margin: 0.15rem 0; }
+.dr-hop__n { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; border: 2px solid var(--text); color: var(--text); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+.dr-line { font-weight: 600; margin: 0.2rem 0 0.5rem; }
+.dr-chip { color: var(--text); font-weight: 600; }
+.dr-want[hidden], .dr-chip[hidden] { display: none; }
+.dr-book { font-weight: 600; margin: 0.2rem 0; }

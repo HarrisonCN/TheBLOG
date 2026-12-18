@@ -180,7 +180,7 @@ describe('演示 mock /api/bookdrifts', () => {
     expect((await b.handle('GET', '/api/bookdrifts/test-x')).status).toBe(200);
     expect((await b.handle('PUT', '/api/admin/bookdrifts/test-x', base({ status: 'draft' }), adm)).status).toBe(200);
     expect((await b.handle('GET', '/api/bookdrifts/test-x')).status).toBe(404);
-    expect((await b.handle('PUT', '/api/admin/bookdrifts/test-x', base({ hops: [hop({ date: '2026-02-01' }), hop()] as never }), adm)).status).toBe(400);
+    expect((await b.handle('PUT', '/api/admin/bookdrifts/test-x', base({ hops: [hop({ date: '2026-11-01' }), hop()] as never }), adm)).status).toBe(400);
     expect(((await b.handle('GET', '/api/admin/bookdrifts', undefined, adm)).body as any).drifts.map((x: any) => x.slug)).toContain('draft-drift');
     expect((await b.handle('DELETE', '/api/admin/bookdrifts/test-x', undefined, adm)).status).toBe(200);
     expect((await b.handle('GET', '/api/admin/bookdrifts/test-x', undefined, adm)).status).toBe(404);
