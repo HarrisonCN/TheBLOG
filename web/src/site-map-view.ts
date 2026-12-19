@@ -23,16 +23,45 @@ function entryEl(en: SiteEntry, cls: string, inner: string, extra = ''): string 
 }
 
 // ---------------------------------------------------------------- 顶部导航 / 手机菜单
-/** 顶部导航的栏目（下划线表示当前栏目） */
+/** 下拉里每列大约放几项：超过 MENU_SINGLE 项的下拉排成多列（2–4 列，窄一些的屏幕在 CSS 里最多 3 列） */
+export const MENU_ROWS = 12;
+export const MENU_SINGLE = 9;
+export function menuCols(n: number): number {
+  return n <= MENU_SINGLE ? 1 : Math.min(4, Math.max(2, Math.ceil(n / MENU_ROWS)));
+}
+
+/**
+ * 下拉展开时每一项的进场延迟（ms）。Motionary 18「生命与呼吸」的错落：间隔有 ±12% 的确定性差异，不像节拍器；
+ * 多列时按「第几行」排（面板从上往下展开，同一行几乎同时到），每往右一列再晚一点。
+ * organicJitter / organicDelay 与 motionary/components/core/organic.ts 相同（那个模块没有公开入口，这里照抄 10 行）。
+ */
+function organicJitter(index: number, amount: number, seed = 1): number {
+  let s = (Math.imul((index + 1) ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(seed | 0, 0xc2b2ae35)) >>> 0;
+  s ^= s >>> 16; s = Math.imul(s, 0x7feb352d) >>> 0; s ^= s >>> 15; s = Math.imul(s, 0x846ca68b) >>> 0; s ^= s >>> 16;
+  return ((s >>> 0) / 4294967295 * 2 - 1) * amount;
+}
+export function menuDelay(i: number, rows: number): number {
+  const row = Math.min(i % rows, 10);
+  const col = Math.floor(i / rows);
+  let t = 30;
+  for (let k = 1; k <= row; k++) t += 16 * (1 + organicJitter(k, 0.12, col + 1));
+  return Math.round(t + col * 34);
+}
+
+/** 顶部导航的栏目（下划线表示当前栏目）；条目多的下拉排成多列，展开动效见 ia.css */
 export function navMenus(activeIdx: number): string {
   return SITE_SECTIONS.map((s, i) => {
     if (sectionHidden(s)) return '';
     const cur = i === activeIdx ? ' aria-current="page"' : '';
     const items = listedEntries(s);
     if (!items.length) return `<div class="menu"${cur}><a class="menu__link" href="${url(s.href)}">${s.label}</a></div>`;
-    const head = s.isNew ? `<a role="menuitem" class="menu__all" href="${url(s.href)}">${icon(s.icon)}<span>${e(s.title)}首页</span></a>` : '';
-    return `<div class="menu menu--group"${cur}><a class="menu__link" href="${url(s.href)}" aria-haspopup="true">${s.label}</a>
-  <div class="menu__drop" role="menu" aria-label="${e(s.title)}">${head}${items.map((en) => entryEl(en, 'menu__item', `${icon(en.icon)}<span>${e(en.label)}</span>`, ' role="menuitem"')).join('')}</div></div>`;
+    const cols = menuCols(items.length);
+    const rows = Math.ceil(items.length / cols);
+    const head = s.isNew ? `<a role="menuitem" class="menu__all" href="${url(s.href)}" style="--d:0ms">${icon(s.icon)}<span>${e(s.title)}首页</span></a>` : '';
+    const list = items.map((en, k) => entryEl(en, 'menu__item', `${icon(en.icon)}<span>${e(en.label)}</span>`, ` role="menuitem" style="--d:${menuDelay(k, rows)}ms"`)).join('');
+    const body = cols > 1 ? `<div class="menu__cols" role="none">${list}</div>` : list;
+    return `<div class="menu menu--group${cols > 1 ? ' menu--wide' : ''}"${cur}><a class="menu__link" href="${url(s.href)}" aria-haspopup="true">${s.label}</a>
+  <div class="menu__drop" role="menu" aria-label="${e(s.title)}"${cols > 1 ? ` data-cols="${cols}"` : ''}>${head}${body}</div></div>`;
   }).join('');
 }
 

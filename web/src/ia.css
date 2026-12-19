@@ -50,3 +50,46 @@
 .palette__more { padding: 0 0.6rem 0.4rem; }
 .ia-note a { color: var(--heading); text-decoration: underline; text-underline-offset: 2px; }
 .palette__opt[aria-selected="true"] .palette__sub { color: var(--fg); }
+
+/*
+ * 顶部导航下拉：Motionary 18「生命与呼吸」的展开
+ * - 面板像 <mo-nav-flyout> 那样从触发处往下展开（clip-path 从上往下揭开 + 轻微下落），落在 spring.alive（140 / 18 / 1，约 3% 回弹）上；
+ * - 条目按 --d（site-map-view.ts 的 menuDelay：±12% 的确定性错落）依次进场；收起时一起很快淡出；
+ * - 超过 9 项的下拉排成多列（data-cols 2–4，1280 以下最多 3 列），在屏幕中间展开，太高时面板内部滚动；
+ * - 系统「减少动态效果」或站点动效关闭时没有动画，直接出现 / 消失。
+ */
+:root { --mo-alive: linear(0, 0.068, 0.212, 0.386, 0.549, 0.69, 0.803, 0.89, 0.948, 0.986, 1.009, 1.02, 1.024, 1.023, 1.02, 1.016, 1.012, 1.008, 1.006, 1.003, 1.002, 1.001, 1); }
+@supports not (transition-timing-function: linear(0, 1)) { :root { --mo-alive: cubic-bezier(0.2, 0.9, 0.3, 1.03); } }
+.menu__drop {
+  clip-path: inset(0 -48px 100% -48px); transform: translate(-50%, -4px);
+  transition: opacity 0.16s ease-out, visibility 0s linear 0.16s, clip-path 0s linear 0.16s, transform 0s linear 0.16s;
+}
+.menu--group:hover > .menu__drop, .menu--group:focus-within > .menu__drop {
+  clip-path: inset(-32px -48px -72px -48px); transform: translate(-50%, 0);
+  transition: opacity 0.2s ease-out, visibility 0s, clip-path 0.6s var(--mo-alive), transform 0.6s var(--mo-alive);
+}
+.menu__drop .menu__item, .menu__drop .menu__all { opacity: 0; translate: 0 -6px; transition: opacity 0.12s ease-out, translate 0s linear 0.16s, background-color 0.15s, color 0.15s; }
+.menu--group:hover > .menu__drop :is(.menu__item, .menu__all), .menu--group:focus-within > .menu__drop :is(.menu__item, .menu__all) {
+  opacity: 1; translate: 0 0;
+  transition: opacity 0.26s ease-out var(--d, 0ms), translate 0.5s var(--mo-alive) var(--d, 0ms), background-color 0.15s, color 0.15s;
+}
+/* 多列：面板相对整条导航居中（不会伸出屏幕）；从栏目名到面板之间垫一条看不见的桥，鼠标移过去不会收起 */
+.menu--wide { position: static; }
+.menu--wide:hover > .menu__link::before { content: ""; position: absolute; left: -5rem; right: -5rem; top: 100%; height: 2.25rem; }
+.menu--wide > .menu__drop {
+  display: block; left: 50%; top: calc(100% - 8px); width: max-content; max-width: calc(100vw - 24px); padding: 0.5rem;
+  max-height: calc(100vh - var(--nav-h) - 16px); overflow-y: auto; overscroll-behavior: contain;
+}
+.menu--wide > .menu__drop::before { display: none; }
+.menu--wide .menu__all { margin-bottom: 0.35rem; }
+.menu__cols { --c: 2; column-count: var(--c); column-gap: 4px; width: calc(var(--c) * 10.5rem + (var(--c) - 1) * 4px); }
+.menu__drop[data-cols="3"] > .menu__cols { --c: 3; }
+.menu__drop[data-cols="4"] > .menu__cols { --c: 4; }
+@media (max-width: 1279px) { .menu__drop[data-cols="4"] > .menu__cols { --c: 3; } }
+.menu__cols > .menu__item { width: 100%; margin-bottom: 2px; break-inside: avoid; }
+@media (prefers-reduced-motion: reduce) {
+  .menu__drop { clip-path: none; transform: translate(-50%, 0); transition: none !important; }
+  .menu__drop :is(.menu__item, .menu__all) { opacity: 1; translate: none; transition: none !important; }
+}
+:root[data-motion="off"] .menu__drop { clip-path: none; transform: translate(-50%, 0); transition: none !important; }
+:root[data-motion="off"] .menu__drop :is(.menu__item, .menu__all) { opacity: 1; translate: none; transition: none !important; }
