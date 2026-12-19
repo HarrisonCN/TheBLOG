@@ -7,7 +7,7 @@
 import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, kicker, pageHead, postCard, postPath, shell, tile, url, type Page, type Route } from './render';
-import { entryVisible, listedEntries, SITE_SECTIONS, type Audience, type SiteEntry, type SiteSection } from './site-map';
+import { entryVisible, listedEntries, sectionHidden, shownSections, SITE_SECTIONS, type Audience, type SiteEntry, type SiteSection } from './site-map';
 import type { PostSummary, SiteData } from './types';
 
 /** data-entry / data-aud / hidden 属性：只有 all 的条目默认可见；guest 条目预渲染时可见（访客是默认身份） */
@@ -26,6 +26,7 @@ function entryEl(en: SiteEntry, cls: string, inner: string, extra = ''): string 
 /** 顶部导航的栏目（下划线表示当前栏目） */
 export function navMenus(activeIdx: number): string {
   return SITE_SECTIONS.map((s, i) => {
+    if (sectionHidden(s)) return '';
     const cur = i === activeIdx ? ' aria-current="page"' : '';
     const items = listedEntries(s);
     if (!items.length) return `<div class="menu"${cur}><a class="menu__link" href="${url(s.href)}">${s.label}</a></div>`;
@@ -37,7 +38,7 @@ export function navMenus(activeIdx: number): string {
 
 /** 手机菜单：每个栏目一组，组名链接到栏目入口，下面是条目 */
 export function drawerGroups(): string {
-  return SITE_SECTIONS.map((s) => {
+  return shownSections().map((s) => {
     const items = listedEntries(s);
     return `<div class="drawer__group" data-section="${s.id}"><a class="drawer__link" href="${url(s.href)}">${icon(s.icon)}<span>${e(s.label)}</span></a>${
       items.length ? `<div class="drawer__subs">${items.map((en) => entryEl(en, 'drawer__sub', e(en.label))).join('')}</div>` : ''
@@ -59,7 +60,7 @@ function cards(list: SiteEntry[]): string {
 
 const NOTES: Record<string, string> = {
   community: '好朋友们发布的作品、话题和活动都在这里。登录后可以发布作品、关注、参加活动投票。',
-  tools: '摄影计算器（曝光、景深、黄金时刻、EXIF）都在本机计算，不上传任何东西；⌘K 打开命令面板，音乐播放器在左下角，阅读设置和分享在文章页里。',
+  tools: '⌘K 打开命令面板，音乐播放器在左下角，阅读设置和分享在文章页里。',
   account: '登录、通知、私信、个人数据和隐私安全集中在这里。只有你自己能看到这些页面的内容。',
 };
 
@@ -93,8 +94,8 @@ export function sectionsPage(site: SiteData, route: Route): Page {
   return shell(site, route, {
     title: '全部栏目',
     description: '一页看全站所有栏目与功能',
-    top: pageHead('全部栏目', `${SITE_SECTIONS.length} 个栏目 · 每个功能都能在这里找到`),
-    main: bento(SITE_SECTIONS.map(block).join('')),
+    top: pageHead('全部栏目', `${shownSections().length} 个栏目 · 每个功能都能在这里找到`),
+    main: bento(shownSections().map(block).join('')),
     kind: 'page--ia',
   });
 }
@@ -142,7 +143,7 @@ export function seriesPage(site: SiteData, route: Route): Page {
 // ---------------------------------------------------------------- 首页 / 我的
 /** 首页「逛逛别的栏目」：除首页外的全部栏目 + 全部栏目页 */
 export function exploreTile(): string {
-  const items = SITE_SECTIONS.filter((s) => s.id !== 'home').map((s) => `<a href="${url(s.href)}" data-section="${s.id}">${icon(s.icon)}<span>${e(s.label)}</span></a>`);
+  const items = shownSections().filter((s) => s.id !== 'home').map((s) => `<a href="${url(s.href)}" data-section="${s.id}">${icon(s.icon)}<span>${e(s.label)}</span></a>`);
   items.push(`<a href="${url('/sections/')}">${icon('grid')}<span>全部栏目</span></a>`);
   return tile('third', `${kicker('sparkles', '逛逛别的栏目')}<nav class="explore" aria-label="更多栏目">${items.join('')}</nav>`, { cls: 'explore-tile' });
 }

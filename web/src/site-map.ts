@@ -38,6 +38,8 @@ export interface SiteEntry {
   listed?: boolean;
   /** false = 不进 sitemap（只属于个人的页面） */
   index?: boolean;
+  /** 所属主题；主题在 HIDDEN_TOPICS 里时不进菜单、落地页和 sitemap，但路由照旧能打开（数据不动） */
+  topic?: Topic;
   // ⌘K 关键词在 site-keywords.ts（懒加载，不进首屏）
 }
 
@@ -53,8 +55,27 @@ export interface SiteSection {
   desc: string;
   /** 1.23.0 新开的栏目（有自己的落地页） */
   isNew?: boolean;
+  /** 整个栏目所属主题；主题被收起时栏目不出现在导航、手机菜单、首页和全部栏目页 */
+  topic?: Topic;
   entries: SiteEntry[];
 }
+
+/**
+ * 开发者定位（2026-12）：站点主题。博客现在写动效工具、AI 安全和 3D 世界，摄影相关的栏目先收起来：
+ * 不进导航、菜单、⌘K、首页「逛逛别的栏目」、全部栏目页和 sitemap；旧链接和后台数据都还在，直接打开照样能看。
+ * 想重新打开摄影栏目：把 'photo' 从 HIDDEN_TOPICS 里删掉即可。
+ */
+export type Topic = 'photo';
+export const HIDDEN_TOPICS: ReadonlySet<Topic> = new Set<Topic>(['photo']);
+/** 栏目被收起（整个栏目属于被收起的主题） */
+export const sectionHidden = (s: SiteSection): boolean => !!s.topic && HIDDEN_TOPICS.has(s.topic);
+/** 条目被收起（条目或它所在的栏目属于被收起的主题） */
+export function entryHidden(en: SiteEntry, s?: SiteSection): boolean {
+  if (en.topic && HIDDEN_TOPICS.has(en.topic)) return true;
+  return !!s && sectionHidden(s);
+}
+/** 导航、菜单和落地页里出现的栏目 */
+export const shownSections = (): SiteSection[] => SITE_SECTIONS.filter((s) => !sectionHidden(s));
 
 const M = 'member' as const;
 
@@ -86,6 +107,20 @@ export const SITE_SECTIONS: SiteSection[] = [
     ],
   },
   {
+    id: 'tech',
+    label: '项目',
+    title: '项目与开源',
+    icon: 'code',
+    href: '/opensource/',
+    desc: '开源项目、能玩的演示、开发日志与更新记录',
+    entries: [
+      { id: 'opensource', label: '开源项目', icon: 'code', desc: 'GitHub 上的项目、星标和能玩的演示', href: '/opensource/', routes: ['opensource'] },
+      { id: 'projects', label: '创作者项目', icon: 'briefcase', desc: '开发日志、版本和关联作品', href: '/projects/', routes: ['projects', 'project'] },
+      { id: 'changelog', label: '更新日志', icon: 'commit', desc: '站点每个版本改了什么', href: '/changelog/', routes: ['changelog'] },
+      { id: 'status', label: '运行状态', icon: 'dashboard', desc: '服务是否正常与近 30 天可用率', href: '/status/', routes: ['status'] },
+    ],
+  },
+  {
     id: 'curation',
     label: '专题',
     title: '专题',
@@ -103,9 +138,9 @@ export const SITE_SECTIONS: SiteSection[] = [
       { id: 'prompts', label: '每日一问', icon: 'edit', desc: '每天一个话题：看示例回答、翻往期归档，也可以写下自己的', href: '/prompts/', routes: ['prompts', 'dailyprompt'] },
       { id: 'lists', label: '推荐清单', icon: 'bookmark', desc: '成员整理的书影音、工具和好物清单：收藏喜欢的，按自己的喜好调整顺序', href: '/lists/', routes: ['lists', 'reclist'] },
       { id: 'capsule', label: '时间胶囊', icon: 'clock', desc: '写给未来的信：到期前只看得到封面，到期后才能读，还可以下载日历提醒', href: '/capsule/', routes: ['capsules', 'capsuleletter'] },
-      { id: 'glossary', label: '术语表', icon: 'glossary', desc: '曝光、光线、构图、器材、后期和胶片里的常用术语，一句话讲清楚', href: '/glossary/', routes: ['glossary', 'term'] },
-      { id: 'courses', label: '课程笔记', icon: 'cap', desc: '摄影专业课的课堂笔记、作业要求和评分量表', href: '/courses/', routes: ['courses', 'course'] },
-      { id: 'interviews', label: '摄影人访谈', icon: 'mic', desc: '和拍照的人聊聊：怎么开始、怎么拍、怎么坚持（受访者均为虚构）', href: '/interviews/', routes: ['interviews', 'interview'] },
+      { id: 'glossary', topic: 'photo', label: '术语表', icon: 'glossary', desc: '曝光、光线、构图、器材、后期和胶片里的常用术语，一句话讲清楚', href: '/glossary/', routes: ['glossary', 'term'] },
+      { id: 'courses', topic: 'photo', label: '课程笔记', icon: 'cap', desc: '摄影专业课的课堂笔记、作业要求和评分量表', href: '/courses/', routes: ['courses', 'course'] },
+      { id: 'interviews', topic: 'photo', label: '摄影人访谈', icon: 'mic', desc: '和拍照的人聊聊：怎么开始、怎么拍、怎么坚持（受访者均为虚构）', href: '/interviews/', routes: ['interviews', 'interview'] },
       { id: 'favorites', label: '收藏与项目', icon: 'star', desc: '收藏的好东西和站长的项目', href: '/favorites/', routes: ['favorites'] },
     ],
   },
@@ -116,6 +151,7 @@ export const SITE_SECTIONS: SiteSection[] = [
     icon: 'camera',
     href: '/works/',
     desc: '作品集、影集、摄影专题、照片地图与器材',
+    topic: 'photo',
     entries: [
       { id: 'works', label: '作品集', icon: 'aperture', desc: '按系列筛选的照片，附 EXIF 参数', href: '/works/', routes: ['works'] },
       { id: 'portfolio', label: '毕业作品集', icon: 'stack', desc: '策展序列与创作自述，打印一页一件；也是 1.36–1.49 内容栏目的总入口', href: '/portfolio/', routes: ['portfolio', 'portfolioset'] },
@@ -150,7 +186,7 @@ export const SITE_SECTIONS: SiteSection[] = [
       { id: 'explore', label: '社区导航', icon: 'route', desc: '按兴趣逛社区：导览路线，加上 1.67 起新增的所有栏目', href: '/explore/', routes: ['explore', 'exploreroute'] },
       { id: 'foryou', label: '为你推荐', icon: 'eye', desc: '按兴趣和逛过的栏目，每天推荐 3 个社区栏目', href: '/for-you/', routes: ['foryou'] },
       { id: 'feed', label: '社区动态', icon: 'feed', desc: '关注的人和最新的作品', href: '/feed/', routes: ['feed', 'work'] },
-      { id: 'topics', label: '话题', icon: 'tag', desc: '摄影、编程、硬件、设计和日常', href: '/t/', routes: ['topics', 'topic'] },
+      { id: 'topics', label: '话题', icon: 'tag', desc: '编程、设计、建模、硬件和日常', href: '/t/', routes: ['topics', 'topic'] },
       { id: 'groups', label: '小组', icon: 'users', desc: '按兴趣组队：加入小组、分享作品、看公告', href: '/groups/', routes: ['groups', 'group'] },
       { id: 'circles', label: '兴趣圈子', icon: 'circles', desc: '按兴趣聚在一起：圈子守则、圈主和最近的帖子，加入状态只存在本机', href: '/circles/', routes: ['circles', 'circle'] },
       { id: 'qa', label: '问答区', icon: 'question', desc: '提问、回答、采纳：被采纳的回答排在最前，赞同 / 反对只记在本机', href: '/qa/', routes: ['qa', 'question'] },
@@ -190,26 +226,12 @@ export const SITE_SECTIONS: SiteSection[] = [
       { id: 'volunteer', label: '志愿与公益', icon: 'tree', desc: '志愿与公益：事由、地点、按班次的任务、技能和感受；收藏清单只存在你的浏览器里', href: '/volunteer/', routes: ['volunteer', 'volunteeritem'] },
       { id: 'careers', label: '实习求职经验', icon: 'file', desc: '实习求职经验：岗位、行业、按环节的经过、收获和感受；收藏清单只存在你的浏览器里', href: '/careers/', routes: ['careers', 'careersitem'] },
       { id: 'pickup', label: '线下约局', icon: 'refresh', desc: '随手组的小局：玩什么、频率、席位和每场安排；收藏只在本机', href: '/pickup/', routes: ['pickup', 'pickupitem'] },
-      { id: 'critique', label: '作品点评', icon: 'critique', desc: '按构图、光线、色彩、叙事四个维度的结构化点评', href: '/critique/', routes: ['critique', 'critiquework'] },
-      { id: 'events', label: '摄影活动', icon: 'flag', desc: '每日一图、每周主题与投稿投票', href: '/events/', routes: ['events', 'event'] },
-      { id: 'challenges', label: '52 周挑战', icon: 'target', desc: '每周一个拍摄主题，按 ISO 周排好，完成进度只存在本机', href: '/challenges/', routes: ['challenges', 'challenge'] },
-      { id: 'calls', label: '投稿与展览征集', icon: 'megaphone', desc: '比赛、展览和投稿的截止时间与要求，可导出到日历（示例均为虚构）', href: '/calls/', routes: ['calls', 'call'] },
+      { id: 'critique', topic: 'photo', label: '作品点评', icon: 'critique', desc: '按构图、光线、色彩、叙事四个维度的结构化点评', href: '/critique/', routes: ['critique', 'critiquework'] },
+      { id: 'events', topic: 'photo', label: '摄影活动', icon: 'flag', desc: '每日一图、每周主题与投稿投票', href: '/events/', routes: ['events', 'event'] },
+      { id: 'challenges', topic: 'photo', label: '52 周挑战', icon: 'target', desc: '每周一个拍摄主题，按 ISO 周排好，完成进度只存在本机', href: '/challenges/', routes: ['challenges', 'challenge'] },
+      { id: 'calls', topic: 'photo', label: '投稿与展览征集', icon: 'megaphone', desc: '比赛、展览和投稿的截止时间与要求，可导出到日历（示例均为虚构）', href: '/calls/', routes: ['calls', 'call'] },
       { id: 'guestbook', label: '留言与便签', icon: 'note', desc: '给站长留言，贴一张访客便签', href: '/guestbook/', routes: ['guestbook'] },
       { id: 'compose', label: '发布作品', icon: 'edit', desc: '分享照片、影集、短动态或长文', href: '/compose/', routes: ['compose'], audience: M, index: false },
-    ],
-  },
-  {
-    id: 'tech',
-    label: '技术',
-    title: '技术',
-    icon: 'code',
-    href: '/opensource/',
-    desc: '开源项目、创作者项目、更新日志与运行状态',
-    entries: [
-      { id: 'opensource', label: '开源项目', icon: 'code', desc: 'GitHub 上的项目与星标', href: '/opensource/', routes: ['opensource'] },
-      { id: 'projects', label: '创作者项目', icon: 'briefcase', desc: '开发日志、版本和关联作品', href: '/projects/', routes: ['projects', 'project'] },
-      { id: 'changelog', label: '更新日志', icon: 'commit', desc: '站点每个版本改了什么', href: '/changelog/', routes: ['changelog'] },
-      { id: 'status', label: '运行状态', icon: 'dashboard', desc: '服务是否正常与近 30 天可用率', href: '/status/', routes: ['status'] },
     ],
   },
   {
@@ -218,16 +240,16 @@ export const SITE_SECTIONS: SiteSection[] = [
     title: '工具',
     icon: 'tool',
     href: '/tools/',
-    desc: '摄影计算器、命令面板、音乐、阅读设置和分享工具',
+    desc: '命令面板、音乐、阅读设置和分享工具',
     isNew: true,
     entries: [
       { id: 'tools', label: '工具箱', icon: 'tool', desc: '全站的小工具', href: '/tools/', routes: ['tools'], listed: false },
-      { id: 'exposure', label: '曝光计算器', icon: 'exposure', desc: 'EV 值与光圈 / 快门 / ISO 等效组合，含 ND 减光', href: '/tools/exposure/', routes: ['exposure'] },
-      { id: 'dof', label: '景深计算器', icon: 'depth', desc: '近点、远点与超焦距，含手机传感器', href: '/tools/dof/', routes: ['dof'] },
-      { id: 'goldenhour', label: '黄金 / 蓝调时刻', icon: 'sun', desc: '按日期和城市离线计算日出日落与最佳拍摄时段', href: '/tools/golden-hour/', routes: ['goldenhour'] },
-      { id: 'exifviewer', label: 'EXIF 查看器', icon: 'inspect', desc: '在本机读取照片参数，不上传；可下载去除元数据的副本', href: '/tools/exif/', routes: ['exifviewer'] },
-      { id: 'checklists', label: '拍摄清单', icon: 'clipboard', desc: '出门拍摄前对一遍：器材、设置和现场流程，勾选只存在本机', href: '/checklists/', routes: ['checklists', 'checklist'] },
-      { id: 'film', label: '胶片记录', icon: 'film', desc: '每卷胶片的片种、推拉与冲洗，附显影时间和互易律补偿估算', href: '/film/', routes: ['film', 'filmroll'] },
+      { id: 'exposure', topic: 'photo', label: '曝光计算器', icon: 'exposure', desc: 'EV 值与光圈 / 快门 / ISO 等效组合，含 ND 减光', href: '/tools/exposure/', routes: ['exposure'] },
+      { id: 'dof', topic: 'photo', label: '景深计算器', icon: 'depth', desc: '近点、远点与超焦距，含手机传感器', href: '/tools/dof/', routes: ['dof'] },
+      { id: 'goldenhour', topic: 'photo', label: '黄金 / 蓝调时刻', icon: 'sun', desc: '按日期和城市离线计算日出日落与最佳拍摄时段', href: '/tools/golden-hour/', routes: ['goldenhour'] },
+      { id: 'exifviewer', topic: 'photo', label: 'EXIF 查看器', icon: 'inspect', desc: '在本机读取照片参数，不上传；可下载去除元数据的副本', href: '/tools/exif/', routes: ['exifviewer'] },
+      { id: 'checklists', topic: 'photo', label: '拍摄清单', icon: 'clipboard', desc: '出门拍摄前对一遍：器材、设置和现场流程，勾选只存在本机', href: '/checklists/', routes: ['checklists', 'checklist'] },
+      { id: 'film', topic: 'photo', label: '胶片记录', icon: 'film', desc: '每卷胶片的片种、推拉与冲洗，附显影时间和互易律补偿估算', href: '/film/', routes: ['film', 'filmroll'] },
       { id: 'palette', label: '命令面板', icon: 'search', desc: '⌘K / Ctrl K 一处搜索页面与操作', action: 'palette', routes: [] },
       { id: 'music', label: '音乐播放器', icon: 'music', desc: 'CC 授权的完整曲目，不会自动播放', action: 'music', routes: [] },
       { id: 'reading', label: '阅读设置与朗读', icon: 'settings', desc: '字号、行距、宽度，以及朗读全文', action: 'reading', routes: [] },
@@ -308,7 +330,7 @@ export function entryVisible(entry: SiteEntry, aud: Audience): boolean {
   }
 }
 /** 出现在菜单 / 落地页里的条目 */
-export const listedEntries = (s: SiteSection): SiteEntry[] => s.entries.filter((x) => x.listed !== false);
+export const listedEntries = (s: SiteSection): SiteEntry[] => s.entries.filter((x) => x.listed !== false && !entryHidden(x, s));
 
 export interface PaletteEntry {
   id: string;
@@ -322,7 +344,7 @@ export interface PaletteEntry {
 /** ⌘K 的页面 / 工具项：栏目入口 + 当前身份能看到的条目 */
 export function paletteEntries(aud: Audience, kw: Record<string, string> = {}): PaletteEntry[] {
   const out: PaletteEntry[] = [];
-  for (const s of SITE_SECTIONS) {
+  for (const s of shownSections()) {
     out.push({ id: `section:${s.id}`, title: s.title, sub: `栏目 · ${s.desc}`, icon: s.icon, href: s.href, keywords: `${s.label} ${s.href.replace(/\//g, ' ')}` });
     for (const en of listedEntries(s)) {
       if (!entryVisible(en, aud)) continue;
@@ -344,7 +366,7 @@ export function sitemapRoutes(): { render: RouteName[]; index: RouteName[] } {
       for (const r of en.routes) {
         if (r === 'home' || DETAIL.has(r) || render.includes(r)) continue;
         render.push(r);
-        if (en.index !== false && !NOINDEX.has(r)) index.push(r);
+        if (en.index !== false && !NOINDEX.has(r) && !entryHidden(en, s)) index.push(r);
       }
     }
   return { render, index };

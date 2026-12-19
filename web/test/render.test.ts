@@ -118,7 +118,7 @@ describe('视图', () => {
 
   it('整页：导航下拉、搜索与深色按钮、路由过渡容器、页脚', () => {
     const html = appHtml(site, homePage(site));
-    for (const s of ['首页', '文章', '专题', '摄影', '技术', '关于', '归档', '标签', '画廊', '收藏', '留言与便签', '友链', '成为好朋友', '作品集', '开源项目', 'RSS 订阅', 'js-search', '⌘K', 'js-theme', 'js-me', '<usa-route-transition', 'class="footer"', 'footer__quote', '隐私说明', 'class="sky"']) expect(html).toContain(s);
+    for (const s of ['首页', '文章', '专题', '项目', '关于', '归档', '标签', '收藏', '留言与便签', '友链', '成为好朋友', '项目演示', '开源项目', 'RSS 订阅', 'js-search', '⌘K', 'js-theme', 'js-me', '<usa-route-transition', 'class="footer"', 'footer__quote', '隐私说明', 'class="sky"']) expect(html).toContain(s);
     expect(html).toContain('<div class="menu" aria-current="page"><a class="menu__link" href="/">首页</a>');
     expect(html).not.toContain('usa-blobs');
     expect(html).not.toContain('usa-nav-morph');

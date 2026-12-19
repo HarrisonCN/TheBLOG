@@ -217,12 +217,14 @@ describe('路由与栏目注册表', () => {
     expect(routePath({ name: 'monthly' })).toBe('/monthly/');
     expect(parseRoute('/series/').name).toBe('series'); // 旧网址照旧
   });
-  it('系列详情归「文章」栏目，月度合集归「摄影」栏目；/monthly/ 进 sitemap', () => {
+  it('系列详情归「文章」栏目，月度合集归「摄影」栏目；/monthly/ 预渲染（摄影栏目收起后，不进 sitemap）', () => {
     expect(sectionOf('seriesdetail')?.id).toBe('posts');
     expect(sectionOf('monthly')?.id).toBe('photo');
     expect(sectionOf('month')?.id).toBe('photo');
     const r = sitemapRoutes();
-    expect(r.index).toContain('monthly');
+    // 开发者定位（2026-12）：摄影栏目收起，月度合集还预渲染、旧链接能打开，但不进 sitemap
+    expect(r.render).toContain('monthly');
+    expect(r.index).not.toContain('monthly');
     expect(r.render).not.toContain('month');
     expect(r.render).not.toContain('seriesdetail');
   });
