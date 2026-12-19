@@ -391,7 +391,8 @@ describe('L19 私信接口', () => {
     expect(t).toMatchObject({ realtime: true, path: '/api/social/dm/ws', ttl: 60 });
     expect(await verifyTicket(env, t.ticket, 'u')).toBe(A.id);
     expect(await verifyTicket(env, t.ticket, 'r:1')).toBeNull();
-    expect(await verifyTicket(env, t.ticket.slice(0, -2) + '00', 'u')).toBeNull();
+    // 改掉签名最后一位（一定和原来不同；原来写死的 '00' 有约 1/4096 的概率正好等于原签名结尾）
+    expect(await verifyTicket(env, t.ticket.slice(0, -1) + (t.ticket.endsWith('A') ? 'B' : 'A'), 'u')).toBeNull();
     const old = await signTicket(env, A.id, 'u', Math.floor(Date.now() / 1000) - 120);
     expect(await verifyTicket(env, old, 'u')).toBeNull();
     expect((await get(`/api/social/dm/ws?ticket=${t.ticket}`)).status).toBe(426);
