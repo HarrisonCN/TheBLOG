@@ -17,7 +17,7 @@ const EXPECTED_TOOLS = [
   'list_posts', 'get_post', 'create_post', 'update_post', 'delete_post', 'publish_post',
   'get_profile', 'update_profile', 'get_settings', 'update_settings', 'upload_image',
   'list_categories', 'get_site_content', 'update_friends', 'update_gallery', 'update_favorites', 'update_section', 'list_guestbook', 'moderate_guestbook',
-  'list_members', 'grant_badge', 'revoke_badge', 'list_sticky_notes', 'moderate_sticky_note', 'list_inbox', 'moderate_inbox', 'get_festivals', 'set_festivals', 'get_festival_calendar', 'set_festival_calendar', 'set_projects',
+  'list_members', 'grant_badge', 'revoke_badge', 'list_sticky_notes', 'moderate_sticky_note', 'list_inbox', 'moderate_inbox', 'get_festivals', 'set_festivals', 'get_festival_calendar', 'set_festival_calendar', 'set_projects', 'update_topic',
   // 1.63 内容栏目
   'list_content', 'get_content', 'upsert_content', 'delete_content',
 ];

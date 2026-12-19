@@ -223,4 +223,17 @@ describe('社区 MCP 工具', () => {
     expect((await tool(env, 'list_inbox')).structuredContent).toHaveProperty('voice');
     expect((await tool(env, 'revoke_badge', { memberId: member.id, code: 'mcp-1' })).structuredContent.badges).toEqual([]);
   });
+  it('update_topic：改简介和排序，标签映射不动；不存在的话题 → 错误（测完恢复，测试库各文件共用）', async () => {
+    const before = (await tool(env, 'list_topics')).structuredContent.topics as { slug: string; name: string; intro: string; sort: number }[];
+    const daily = before.find((t) => t.slug === 'daily')!;
+    const u = await tool(env, 'update_topic', { slug: 'daily', intro: '随笔与碎碎念', sort: 0 });
+    expect(u.isError).toBe(false);
+    expect(u.structuredContent.topic).toMatchObject({ slug: 'daily', name: daily.name, intro: '随笔与碎碎念', sort: 0 });
+    const after = (await tool(env, 'list_topics')).structuredContent.topics as { slug: string }[];
+    expect(after[0]!.slug).toBe('daily');
+    expect((await tool(env, 'update_topic', { slug: 'nope-x', sort: 1 })).isError).toBe(true);
+    expect((await tool(env, 'update_topic', { slug: 'daily', sort: 1000 })).isError).toBe(true);
+    await tool(env, 'update_topic', { slug: 'daily', intro: daily.intro, sort: daily.sort });
+    expect(((await tool(env, 'list_topics')).structuredContent.topics as { slug: string }[]).map((t) => t.slug)).toEqual(before.map((t) => t.slug));
+  });
 });
