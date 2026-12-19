@@ -83,10 +83,12 @@ textarea { resize: vertical; min-height: 6rem; }
 .nav { position: sticky; top: 0; z-index: 90; transition: background-color 0.3s, box-shadow 0.3s, backdrop-filter 0.3s; }
 .nav--solid { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 var(--hairline); }
 .nav__bar { display: flex; align-items: center; gap: 1.5rem; height: var(--nav-h); }
-.brand { display: flex; align-items: baseline; gap: 0.9rem; min-width: 0; color: var(--heading); text-decoration: none; }
+/* 字标：站点名在上、标语在下；标语太长就在自己那一行里省略，不再压到栏目上 */
+.brand { display: flex; flex-direction: column; gap: 0.2rem; color: var(--heading); text-decoration: none; }
 .brand:hover { color: var(--heading); }
 .brand__name, .fbrand__name { font-family: var(--serif); font-weight: 700; font-size: 1.75rem; letter-spacing: -0.01em; line-height: 1.1; white-space: nowrap; }
 .brand__tag, .fbrand__tag { font-family: var(--serif); font-size: 0.86rem; color: var(--muted); letter-spacing: 0.12em; white-space: nowrap; }
+.brand__tag { font-size: 0.74rem; letter-spacing: 0.08em; line-height: 1.25; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; }
 .nav__menus { display: flex; align-items: center; gap: 0.25rem; margin-left: 1rem; }
 .menu { position: relative; }
 .menu__link { position: relative; display: block; padding: 0.5rem 0.95rem; font-size: 0.95rem; font-weight: 500; color: var(--fg); white-space: nowrap; }
@@ -774,6 +776,7 @@ usa-festival-banner .usa-fb-bat {
   :root { --gap: 14px; --radius: 18px; --nav-h: 62px; }
   body { font-size: 14.5px; }
   .wrap { width: calc(100% - 28px); }
+  .brand { min-width: 0; }
   .brand__name { font-size: 1.45rem; }
   .nav__bar { gap: 0.5rem; }
   .nav__tools { gap: 0.1rem; }
