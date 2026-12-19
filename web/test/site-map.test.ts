@@ -7,7 +7,7 @@
  */
 import { beforeEach, describe, expect, it } from 'vitest';
 import { drawer, navbar, parseRoute, renderRoute, ROUTE_NAMES, setBasePath, type Route } from '../src/render';
-import { ACTIONS, entryVisible, findEntry, paletteEntries, sectionIndex, sectionOf, sitemapRoutes, SITE_SECTIONS, type Audience } from '../src/site-map';
+import { ACTIONS, entryHidden, entryVisible, findEntry, HIDDEN_TOPICS, listedEntries, paletteEntries, sectionHidden, sectionIndex, sectionOf, shownSections, sitemapRoutes, SITE_SECTIONS, type Audience } from '../src/site-map';
 import { exploreTile, meHub } from '../src/site-map-view';
 import { homeSections } from '../src/sections-view';
 import { createSeed } from '../src/demo/seed';
@@ -20,6 +20,8 @@ const GUEST: Audience = { member: false, admin: false };
 const MEMBER: Audience = { member: true, admin: false };
 const ADMIN: Audience = { member: true, admin: true };
 const allEntries = () => SITE_SECTIONS.flatMap((s) => s.entries.map((en) => ({ s, en })));
+/** 开发者定位（2026-12）起：被收起的主题（摄影）不进菜单；这些测试只看露出来的栏目和条目 */
+const shownEntries = () => allEntries().filter(({ s, en }) => !entryHidden(en, s));
 
 beforeEach(() => setBasePath('/'));
 
@@ -113,7 +115,7 @@ describe('新栏目落地页', () => {
       const p = renderRoute(parseRoute(s.href), site, {});
       const html = p.top + p.main;
       expect(html).toContain(s.title);
-      for (const en of s.entries.filter((x) => x.listed !== false && !x.routes.includes(parseRoute(s.href).name))) {
+      for (const en of s.entries.filter((x) => x.listed !== false && !entryHidden(x, s) && !x.routes.includes(parseRoute(s.href).name))) {
         expect(html, `${s.id}/${en.id}`).toContain(en.desc);
         expect(html, `${s.id}/${en.id}`).toContain(`data-entry="${en.id}"`);
         if (en.audience && en.audience !== 'all') expect(html).toMatch(new RegExp(`data-entry="${en.id}"[^>]*data-aud="${en.audience}"[^>]*hidden|data-aud="${en.audience}"[^>]*data-entry="${en.id}"[^>]*hidden`));
@@ -123,8 +125,8 @@ describe('新栏目落地页', () => {
   });
   it('/sections/ 全部栏目页列出每个栏目和每个公开条目', () => {
     const p = renderRoute({ name: 'sections' }, site, {});
-    for (const s of SITE_SECTIONS) expect(p.main, s.id).toContain(s.title);
-    for (const { en } of allEntries()) if (en.listed !== false) expect(p.main, en.id).toContain(`data-entry="${en.id}"`);
+    for (const s of shownSections()) expect(p.main, s.id).toContain(s.title);
+    for (const { en } of shownEntries()) if (en.listed !== false) expect(p.main, en.id).toContain(`data-entry="${en.id}"`);
   });
   it('影集 /essays/ 只列影集；系列 /series/ 按系列分组', () => {
     const essays = renderRoute({ name: 'essays' }, site, {}).main;
@@ -136,21 +138,21 @@ describe('新栏目落地页', () => {
 });
 
 describe('导航、手机菜单、⌘K、逛逛别的栏目、sitemap、/me/ 都从注册表生成', () => {
-  const listed = () => allEntries().filter(({ en }) => en.listed !== false && en.href);
+  const listed = () => shownEntries().filter(({ en }) => en.listed !== false && en.href);
   it('顶部导航按注册表顺序列出全部栏目，下拉里有每个公开条目', () => {
     const html = navbar(site, { name: 'home', page: 1 });
     const labels = [...html.matchAll(/class="menu__link"[^>]*>([^<]+)</g)].map((m) => m[1]);
-    expect(labels).toEqual(SITE_SECTIONS.map((s) => s.label));
+    expect(labels).toEqual(shownSections().map((s) => s.label));
     for (const { en } of listed()) expect(html, en.id).toContain(`href="${en.href}"`);
   });
   it('手机菜单列出每个栏目和每个条目（含动作条目）', () => {
     const html = drawer(site);
-    for (const s of SITE_SECTIONS) expect(html, s.id).toContain(`href="${s.href}"`);
-    for (const { en } of allEntries().filter(({ en }) => en.listed !== false)) expect(html, en.id).toContain(`data-entry="${en.id}"`);
+    for (const s of shownSections()) expect(html, s.id).toContain(`href="${s.href}"`);
+    for (const { en } of shownEntries().filter(({ en }) => en.listed !== false)) expect(html, en.id).toContain(`data-entry="${en.id}"`);
   });
   it('登录 / 站长条目在导航与菜单里默认隐藏（hidden + data-aud）', () => {
     const html = navbar(site, { name: 'home', page: 1 }) + drawer(site);
-    for (const { en } of allEntries().filter(({ en }) => en.listed !== false && en.audience && en.audience !== 'all')) {
+    for (const { en } of shownEntries().filter(({ en }) => en.listed !== false && en.audience && en.audience !== 'all')) {
       const tags = [...html.matchAll(new RegExp(`<a[^>]*data-entry="${en.id}"[^>]*>`, 'g'))].map((m) => m[0]);
       expect(tags.length, en.id).toBeGreaterThan(0);
       for (const t of tags) expect(t, en.id).toMatch(new RegExp(`data-aud="${en.audience}"[^>]*hidden|hidden[^>]*data-aud="${en.audience}"`));
@@ -169,7 +171,7 @@ describe('导航、手机菜单、⌘K、逛逛别的栏目、sitemap、/me/ 都
   it('⌘K 页面项来自注册表并按身份过滤', () => {
     const g = paletteEntries(GUEST);
     const a = paletteEntries(ADMIN);
-    for (const { s, en } of allEntries().filter(({ en }) => en.listed !== false)) {
+    for (const { s, en } of shownEntries().filter(({ en }) => en.listed !== false)) {
       const want = entryVisible(en, GUEST);
       expect(g.some((x) => x.id === en.id), en.id).toBe(want);
       if (entryVisible(en, ADMIN)) expect(a.find((x) => x.id === en.id)?.sub, en.id).toContain(s.label);
@@ -177,13 +179,13 @@ describe('导航、手机菜单、⌘K、逛逛别的栏目、sitemap、/me/ 都
   });
   it('首页「逛逛别的栏目」列出除首页外的全部栏目和「全部栏目」', () => {
     const html = exploreTile();
-    for (const s of SITE_SECTIONS.filter((x) => x.id !== 'home')) expect(html, s.id).toContain(`href="${s.href}"`);
+    for (const s of shownSections().filter((x) => x.id !== 'home')) expect(html, s.id).toContain(`href="${s.href}"`);
     expect(html).toContain('href="/sections/"');
     expect(homeSections(site, {})).toContain('explore-tile');
   });
   it('sitemap / 预渲染路由来自注册表：含新落地页，不含只属于个人的页面', () => {
     const r = sitemapRoutes();
-    for (const n of ['community', 'tools', 'account', 'sections', 'essays', 'series', 'archives', 'discover', 'status']) expect(r.index, n).toContain(n);
+    for (const n of ['community', 'tools', 'account', 'sections', 'series', 'archives', 'discover', 'status', 'opensource']) expect(r.index, n).toContain(n);
     for (const n of ['me', 'notifications', 'compose', 'mystats', 'messages', 'msgrequests', 'msgsettings']) {
       expect(r.index, n).not.toContain(n);
       expect(r.render, n).toContain(n);
@@ -197,5 +199,40 @@ describe('导航、手机菜单、⌘K、逛逛别的栏目、sitemap、/me/ 都
     expect(html).toContain('href="/compose/"');
     expect(meHub(ADMIN)).toContain('href="/admin/"');
     expect(html).not.toContain('href="/admin/"');
+  });
+});
+
+describe('开发者定位（2026-12）：摄影栏目收起', () => {
+  const photoSection = SITE_SECTIONS.find((s) => s.id === 'photo')!;
+  const photoEntries = allEntries().filter(({ s, en }) => entryHidden(en, s));
+  it('摄影栏目和散在别的栏目里的摄影条目都标成 photo 主题，并且默认收起', () => {
+    expect(HIDDEN_TOPICS.has('photo')).toBe(true);
+    expect(sectionHidden(photoSection)).toBe(true);
+    for (const id of ['glossary', 'courses', 'interviews', 'critique', 'events', 'challenges', 'calls', 'exposure', 'dof', 'goldenhour', 'exifviewer', 'checklists', 'film'])
+      expect(photoEntries.some(({ en }) => en.id === id), id).toBe(true);
+    for (const id of ['archives', 'opensource', 'projects', 'about', 'community', 'tags']) expect(photoEntries.some(({ en }) => en.id === id), id).toBe(false);
+  });
+  it('导航、手机菜单、逛逛别的栏目、全部栏目页和 ⌘K 都不出现摄影入口', () => {
+    const html = navbar(site, { name: 'home', page: 1 }) + drawer(site) + exploreTile() + renderRoute({ name: 'sections' }, site, {}).main;
+    expect(html).not.toContain('>摄影<');
+    for (const { en } of photoEntries) if (en.href) expect(html, en.id).not.toContain(`data-entry="${en.id}"`);
+    const ids = new Set(paletteEntries(ADMIN).map((x) => x.id));
+    expect(ids.has('section:photo')).toBe(false);
+    for (const { en } of photoEntries) expect(ids.has(en.id), en.id).toBe(false);
+    for (const s of SITE_SECTIONS) for (const en of listedEntries(s)) expect(entryHidden(en, s), en.id).toBe(false);
+  });
+  it('旧链接照旧能打开：摄影路由还在注册表里、还会预渲染，只是不进 sitemap', () => {
+    const r = sitemapRoutes();
+    for (const n of ['works', 'gallery', 'gear', 'essays', 'map', 'glossary', 'exposure']) {
+      expect(sectionOf(n as never), n).toBeTruthy();
+      expect(r.render, n).toContain(n);
+      expect(r.index, n).not.toContain(n);
+    }
+    expect(parseRoute('/works/').name).toBe('works');
+  });
+  it('「项目」栏目排在「文章」后面，导航第三个就是它', () => {
+    const labels = shownSections().map((s) => s.label);
+    expect(labels.slice(0, 3)).toEqual(['首页', '文章', '项目']);
+    expect(SITE_SECTIONS.find((s) => s.id === 'tech')!.href).toBe('/opensource/');
   });
 });

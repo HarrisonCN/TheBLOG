@@ -112,9 +112,11 @@ describe('扩展栏目：路由与视图', () => {
   });
   it('导航菜单包含新栏目', () => {
     const nav = navbar(site, { name: 'now' });
-    for (const p of ['/now/', '/works/', '/gear/', '/shelf/', '/timeline/', '/changelog/', '/opensource/', '/stats/', '/search/', '/subscribe/']) expect(nav).toContain(`href="${p}"`);
+    for (const p of ['/now/', '/shelf/', '/timeline/', '/changelog/', '/opensource/', '/stats/', '/search/', '/subscribe/']) expect(nav).toContain(`href="${p}"`);
+    // 开发者定位（2026-12）：摄影栏目收起，作品集 / 器材不在导航里（路由照旧能打开）
+    for (const p of ['/works/', '/gear/']) expect(nav).not.toContain(`href="${p}"`);
   });
-  it('首页「此刻与作品」：此刻、作品、热力图、开源、更新、书影音、栏目入口；空数据时只剩入口', () => {
+  it('首页「此刻与项目」：此刻、作品、热力图、开源、更新、书影音、栏目入口；空数据时只剩入口', () => {
     const h = homeSections(site, sections);
     for (const c of ['now-tile', 'works-tile', 'heat-tile', 'repos-tile', 'cl-tile', 'shelf-tile', 'explore-tile']) expect(h).toContain(c);
     expect(h).toContain('data-repo="HarrisonCN/Motionary"');

@@ -193,7 +193,7 @@ function mcpDesk(root: ParentNode): void {
 <section class="side-card mo18-mcp" aria-labelledby="mo18-mcp-h">
   <header class="mo18-mcp__head"><h2 class="sec-head__title" id="mo18-mcp-h">MCP 写作台</h2><mo-pixel-status state="writing" label="写稿中" pixel="2" bare></mo-pixel-status></header>
   <p class="mo18-mcp__lede small">这个博客的 /mcp 接口能让 Claude 等 AI 助手起草、修改和发布文章。下面是一次演示：</p>
-  <mo-agent-run class="mo18-mcp__run" prompt="帮我写一篇长沙夜景的拍摄笔记" stages="读旧文章:3:reading|列提纲:3:typing|起草正文:5:typing|找配图:3:searching|存为草稿:2:sending" autoplay loop done-label="已存为草稿"></mo-agent-run>
+  <mo-agent-run class="mo18-mcp__run" prompt="帮我写一篇 Motionary 18 的开发日志" stages="读旧文章:3:reading|翻提交记录:3:searching|列提纲:3:typing|起草正文:5:typing|存为草稿:2:sending" autoplay loop done-label="已存为草稿"></mo-agent-run>
   <p class="mo18-mcp__note small">演示动画，不会真的写文章</p>
 </section></mo-border-beam>`,
   );
@@ -285,6 +285,23 @@ function aboutShelf(root: ParentNode, site: SiteData): void {
   );
 }
 
+/** 开源项目页的试玩区（#lab）：组件由 defineNear 注册；3D 小场景快进入视口时再加载 lab3d.ts */
+function projectLab(root: ParentNode): void {
+  const host = root.querySelector<HTMLElement>('.js-lab3d');
+  if (!host || host.dataset.mounted) return;
+  host.dataset.mounted = '1';
+  whenNear(host, () => {
+    import('./lab3d')
+      .then((m) => {
+        if (host.isConnected) m.mountLab3d(host);
+      })
+      .catch((err: unknown) => {
+        delete host.dataset.mounted;
+        console.warn('[mo18] 3D 小场景加载失败', err);
+      });
+  });
+}
+
 /** 页脚（只加一次）：玻璃「回到顶部」，压在雪山图上 */
 function footer(): void {
   const f = document.querySelector('.footer');
@@ -310,6 +327,7 @@ export function enhance(root: HTMLElement, site: SiteData): void {
   tagCloud(root);
   notFound(root);
   aboutShelf(root, site);
+  projectLab(root);
   defineNear(root);
 }
 

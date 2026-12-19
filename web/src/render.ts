@@ -1767,7 +1767,7 @@ export function footer(site: SiteData): string {
       <p class="footer__copy">© ${first === String(year) ? year : `${first} – ${year}`} ${e(site.settings.siteTitle)} · 动效：<a href="https://github.com/HarrisonCN/Motionary" target="_blank" rel="noopener noreferrer">Motionary</a> · <a href="${url('/admin/')}" rel="nofollow">后台</a></p>
     </div>
     <nav class="footer__cols" aria-label="页脚导航">
-      ${col('内容', [['最新文章', '/archives/'], ['热门标签', '/tags/'], ['专题合集', '/categories/'], ['作品集', '/works/'], ['搜索', '/search/']])}
+      ${col('内容', [['最新文章', '/archives/'], ['热门标签', '/tags/'], ['专题合集', '/categories/'], ['项目演示', '/opensource/#lab'], ['搜索', '/search/']])}
       ${col('关于', [['关于我', '/about/'], ['此刻', '/now/'], ['时间线', '/timeline/'], ['留言与便签', '/guestbook/'], ['友链', '/links/']])}
       ${col('更多', [['RSS 订阅', '/subscribe/'], ['开源项目', '/opensource/'], ['更新日志', '/changelog/'], ['数据', '/stats/'], ['运行状态', '/status/'], ['隐私说明', '/privacy/']])}
     </nav>
@@ -2058,17 +2058,18 @@ function sideCard(cls: string, body: string, label: string): string {
 /** 订阅：邮箱 → 「成为好朋友」（邮箱验证码）；也给出 RSS / JSON Feed。纯静态，没有假的后端。 */
 /** L17 首页的发现入口：静态链接（不加载社交代码），不需要关注任何人就能逛到话题、作品、创作者和摄影活动。 */
 export function discoverCard(): string {
-  const topics: [string, string][] = [['photography', '摄影'], ['coding', '编程'], ['hardware', '硬件'], ['modeling', '建模'], ['design', '设计'], ['daily', '日常']];
+  // 开发者定位（2026-12）：话题按编程、设计、建模排在前面；摄影话题和摄影活动不再放在首页入口
+  const topics: [string, string][] = [['coding', '编程'], ['design', '设计'], ['modeling', '建模'], ['hardware', '硬件'], ['daily', '日常']];
   return sideCard(
     'disc-card',
-    `${secHead('sparkles', '社区发现', '', url('/discover/'))}<p class="muted small">不用先关注谁：从话题、精选创作者和摄影活动开始逛。</p><nav class="pills" aria-label="社区话题">${topics.map(([s, n]) => `<a class="pill" href="${url(`/t/${s}/`)}">${n}</a>`).join('')}<a class="pill" href="${url('/events/')}">${icon('camera')}摄影活动</a></nav>`,
+    `${secHead('sparkles', '社区发现', '', url('/discover/'))}<p class="muted small">不用先关注谁：从话题和精选创作者开始逛。</p><nav class="pills" aria-label="社区话题">${topics.map(([s, n]) => `<a class="pill" href="${url(`/t/${s}/`)}">${n}</a>`).join('')}</nav>`,
     '社区发现',
   );
 }
 export function subscribeCard(): string {
   return sideCard(
     'sub-card',
-    `<div class="sub-card__head"><span class="sub-card__ic">${icon('send')}</span><div><h2>订阅我的更新</h2><p>每周分享摄影、创作与生活思考。</p></div></div>
+    `<div class="sub-card__head"><span class="sub-card__ic">${icon('send')}</span><div><h2>订阅我的更新</h2><p>每周分享开发日志、动效和 3D 世界的进展。</p></div></div>
   <form class="sub-form js-sub-form" action="${url('/join/')}" method="get" novalidate>
     <label class="sub-form__field">${icon('mail')}<span class="visually-hidden">邮箱地址</span><input type="email" name="email" placeholder="输入你的邮箱地址" autocomplete="email" maxlength="120" required></label>
     <button class="btn btn--primary btn--block" type="submit">${icon('send')}<span>立即订阅</span></button>
@@ -2655,7 +2656,7 @@ export function aboutPage(site: SiteData, members: PublicMember[] = []): Page {
     top: pageHead('关于我', p.location ? `${icon('mapPin')}${e(p.location)}` : ''),
     main: `${bento(`${profileCard(site, 'third', 2)}${tile('twothird', `${kicker('user', '简介')}<div class="prose">${md(p.bioMd || '这个人很懒，还没有写简介。')}</div>`, { cls: 'about about-bio', rows: 2 })}`)}
 <usa-scroll-scene class="scene" start="top 85%" end="bottom 40%" scrub="120" stagger="120">
-  ${bento(`<div class="tile tile--third scene__item" data-scrub="y: 60 -> 0; opacity: 0 -> 1">${icon('camera')}<b>${site.posts.filter((x) => x.category === '摄影').length}</b><span>篇摄影笔记</span></div>
+  ${bento(`<div class="tile tile--third scene__item" data-scrub="y: 60 -> 0; opacity: 0 -> 1">${icon('book')}<b>${site.total}</b><span>篇文章</span></div>
     <div class="tile tile--third scene__item" data-scrub="y: 60 -> 0; opacity: 0 -> 1">${icon('tag')}<b>${site.tags.length}</b><span>个标签</span></div>
     <div class="tile tile--third scene__item" data-scrub="y: 60 -> 0; opacity: 0 -> 1">${icon('users')}<b>${members.length}</b><span>位好朋友</span></div>`)}
 </usa-scroll-scene>
@@ -3147,8 +3148,8 @@ export function socialPage(site: SiteData, route: Extract<Route, { name: SocialR
     me: ['我的', '个人主页、收藏与设置'],
     feed: ['社区动态', '好朋友们的照片、影集、短动态和长文'],
     compose: ['发布', '分享照片、影集、短动态或长文'],
-    discover: ['发现社区', '不用先关注谁：从话题、精选创作者和摄影活动开始逛'],
-    topics: ['话题', '摄影、编程、硬件、建模、设计和日常'],
+    discover: ['发现社区', '不用先关注谁：从话题、精选创作者和活动开始逛'],
+    topics: ['话题', '编程、设计、建模、硬件和日常'],
     events: ['摄影活动', '每日一图、每周主题与作品征集'],
     projects: ['创作者项目', '好朋友们正在做的项目：开发日志、版本和关联作品'],
     features: ['摄影专题', '用一组照片和文字讲一个完整的故事'],

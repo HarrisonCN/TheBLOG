@@ -130,7 +130,7 @@ function shelfTile(shelf: ShelfItem[]): string {
 /** 首页第二组瓷砖（只在第 1 页）。 */
 export function homeSections(site: SiteData, x: Extra): string {
   const tiles = [nowTile(x.now ?? []), worksTile(x.works ?? []), heatTile(site, x.changelog ?? []), reposTile(x.repos ?? []), changelogTile(x.changelog ?? []), shelfTile(x.shelf ?? []), exploreTile()].join('');
-  return `<h2 class="section-h reveal">${icon('clock')}此刻与作品</h2>${bento(tiles, 'bento--home2')}`;
+  return `<h2 class="section-h reveal">${icon('clock')}此刻与项目</h2>${bento(tiles, 'bento--home2')}`;
 }
 
 // ================================================================ 此刻
@@ -351,11 +351,36 @@ export function opensourcePage(site: SiteData, repos: Repo[], changelog: Changel
     description: '我写的开源库和正在做的 App',
     top: pageHead('开源项目', `${repos.length} 个项目 · ${pub.length} 个公开仓库`),
     main: repos.length
-      ? `${bento(
+      ? `${labBand()}${bento(
           `${tile('quarter', `${kicker('star', '星标')}<b class="big-n js-stars-total">${totalStars}</b><p class="muted small js-gh-note">构建时快照</p>`, { cls: 'os-stat' })}${tile('quarter', `${kicker('code', '语言')}<p class="os-langs">${langs.map(langDot).join('')}</p>`, { cls: 'os-stat' })}${tile('half', `${kicker('chart', '最近一年')}${heatmap(site, changelog, 26)}`, { cls: 'heat-tile' })}`,
         )}${bento(cards, 'bento--repos')}`
       : empty('还没有项目。'),
   });
+}
+
+/**
+ * 能玩的演示（2026-12）：开源项目页顶部的试玩区（#lab）。
+ * - Motionary：几颗可以直接点、拖的组件；
+ * - Sigilrail：用 agent-run 演一遍一次工具调用穿过网关的步骤（演示动画，不连真网关）；
+ * - 3D 小场景：手写的小渲染器（lab3d.ts），浏览器端快进入视口时才加载，拖动或方向键旋转。
+ * 组件和 3D 都由 mo18.ts 在空闲时按需加载；动效关掉时只显示一句说明。
+ */
+export function labBand(): string {
+  const gw = '客户端连到网关:2:connecting|校验令牌和权限:2:unlocking|按策略选上游:2:searching|转发前再授权一次:2:reading|转发并记审计:2:sending';
+  return `<section class="bento lab-wrap" id="lab" aria-labelledby="lab-h">${tile(
+    'full',
+    `<header class="lab__head">${kicker('sparkles', '能玩的演示')}<h2 class="lab__h" id="lab-h">别光看截图，点一下试试</h2><p class="muted">下面三块都是活的：Motionary 的组件、Sigilrail 网关处理一次调用的过程，和一个可以拖着转的 3D 小场景。</p></header>
+<p class="lab__still muted small">你关掉了动效，演示先不播放。打开动效（或关掉系统的「减少动态效果」）就能看到。</p>
+<div class="lab__grid lab__live">
+  <figure class="lab__card lab__card--mo"><div class="lab__toys"><mo-jelly-switch label="开关" checked></mo-jelly-switch><mo-drop-control value="3" max="8" label="一滴一滴" unit="滴"></mo-drop-control><mo-peel-button label="撕开贴膜" done-label="好了"></mo-peel-button><mo-line-loop name="typing" label="写作中" size="88"></mo-line-loop></div>
+    <figcaption><b>Motionary 18</b><span>零依赖的动画组件库。开关、水滴、撕膜和线条循环都能直接点、拖，按下去会先微微下沉再弹起。</span><a href="https://github.com/HarrisonCN/Motionary" target="_blank" rel="noopener noreferrer">仓库 ${icon('arrowRight')}</a></figcaption></figure>
+  <figure class="lab__card lab__card--gw"><mo-agent-run class="lab__run" prompt="Agent 调用 search_docs" stages="${gw}" autoplay loop done-label="已转发"></mo-agent-run>
+    <figcaption><b>Sigilrail</b><span>开源的 AI Agent 网关：一个需要认证的入口，按策略检查每次调用，转发前对最终目标再授权一次。这里是演示动画，没有连真的网关。</span><a href="https://github.com/HarrisonCN/sigilrail" target="_blank" rel="noopener noreferrer">仓库 ${icon('arrowRight')}</a></figcaption></figure>
+  <figure class="lab__card lab__card--3d"><div class="lab__stage js-lab3d" role="img" aria-label="3D 小场景：一座浮在云里的小山，山顶有一座两层飞檐的亭子，旁边几块小浮岛慢慢绕着转"><p class="lab__wait muted small">3D 小场景加载中…</p></div>
+    <figcaption><b>3D 小场景 · 浮空仙山</b><span>我在虚幻引擎里做仙侠游戏、在 VRChat 搭场景，这是给博客做的一个小样：拖动或用方向键旋转。手写的几百行渲染器，不是游戏实机画面。</span></figcaption></figure>
+</div>`,
+    { cls: 'lab' },
+  )}</section>`;
 }
 
 // ================================================================ 数据

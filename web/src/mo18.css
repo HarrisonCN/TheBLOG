@@ -71,3 +71,29 @@
 .mo18-shelf mo-line-loop { --usa-line-loop-accent: var(--accent); --usa-line-loop-ink: var(--heading); --usa-line-loop-glass: var(--accent-soft); }
 .mo18-shelf mo-moment-tile { --usa-moment-accent: var(--accent); }
 .mo18-shelf__grid figure:first-child { grid-column: span 2; }
+
+/* 开源项目页的试玩区（#lab） */
+.lab-wrap { scroll-margin-top: 80px; }
+.lab { display: grid; gap: 1.1rem; }
+.lab__head { display: grid; gap: 0.35rem; }
+.lab__h { margin: 0; font-size: clamp(1.3rem, 1rem + 1.2vw, 1.8rem); line-height: 1.15; color: var(--heading); }
+.lab__head p { margin: 0; max-width: 62ch; }
+.lab__still { display: none; margin: 0; }
+:root[data-motion="off"] .lab__live { display: none; }
+:root[data-motion="off"] .lab__still { display: block; }
+.lab__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
+.lab__card { margin: 0; display: grid; grid-template-rows: 1fr auto; gap: 0.9rem; min-width: 0; padding: 1rem; border-radius: 18px; background: color-mix(in srgb, var(--accent) 4%, var(--tile)); border: 1px solid var(--hairline); }
+.lab__card figcaption { display: grid; gap: 0.3rem; font-size: 0.86rem; color: var(--muted); }
+.lab__card figcaption b { color: var(--heading); font-size: 0.98rem; }
+.lab__card figcaption a { justify-self: start; display: inline-flex; align-items: center; gap: 0.3rem; color: var(--accent); }
+.lab__card figcaption a svg { width: 14px; height: 14px; }
+.lab__toys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; align-items: center; justify-items: center; min-height: 240px; }
+.lab__toys mo-jelly-switch { --js-on: linear-gradient(135deg, #7cc4ff, #2563eb); }
+.lab__toys mo-drop-control { --dc-water: #3b82f6; }
+.lab__toys mo-line-loop { --usa-line-loop-accent: var(--accent); --usa-line-loop-ink: var(--heading); --usa-line-loop-glass: var(--accent-soft); }
+.lab__run { display: block; width: 100%; min-height: 240px; --usa-agent-run-accent: #2563eb; }
+.lab__stage { position: relative; min-height: 280px; border-radius: 14px; overflow: hidden; display: grid; place-items: center; touch-action: pan-y; }
+.lab__stage canvas { display: block; position: absolute; inset: 0; cursor: grab; touch-action: pan-y; border-radius: 14px; }
+.lab__stage canvas:active { cursor: grabbing; }
+.lab__stage canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.lab__wait { margin: 0; }
