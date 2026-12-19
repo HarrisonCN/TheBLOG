@@ -7,6 +7,7 @@ import { escapeHtml as e } from './markdown';
 import { icon } from './icons';
 import { bento, pageHead, shell, tile, url, type Page, type Route } from './render';
 import type { SiteData } from './types';
+import { memberSectionByPath } from '@blog/core/content-sections';
 
 export interface CkCard {
   slug: string;
@@ -18,6 +19,21 @@ export interface CkCard {
   lead?: string;
   tail?: string;
 }
+/**
+ * 收会员投稿的栏目在列表页下方多一块「会员投稿」：投稿按钮（没 JS 也能点，进 /compose/?section=…，没登录时那里会请你先登录），
+ * 已公开的投稿由 section-ugc-client 按需加载（只列审核通过、公开的作品；审核与封禁规则都在服务端）。
+ */
+export function memberSubmitTile(base: string): string {
+  const s = memberSectionByPath(base);
+  if (!s) return '';
+  const h = `sec-ugc-h-${s.key}`;
+  return tile(
+    'full',
+    `<div class="sec-ugc__head"><div><h2 class="sec-ugc__title" id="${h}">${icon('users')}会员投稿</h2><p class="muted small">好朋友都可以把自己的内容投到「${e(s.label)}」：新成员的前几条会先经过站长审核，通过后出现在这里。</p></div><a class="btn btn--primary sec-ugc__go" href="${url(`/compose/?section=${s.key}`)}" data-sec-ugc-go>${icon('plus')}投稿到「${e(s.label)}」</a></div><div class="sec-ugc__list" data-sec-ugc="${e(s.key)}" aria-live="polite"></div>`,
+    { cls: 'ia-tile sec-ugc', attrs: `aria-labelledby="${h}"` },
+  );
+}
+
 export const ficNote = (text: string, ic = 'users') => `<p class="ck-note small" role="note">${icon(ic)}<span>${e(text)}</span></p>`;
 export const chips = (tags: string[], cls = 'ck-chip') => (tags.length ? `<span class="ck-chips">${tags.map((t) => `<span class="${cls}">${e(t)}</span>`).join('')}</span>` : '');
 
@@ -38,7 +54,7 @@ export function ckList(
     title: o.label,
     description: o.desc,
     top: pageHead(o.label, e(o.desc)),
-    main: bento(tile('full', `<div class="ck ${o.cls}"${o.attrs ? ` ${o.attrs}` : ''}>${o.top ?? ''}${cards}${o.bottom ?? ''}</div>`, { cls: 'ia-tile ck-tile' })),
+    main: bento(tile('full', `<div class="ck ${o.cls}"${o.attrs ? ` ${o.attrs}` : ''}>${o.top ?? ''}${cards}${o.bottom ?? ''}</div>`, { cls: 'ia-tile ck-tile' }) + memberSubmitTile(o.base)),
     kind: `page--ia page--ck page--${o.cls}`,
   });
 }

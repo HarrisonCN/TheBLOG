@@ -29,6 +29,7 @@ import {
   type WorkType,
   type WorkVisibility,
 } from '@blog/core/ugc-core';
+import { memberSection, type WorkSectionRef } from '@blog/core/content-sections';
 
 type Notify = (msg: string, type?: 'success' | 'error' | 'info' | 'warning') => Promise<void> | void;
 export interface UgcCtx { notify: Notify; navigate?: (href: string) => void }
@@ -54,6 +55,8 @@ export interface Work {
   editedAt: string | null;
   createdAt: string;
   topics?: { slug: string; name: string }[];
+  /** 投到的社区栏目 */
+  section?: WorkSectionRef | null;
   counts: { comments: number; bookmarks: number; reactions: Partial<Record<WorkReaction, number>> };
   mine: { reactions: WorkReaction[]; bookmarked: boolean; canEdit: boolean; role?: 'owner' | 'editor' | 'contributor' | null; status?: string | null; can?: Record<'edit' | 'visibility' | 'delete' | 'publish' | 'members' | 'restore', boolean> };
   /** L18 共同作者（已加入 / 曾参与；所有者还能看到邀请中） */
@@ -69,7 +72,7 @@ const auth = (): Record<string, string> => {
 const JH = { 'content-type': 'application/json' };
 const send = <T>(path: string, method: string, body?: unknown) => request<T>(path, { method, headers: { ...(body === undefined ? {} : JH), ...auth() }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
 export const ugc = {
-  feed: (tab: string, type: string, cursor?: string | null, topic = '') => request<{ works: Work[]; nextCursor: string | null }>(`/api/social/works?tab=${tab}${type ? `&type=${type}` : ''}${topic ? `&topic=${encodeURIComponent(topic)}` : ''}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`, { headers: auth() }),
+  feed: (tab: string, type: string, cursor?: string | null, topic = '', section = '') => request<{ works: Work[]; nextCursor: string | null }>(`/api/social/works?tab=${tab}${type ? `&type=${type}` : ''}${topic ? `&topic=${encodeURIComponent(topic)}` : ''}${section ? `&section=${encodeURIComponent(section)}` : ''}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`, { headers: auth() }),
   topics: () => request<{ topics: { slug: string; name: string }[] }>('/api/social/topics', { headers: auth() }),
   helpful: (cid: number, on: boolean) => send<{ helpful: boolean }>(`/api/social/works/comments/${cid}/helpful`, on ? 'POST' : 'DELETE'),
   mine: (status: string, cursor?: string | null) => request<{ works: Work[]; counts: Record<string, number>; nextCursor: string | null }>(`/api/social/me/works?status=${status}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`, { headers: auth() }),
@@ -163,7 +166,11 @@ function stateBanner(w: Work): string {
   return '';
 }
 /** 话题标签（链接到 /t/slug/） */
-export const topicChips = (w: Work) => (w.topics?.length ? `<span class="ugc-topics">${w.topics.map((t) => `<a class="soc-chip soc-chip--topic" href="${url(`/t/${t.slug}/`)}">#${e(t.name)}</a>`).join('')}</span>` : '');
+export const topicChips = (w: Work) => {
+  const sec = w.section ? `<a class="soc-chip soc-chip--section" href="${url(w.section.path)}">${icon('grid')}${e(w.section.label)}</a>` : '';
+  const tops = (w.topics ?? []).map((t) => `<a class="soc-chip soc-chip--topic" href="${url(`/t/${t.slug}/`)}">#${e(t.name)}</a>`).join('');
+  return sec || tops ? `<span class="ugc-topics">${sec}${tops}</span>` : '';
+};
 export function card(w: Work): string {
   const media = w.media.slice(0, 4);
   const more = w.media.length - media.length;
@@ -500,7 +507,7 @@ export function confirmMediaRemoval(items: { url: string; alt: string; uploadedB
 }
 
 // ---------------------------------------------------------------- 发布器
-interface Draft { type: WorkType; title: string; body: string; caption: string; notes: string; params: WorkParams; media: Media[]; visibility: WorkVisibility; topics: string[] }
+interface Draft { type: WorkType; title: string; body: string; caption: string; notes: string; params: WorkParams; media: Media[]; visibility: WorkVisibility; topics: string[]; section: string | null }
 async function renderCompose(box: HTMLElement, ctx: UgcCtx): Promise<void> {
   if (!currentMember()) return void (box.innerHTML = gate('发布作品'));
   const editId = Number(new URLSearchParams(location.search).get('edit')) || 0;
@@ -510,8 +517,18 @@ async function renderCompose(box: HTMLElement, ctx: UgcCtx): Promise<void> {
     if (!editing.mine.canEdit) throw new ApiError(403, '只能编辑自己的内容');
   }
   const d: Draft = editing
-    ? { type: editing.type, title: editing.title, body: editing.body, caption: editing.caption, notes: editing.notes, params: { ...editing.params }, media: editing.media.map((m) => ({ ...m })), visibility: editing.visibility, topics: (editing.topics ?? []).map((t) => t.slug) }
-    : { type: 'photo', title: '', body: '', caption: '', notes: '', params: {}, media: [], visibility: 'public', topics: [] };
+    ? { type: editing.type, title: editing.title, body: editing.body, caption: editing.caption, notes: editing.notes, params: { ...editing.params }, media: editing.media.map((m) => ({ ...m })), visibility: editing.visibility, topics: (editing.topics ?? []).map((t) => t.slug), section: editing.section?.key ?? null }
+    : { type: 'photo', title: '', body: '', caption: '', notes: '', params: {}, media: [], visibility: 'public', topics: [], section: null };
+  // 从栏目页的「投稿到这个栏目」进来：?section=qa 预选栏目，默认写一篇长文（照片栏目已收起，社区栏目多是文字）
+  const preSection = memberSection(new URLSearchParams(location.search).get('section'));
+  if (!editing && preSection) {
+    d.section = preSection.key;
+    d.type = 'article';
+  }
+  // 只有所有者能改投到的栏目（和可见范围一样）
+  const sectionLocked = !!editing && !!editing.mine.can && !editing.mine.can.visibility;
+  // 表单里可以取消勾选；取消后重绘（换类型）也要留着这个选项
+  const offeredSection = memberSection(d.section);
   // L17 话题（关联表，不是自由标签）：最多 3 个；?topic= 预选
   const allTopics = await ugc.topics().then((r) => r.topics).catch(() => [] as { slug: string; name: string }[]);
   // L20：采用过 AI 建议的内容发布前需要确认（服务端同样校验）
@@ -546,8 +563,13 @@ async function renderCompose(box: HTMLElement, ctx: UgcCtx): Promise<void> {
     const paramsHtml = r.params
       ? `<fieldset class="ugc-paramsbox"><legend>拍摄参数 <span class="muted small">（可选，选择 JPEG 时会自动读取）</span></legend><div class="ugc-pgrid">${PARAM_KEYS.map((k) => `<div class="field"><label class="field__label" for="ugc-p-${k}">${PARAM_LABEL[k]}</label><input id="ugc-p-${k}" class="js-param" data-k="${k}" value="${e(d.params[k] ?? '')}" maxlength="60"></div>`).join('')}</div></fieldset>`
       : '';
+    const sectionField = () => {
+      const cur = offeredSection;
+      if (!cur) return '';
+      return `<fieldset class="ugc-sectionpick"><legend>投稿到栏目</legend><label class="soc-check"><input type="checkbox" class="js-section" value="${e(cur.key)}"${d.section === cur.key ? ' checked' : ''}${sectionLocked ? ' disabled' : ''}><span>发到「${e(cur.label)}」栏目：公开后出现在这个栏目页面的「会员投稿」里</span></label><p class="muted small">新成员的前几条内容会先经过站长审核，通过后才会公开。</p><p class="field__err js-err" data-for="section" hidden></p></fieldset>`;
+    };
     box.innerHTML = `<form class="ugc-compose tile tile--full js-compose" novalidate aria-labelledby="ugc-compose-h">
-  <h2 class="soc-h" id="ugc-compose-h">${icon(editing ? 'edit' : 'plus')}${editing ? '编辑' : '发布新内容'}</h2>
+  <h2 class="soc-h" id="ugc-compose-h">${icon(editing ? 'edit' : 'plus')}${editing ? '编辑' : preSection ? `投稿到「${e(preSection.label)}」` : '发布新内容'}</h2>
   ${editing ? stateBanner(editing) : ''}
   <fieldset class="ugc-types-pick"${editing ? ' disabled' : ''}><legend>类型${editing ? '<span class="muted small">（发布后不能更改）</span>' : ''}</legend><div class="soc-filters">${WORK_TYPES.map((t) => `<label class="ugc-type${d.type === t ? ' is-on' : ''}"><input type="radio" name="type" value="${t}"${d.type === t ? ' checked' : ''}>${WORK_TYPE_LABEL[t]}</label>`).join('')}</div></fieldset>
   ${field('title', d.type === 'article' ? '标题' : d.type === 'album' ? '影集名' : '标题', r.title[1], r.title[0])}
@@ -557,6 +579,7 @@ async function renderCompose(box: HTMLElement, ctx: UgcCtx): Promise<void> {
   ${paramsHtml}
   ${field('notes', '拍摄手记', r.notes, 0, 4, '这张照片背后的故事：怎么拍的、当时的天气和心情。')}
   ${allTopics.length ? `<fieldset class="ugc-topicpick"><legend>话题 <span class="muted small">（可选，最多 3 个；会出现在话题页，订阅了话题的人能看到）</span></legend><div class="soc-filters">${allTopics.map((t) => `<label class="ugc-type${d.topics.includes(t.slug) ? ' is-on' : ''}"><input type="checkbox" class="js-topic" value="${e(t.slug)}"${d.topics.includes(t.slug) ? ' checked' : ''}>#${e(t.name)}</label>`).join('')}</div><p class="field__err js-err" data-for="topics" hidden></p></fieldset>` : ''}
+  ${sectionField()}
   <div class="field"><label class="field__label" for="ugc-vis">谁可以看${editing && editing.mine.can && !editing.mine.can.visibility ? '<span class="muted small">（只有作品所有者可以修改）</span>' : ''}</label><select id="ugc-vis" name="visibility"${editing && editing.mine.can && !editing.mine.can.visibility ? ' disabled' : ''}>${(['public', 'followers', 'private'] as const).map((v) => `<option value="${v}"${d.visibility === v ? ' selected' : ''}>${VISIBILITY_LABEL[v]}</option>`).join('')}</select></div>
   <div class="js-ai-slot" hidden></div>
   <div class="field ugc-aiconfirm js-aiconfirm"${aiUsed ? '' : ' hidden'}><label class="soc-check"><input type="checkbox" name="aiConfirmed" id="ugc-aiconfirm"><span>我已检查并按需修改了 AI 建议生成的内容（发布后作品会标注「含 AI 辅助内容」）</span></label><p class="field__err js-err" data-for="aiConfirmed" hidden></p></div>
@@ -573,6 +596,8 @@ async function renderCompose(box: HTMLElement, ctx: UgcCtx): Promise<void> {
     }
     d.visibility = (f.elements.namedItem('visibility') as HTMLSelectElement).value as WorkVisibility;
     d.topics = [...f.querySelectorAll<HTMLInputElement>('.js-topic:checked')].map((x) => x.value);
+    const secBox = f.querySelector<HTMLInputElement>('.js-section');
+    if (secBox && !secBox.disabled) d.section = secBox.checked ? secBox.value : null;
     f.querySelectorAll<HTMLInputElement>('.js-alt').forEach((a) => (d.media[Number(a.dataset.i)]!.alt = a.value));
     if (TYPE_RULES[d.type].params) {
       const p: WorkParams = {};
@@ -685,7 +710,7 @@ async function renderCompose(box: HTMLElement, ctx: UgcCtx): Promise<void> {
     try {
       let res: { work: Work; status: string };
       if (editing) {
-        const body = { ...c.value, topics: d.topics, ...(editing.status === 'draft' ? (aiUsed ? { aiAssisted: true } : {}) : ai) };
+        const body = { ...c.value, topics: d.topics, ...(sectionLocked ? {} : { section: d.section }), ...(editing.status === 'draft' ? (aiUsed ? { aiAssisted: true } : {}) : ai) };
         try {
           res = await ugc.update(editing.id, body);
         } catch (x) {
@@ -696,7 +721,7 @@ async function renderCompose(box: HTMLElement, ctx: UgcCtx): Promise<void> {
           res = await ugc.update(editing.id, { ...body, confirmMediaRemoval: true });
         }
         if (editing.status === 'draft' && !asDraft) res = await ugc.publish(editing.id, aiUsed ? { aiConfirmed } : {});
-      } else res = await ugc.create({ ...c.value, topics: d.topics, draft: asDraft, ...ai });
+      } else res = await ugc.create({ ...c.value, topics: d.topics, ...(d.section ? { section: d.section } : {}), draft: asDraft, ...ai });
       void ctx.notify(res.status === 'draft' ? '草稿已保存，只有你能看到' : res.status === 'pending' ? '已提交，等待站长审核后公开' : editing ? '修改已保存' : '发布成功', 'success');
       ctx.navigate?.(workPath(res.work.id));
     } catch (x) {

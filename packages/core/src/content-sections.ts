@@ -101,3 +101,34 @@ export const contentPath = (key: ContentSectionKey, slug: string): string => `${
 
 /** 地址（slug）在 URL 里的合法字符；各栏目更严的长度 / 格式规则由各自的校验函数负责。 */
 export const ADMIN_SLUG_RE = /^[a-z0-9-]{1,60}$/;
+
+// ------------------------------------------------------------ 会员投稿到栏目（1.110 之后）
+/**
+ * 栏目里原本只有站长写的条目；会员的投稿是全站的「作品」（/compose/）。
+ * 现在会员可以把一条作品投到某个社区栏目：作品带上 section，栏目页下方出现「会员投稿」，
+ * 审核、信誉、封禁、可见范围全部沿用作品原来的规则（ugc.ts），没有新的发布通道。
+ * 站长专属的栏目（守则、新人引导、年度回顾、周刊、社区导航、成员主页）和摄影栏目（没有字段表）不收投稿。
+ */
+const STAFF_ONLY_SECTIONS: ReadonlySet<string> = new Set(['profiles', 'weekly', 'guidelines', 'explore', 'welcome', 'year']);
+export const MEMBER_SECTIONS = CONTENT_SECTIONS.filter((s) => s.schema && !STAFF_ONLY_SECTIONS.has(s.key));
+export type MemberSection = (typeof MEMBER_SECTIONS)[number];
+export const memberSection = (key: unknown): MemberSection | undefined => (typeof key === 'string' ? MEMBER_SECTIONS.find((s) => s.key === key) : undefined);
+/** 公开路径（/qa/）→ 收投稿的栏目 */
+export const memberSectionByPath = (path: string): MemberSection | undefined => MEMBER_SECTIONS.find((s) => s.path === path);
+/** 作品里给读者看的栏目信息 */
+export interface WorkSectionRef { key: string; label: string; path: string }
+export const sectionRef = (key: string | null | undefined): WorkSectionRef | null => {
+  const s = memberSection(key);
+  return s ? { key: s.key, label: s.label, path: s.path } : null;
+};
+/**
+ * 请求体里的 section：没给 → undefined（编辑时保持原样）；null / '' → 不投到任何栏目；
+ * 其它值必须是收投稿的栏目 key，否则报错（不接受站长专属栏目，也不接受随便的字符串）。
+ */
+export function checkWorkSection(raw: unknown): { ok: true; value: string | null | undefined } | { ok: false; path: 'section'; error: string } {
+  if (raw === undefined) return { ok: true, value: undefined };
+  if (raw === null || raw === '') return { ok: true, value: null };
+  const s = memberSection(raw);
+  if (!s) return { ok: false, path: 'section', error: '这个栏目不接受会员投稿' };
+  return { ok: true, value: s.key };
+}
