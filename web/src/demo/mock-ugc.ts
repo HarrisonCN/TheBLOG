@@ -37,6 +37,7 @@ import { SocialError, type MockSocial } from './mock-social';
 import type { Member } from './community-types';
 import { PHOTO_CREDITS } from './seed';
 import { checkAiPublish } from '@blog/core/open-core';
+import { checkWorkSection, memberSection, sectionRef } from '@blog/core/content-sections';
 
 export interface DemoWork {
   id: number;
@@ -61,6 +62,8 @@ export interface DemoWork {
   updatedAt: string;
   /** L20：采用过 AI 建议 */
   aiAssisted?: boolean;
+  /** 投到的社区栏目 key */
+  section?: string | null;
 }
 export interface DemoWComment { id: number; postId: number; authorId: number; parentId: number | null; body: string; status: 'pending' | 'published'; modState: ModState; deletedAt: string | null; createdAt: string }
 export interface UgcState {
@@ -340,6 +343,7 @@ export class MockUgc {
       mine: { reactions: s.reactions.filter((r) => r.postId === w.id && r.memberId === viewerId).map((r) => r.kind), bookmarked: s.bookmarks.some((b) => b.postId === w.id && b.memberId === viewerId), canEdit: co.can.edit, role: co.role, can: co.can },
       coauthors: co.coauthors,
       aiAssisted: !!w.aiAssisted,
+      section: sectionRef(w.section),
     };
   }
   private pageOf<T extends { id: number }>(rows: T[], q: URLSearchParams, key: (r: T) => string, desc = true) {
@@ -369,6 +373,8 @@ export class MockUgc {
     const { tab, type } = fq.value;
     const topic = q.get('topic');
     if (topic !== null && !/^[a-z0-9](?:[a-z0-9-]{0,30}[a-z0-9])?$/.test(topic)) throw bad('topic', 'topic 无效');
+    const section = q.get('section');
+    if (section !== null && !memberSection(section)) throw bad('section', 'section 无效');
     const viewer = tab === 'following' ? this.h.memberFrom(headers) : this.h.optionalMember(headers);
     const vid = viewer?.id ?? null;
     const hidden = this.hiddenFor(vid);
@@ -379,7 +385,7 @@ export class MockUgc {
     const inTopic = topic ? (this.h.disc?.()?.topicPostIds(topic) ?? new Set<number>()) : null;
     const rows = this.h
       .state()
-      .works.filter((w) => this.visible(w) && !hidden.has(w.authorId) && (!type || w.type === type) && (!inTopic || inTopic.has(w.id)) && (this.h.studio?.()?.exifMatch(w, q) ?? true))
+      .works.filter((w) => this.visible(w) && !hidden.has(w.authorId) && (!type || w.type === type) && (!inTopic || inTopic.has(w.id)) && (!section || w.section === section) && (this.h.studio?.()?.exifMatch(w, q) ?? true))
       .filter((w) =>
         tab === 'following'
           ? (w.authorId === vid && w.visibility !== 'private') || (following.has(w.authorId) && w.visibility !== 'private') || (w.visibility === 'public' && subscribed.has(w.id))
@@ -464,6 +470,8 @@ export class MockUgc {
     if (!c.ok) throw bad(c.path, c.error);
     const v = c.value;
     const topicIds = this.h.disc?.()?.resolveTopics(input);
+    const sec = checkWorkSection((input as { section?: unknown } | null)?.section);
+    if (!sec.ok) throw bad(sec.path, sec.error);
     const { fp } = this.spam(me, v);
     const draft = (input as { draft?: unknown }).draft === true;
     const ai = checkAiPublish(input, !draft);
@@ -473,7 +481,7 @@ export class MockUgc {
     const t = this.iso();
     let w!: DemoWork;
     this.h.commit((s) => {
-      w = { id: this.next(s), authorId: me.id, ...v, status, modState: 'ok', modReason: '', fingerprint: fp, publishedAt: status === 'published' ? t : null, editedAt: null, deletedAt: null, createdAt: t, updatedAt: t, ...(ai.value ? { aiAssisted: true } : {}) };
+      w = { id: this.next(s), authorId: me.id, ...v, status, modState: 'ok', modReason: '', fingerprint: fp, publishedAt: status === 'published' ? t : null, editedAt: null, deletedAt: null, createdAt: t, updatedAt: t, ...(ai.value ? { aiAssisted: true } : {}), ...(sec.value ? { section: sec.value } : {}) };
       s.works.push(w);
       if (status === 'published') this.bump(s, me.id, 1, 1);
       if (status === 'pending') this.log(s, { actor: 'system', action: 'auto_pending', targetKind: 'work', targetId: w.id, memberId: me.id, reason: `新会员前 ${rules.reviewFirstN} 条内容先审核` });
@@ -515,12 +523,14 @@ export class MockUgc {
     const uploaders = st ? st.guardMedia(w, me.id, v.media, (input as { confirmMediaRemoval?: unknown }).confirmMediaRemoval === true) : v.media.map(() => null);
     st?.ensureBase(w);
     const topicIds = this.h.disc?.()?.resolveTopics(input);
+    const sec = checkWorkSection((input as { section?: unknown } | null)?.section);
+    if (!sec.ok) throw bad(sec.path, sec.error);
     const { fp } = this.spam(me, v, w.id);
     const status: WorkStatus = w.status === 'published' && needsReview(this.standing(me.id), this.h.state().rules) ? 'pending' : w.status;
     const t = this.iso();
     this.h.commit((s) => {
       const x = s.works.find((y) => y.id === w.id)!;
-      Object.assign(x, v, { media: v.media.map((m, i) => ({ ...m, uploadedBy: uploaders[i] ?? null })), status, fingerprint: fp, editedAt: w.status === 'published' ? t : null, updatedAt: t }, ai.value ? { aiAssisted: true } : {});
+      Object.assign(x, v, { media: v.media.map((m, i) => ({ ...m, uploadedBy: uploaders[i] ?? null })), status, fingerprint: fp, editedAt: w.status === 'published' ? t : null, updatedAt: t }, ai.value ? { aiAssisted: true } : {}, sec.value !== undefined && role.role === 'owner' ? { section: sec.value } : {});
       if (status === 'pending' && w.status === 'published') this.log(s, { actor: 'system', action: 'auto_pending', targetKind: 'work', targetId: w.id, memberId: me.id, reason: '新会员修改已发布内容，重新审核' });
     });
     if (topicIds) this.h.disc?.()?.setTopics(w.id, topicIds);
@@ -724,7 +734,7 @@ export class MockUgc {
     return c ? { id, username: c.username, nickname: c.nickname } : null;
   }
   private workItem(w: DemoWork, reports: { id: number; reason: string; detail: string; createdAt: string }[]) {
-    return { kind: 'work' as const, id: w.id, author: this.authorRef(w.authorId), type: w.type, title: w.title, excerpt: excerptOf(w, 280), cover: w.media[0] ?? null, workId: w.id, status: w.status, modState: w.modState, deleted: !!w.deletedAt, reports, createdAt: w.createdAt };
+    return { kind: 'work' as const, id: w.id, author: this.authorRef(w.authorId), type: w.type, title: w.title, excerpt: excerptOf(w, 280), cover: w.media[0] ?? null, workId: w.id, status: w.status, modState: w.modState, deleted: !!w.deletedAt, reports, createdAt: w.createdAt, section: sectionRef(w.section) };
   }
   private commentItem(c: DemoWComment, reports: { id: number; reason: string; detail: string; createdAt: string }[]) {
     return { kind: 'comment' as const, id: c.id, author: this.authorRef(c.authorId), type: 'comment', title: '', excerpt: c.body.slice(0, 280), cover: null, workId: c.postId, status: c.status, modState: c.modState, deleted: !!c.deletedAt, reports, createdAt: c.createdAt };

@@ -1173,7 +1173,7 @@ async function renderComments(): Promise<void> {
 }
 
 // ============================================================ L16 社区审核（用户投稿 / 投稿评论 / 举报 / 封禁 / 审核日志 / 社区规则）
-interface UgcItem { kind: 'work' | 'comment' | 'user'; id: number; author: { id: number; username: string; nickname: string } | null; type: string; title: string; excerpt: string; cover: { url: string; alt: string } | null; workId: number | null; status: string; modState: string; deleted: boolean; reports: { id: number; reason: string; detail: string; createdAt: string }[]; createdAt: string }
+interface UgcItem { kind: 'work' | 'comment' | 'user'; id: number; author: { id: number; username: string; nickname: string } | null; type: string; title: string; excerpt: string; cover: { url: string; alt: string } | null; workId: number | null; status: string; modState: string; deleted: boolean; reports: { id: number; reason: string; detail: string; createdAt: string }[]; createdAt: string; section?: { key: string; label: string; path: string } | null }
 interface UgcLog { id: number; actor: string; action: string; targetKind: string; targetId: number; memberId: number | null; reportId: number | null; reason: string; createdAt: string }
 const UGC_TYPE: Record<string, string> = { short: '短动态', article: '长文', photo: '摄影作品', album: '影集', comment: '评论', user: '用户' };
 const UGC_REASON: Record<string, string> = { spam: '垃圾广告', abuse: '辱骂骚扰', nsfw: '不适宜内容', copyright: '侵犯版权', privacy: '泄露隐私', other: '其他' };
@@ -1202,7 +1202,7 @@ async function renderUgc(): Promise<void> {
   const link = (it: UgcItem) => (it.workId ? `<a class="muted small" href="${e(SITE_HOME)}w/${it.workId}/" target="_blank" rel="noopener">查看作品 #${it.workId}</a>` : '');
   const item = (it: UgcItem) => `<article class="adm-gb__item adm-ugc" data-kind="${it.kind}" data-id="${it.id}">
 <header><b>${e(it.author?.nickname ?? '已注销')}</b>${it.author ? `<span class="muted small">@${e(it.author.username)}</span>` : ''}<span class="chip">${e(UGC_TYPE[it.type] ?? it.type)}</span>${it.status === 'pending' ? '<span class="chip chip--pending">待审核</span>' : ''}${it.modState === 'hidden' ? '<span class="chip chip--hidden">已隐藏</span>' : ''}${it.deleted ? '<span class="chip">作者已删除</span>' : ''}${it.status === 'banned' ? '<span class="chip chip--alert">已封禁</span>' : ''}<span class="muted small">${e(fmtDate(it.createdAt))}</span>${link(it)}</header>
-${it.cover ? `<img class="adm-ugc__img" src="${e(rawUrl(it.cover.url))}" alt="${e(it.cover.alt)}" loading="lazy">` : ''}${it.title ? `<p><b>${e(it.title)}</b></p>` : ''}<p>${e(it.excerpt)}</p>
+${it.cover ? `<img class="adm-ugc__img" src="${e(rawUrl(it.cover.url))}" alt="${e(it.cover.alt)}" loading="lazy">` : ''}${it.section ? `<p class="muted small">投稿到栏目：${e(it.section.label)}</p>` : ''}${it.title ? `<p><b>${e(it.title)}</b></p>` : ''}<p>${e(it.excerpt)}</p>
 ${it.reports.length ? `<ul class="adm-ugc__reports" aria-label="举报">${it.reports.map((r) => `<li><span class="chip chip--alert">${e(UGC_REASON[r.reason] ?? r.reason)}</span>${r.detail ? ` ${e(r.detail)}` : ''} <span class="muted small">${e(fmtDate(r.createdAt))}</span></li>`).join('')}</ul>` : ''}
 <div class="adm-row">${
     it.kind === 'user'

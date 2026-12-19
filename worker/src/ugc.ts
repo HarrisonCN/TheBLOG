@@ -47,6 +47,7 @@ import {
   type WorkVisibility,
 } from '@blog/core/ugc-core';
 import { checkAiPublish } from '@blog/core/open-core';
+import { checkWorkSection, memberSection, sectionRef, type WorkSectionRef } from '@blog/core/content-sections';
 import { dispatchEvent } from './aistudio';
 
 const NO_STORE = { 'cache-control': 'no-store' };
@@ -76,6 +77,8 @@ export interface WorkRow {
   updated_at: string;
   /** L20：采用过 AI 建议（迁移 0017；旧库没有这一列时为 undefined） */
   ai_assisted?: number;
+  /** 投到的社区栏目 key（迁移 0090；没投到栏目 = NULL） */
+  section?: string | null;
 }
 interface MediaRow { post_id: number; position: number; url: string; alt: string; width: number; height: number }
 export interface WorkMedia { url: string; alt: string; width: number; height: number }
@@ -102,6 +105,8 @@ export interface Work {
   coauthors: Coauthor[];
   /** L20：作者采用过 AI 建议（作品页显示「含 AI 辅助内容」标签） */
   aiAssisted: boolean;
+  /** 投到的社区栏目（栏目页「会员投稿」里出现） */
+  section: WorkSectionRef | null;
   mine: { reactions: WorkReaction[]; bookmarked: boolean; canEdit: boolean; role: 'owner' | 'editor' | 'contributor' | null; can: Record<WorkRight, boolean> };
 }
 export interface PublicWork { kind: 'work'; id: number; type: WorkType; title: string; excerpt: string; cover: WorkMedia | null; visibility: WorkVisibility; createdAt: string }
@@ -217,6 +222,7 @@ export async function toWorks(env: Env, rows: WorkRow[], viewerId: number | null
       },
       coauthors: collab.get(r.id)!.coauthors,
       aiAssisted: r.ai_assisted === 1,
+      section: sectionRef(r.section),
     };
   });
 }
@@ -239,6 +245,9 @@ export async function feed(req: Request, env: Env, url: URL) {
   const { tab, type } = q.value;
   const topic = url.searchParams.get('topic');
   if (topic !== null && !TOPIC_SLUG_RE.test(topic)) throw bad('topic', 'topic 无效');
+  // 栏目页「会员投稿」：?section=qa 只看投到这个栏目的作品（同样只有公开 / 审核通过的才出现）
+  const section = url.searchParams.get('section');
+  if (section !== null && !memberSection(section)) throw bad('section', 'section 无效');
   const { limit, cursor } = pageArgs(url);
   const viewer = tab === 'following' ? await requireMember(req, env) : await optionalMember(req, env);
   const where = [VISIBLE_SQL];
@@ -264,6 +273,10 @@ export async function feed(req: Request, env: Env, url: URL) {
   if (topic) {
     where.push('p.id IN (SELECT pt.post_id FROM post_topics pt JOIN topics t ON t.id = pt.topic_id WHERE t.slug = ?)');
     args.push(topic);
+  }
+  if (section) {
+    where.push('p.section = ?');
+    args.push(section);
   }
   // L18 EXIF 筛选（device / camera / lens / focal / aperture / iso）
   const ex = feedExifFilter(url);
@@ -412,6 +425,8 @@ export async function createWork(req: Request, env: Env, input: unknown) {
   if (!c.ok) throw bad(c.path, c.error);
   const v = c.value;
   const topicIds = await resolveWorkTopics(env, input);
+  const sec = checkWorkSection((input as { section?: unknown } | null)?.section);
+  if (!sec.ok) throw bad(sec.path, sec.error);
   const rules = await getRules(env);
   const { fp, links } = await spamChecks(env, me, v, rules);
   const draft = (input as { draft?: unknown }).draft === true;
@@ -421,10 +436,10 @@ export async function createWork(req: Request, env: Env, input: unknown) {
   const status: WorkStatus = draft ? 'draft' : review ? 'pending' : 'published';
   const t = nowIso();
   const row = await env.DB.prepare(
-    `INSERT INTO user_posts (author_id, type, title, body, caption, notes, params, visibility, status, fingerprint, link_count, published_at, created_at, updated_at, ai_assisted)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *`,
+    `INSERT INTO user_posts (author_id, type, title, body, caption, notes, params, visibility, status, fingerprint, link_count, published_at, created_at, updated_at, ai_assisted, section)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *`,
   )
-    .bind(me.id, v.type, v.title, v.body, v.caption, v.notes, JSON.stringify(v.params), v.visibility, status, fp, links, status === 'published' ? t : null, t, t, ai.value ? 1 : 0)
+    .bind(me.id, v.type, v.title, v.body, v.caption, v.notes, JSON.stringify(v.params), v.visibility, status, fp, links, status === 'published' ? t : null, t, t, ai.value ? 1 : 0, sec.value ?? null)
     .first<WorkRow>();
   await env.DB.batch([...mediaStmts(env, row!.id, v), ...exifStmts(env, row!), ...(topicIds ? setWorkTopicsStmts(env, row!.id, topicIds) : []), ...(status === 'published' ? [bump(env, me.id, 1, 1)] : [])]);
   await recordRevision(env, row!.id, me.id);
@@ -466,6 +481,9 @@ export async function updateWork(req: Request, env: Env, id: number, input: unkn
   const uploaders = await guardMedia(env, w, me.id, v.media, (input as { confirmMediaRemoval?: unknown }).confirmMediaRemoval === true);
   await ensureBaseRevision(env, w);
   const topicIds = await resolveWorkTopics(env, input);
+  // 栏目和可见范围一样只属于所有者；没给 section = 不改
+  const sec = checkWorkSection((input as { section?: unknown } | null)?.section);
+  if (!sec.ok) throw bad(sec.path, sec.error);
   const rules = await getRules(env);
   const { fp, links } = await spamChecks(env, me, v, rules, w.id);
   // 未建立信誉的作者修改已发布内容 → 重新进入审核（防止先发正常内容再改成垃圾内容）
@@ -487,6 +505,7 @@ export async function updateWork(req: Request, env: Env, id: number, input: unkn
       w.id,
     ),
     ...(ai.value ? [env.DB.prepare('UPDATE user_posts SET ai_assisted = 1 WHERE id = ?').bind(w.id)] : []),
+    ...(sec.value !== undefined && role.role === 'owner' ? [env.DB.prepare('UPDATE user_posts SET section = ? WHERE id = ?').bind(sec.value, w.id)] : []),
     ...mediaStmts(env, w.id, v, uploaders),
     ...exifStmts(env, { id: w.id, type: w.type, params: JSON.stringify(v.params) }),
     ...(topicIds ? setWorkTopicsStmts(env, w.id, topicIds) : []),
@@ -702,6 +721,8 @@ interface QueueItem {
   deleted: boolean;
   reports: { id: number; reason: string; detail: string; createdAt: string }[];
   createdAt: string;
+  /** 投到的栏目（审核时能看出这条要出现在哪个栏目） */
+  section?: WorkSectionRef | null;
 }
 async function authorRef(env: Env, id: number) {
   const c = await card(env, id);
@@ -709,7 +730,7 @@ async function authorRef(env: Env, id: number) {
 }
 async function workItem(env: Env, w: WorkRow, reports: QueueItem['reports']): Promise<QueueItem> {
   const m = await env.DB.prepare('SELECT url, alt, width, height FROM user_post_media WHERE post_id = ? ORDER BY position LIMIT 1').bind(w.id).first<WorkMedia>();
-  return { kind: 'work', id: w.id, author: await authorRef(env, w.author_id), type: w.type, title: w.title, excerpt: excerptOf(w, 280), cover: m ?? null, workId: w.id, status: w.status, modState: w.mod_state, deleted: !!w.deleted_at, reports, createdAt: w.created_at };
+  return { kind: 'work', id: w.id, author: await authorRef(env, w.author_id), type: w.type, title: w.title, excerpt: excerptOf(w, 280), cover: m ?? null, workId: w.id, status: w.status, modState: w.mod_state, deleted: !!w.deleted_at, reports, createdAt: w.created_at, section: sectionRef(w.section) };
 }
 async function commentItem(env: Env, c: CommentRow, reports: QueueItem['reports']): Promise<QueueItem> {
   return { kind: 'comment', id: c.id, author: await authorRef(env, c.author_id), type: 'comment', title: '', excerpt: c.body.slice(0, 280), cover: null, workId: c.post_id, status: c.status, modState: c.mod_state, deleted: !!c.deleted_at, reports, createdAt: c.created_at };
