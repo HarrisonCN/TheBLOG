@@ -20,7 +20,7 @@ const fmt = (iso: string | null) => {
   const t = iso ? Date.parse(iso) : NaN;
   return Number.isFinite(t) ? TIME.format(new Date(t)) : '—';
 };
-const POST_LABEL: Record<string, string> = { draft: '草稿待审', published: '已发布', deleted: '草稿已删除' };
+const POST_LABEL = { draft: '草稿待审', published: '已发布', deleted: '草稿已删除' } as const;
 const safeUrl = (u: string) => (/^https:\/\/github\.com\//.test(u) ? u : '');
 
 function releaseRow(r: DevlogReleaseView): string {
