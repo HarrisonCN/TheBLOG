@@ -20,6 +20,8 @@ const EXPECTED_TOOLS = [
   'list_members', 'grant_badge', 'revoke_badge', 'list_sticky_notes', 'moderate_sticky_note', 'list_inbox', 'moderate_inbox', 'get_festivals', 'set_festivals', 'get_festival_calendar', 'set_festival_calendar', 'set_projects', 'update_topic',
   // 1.63 内容栏目
   'list_content', 'get_content', 'upsert_content', 'delete_content',
+  // L112 自动开发日志
+  'list_devlog_releases', 'sync_devlogs', 'draft_devlog',
 ];
 
 describe('MCP 传输层', () => {

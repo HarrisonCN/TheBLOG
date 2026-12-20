@@ -28,6 +28,7 @@ import { decodeCursor } from '@blog/core/post-page-core';
 import { COMMUNITY_TOOLS } from './community-mcp';
 import { OPEN_TOOLS } from './open-mcp';
 import { CONTENT_TOOLS } from './content-mcp';
+import { DEVLOG_TOOLS } from './devlog';
 import { SKILLS_EXTENSION, SKILL_URI, listResources, readResource, siteLink, skillEntry, skillsVisible } from './mcp-skills';
 import { MCP_UI_EXTENSION, PREVIEW_URI } from '@blog/core/mcp-app-preview';
 import { scopeAllows, toolScope, SCOPE_LABEL, type McpScope } from '@blog/core/open-core';
@@ -260,6 +261,8 @@ export const TOOLS: ToolDef[] = [
   ...OPEN_TOOLS,
   // 1.63：26 个内容栏目共用的四个工具（站长）
   ...CONTENT_TOOLS,
+  // L112：自动开发日志（站长）
+  ...DEVLOG_TOOLS,
 ];
 
 function inputSchemaOf(t: ToolDef): Record<string, unknown> {

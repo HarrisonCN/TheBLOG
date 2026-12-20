@@ -68,7 +68,7 @@ export function newSections(from: string = FIRST_NEW, list: readonly { key: stri
     .sort((a, b) => vnum(a.since) - vnum(b.since));
 }
 /** 1.82：没有新增栏目的版本（改进已有栏目），版本连续检查时不算缺口；每一项都要写明原因 */
-export const NO_SECTION_RELEASES: Readonly<Record<string, string>> = { '1.81': '粒子成员卡片，改进的是成员主页', '1.91': '节日卡片边框与节日勋章，改进的是首页卡片和好朋友', '1.92': 'Claude 连接器（MCP OAuth），改进的是 MCP 接口', '1.93': 'Motionary 18 全站动效，改进的是全站页面', '1.94': '内置节日日历与选举见证者勋章，改进的是节日边框和好朋友', '1.95': '账号安全修补，改进的是评论、验证码和留言板', '1.110': '为你推荐（/for-you/）个性化推荐页，聚合已有栏目' };
+export const NO_SECTION_RELEASES: Readonly<Record<string, string>> = { '1.81': '粒子成员卡片，改进的是成员主页', '1.91': '节日卡片边框与节日勋章，改进的是首页卡片和好朋友', '1.92': 'Claude 连接器（MCP OAuth），改进的是 MCP 接口', '1.93': 'Motionary 18 全站动效，改进的是全站页面', '1.94': '内置节日日历与选举见证者勋章，改进的是节日边框和好朋友', '1.95': '账号安全修补，改进的是评论、验证码和留言板', '1.110': '为你推荐（/for-you/）个性化推荐页，聚合已有栏目', '1.112': '新版本自动生成开发日志草稿，改进的是开发日志' };
 /** 版本是否连续：每个版本恰好新增一个栏目、没有缺口和重复（返回缺的 / 重复的版本，都空才算连续）；skip 里登记的版本不算缺口 */
 export function versionGaps(list: readonly { since: string }[], skip: readonly string[] = []): { missing: string[]; duplicated: string[] } {
   const vs = list.map((s) => vnum(s.since)).sort((a, b) => a - b);

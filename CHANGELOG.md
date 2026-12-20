@@ -2,6 +2,35 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.112.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.112.0) — 2026-12-20
+
+_L112 · 自动开发日志草稿_
+
+### 新功能 Features
+
+- **devlog:** L112 新版本自动生成开发日志草稿（Motionary / Sigilrail，只存草稿） (893d412)
+- **mcp:** update_topic——通过 MCP 改话题名称、简介和排序 (#120) (77c0281)
+- **nav:** 长下拉排成多列，展开用 Motionary 18 的弹性展开与错落进场 (#118) (cea11e6)
+- **sections:** 会员可以把作品投到社区栏目，栏目页显示「会员投稿」 (#117) (01703e4)
+- **focus:** 开发者定位：收起摄影栏目，开源项目页加能玩的演示 (#115) (cf4d8a0)
+
+### 修复 Fixes
+
+- **devlog:** EXPECTED_MIGRATION 跟上 0091_devlog (040891d)
+- **devlog:** 后台面板类型（noUncheckedIndexedAccess） (628a8d2)
+
+### 性能 Performance
+
+- **web:** 首屏 JS 瘦身——⌘K 面板、栏目交互、评论、图片查看器按需加载 (#119) (090f6f7)
+
+### 测试 Tests
+
+- **dm:** 篡改签名的断言改成一定不同的最后一位 (#116) (271be0f)
+
+### 杂项 Chores
+
+- **release:** 1.112.0 — L112 自动开发日志草稿 (f6bc5f8)
+
 ## [1.110.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.110.0) — 2026-12-18
 
 _L110 · 为你推荐_

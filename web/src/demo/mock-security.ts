@@ -535,6 +535,22 @@ export class MockSecurity {
     });
     return true;
   }
+  /** 1.112 演示站的自动开发日志状态（虚构） */
+  private devlogDemo() {
+    const at = (h: number) => new Date(this.h.now().getTime() - h * 3600_000).toISOString();
+    const rel = (repo: string, tag: string, h: number, status: string, statusLabel: string, post: string | null) => ({ repo, tag, name: '', url: `https://github.com/${repo}/releases/tag/${tag}`, publishedAt: at(h), status, statusLabel, slug: post ? `devlog-${repo.split('/')[1]!.toLowerCase()}-${tag.slice(1).replace(/\./g, '-')}` : null, post, mode: post ? 'template' : '', error: '' });
+    return {
+      sources: [
+        { repo: 'HarrisonCN/Motionary', project: 'Motionary', enabled: true, baselineAt: at(72), lastCheckedAt: at(0.4), lastOkAt: at(0.4), lastError: '' },
+        { repo: 'HarrisonCN/sigilrail', project: 'Sigilrail', enabled: true, baselineAt: at(72), lastCheckedAt: at(0.4), lastOkAt: at(0.4), lastError: '' },
+      ],
+      releases: [rel('HarrisonCN/Motionary', 'v18.6.0', 60, 'baseline', '上线前就有，没生成', null), rel('HarrisonCN/sigilrail', 'v18.1.0', 300, 'baseline', '上线前就有，没生成', null)],
+      pending: 0,
+      ai: false,
+      intervalMinutes: 60,
+      demo: true,
+    };
+  }
   async routeAdmin(m: string, sub: string, q: URLSearchParams, body: unknown): Promise<R | null> {
     const ok = (b: unknown): R => ({ status: 200, body: b });
     // 1.92 已连接的 MCP 应用（演示：一条示例授权，撤销只在这个浏览器里生效）
@@ -548,6 +564,10 @@ export class MockSecurity {
       this.oauthRevoked = true;
       return ok(sub.endsWith('revoke-all') ? { ok: true, revoked: revoked ? 1 : 0 } : { ok: true, revoked });
     }
+    // 1.112 自动开发日志（演示：虚构的检查记录；「现在检查」没有新版本，「生成草稿」只回一句话，不写文章）
+    if (sub === '/devlog' && m === 'GET') return ok(this.devlogDemo());
+    if (sub === '/devlog/sync' && m === 'POST') return ok({ sources: [{ repo: 'HarrisonCN/Motionary', checked: true, baseline: 0, drafts: [], error: '' }, { repo: 'HarrisonCN/sigilrail', checked: true, baseline: 0, drafts: [], error: '' }], status: this.devlogDemo() });
+    if (sub === '/devlog/draft' && m === 'POST') return ok({ repo: String((body as { repo?: unknown } | null)?.repo ?? ''), tag: String((body as { tag?: unknown } | null)?.tag ?? ''), status: 'exists', slug: null, title: null, mode: '', existing: true });
     if (!sub.startsWith('/security/')) return null;
     const code = () => String((body as { code?: unknown } | null)?.code ?? '');
     const t = this.st().totp;
