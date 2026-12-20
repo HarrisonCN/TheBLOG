@@ -10,6 +10,10 @@ import { buildIndex, search as coreSearch, type SearchIndex } from '@blog/core/s
 import { postDocs } from './search-docs';
 import type { SearchDoc, SiteData } from './types';
 import type { PaletteEntry } from './site-map';
+import { isApple, paletteHtml, shortcutLabel } from './palette-shell';
+
+// 外壳在 palette-shell.ts（首屏）；这里重新导出，旧的导入路径照常可用
+export { isApple, paletteHtml, shortcutLabel };
 
 export interface PaletteCtx {
   site: () => SiteData;
@@ -27,11 +31,6 @@ export interface PaletteCtx {
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-export function isApple(): boolean {
-  const p = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform || navigator.platform || navigator.userAgent;
-  return /mac|iphone|ipad|ipod/i.test(p);
-}
-export const shortcutLabel = () => (isApple() ? '⌘K' : 'Ctrl K');
 
 function loadRecent(): PaletteItem[] {
   try {
@@ -47,18 +46,6 @@ function saveRecent(list: PaletteItem[]): void {
   } catch {
     /* ignore */
   }
-}
-
-export function paletteHtml(): string {
-  return `<div class="search palette" id="search" hidden role="dialog" aria-modal="true" aria-label="搜索与命令">
-  <div class="search__mask js-search-close"></div>
-  <div class="search__panel palette__panel">
-    <div class="search__head">${icon('search')}<input type="text" role="combobox" aria-expanded="true" aria-controls="search-results" aria-autocomplete="list" placeholder="搜索文章、页面、标签，或输入命令…" aria-label="搜索与命令" autocomplete="off" spellcheck="false" enterkeyhint="go"><kbd class="palette__esc" aria-hidden="true">Esc</kbd><button class="icon-btn js-search-close" type="button" aria-label="关闭">${icon('close')}</button></div>
-    <div class="search__results" id="search-results" role="listbox" aria-label="结果"></div>
-    <div class="palette__more" id="search-more"></div>
-    <div class="palette__foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd>选择</span><span><kbd>↵</kbd>打开</span><span><kbd>Esc</kbd>关闭</span><span class="palette__shortcut"></span></div>
-  </div>
-</div>`;
 }
 
 export function createPalette(ctx: PaletteCtx) {

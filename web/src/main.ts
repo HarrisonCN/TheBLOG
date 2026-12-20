@@ -11,7 +11,6 @@ import './ia.css';
 import './editor.css';
 import './series.css';
 import './reading.css';
-import { adjacentIssues } from '@blog/core/magazine-core';
 import { api, ApiError, DEMO, request } from './api';
 import { PAGE_LIMIT_MAX, walkPages } from '@blog/core/post-page-core';
 import { applyMotion, effectiveLevel, prefersReducedMotion } from './motion';
@@ -30,11 +29,9 @@ import {
 import { DEFAULT_PROFILE, DEFAULT_SETTINGS, normalizeSettings, type Post, type PostSummary, type SearchDoc, type SiteData } from './types';
 import { activeFestival, type Festival } from './demo/community-types';
 import { initCommunity, bindCommunity, currentMember } from './community';
-import { bindSections } from './sections-client';
 import { bindHomePage, installHomeClient, paintBookmarks, paintMember } from './home-client';
-import { createPalette, paletteHtml, shortcutLabel } from './palette';
-import { bindComments } from './comments-client';
-import { bindFootnotes, bindLightbox, bindPhotoMap } from './post-media';
+import { paletteHtml, shortcutLabel } from './palette-shell';
+import type { createPalette, PaletteCtx } from './palette';
 import { installMusicTab, musicTabHtml } from './music-tab';
 import { applyReadingSettings, bindReadingSettings, bindSpeech, loadReadingSettings, stopSpeech } from './reading-tools';
 import { paletteEntries } from './site-map';
@@ -965,7 +962,7 @@ async function loadExtra(route: Route): Promise<Extra> {
         }
         case 'issueNav': {
           if (route.name !== 'issue') return;
-          const list = (await api.magazine().catch(() => ({ issues: [] }))).issues;
+          const [list, { adjacentIssues }] = await Promise.all([api.magazine().then((r) => r.issues, () => []), import('@blog/core/magazine-core')]);
           const { prev, next } = adjacentIssues(list, route.slug);
           const pick = (v: (typeof list)[number] | null) => (v ? { slug: v.slug, no: v.no, title: v.title } : null);
           x.issueNav = { prev: pick(prev), next: pick(next) };
@@ -1274,7 +1271,7 @@ let indexPromise: Promise<SearchDoc[]> | null = null;
 let kwMap: Record<string, string> = {};
 let kwPromise: Promise<void> | null = null;
 const loadKw = () => (kwPromise ??= import('./site-keywords').then((m) => void (kwMap = m.KEYWORDS)).catch(() => undefined));
-const palette = createPalette({
+const paletteCtx: PaletteCtx = {
   site: () => site,
   searchIndex: () =>
     loadKw().then(
@@ -1295,7 +1292,32 @@ const palette = createPalette({
   entries: () => paletteEntries(audience(), kwMap),
   isPost: () => current?.route.name === 'post',
   run: (a) => runAction(a),
-});
+};
+// 面板逻辑（模糊匹配、排名、键盘导航）不进首屏：第一次打开时才下载 palette.ts。外壳 HTML 一直在页面上（palette-shell.ts）
+type PaletteApi = ReturnType<typeof createPalette>;
+let paletteApi: PaletteApi | null = null;
+let paletteLoad: Promise<PaletteApi> | null = null;
+const loadPalette = (): Promise<PaletteApi> =>
+  (paletteLoad ??= import('./palette').then(
+    (m) => {
+      paletteApi = m.createPalette(paletteCtx);
+      paletteApi.mount(); // 外壳还没插进页面时什么都不做；mountChrome 之后会再调用一次（重复调用无害）
+      return paletteApi;
+    },
+    (err) => {
+      paletteLoad = null; // 网络抖动：下次再试
+      throw err;
+    },
+  ));
+const palette = {
+  open: (prefill = '') => void loadPalette().then((p) => p.open(prefill), () => void notify('搜索面板加载失败，请稍后再试', 'error')),
+  close: (restore = true) => paletteApi?.close(restore),
+  isOpen: () => {
+    const el = document.getElementById('search');
+    return !!el && !el.hidden;
+  },
+  mount: () => paletteApi?.mount(),
+};
 function openSearch(prefill = ''): void {
   palette.open(prefill);
 }
@@ -1595,14 +1617,19 @@ function bindPage(page: Page): void {
   patchTablists(root);
   bindCommunity(root, { notify, rerender: () => rerender() });
   bindHomePage(root, { notify, go: (h) => void go(h), basePath: url(''), reducedMotion: prefersReducedMotion });
-  bindSections(root, { notify, searchIndex: () => api.searchIndex(), posts: () => site.posts, basePath: url('') });
-  // 评论、图片 lightbox、脚注预览、阅读设置、朗读、照片地图
-  bindComments(root, (m, t) => void notify(m, t));
-  bindLightbox(root);
-  bindFootnotes(root);
+  // 首屏瘦身：栏目交互、评论、图片 lightbox / 脚注预览 / 照片地图都按需下载（页面上有对应的块才加载）
+  void import('./sections-client').then((m) => m.bindSections(root, { notify, searchIndex: () => api.searchIndex(), posts: () => site.posts, basePath: url('') }));
+  if (root.querySelector('.js-comments')) void import('./comments-client').then((m) => m.bindComments(root, (msg, t) => void notify(msg, t)));
+  if (root.querySelector('.post .prose, .pmap__svg')) {
+    void import('./post-media').then((m) => {
+      m.bindLightbox(root);
+      m.bindFootnotes(root);
+      m.bindPhotoMap(root);
+    });
+  }
+  // 阅读设置、朗读
   bindReadingSettings(root);
   bindSpeech(root);
-  bindPhotoMap(root);
   // l14：影集、对比滑块、音频块、地图标记、引用卡片 —— 页面上有这些块时才加载交互代码
   if (root.querySelector('[data-compare], [data-audio], [data-map], [data-quote], [data-essay]')) {
     void import('./embeds-client').then((m) =>

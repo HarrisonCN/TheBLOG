@@ -208,7 +208,8 @@ export interface QueueState {
 }
 export const EMPTY_QUEUE: QueueState = { tracks: [], index: -1, volume: 0.8, muted: false };
 export const QUEUE_KEY = 'blog-music-queue';
-export const OPEN_KEY = 'blog-music-open';
+// 首屏的音乐标签（web/src/music-tab.ts）只需要这个键：放在 music-keys.ts，免得整个 music-core 进首屏
+export { OPEN_KEY } from './music-keys';
 
 /** 读回访客队列（localStorage 里的 JSON 字符串）。坏数据 → 空队列；单条坏数据 → 跳过。 */
 export function parseQueue(raw: string | null): QueueState {

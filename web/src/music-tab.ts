@@ -4,7 +4,8 @@
  * 即使上次是打开的，刷新后也只是把面板摆出来，绝不自动播放。
  */
 import { icon } from './icons';
-import { OPEN_KEY, type Track } from '@blog/core/music-core';
+import { OPEN_KEY } from '@blog/core/music-keys';
+import type { Track } from '@blog/core/music-core';
 
 export interface MusicPlayerHandle {
   open(focus?: boolean): void;
