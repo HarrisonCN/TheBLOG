@@ -1,8 +1,10 @@
-/** 社区模块的 MCP 工具（好朋友 / 徽章 / 便利贴 / 收件箱 / 节日 / 项目）。 */
+/** 社区模块的 MCP 工具（好朋友 / 徽章 / 便利贴 / 收件箱 / 节日 / 项目 / 话题）。 */
 import { z } from 'zod';
 import type { ToolDef } from './mcp';
 import * as c from './community';
 import { BUILTIN_FESTIVALS } from '@blog/core/festival-core';
+import { adminTopics, saveTopic } from './discovery';
+import { HttpError } from './http';
 
 const memberId = z.number().int().positive().describe('好朋友 ID');
 
@@ -104,5 +106,22 @@ export const COMMUNITY_TOOLS: ToolDef[] = [
     input: z.object({ items: c.projectsSchema }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     run: async (env, a) => ({ items: await c.setCommunity(env, 'projects', a.items) }),
+  },
+  {
+    name: 'update_topic',
+    title: '修改话题',
+    description: '修改一个已有话题的名称、简介或排序（sort 越小越靠前，0–999；话题页、投稿时的话题选择和发现页都按它排）。只需传要改的字段；话题下的标签映射、作品和订阅都不变。不能新建或删除话题。',
+    input: z.object({
+      slug: z.string().min(2).max(32).describe('话题 slug（list_topics 返回）'),
+      name: z.string().min(1).max(20).optional(),
+      intro: z.string().max(200).optional(),
+      sort: z.number().int().min(0).max(999).optional(),
+    }),
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    run: async (env, a) => {
+      const cur = (await adminTopics(env)).topics.find((t) => t.slug === a.slug);
+      if (!cur) throw new HttpError(404, 'not_found', '没有这个话题');
+      return saveTopic(env, { name: a.name ?? cur.name, intro: a.intro ?? cur.intro, sort: a.sort ?? cur.sort }, a.slug);
+    },
   },
 ];

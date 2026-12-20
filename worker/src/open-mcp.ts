@@ -116,10 +116,10 @@ export const OPEN_TOOLS: ToolDef[] = [
   {
     name: 'list_topics',
     title: '列出话题',
-    description: '列出全部话题（slug、名称、简介）。',
+    description: '列出全部话题（slug、名称、简介、排序 sort：越小越靠前）。',
     input: z.object({}),
     annotations: ro,
-    run: async (env) => ({ topics: (await env.DB.prepare('SELECT slug, name, intro FROM topics ORDER BY sort, id').all()).results }),
+    run: async (env) => ({ topics: (await env.DB.prepare('SELECT slug, name, intro, sort FROM topics ORDER BY sort, id').all()).results }),
   },
   // ---------------------------------------------------------------- author
   {
