@@ -36,6 +36,8 @@ export interface Env {
   WEBMENTION_ALLOW_PRIVATE?: string;
   /** GitHub 公开 API 地址（默认 https://api.github.com；测试时指向本地假服务器） */
   GITHUB_API?: string;
+  /** L112 可选：GitHub 令牌（只读公开仓库即可，不需要任何权限）。不设置时按公开 API 每小时 60 次的额度读 Release，自动开发日志每小时只用 2 次 */
+  GITHUB_TOKEN?: string;
   /** AI 辅助的提供方：openai-compatible（需要 AI_API_URL + AI_API_KEY，可选 AI_MODEL）；不设置 = 本地确定性回退 */
   AI_PROVIDER?: string;
   AI_API_URL?: string;

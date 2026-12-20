@@ -41,7 +41,7 @@ const SITE_HOME = import.meta.env.BASE_URL || '/';
 const SOCIAL_KEYS: SocialIcon[] = ['github', 'wechat', 'xiaohongshu', 'weibo', 'bilibili', 'zhihu', 'instagram', 'x', 'youtube', 'email', 'rss', 'link'];
 
 // ============================================================ 状态与请求
-type View = 'dash' | 'posts' | 'editor' | 'categories' | 'content' | 'settings' | 'profile' | 'friends' | 'gallery' | 'favorites' | 'projects' | 'playlist' | 'guestbook' | 'notes' | 'festivals' | 'members' | 'inbox' | 'comments' | 'ugc' | 'discovery' | 'ops' | 'security' | SectionKey;
+type View = 'dash' | 'posts' | 'editor' | 'categories' | 'content' | 'settings' | 'profile' | 'friends' | 'gallery' | 'favorites' | 'projects' | 'playlist' | 'guestbook' | 'notes' | 'festivals' | 'members' | 'inbox' | 'comments' | 'ugc' | 'discovery' | 'ops' | 'security' | 'devlog' | SectionKey;
 const root = document.getElementById('admin')!;
 let csrf = '';
 let view: View = 'dash';
@@ -50,7 +50,7 @@ let postFilter = { q: '', status: 'all', category: '' };
 
 const NAV: { group: string; items: [View, string, string][] }[] = [
   { group: '概览', items: [['dash', 'dashboard', '仪表盘']] },
-  { group: '内容', items: [['posts', 'file', '文章'], ['editor', 'edit', '写文章'], ['categories', 'folder', '分类'], ['content', 'grid', '内容栏目']] },
+  { group: '内容', items: [['posts', 'file', '文章'], ['editor', 'edit', '写文章'], ['categories', 'folder', '分类'], ['content', 'grid', '内容栏目'], ['devlog', 'sparkles', '自动开发日志']] },
   { group: '站点', items: [['settings', 'settings', '展示设置'], ['profile', 'user', '个人资料'], ['friends', 'link', '友链'], ['gallery', 'image', '画廊'], ['favorites', 'star', '收藏'], ['projects', 'box', '项目'], ['playlist', 'music', '音乐歌单']] },
   { group: '栏目', items: SECTION_KEYS.map((k) => [k, SECTION_SPECS[k].icon, SECTION_SPECS[k].label] as [View, string, string]) },
   { group: '社区', items: [['ugc', 'flag', '社区审核'], ['discovery', 'camera', '发现与活动'], ['comments', 'message', '评论审核'], ['guestbook', 'message', '留言审核'], ['notes', 'pin', '便利贴'], ['festivals', 'sparkles', '节日'], ['members', 'users', '好朋友与徽章'], ['inbox', 'mail', '上传与语音']] },
@@ -202,6 +202,14 @@ function renderSecondFactor(preAuth: string): void {
   });
 }
 
+/** L112 后台「自动开发日志」：按需加载 admin-devlog（新版本 → 开发日志草稿，只存草稿） */
+async function renderDevlogAdmin(): Promise<void> {
+  mount(tile('full', `${head('sparkles', '自动开发日志', `<button class="btn btn--sm" type="button" data-dl="sync">${icon('refresh')}现在检查</button>`)}<div class="js-adm-devlog" aria-busy="true"><p class="muted">加载中…</p></div>`));
+  const box = root.querySelector<HTMLElement>('.js-adm-devlog')!;
+  const m = await import('./admin-devlog');
+  await m.mountAdminDevlog(box, { fetch: adminFetch, msg, errText }, box.parentElement ?? box);
+}
+
 /** L22 后台「二次验证」：按需加载 admin-security（含二维码生成） */
 async function renderSecurityAdmin(): Promise<void> {
   mount(tile('full', `<div class="js-adm-sec" aria-busy="true"><p class="muted">加载中…</p></div>`));
@@ -245,6 +253,7 @@ async function go(next?: View): Promise<void> {
       case 'discovery': return await renderDiscoveryAdmin();
       case 'ops': return await renderOpsAdmin();
       case 'security': return await renderSecurityAdmin();
+      case 'devlog': return await renderDevlogAdmin();
       case 'inbox': return await renderInbox();
       default: if (isSectionKey(view)) return await renderSection(view);
     }

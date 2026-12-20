@@ -89,6 +89,7 @@ import { reportUnhandled, routeAdminOps, routeOps, scheduledOps } from './ops';
 import { routeAdminEditor, routeEditorPublic, scheduledEditor } from './editor';
 import { adminAudit, adminTotpEnabled, handleSecondFactor, routeAdminSecurity, routeSecurity, scheduledSecurity } from './security';
 import { bearerChallenge, routeAdminOAuth, routeOAuth, scheduledOAuth, verifyOAuthToken } from './oauth';
+import { routeAdminDevlog, scheduledDevlog } from './devlog';
 export { DmHub } from './dm-hub';
 
 const PUBLIC_CACHE = { 'cache-control': 'public, max-age=30, s-maxage=60' };
@@ -634,6 +635,9 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
     // 1.92 已连接的 MCP 应用（OAuth 授权）：列表 / 撤销
     const oauthAdmin = await routeAdminOAuth(req, env, sub, url);
     if (oauthAdmin) return oauthAdmin;
+    // L112 自动开发日志：关注的仓库 / 现在检查 / 手动生成草稿
+    const devlogAdmin = await routeAdminDevlog(req, env, sub, () => readJson(req, 4096));
+    if (devlogAdmin) return devlogAdmin;
     const secAdmin = await routeAdminSecurity(req, env, sub, url, () => readJson(req, 4096));
     if (secAdmin) return secAdmin;
     if (sub === '/posts' && m === 'GET') {
@@ -715,7 +719,8 @@ export default {
   // 定时任务（wrangler.jsonc triggers.crons，每 15 分钟）：L20 Webmention 重试验证 + 邮件摘要
   // L22：security = 清理过期 challenge / 超期安全记录 + 清除冷静期已满的注销账号
   // L21：每次触发先记录健康检查，再跑各个任务；每个任务的最近一次运行写进 ops_runs（状态页显示）
+  // L112：devlog = 每小时看一次关注仓库的新 Release，生成开发日志草稿（只存草稿）
   async scheduled(_c: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
-    ctx.waitUntil(scheduledOps(env, { open: () => scheduledOpen(env), security: async () => { const r = await scheduledSecurity(env); await scheduledOAuth(env); return r; }, editor: () => scheduledEditor(env), webhooks: () => scheduledWebhooks(env) }));
+    ctx.waitUntil(scheduledOps(env, { open: () => scheduledOpen(env), security: async () => { const r = await scheduledSecurity(env); await scheduledOAuth(env); return r; }, editor: () => scheduledEditor(env), webhooks: () => scheduledWebhooks(env), devlog: () => scheduledDevlog(env) }));
   },
 } satisfies ExportedHandler<Env>;

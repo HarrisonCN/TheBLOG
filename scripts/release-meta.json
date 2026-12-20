@@ -1,7 +1,8 @@
 {
   "$comment": "SemVer ↔ 里程碑：Lnn = 1.nn.0，修补版本 = 1.nn.x。scripts/changelog.mjs 读这里生成 CHANGELOG.md；已发布版本的段落一旦写入就冻结（squash 合并后提交明细会丢失）。",
   "releases": [
-    { "version": "1.110.0", "milestone": "L110", "from": "a258c02", "date": "2026-12-18", "title": "为你推荐" },
+    { "version": "1.112.0", "milestone": "L112", "from": "f6cd3ae", "date": "2026-12-20", "title": "自动开发日志草稿" },
+    { "version": "1.110.0", "milestone": "L110", "sha": "f6cd3ae", "from": "a258c02", "date": "2026-12-18", "title": "为你推荐" },
     { "version": "1.109.0", "milestone": "L109", "sha": "a258c02", "from": "dbe855c", "date": "2026-12-18", "title": "线下约局" },
     { "version": "1.108.0", "milestone": "L108", "sha": "dbe855c", "from": "07149a1", "date": "2026-12-18", "title": "实习求职经验" },
     { "version": "1.107.0", "milestone": "L107", "sha": "07149a1", "from": "a45bfe2", "date": "2026-12-18", "title": "志愿与公益" },
