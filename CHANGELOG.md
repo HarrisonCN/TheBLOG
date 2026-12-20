@@ -16,6 +16,7 @@ _L112 · 自动开发日志草稿_
 
 ### 修复 Fixes
 
+- **devlog:** EXPECTED_MIGRATION 跟上 0091_devlog (040891d)
 - **devlog:** 后台面板类型（noUncheckedIndexedAccess） (628a8d2)
 
 ### 性能 Performance
