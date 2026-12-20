@@ -49,12 +49,14 @@ await build({
     outDir: ssrOut,
     emptyOutDir: true,
     target: 'node22',
-    rollupOptions: { input: { render: join(root, 'src/render.ts'), agent: join(root, 'src/agent-files.ts'), ...(DEMO ? { mock: join(root, 'src/demo/mock-api.ts') } : {}) } },
+    rollupOptions: { input: { render: join(root, 'src/render.ts'), agent: join(root, 'src/agent-files.ts'), feeds: join(root, 'src/ssr-feeds.ts'), ...(DEMO ? { mock: join(root, 'src/demo/mock-api.ts') } : {}) } },
   },
 });
 const R = await import(pathToFileURL(join(ssrOut, 'render.js')).href);
 /** 1.65：robots.txt / llms.txt / Markdown 副本 */
 const A = await import(pathToFileURL(join(ssrOut, 'agent.js')).href);
+/** 订阅源（RSS / Atom / JSON Feed）：单独的 SSR 入口，不经过 render.ts（免得 open-core 进浏览器首屏） */
+const F = await import(pathToFileURL(join(ssrOut, 'feeds.js')).href);
 R.setBasePath(BASE);
 // 1.60：内容栏目视图按路由懒加载（浏览器里按需 import()）；预渲染一次全部加载，之后 renderRoute 同步渲染任何路由
 await R.loadAllRouteViews();
@@ -120,7 +122,7 @@ let siteSettings = null;
 
 /** 每页的 SEO 头：canonical、Open Graph、Twitter 卡片；文章页加 article:* 与 JSON-LD（BlogPosting）。 */
 /** L20：每个创作者 / 话题 / 项目的订阅源地址（演示版 = 构建时生成的静态文件；正式站 = Worker 动态源） */
-const feedHref = (scope, fmt) => R.feedPath(scope, fmt, { apiBase: DEMO ? null : API_BASE, base: BASE });
+const feedHref = (scope, fmt) => F.feedPath(scope, fmt, { apiBase: DEMO ? null : API_BASE, base: BASE });
 const FEED_MIME = { rss: 'application/rss+xml', atom: 'application/atom+xml', json: 'application/feed+json' };
 const FEED_NAME = { rss: 'RSS', atom: 'Atom', json: 'JSON Feed' };
 function headMeta(p, data, share, mdHref) {
@@ -404,7 +406,7 @@ if (API || DEMO) {
       const owner = { name: profile.name || settings.siteTitle, url: siteUrl };
       writeFileSync(
         join(dist, 'atom.xml'),
-        R.atomFeed(
+        F.atomFeed(
           { title: settings.siteTitle, description: settings.siteDescription, homeUrl: siteUrl, author: owner },
           list.posts.map((p) => ({ id: `${siteUrl}posts/${p.slug}/`, url: `${siteUrl}posts/${p.slug}/`, title: p.title, summary: p.summary, published: p.publishedAt ?? p.updatedAt, updated: p.updatedAt, author: owner, tags: [p.category, ...p.tags].filter(Boolean) })),
           `${siteUrl}atom.xml`,
@@ -419,7 +421,7 @@ if (API || DEMO) {
         for (const [kind, refs] of [['user', feedScopes.users], ['topic', feedScopes.topics], ['project', feedScopes.projects]]) {
           for (const ref of refs) {
             for (const fmt of ['rss', 'atom', 'json']) {
-              const rel = `feeds/${kind}/${ref}/${R.FEED_FILE[fmt]}`;
+              const rel = `feeds/${kind}/${ref}/${F.FEED_FILE[fmt]}`;
               try {
                 const body = open.feed(kind, ref, fmt, `${siteUrl}${rel}`, siteUrl);
                 mkdirSync(join(dist, 'feeds', kind, ref), { recursive: true });

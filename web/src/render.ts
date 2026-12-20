@@ -18,7 +18,6 @@ import { credentialsHtml, exifStripHtml, shotNotesHtml } from './essay-view';
 import type { ChangelogEntry, GearItem, NowItem, Repo, ShelfItem, TimelineItem, Work } from './sections';
 export { rssXml, jsonFeed } from './sections';
 // L20：构建期生成 Atom / 每个创作者·话题·项目的订阅源、分享卡片（prerender 用；客户端不引用会被摇树去掉）
-export { atomFeed, buildFeed, feedPath, shareTags, FEED_FILE, FEED_TYPES } from '@blog/core/open-core';
 import { badgeHtml, presetGallery } from './badge-view';
 import { archiveCalendar, relatedPosts, seriesOf } from './post-extras';
 import { dailyWork, dotsPath, mapPoints, project } from './photo-map';
