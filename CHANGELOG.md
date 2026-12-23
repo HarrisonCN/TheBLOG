@@ -10,6 +10,14 @@ _L112 · 自动开发日志：GitHub 限流时改读订阅源_
 
 - **devlog:** GitHub API 限流时改读 releases.atom 订阅源（不需要密钥） (51a74aa)
 
+### 测试 Tests
+
+- **festival:** 节日勋章测试不再受真实日期影响（圣诞期间登录会先发一枚） (92527f4)
+
+### 杂项 Chores
+
+- **release:** 1.112.1 — 自动开发日志限流修补 (ca212d9)
+
 ## [1.112.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.112.0) — 2026-12-20
 
 _L112 · 自动开发日志草稿_
