@@ -2,6 +2,14 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.112.1](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.112.1) — 2026-12-23
+
+_L112 · 自动开发日志：GitHub 限流时改读订阅源_
+
+### 修复 Fixes
+
+- **devlog:** GitHub API 限流时改读 releases.atom 订阅源（不需要密钥） (51a74aa)
+
 ## [1.112.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.112.0) — 2026-12-20
 
 _L112 · 自动开发日志草稿_
