@@ -7,6 +7,8 @@
  * - 第一次检查一个仓库时只记下已有的版本（baseline），不为上线前的旧版本补一堆草稿。
  * - 预发布（rc / beta）和 GitHub 上的草稿 Release 跳过。
  * - 读的是公开 API，不需要密钥；可选 GITHUB_TOKEN 提高额度。ETag 条件请求，没有新版本时 GitHub 回 304。
+ * - 1.112.1：Cloudflare 的出口 IP 是很多网站共用的，公开 API 每个 IP 每小时 60 次常被别人用完（12-20、12-22 起连续限流）。
+ *   API 失败时改读 github.com/<repo>/releases.atom（不占 API 额度、不要密钥），同样能拿到标签、标题、发布时间和正文。
  * - 配了 AI（AI_PROVIDER=openai-compatible）就让模型把正文写成中文，失败退回确定性模板（@blog/core/devlog-core）。
  */
 import { z } from 'zod';
@@ -17,12 +19,14 @@ import type { ToolDef } from './mcp';
 import {
   acceptAiBody,
   buildDevlog,
+  byPublished,
   DEVLOG_INTERVAL_MS,
   DEVLOG_MAX_PER_RUN,
   DEVLOG_STATUS_LABEL,
   devlogPrompt,
   isStable,
   normalizeRelease,
+  parseReleasesFeed,
   pickNew,
   previousStable,
   withAiBody,
@@ -107,7 +111,45 @@ async function fetchReleases(env: Env, repo: string, etag: string): Promise<{ no
   if (!Array.isArray(list)) throw new Error('GitHub 返回的不是列表');
   return { notModified: false, releases: list.map(normalizeRelease).filter((r): r is DevlogRelease => !!r), etag: res.headers.get('etag') ?? '' };
 }
+// ---------- 1.112.1 订阅源（API 限流 / 出错时的备用来源）
+const webBase = (env: Env) => (env.GITHUB_WEB ?? 'https://github.com').replace(/\/+$/, '');
+async function fetchFeed(env: Env, repo: string): Promise<DevlogRelease[]> {
+  const res = await fetch(`${webBase(env)}/${repoPath(repo)}/releases.atom`, { headers: { accept: 'application/atom+xml, application/xml;q=0.9', 'user-agent': 'TheBLOG-devlog/1.112 (+https://github.com/HarrisonCN/TheBLOG)' }, signal: AbortSignal.timeout(8000) });
+  if (!res.ok) throw new Error(`订阅源返回 ${res.status}`);
+  return parseReleasesFeed(await res.text(), repo);
+}
+type ReleaseList = { notModified: true } | { notModified: false; releases: DevlogRelease[]; etag: string; via: 'api' | 'feed' };
+/** 先走 API（带 ETag）；API 限流或出错就读订阅源。两边都失败时抛出 API 的错误原因。 */
+async function listReleases(env: Env, repo: string, etag: string): Promise<ReleaseList> {
+  let apiError: unknown;
+  try {
+    const r = await fetchReleases(env, repo, etag);
+    return r.notModified ? r : { ...r, via: 'api' };
+  } catch (e) {
+    apiError = e;
+  }
+  try {
+    return { notModified: false, releases: await fetchFeed(env, repo), etag: '', via: 'feed' };
+  } catch (e) {
+    const a = apiError instanceof Error ? apiError.message : String(apiError);
+    const f = e instanceof Error ? e.message : String(e);
+    throw new Error(`${a}；备用的订阅源也没读到（${f}）`);
+  }
+}
+
 async function fetchRelease(env: Env, repo: string, tag: string | null): Promise<DevlogRelease> {
+  try {
+    return await fetchReleaseApi(env, repo, tag);
+  } catch (e) {
+    // 404 是真的没有，不再去订阅源找；限流 / 网络错误才换订阅源
+    if (e instanceof HttpError && e.status === 404) throw e;
+    const feed = await fetchFeed(env, repo).catch(() => null);
+    const hit = feed && (tag ? feed.find((r) => r.tag === tag) : feed.filter(isStable).sort(byPublished).at(-1));
+    if (hit) return hit;
+    throw e;
+  }
+}
+async function fetchReleaseApi(env: Env, repo: string, tag: string | null): Promise<DevlogRelease> {
   const path = tag ? `releases/tags/${encodeURIComponent(tag)}` : 'releases/latest';
   const res = await fetch(`${ghBase(env)}/repos/${repoPath(repo)}/${path}`, { headers: ghHeaders(env), signal: AbortSignal.timeout(8000) });
   if (res.status === 404) throw new HttpError(404, 'not_found', tag ? `${repo} 没有 ${tag} 这个 Release` : `${repo} 还没有正式 Release`);
@@ -192,6 +234,8 @@ export interface SourceSync {
   baseline: number;
   drafts: DraftResult[];
   error: string;
+  /** 1.112.1 这次从哪读到的版本列表：api / feed（订阅源，API 限流时）/ 空 = 没变或没查 */
+  via?: 'api' | 'feed';
 }
 
 async function syncSource(env: Env, row: SourceRow, now: number, force: boolean): Promise<SourceSync> {
@@ -201,11 +245,12 @@ async function syncSource(env: Env, row: SourceRow, now: number, force: boolean)
   const t = new Date(now).toISOString();
   try {
     // 首次检查不带 ETag（要拿到完整列表做 baseline）
-    const r = await fetchReleases(env, row.repo, row.baseline_at ? row.etag : '');
+    const r = await listReleases(env, row.repo, row.baseline_at ? row.etag : '');
     if (r.notModified) {
       await env.DB.prepare("UPDATE devlog_sources SET last_checked_at = ?, last_ok_at = ?, last_error = '' WHERE repo = ?").bind(t, t, row.repo).run();
       return out;
     }
+    out.via = r.via;
     const src = toSource(row);
     const known = new Set(((await env.DB.prepare('SELECT tag FROM devlog_releases WHERE repo = ?').bind(row.repo).all<{ tag: string }>()).results ?? []).map((x) => x.tag));
     if (!row.baseline_at) {
@@ -253,7 +298,7 @@ export async function draftDevlog(env: Env, repo: string, tag: string | null): P
   // 上一版要从列表里找：取最近 30 个
   let all: DevlogRelease[] = [rel];
   try {
-    const r = await fetchReleases(env, row.repo, '');
+    const r = await listReleases(env, row.repo, '');
     if (!r.notModified) all = [...r.releases.filter((x) => x.tag !== rel.tag), rel];
   } catch {
     /* 拿不到列表就不写「接在哪一版之后」 */

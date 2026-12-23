@@ -23,12 +23,21 @@ let releases: Record<string, unknown>[] = [];
 let etag = '"r1"';
 let hits = 0;
 let aiReply = '';
+let apiLimited = false;
+let feedDown = false;
 
 beforeAll(async () => {
   gh = createServer((req, res) => {
     hits++;
     if (req.headers.authorization) throw new Error('不应该带令牌');
     const send = (status: number, body: unknown, headers: Record<string, string> = {}) => void res.writeHead(status, { 'content-type': 'application/json', ...headers }).end(JSON.stringify(body));
+    if (apiLimited && req.url?.startsWith('/repos/')) return send(403, { message: 'API rate limit exceeded' }, { 'x-ratelimit-remaining': '0' });
+    if (req.url === `/${REPO}/releases.atom`) {
+      if (feedDown) return void res.writeHead(503).end('down');
+      const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const entries = [...releases].reverse().filter((r) => !r.draft).slice(0, 10).map((r) => `<entry><id>tag:github.com,2008:Repository/1/${r.tag_name}</id><updated>${r.published_at}</updated><link rel="alternate" type="text/html" href="https://github.com/${REPO}/releases/tag/${r.tag_name}"/><title>${esc(String(r.name))}</title><content type="html">${esc(String(r.html ?? `<p>${esc(String(r.body))}</p>`))}</content><author><name>fake</name></author></entry>`);
+      return void res.writeHead(200, { 'content-type': 'application/atom+xml' }).end(`<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>Release notes</title>${entries.join('')}</feed>`);
+    }
     if (req.url === `/repos/${REPO}/releases?per_page=30`) {
       if (req.headers['if-none-match'] === etag) return void res.writeHead(304).end();
       return send(200, [...releases].reverse(), { etag });
@@ -54,7 +63,7 @@ beforeAll(async () => {
   base = `http://127.0.0.1:${(gh.address() as AddressInfo).port}`;
   aiBase = `http://127.0.0.1:${(ai.address() as AddressInfo).port}/v1/chat/completions`;
   env = await setupEnv();
-  e2 = { ...env, GITHUB_API: base } as Env;
+  e2 = { ...env, GITHUB_API: base, GITHUB_WEB: base } as Env;
   admin = await login(env, '10.112.0.1');
   await env.DB.prepare("UPDATE devlog_sources SET enabled = 0 WHERE repo IN ('HarrisonCN/Motionary', 'HarrisonCN/sigilrail')").run();
   await env.DB.prepare("INSERT INTO devlog_sources (repo, project, slug_prefix, tags, created_at) VALUES (?, 'Fake Kit', 'fake-kit', '[\"Fake\",\"版本更新\"]', '2026-12-20T01:00:00.000Z')").bind(REPO).run();
@@ -147,7 +156,7 @@ describe('定时检查', () => {
   });
 
   it('GitHub 出错只记在这个仓库上，定时任务不报失败', async () => {
-    const down = { ...env, GITHUB_API: 'http://127.0.0.1:1' } as Env;
+    const down = { ...env, GITHUB_API: 'http://127.0.0.1:1', GITHUB_WEB: 'http://127.0.0.1:1' } as Env;
     const r = await scheduledDevlog(down, Date.now() + 7200_000);
     expect(r).toMatchObject({ checked: 1, drafted: 0, errors: 1 });
     const s = await env.DB.prepare('SELECT last_error FROM devlog_sources WHERE repo = ?').bind(REPO).first<{ last_error: string }>();
@@ -206,5 +215,51 @@ describe('后台接口与 MCP 工具', () => {
     expect(d.structuredContent).toMatchObject({ tag: 'v1.11.0', existing: true });
     expect((await tool(e2, 'sync_devlogs')).isError).toBe(false);
     expect((await posts()).every((p) => p.status === 'draft')).toBe(true);
+  });
+});
+
+describe('1.112.1 GitHub API 限流时改读订阅源', () => {
+  const html = (tag: string) => `<p>Release: builds on the last one. Nothing breaking: <code>&lt;html data-mo-era="17"&gt;</code> still works.</p>\n<div class="markdown-heading"><h3 class="heading-element">Added</h3><a id="user-content-added" class="anchor" href="#added"><svg class="octicon"><path d="M0"></path></svg></a></div>\n<ul>\n<li><code>&lt;mo-feed-${tag.replace(/\W/g, '')}&gt;</code> a widget, see <a href="https://github.com/${REPO}/pull/9">#9</a>.</li>\n<li>Second &amp; last.</li>\n</ul>\n<h3>Fixed</h3>\n<ul>\n<li>A bug.</li>\n</ul>`;
+  it('API 回 403 限流 → 读 releases.atom 照样生成草稿（中文开头、组件、小节、对比链接），来源不记错误', async () => {
+    apiLimited = true;
+    releases.push(rel('v1.12.0', '2026-12-22T13:00:00Z', { html: html('v1.12.0'), name: 'Fake Kit 1.12.0 — Post office' }));
+    const r = await syncDevlogs(e2, { force: true });
+    const s = r.sources.find((x) => x.repo === REPO)!;
+    expect(s).toMatchObject({ checked: true, error: '', via: 'feed' });
+    expect(s.drafts).toEqual([expect.objectContaining({ tag: 'v1.12.0', status: 'drafted', slug: 'devlog-fake-kit-1-12-0' })]);
+    const p = (await posts()).find((x) => x.slug === 'devlog-fake-kit-1-12-0')!;
+    expect(p).toMatchObject({ status: 'draft', title: 'Fake Kit 1.12.0：Post office', category: '开发日志' });
+    expect(p.content_md).toContain('接在 1.11.0 之后');
+    expect(p.content_md).toContain('没有不兼容的改动');
+    expect(p.content_md).toContain('`<mo-feed-v1120>`');
+    expect(p.content_md).toContain('### 新增');
+    expect(p.content_md).toContain('### 修复');
+    expect(p.content_md).toContain('[#9](https://github.com/fake-owner/fake-kit/pull/9)');
+    expect(p.content_md).toContain('Second & last.');
+    expect(p.content_md).not.toMatch(/<svg|<code|&lt;|\]\(#added\)/);
+    expect(p.content_md).toContain('/compare/v1.11.0...v1.12.0');
+    const st = await env.DB.prepare('SELECT last_error FROM devlog_sources WHERE repo = ?').bind(REPO).first<{ last_error: string }>();
+    expect(st!.last_error).toBe('');
+    // 再查不重复
+    expect((await syncDevlogs(e2, { force: true })).sources[0]!.drafts).toEqual([]);
+  });
+  it('订阅源里的预发布标签照样跳过', async () => {
+    releases.push(rel('v1.13.0-rc.1', '2026-12-22T14:00:00Z', { prerelease: true, html: html('rc') }));
+    expect((await syncDevlogs(e2, { force: true })).sources[0]!.drafts).toEqual([]);
+  });
+  it('手动生成也能走订阅源', async () => {
+    const r = await J(await A('POST', '/api/admin/devlog/draft', { repo: REPO, tag: 'v1.12.0' }));
+    expect(r).toMatchObject({ slug: 'devlog-fake-kit-1-12-0', existing: true });
+    await env.DB.prepare("DELETE FROM posts WHERE slug = 'devlog-fake-kit-1-12-0'").run();
+    const r2 = await J(await A('POST', '/api/admin/devlog/draft', { repo: REPO }));
+    expect(r2).toMatchObject({ tag: 'v1.12.0', status: 'drafted', existing: false });
+  });
+  it('API 和订阅源都不通 → 记下两边的原因，定时任务不报失败', async () => {
+    feedDown = true;
+    const r = await syncDevlogs(e2, { force: true });
+    expect(r.sources[0]!.error).toContain('GitHub 限流了');
+    expect(r.sources[0]!.error).toContain('订阅源');
+    feedDown = false;
+    apiLimited = false;
   });
 });

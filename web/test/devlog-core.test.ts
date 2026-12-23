@@ -4,6 +4,9 @@ import {
   acceptAiBody,
   buildDevlog,
   codenameOf,
+  decodeEntities,
+  htmlToMd,
+  parseReleasesFeed,
   componentsIn,
   DEVLOG_DEFAULT_SOURCES,
   devlogSlug,
@@ -151,5 +154,66 @@ describe('AI 正文', () => {
     expect(d.contentMd.startsWith(zh)).toBe(true);
     expect(d.contentMd).toContain('## 链接');
     expect(d.title).toBe('Motionary 1.0.0 发布');
+  });
+});
+
+describe('1.112.1 订阅源（API 限流时的备用来源）', () => {
+  // GitHub 渲染发布说明的 HTML 写法（标题外面套一层带锚点的 div，链接带一堆 data- 属性）
+  const BODY = `<p>Release: builds on 18.6.0 (<a class="issue-link" data-id="1" href="https://github.com/HarrisonCN/Motionary/pull/257">#257</a>). New widgets only, nothing breaking: <code>&lt;html data-mo-era="17"&gt;</code> is honoured.</p>
+<div class="markdown-heading"><h3 class="heading-element">Added</h3><a id="user-content-added" class="anchor" aria-label="Permalink: Added" href="#added"><svg class="octicon" viewBox="0 0 16 16"><path d="M7"></path></svg></a></div>
+<ul>
+<li>Post office: <code>&lt;mo-wax-seal&gt;</code> (hold <strong>Press seal</strong>)
+and <code>&lt;mo-mail-slot&gt;</code>.</li>
+<li>Rates &amp; tables.</li>
+</ul>
+<pre><code>npx motionary doctor --breath
+&lt;mo-po-box&gt;</code></pre>
+<h3>Tests</h3>
+<ul><li><code>test/post-office.test.ts</code></li></ul>`;
+  it('实体解码', () => {
+    expect(decodeEntities('&lt;a&gt; &amp;amp; &#39;x&#39; &#x4e2d; &nbsp;|&unknown;')).toBe("<a> &amp; 'x' 中  |&unknown;");
+  });
+  it('HTML → Markdown：标题、列表（续行并成一行）、代码、链接、加粗；锚点和图标去掉', () => {
+    const md = htmlToMd(BODY);
+    expect(md).toContain('Release: builds on 18.6.0 ([#257](https://github.com/HarrisonCN/Motionary/pull/257)).');
+    expect(md).toContain('`<html data-mo-era="17">`');
+    expect(md).toContain('### Added');
+    expect(md).toContain('- Post office: `<mo-wax-seal>` (hold **Press seal**)');
+    expect(md).toContain('- Rates & tables.');
+    expect(md).toContain('```\nnpx motionary doctor --breath\n<mo-po-box>\n```');
+    expect(md).not.toMatch(/<svg|<\/?(p|div|ul|li|a)\b|#added|Permalink/);
+    const p = parseNotes(md);
+    expect(p.sections.map((s) => s.zh)).toEqual(['新增', '测试']);
+    expect(notesFacts(p)).toMatchObject({ noBreaking: true, components: ['mo-wax-seal', 'mo-mail-slot'] });
+  });
+  it('只认 https 链接；空链接去掉', () => {
+    expect(htmlToMd('<p><a href="javascript:alert(1)">x</a> <a href="https://e.x/a?b=1&amp;c=2">y</a> <a href="#z"></a></p>')).toBe('x [y](https://e.x/a?b=1&c=2)');
+  });
+  const feed = (entries: string) => `<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom"><id>tag:github.com,2008:https://github.com/HarrisonCN/Motionary/releases</id><title>Release notes from Motionary</title><updated>2026-12-22T13:05:39Z</updated>${entries}</feed>`;
+  const entry = (tag: string, title: string, at: string, content: string, href = `https://github.com/HarrisonCN/Motionary/releases/tag/${tag}`) =>
+    `<entry><id>tag:github.com,2008:Repository/1/${tag}</id><updated>${at}</updated><link rel="alternate" type="text/html" href="${href}"/><title>${title}</title><content type="html">${content}</content><author><name>x</name></author></entry>`;
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  it('releases.atom → 版本列表：标签、标题、时间、正文；生成的草稿和走 API 时一样', () => {
+    const list = parseReleasesFeed(feed(entry('v18.8.0', 'Motionary 18.8.0 — Post office', '2026-12-22T13:05:39Z', esc(BODY)) + entry('v18.6.0', 'Motionary 18.6.0 — Field kit', '2026-12-17T13:18:10Z', esc('<p>x</p>'))), 'HarrisonCN/Motionary');
+    expect(list.map((r) => [r.tag, r.name, r.publishedAt, r.url])).toEqual([
+      ['v18.8.0', 'Motionary 18.8.0 — Post office', '2026-12-22T13:05:39Z', 'https://github.com/HarrisonCN/Motionary/releases/tag/v18.8.0'],
+      ['v18.6.0', 'Motionary 18.6.0 — Field kit', '2026-12-17T13:18:10Z', 'https://github.com/HarrisonCN/Motionary/releases/tag/v18.6.0'],
+    ]);
+    const d = buildDevlog(MO, list[0]!, previousStable(list, list[0]!));
+    expect(d).toMatchObject({ slug: 'devlog-motionary-18-8-0', title: 'Motionary 18.8.0：Post office' });
+    expect(d.summary).toBe('Motionary 18.8.0「Post office」在 2026 年 12 月 22 日发布：新增 2 个组件，没有不兼容改动。');
+    expect(d.contentMd).toContain('接在 18.6.0 之后');
+    expect(d.contentMd).toContain('/compare/v18.6.0...v18.8.0');
+  });
+  it('CDATA 正文、编码过的标签；别的仓库的链接不当 Release 地址；没有标签的条目丢掉；预发布按标签名跳过', () => {
+    const list = parseReleasesFeed(
+      feed(entry('v2.0.0%2Bbuild', 'B', '2026-12-02T00:00:00Z', '<![CDATA[<p>cdata <b>body</b></p>]]>') + entry('v3.0.0', 'C', '2026-12-03T00:00:00Z', '', 'https://evil.example/HarrisonCN/Motionary/releases/tag/v3.0.0') + '<entry><title>no tag</title></entry>' + entry('v4.0.0-rc.1', 'D', '2026-12-04T00:00:00Z', '')),
+      'HarrisonCN/Motionary',
+    );
+    expect(list.map((r) => r.tag)).toEqual(['v2.0.0+build', 'v3.0.0', 'v4.0.0-rc.1']);
+    expect(list[0]!.body).toBe('cdata **body**');
+    expect(list[1]!.url).toBe('https://github.com/HarrisonCN/Motionary/releases/tag/v3.0.0');
+    expect(list.filter(isStable).map((r) => r.tag)).toEqual(['v2.0.0+build', 'v3.0.0']);
+    expect(parseReleasesFeed('', 'a/b')).toEqual([]);
   });
 });
