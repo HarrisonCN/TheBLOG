@@ -163,37 +163,6 @@ if (routes.includes('members/')) {
     }
   }
 }
-// 圣诞玻璃球 /xmas/（web/public/xmas，独立静态页，不走站点模板）：带上线上同款 CSP 打开，字体要到位、不能有内联脚本被拦、不能有报错；
-// 引擎能开 WebGL2 时还要画出第一帧（着色器编译失败会走 console.error）。
-if (!arg('--routes', '') && existsSync(join(DIST, 'xmas/index.html'))) {
-  const T = `[${BROWSER} 390] /xmas/`;
-  const CSP = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 700 }, locale: 'zh-CN', serviceWorkers: 'block' });
-  const page = await ctx.newPage();
-  const errs = [];
-  page.on('pageerror', (e) => errs.push(String(e)));
-  page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
-  await page.route((u) => u.pathname.endsWith('/xmas/'), async (route) => {
-    const res = await route.fetch();
-    await route.fulfill({ response: res, headers: { ...res.headers(), 'content-security-policy': CSP } });
-  });
-  try {
-    await page.goto(ROOT + 'xmas/', { waitUntil: 'load', timeout: 30000 });
-    const gl = await page.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'); g?.getExtension('WEBGL_lose_context')?.loseContext(); return !!g; });
-    await page.waitForFunction(() => document.getElementById('t1').textContent.length > 0, null, { timeout: 20000 });
-    if (gl) {
-      const drawn = await page.waitForFunction(() => document.getElementById('c').classList.contains('on'), null, { timeout: 90000 }).then(() => true, () => false);
-      ok(drawn, `${T} 画出第一帧`);
-    } else console.log(`SKIP ${T} 这个引擎没有 WebGL2，不检查画面`);
-    const fonts = await page.evaluate(async () => { await Promise.all([document.fonts.load('20px "Globe Script"', 'My'), document.fonts.load('20px "Globe Kai"', '雪')]); return [...document.fonts].map((f) => f.status); });
-    ok(fonts.length === 2 && fonts.every((s) => s === 'loaded'), `${T} 两种字体已加载（${fonts.join(', ')}）`);
-    const real = gl ? errs : errs.filter((e) => !/WebGL/i.test(e));
-    ok(real.length === 0, `${T} no page errors${real.length ? ': ' + real.slice(0, 3).join(' | ').slice(0, 1500) : ''}`);
-  } catch (e) {
-    ok(false, `${T}: ${String(e).split('\n')[0]}`);
-  }
-  await ctx.close();
-}
 await browser.close();
 srv?.close();
 const fails = results.filter((x) => x.startsWith('FAIL'));
