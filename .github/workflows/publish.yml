@@ -29,3 +29,20 @@ jobs:
           if jq -e 'any(.result[]; .id == "xmas-snow-globe")' /tmp/w.json > /dev/null; then echo "::error::a Worker named xmas-snow-globe exists"; exit 1; fi
           echo "free"
       - run: npx --yes wrangler@4.175.0 deploy
+  check:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save --no-package-lock playwright@1.65.1 && npx playwright install --with-deps chromium
+      - run: node check/live.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: shots
+          retention-days: 3
