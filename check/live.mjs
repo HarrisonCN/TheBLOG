@@ -19,7 +19,6 @@ await Promise.all(jobs.map(async ([name, opt, at, go, secs]) => {
   if (go) await p.locator('#go').click({ force: true, timeout: 60000 }).catch((e) => errs.push('go: ' + String(e).slice(0, 200)));
   const info = () => p.evaluate(() => ({ phase: window.__globe?.phase, fps: window.__globe?.fps, buf: window.__globe?.buffer, gpu: window.__globe?.gpu, flat: document.documentElement.classList.contains('flat'), h1: document.getElementById('t1').textContent }));
   const t0 = Date.now(); let i = await info(); while (Date.now() - t0 < secs * 1000 && i.phase !== 'done') { await p.waitForTimeout(3000); i = await info(); }
-  while (Date.now() - t0 < secs * 1000) { await p.waitForTimeout(5000); const i = await info(); if (i.phase !== last || Date.now() - t0 > secs * 1000 - 6000) { last = i.phase; await p.screenshot({ path: `shots/${name}-${n++}-${i.phase}.png`, timeout: 60000 }).catch(() => {}); } if (i.phase === 'done' && n > 1) { await p.waitForTimeout(9000); await p.screenshot({ path: `shots/${name}-end.png`, timeout: 60000 }).catch(() => {}); break; } }
   console.log(name, JSON.stringify({ drawn, ...i, errs: errs.slice(0, 5) }));
   if (!drawn || i.flat || (go && i.phase !== 'done') || errs.length) bad++;
   await ctx.close();
