@@ -94,6 +94,9 @@ describe('L91 节日勋章', () => {
   it('按服务器时间判断：同一个人同一个节日一年一枚，跨年再发一枚', async () => {
     await setFestivals([{ id: 'christmas', name: '圣诞节', date: '12-24', days: 3, theme: 'xmas' }]);
     const c = await join('fest-c@example.com', 3);
+    // 登录时按真实时钟自动发勋章：真实日期正好在圣诞期间（12-24 前后，按北京时间算）时 join 已经发过 2026 这一枚。
+    // 这条测试只看传入的时间，所以先清掉，免得每年圣诞那几天必挂。
+    await env.DB.prepare('DELETE FROM festival_badges WHERE member_id = ?').bind(c.member.id).run();
     const r1 = await grantFestivalBadge(env, c.member.id, new Date('2026-12-24T10:00:00Z'));
     expect(r1).toMatchObject({ granted: true, badge: { festivalId: 'christmas', year: 2026, frame: 'xmas' } });
     expect((await grantFestivalBadge(env, c.member.id, new Date('2026-12-25T10:00:00Z')))?.granted).toBe(false);
