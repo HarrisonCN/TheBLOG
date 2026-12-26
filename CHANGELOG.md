@@ -2,6 +2,30 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.112.1](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.112.1) — 2026-12-23
+
+_L112 · 自动开发日志：GitHub 限流时改读订阅源_
+
+### 新功能 Features
+
+- **web:** 圣诞雪夜玻璃球独立页面 /xmas/ (#124) (ed4fd4d)
+
+### 修复 Fixes
+
+- **devlog:** GitHub API 限流时改读 releases.atom 订阅源（不需要密钥） (51a74aa)
+
+### 测试 Tests
+
+- **festival:** 节日勋章测试不再受真实日期影响（圣诞期间登录会先发一枚） (92527f4)
+
+### 杂项 Chores
+
+- **release:** 1.112.1 — 自动开发日志限流修补 (ca212d9)
+
+### 其他 Other
+
+- revert(web): 移除 /xmas/ 玻璃球页面 (#125) (a2d6ee7)
+
 ## [1.112.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.112.0) — 2026-12-20
 
 _L112 · 自动开发日志草稿_

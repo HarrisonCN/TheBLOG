@@ -12,6 +12,14 @@ Motionary、Sigilrail 每发一个正式版本（GitHub Release），博客后�
 - 草稿：分类和系列都是「开发日志」，slug `devlog-<项目>-<版本>`（例如 `devlog-motionary-18-6-0`）。slug 已被别的文章占用时跳过（状态 `exists`），不覆盖。
 - GitHub 出错（限流、网络）只记在那个仓库上（后台能看到原因），不让定时任务报失败，下个小时自动重试。
 
+## 1.112.1：GitHub 限流时改读订阅源
+
+上线后发现：Cloudflare Workers 的出口 IP 是很多网站共用的，GitHub 公开 API「每个 IP 每小时 60 次」的额度常被同一出口的别的网站用完（我们自己每小时只用 2 次）。2026-12-20 和 12-22 起，Motionary 的检查连续报「GitHub 限流」，18.8.0 因此没生成草稿。
+
+修法（仍然不需要任何密钥）：API 失败（限流、出错）时，改读 `https://github.com/<owner>/<repo>/releases.atom`。订阅源不走 API 额度，有标签、发布名、发布时间和渲染好的正文；`@blog/core/devlog-core` 的 `parseReleasesFeed` / `htmlToMd` 把正文转回 Markdown，之后的生成规则完全一样。订阅源不标预发布，靠标签名（`-rc` / `-beta`…）跳过。两边都失败才记错误，错误里写明两边的原因。手动「生成草稿」（`draft_devlog`）也走同一个备用来源。
+
+上线后的第一次检查会把漏掉的 18.8.0 当作新版本，自动补一篇草稿（照旧只存草稿）。
+
 ## 正文怎么写
 
 生成规则在 `packages/core/src/devlog-core.ts`（纯函数，web 与 worker 共用）：
@@ -28,7 +36,7 @@ Motionary、Sigilrail 每发一个正式版本（GitHub Release），博客后�
 
 ## 需要配置什么
 
-**什么都不用配**：两个仓库都是公开的，公开 API 每小时 60 次的额度，这里每小时只用 2 次。
+**什么都不用配**：两个仓库都是公开的。公开 API 的额度是按出口 IP 算的，可能被共用 IP 的别的网站用完，这时自动改读订阅源（见上）。
 
 可选：`wrangler secret put GITHUB_TOKEN`（一个不需要任何权限的 GitHub 令牌）提高额度；以后关注私有仓库时需要它有那个仓库的只读权限。
 

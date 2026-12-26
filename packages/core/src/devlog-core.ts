@@ -336,3 +336,81 @@ export const DEVLOG_STATUS_LABEL: Record<DevlogStatus, string> = {
   exists: '已有同名文章，跳过',
   failed: '生成失败',
 };
+
+// ============================================================ 1.112.1 GitHub 订阅源（Atom）
+// Cloudflare Workers 出口 IP 是很多网站共用的，GitHub 公开 API 按 IP 每小时 60 次，常被别人用完（不是我们用的，我们每小时 2 次）。
+// 这时改读 github.com/<owner>/<repo>/releases.atom：它不走 API 限额，不需要密钥；正文是渲染好的 HTML，这里转回 Markdown。
+
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'" };
+/** HTML 实体解码（命名的常用几个 + 十进制 / 十六进制） */
+export function decodeEntities(s: string): string {
+  return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+\d*);/gi, (m, e: string) => {
+    if (e[0] === '#') {
+      const n = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      return Number.isFinite(n) && n > 0 && n < 0x110000 ? String.fromCodePoint(n) : m;
+    }
+    return ENTITIES[e.toLowerCase()] ?? m;
+  });
+}
+
+/** GitHub 渲染出的发布说明 HTML → 能被 parseNotes 读的 Markdown（标题、列表、段落、代码、链接、加粗）；别的标签去掉 */
+export function htmlToMd(html: string): string {
+  const blocks: string[] = [];
+  const keep = (s: string) => `\u0000${blocks.push(s) - 1}\u0000`;
+  let s = (html ?? '').replace(/\r\n?/g, '\n');
+  s = s.replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/gi, '');
+  // 代码块先收起来，里面的内容原样保留
+  s = s.replace(/<pre\b[^>]*>([\s\S]*?)<\/pre>/gi, (_, body: string) => keep(`\n\n\`\`\`\n${decodeEntities(body.replace(/<[^>]+>/g, '')).replace(/\n+$/, '')}\n\`\`\`\n\n`));
+  s = s.replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, (_, body: string) => keep(`\`${decodeEntities(body.replace(/<[^>]+>/g, '')).replace(/`/g, "'")}\``));
+  s = s.replace(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi, (_, n: string, t: string) => `\n\n${'#'.repeat(Number(n))} ${t.replace(/<[^>]+>/g, '').trim()}\n\n`);
+  s = s.replace(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, (_, href: string, t: string) => {
+    const text = t.replace(/<[^>]+>/g, '').trim();
+    const url = decodeEntities(href);
+    return text ? (/^https:\/\//.test(url) ? `[${text}](${url})` : text) : '';
+  });
+  s = s.replace(/<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>/gi, '**$2**');
+  s = s.replace(/<li\b[^>]*>/gi, '\n- ').replace(/<\/li>/gi, '');
+  s = s.replace(/<br\s*\/?>/gi, '\n');
+  s = s.replace(/<\/?(p|div|ul|ol|blockquote|table|tr|hr)\b[^>]*>/gi, '\n\n');
+  s = s.replace(/<[^>]+>/g, '');
+  s = decodeEntities(s);
+  // 列表项里的换行并成一行；多余空行收紧
+  s = s
+    .split('\n')
+    .map((l) => l.replace(/[ \t]+/g, ' ').trimEnd())
+    .join('\n')
+    .replace(/\n- \s*\n+(?=\S)/g, '\n- ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  return s.replace(/\u0000(\d+)\u0000/g, (_, i: string) => blocks[Number(i)] ?? '').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+const tagText = (xml: string, name: string) => {
+  const m = new RegExp(`<${name}\\b[^>]*>([\\s\\S]*?)<\\/${name}>`, 'i').exec(xml);
+  if (!m) return '';
+  const t = m[1]!.trim();
+  const cdata = /^<!\[CDATA\[([\s\S]*)\]\]>$/.exec(t);
+  return cdata ? cdata[1]! : decodeEntities(t);
+};
+
+/** GitHub releases.atom → DevlogRelease[]（订阅源不标预发布，靠标签名判断；也没有 GitHub 上的草稿 Release） */
+export function parseReleasesFeed(xml: string, repo: string): DevlogRelease[] {
+  const out: DevlogRelease[] = [];
+  for (const m of (xml ?? '').matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/gi)) {
+    const e = m[1]!;
+    const href = /<link\b[^>]*href="([^"]+)"/i.exec(e)?.[1] ?? '';
+    const url = decodeEntities(href);
+    const fromUrl = /\/releases\/tag\/([^/?#]+)/.exec(url)?.[1];
+    const fromId = /\/([^/]+)$/.exec(tagText(e, 'id'))?.[1];
+    let tag = '';
+    try {
+      tag = decodeURIComponent(fromUrl ?? fromId ?? '');
+    } catch {
+      tag = fromUrl ?? fromId ?? '';
+    }
+    if (!tag) continue;
+    const okUrl = url.startsWith(`https://github.com/${repo}/`) ? url : `https://github.com/${repo}/releases/tag/${encodeURIComponent(tag)}`;
+    out.push({ id: 0, tag, name: tagText(e, 'title'), body: htmlToMd(tagText(e, 'content')), url: okUrl, publishedAt: tagText(e, 'updated'), prerelease: false, draft: false });
+  }
+  return out;
+}
