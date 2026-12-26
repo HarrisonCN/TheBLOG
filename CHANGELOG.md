@@ -2,6 +2,14 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.113.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.113.0) — 2026-12-26
+
+_L113 · 作品展示_
+
+### 新功能 Features
+
+- **showcase:** L113 作品展示：能放歌的唱片箱、两个能走进去的 3D 世界、问道残卷进度 (73bbcf7)
+
 ## [1.112.1](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.112.1) — 2026-12-23
 
 _L112 · 自动开发日志：GitHub 限流时改读订阅源_
