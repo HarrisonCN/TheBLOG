@@ -316,7 +316,25 @@ function footer(): void {
 }
 
 /** 每次画完页面调用（main.ts afterPaint 之后，空闲时） */
+/** 1.113 作品展示：唱片箱、3D 世界、渲染图的日夜切换。都是访客自己点了才动，所以关掉动效也照样能用 */
+function showcase(root: ParentNode): void {
+  const host = root.querySelector<HTMLElement>('.js-show');
+  if (!host || host.dataset.mounted) return;
+  host.dataset.mounted = '1';
+  whenNear(host, () => {
+    import('./showcase-client')
+      .then((m) => {
+        if (host.isConnected) m.mountShowcase(host);
+      })
+      .catch((err: unknown) => {
+        delete host.dataset.mounted;
+        console.warn('[mo18] 作品展示加载失败', err);
+      });
+  });
+}
+
 export function enhance(root: HTMLElement, site: SiteData): void {
+  showcase(root);
   if (!motionOn()) return;
   footer();
   heroGlass(root);

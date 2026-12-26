@@ -1,0 +1,163 @@
+/**
+ * 作品展示（1.113）· 唱片箱的 12 张示例唱片：数据原样取自 Record Player 的示例专辑（assets/v110/meta.json、demo-lyrics.js）。
+ * 专辑、歌手和歌词都是为这个播放器虚构的，曲子由 record-synth.ts 实时合成。
+ */
+export interface Album {
+  title: string;
+  en: string;
+  artist: string;
+  year: number;
+  /** 唱片标签色（播放时的灯光也用它） */
+  tint: string;
+  scale: 'minor' | 'dorian' | 'major' | 'lydian';
+  bpm: number;
+  root: number;
+  tracks: string[];
+  lyrics: string[];
+}
+export const ALBUMS: Album[] = [
+  {
+    title: '旧城电台',
+    en: 'Old Town Radio',
+    artist: '林间信号',
+    year: 1987,
+    tint: '#e9b44c',
+    scale: 'dorian',
+    bpm: 96,
+    root: 45,
+    tracks: ['调频', '老街', '收音机里的你', '晚安城市'],
+    lyrics: ['调频九十七点五，晚上好', '这里是旧城的电台', '老街的路灯一盏一盏亮', '收音机里有人点了一首歌', '送给三十年前的你', '那时候我们还很年轻', '信号有一点沙沙的声音', '像下雨，像翻书页', '主持人说别关掉收音机', '下一首马上就来', '晚安城市，晚安老街', '晚安，还在听的人'],
+  },
+  {
+    title: 'Tangerine Static',
+    en: 'Tangerine Static',
+    artist: 'The Velvet Lanes',
+    year: 1979,
+    tint: '#2b2118',
+    scale: 'major',
+    bpm: 104,
+    root: 48,
+    tracks: ['Side A Sunset', 'Orange Wire', 'Hum', 'Last Call'],
+    lyrics: ['Side A, the sun goes down in orange', 'the radio hums a song I almost know', 'orange wire, a little static on the line', 'your voice comes through, then it fades away', 'hold the dial, don\'t turn it yet', 'there\'s a station only we can find', 'last call at the corner bar', 'the jukebox plays it one more time', 'tangerine light on the kitchen floor', 'you dance like nobody\'s keeping score', 'and if the signal breaks tonight', 'I\'ll hum the rest till morning light'],
+  },
+  {
+    title: '雨季来信',
+    en: 'Monsoon Letters',
+    artist: '沈默',
+    year: 1992,
+    tint: '#7fa7c9',
+    scale: 'minor',
+    bpm: 80,
+    root: 47,
+    tracks: ['雨季', '邮差', '窗台', '来信'],
+    lyrics: ['雨季到的时候你的信也到了', '邮差的伞滴着水', '信封上的字被雨晕开', '像你哭过又笑了', '我把它放在窗台上晾干', '一个字一个字地读', '你说南方的雨下个不停', '你说北方的我还好吗', '我在回信里写了很多', '又一句一句划掉', '最后只留下一行', '雨停了，我就去看你'],
+  },
+  {
+    title: 'Paper Lanterns',
+    en: 'Paper Lanterns',
+    artist: 'Ama Ruiz',
+    year: 1984,
+    tint: '#b23a2b',
+    scale: 'lydian',
+    bpm: 86,
+    root: 50,
+    tracks: ['Lantern', 'Ink & Rice', 'Red Thread', 'Glow'],
+    lyrics: ['light a lantern, let it go', 'watch it climb above the river', 'ink and rice and a wish written small', 'red thread tied around your finger', 'the water holds a thousand little moons', 'and every one of them is ours', 'glow, glow, the night is long', 'but paper knows the way back home', 'if you lose me in the crowd', 'look for the lantern burning low', 'I\'ll be there where the river bends', 'holding light in both my hands'],
+  },
+  {
+    title: '高速公路之歌',
+    en: 'Highway Songs',
+    artist: '东区青年',
+    year: 1989,
+    tint: '#f4d35e',
+    scale: 'dorian',
+    bpm: 122,
+    root: 43,
+    tracks: ['出发', '服务区', '夜行车', '收费站'],
+    lyrics: ['出发的时候天还没亮', '收费站的灯黄得发暖', '我们把地图摊在膝盖上', '其实谁也不想看路', '服务区的咖啡很苦', '你说比生活甜一点', '夜行车一辆一辆超过我们', '像一颗一颗流星', '公路没有尽头也很好', '这样就可以一直唱歌', '下一个出口还很远', '就让音乐再大声一点'],
+  },
+  {
+    title: 'Velvet Hours',
+    en: 'Velvet Hours',
+    artist: 'Dolores Kim',
+    year: 1976,
+    tint: '#e8c2ca',
+    scale: 'minor',
+    bpm: 72,
+    root: 46,
+    tracks: ['Velvet', 'Hour Hand', 'Smoke', 'Dawn'],
+    lyrics: ['the hour hand is moving slow', 'like velvet on the evening air', 'smoke curls up from your cigarette', 'and draws a question in the dark', 'stay a while, the night is young', 'the record\'s only on side one', 'dawn will come, it always does', 'but let it knock, don\'t let it in', 'I keep the curtains closed for you', 'the clock forgets to keep the time', 'in velvet hours we\'re never late', 'we\'re only ever right on time'],
+  },
+  {
+    title: '南方以南',
+    en: 'South of South',
+    artist: '阿蛮',
+    year: 1995,
+    tint: '#f1faee',
+    scale: 'major',
+    bpm: 100,
+    root: 52,
+    tracks: ['南方', '芒果树', '海边公路', '以南'],
+    lyrics: ['南方以南还有南方', '芒果树下有人在等', '海边公路弯了又弯', '像你说话时拖的长音', '太阳把影子晒得很短', '把心事晒得很轻', '我们在路边买椰子', '你把吸管咬成扁的', '以南的地方没有冬天', '只有很长很长的夏天', '如果迷路了也没关系', '往南走就能遇见你'],
+  },
+  {
+    title: 'Night Market',
+    en: 'Night Market',
+    artist: 'Koji & The Lamps',
+    year: 1983,
+    tint: '#ff5e5b',
+    scale: 'minor',
+    bpm: 112,
+    root: 44,
+    tracks: ['Neon Noodles', 'Stall 9', 'Lamplight', 'Closing Time'],
+    lyrics: ['neon noodles, steam and light', 'stall nine is open late tonight', 'lamplight swinging in the wind', 'the vendor sings an old refrain', 'we share a bowl, we share a chair', 'the city noise becomes a song', 'closing time is coming soon', 'but no one here is looking at the clock', 'pocket full of paper lanterns', 'sticky fingers, sweeter talk', 'when the shutters come down slow', 'we\'ll walk home the long way round'],
+  },
+  {
+    title: '慢火车',
+    en: 'Slow Train',
+    artist: '许冬',
+    year: 1990,
+    tint: '#d4a373',
+    scale: 'dorian',
+    bpm: 78,
+    root: 45,
+    tracks: ['慢火车', '站台', '隧道', '终点'],
+    lyrics: ['慢火车要开很久很久', '窗外的田一块一块往后退', '站台上有人挥手', '不知道是在送谁', '隧道里一下子变黑', '我看见你在玻璃上的样子', '出来的时候天亮了', '你靠在我肩膀上睡着', '终点站叫什么名字', '其实我已经忘了', '只记得这一路很慢', '慢得刚好可以爱你'],
+  },
+  {
+    title: 'Blue Motel',
+    en: 'Blue Motel',
+    artist: 'Harper Lane',
+    year: 1981,
+    tint: '#1f3c88',
+    scale: 'lydian',
+    bpm: 92,
+    root: 48,
+    tracks: ['Vacancy', 'Room 12', 'Ice Machine', 'Checkout'],
+    lyrics: ['vacancy is blinking blue', 'room twelve, the key is on the bed', 'the ice machine is humming low', 'like someone singing in their sleep', 'the highway sighs outside the door', 'I count the trucks instead of sheep', 'checkout\'s at eleven sharp', 'I won\'t be ready, I never am', 'leave the light on, leave the sign', 'for anyone who needs a place', 'this blue motel is not a home', 'but tonight it\'s close enough'],
+  },
+  {
+    title: '小城故事多',
+    en: 'Small Town Tales',
+    artist: '白杨乐队',
+    year: 1986,
+    tint: '#bc6c25',
+    scale: 'major',
+    bpm: 108,
+    root: 50,
+    tracks: ['小城', '故事', '广场', '黄昏'],
+    lyrics: ['小城的广场有一座钟', '每到黄昏就响一次', '卖花的阿姨收起了摊', '孩子们追着鸽子跑', '我在台阶上等一个人', '等到路灯都亮了', '故事总是从这里开始', '也总是在这里结束', '后来我离开了小城', '去了很远的地方', '可每到黄昏的时候', '耳边还会响起那座钟'],
+  },
+  {
+    title: 'After Midnight',
+    en: 'After Midnight',
+    artist: 'Sola Grey',
+    year: 1978,
+    tint: '#c5c6c7',
+    scale: 'minor',
+    bpm: 90,
+    root: 43,
+    tracks: ['12:01', 'Taxi Glow', 'Empty Diner', 'Morning Shift'],
+    lyrics: ['twelve oh one, the city turns', 'taxi glow on wet black streets', 'the empty diner keeps the coffee warm', 'for the ones who couldn\'t sleep', 'I write your name on a napkin', 'and fold it into a paper plane', 'after midnight, nothing\'s wrong', 'the world is quiet, the night is long', 'morning shift is coming in', 'with their keys and tired eyes', 'I\'ll leave before the sun comes up', 'and carry midnight in my coat'],
+  },
+];

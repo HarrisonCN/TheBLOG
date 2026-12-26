@@ -114,7 +114,7 @@ export const SITE_SECTIONS: SiteSection[] = [
     href: '/opensource/',
     desc: '开源项目、能玩的演示、开发日志与更新记录',
     entries: [
-      { id: 'opensource', label: '开源项目', icon: 'code', desc: 'GitHub 上的项目、星标和能玩的演示', href: '/opensource/', routes: ['opensource'] },
+      { id: 'opensource', label: '开源项目', icon: 'code', desc: '作品展示、GitHub 上的项目和能玩的演示', href: '/opensource/', routes: ['opensource'] },
       { id: 'projects', label: '创作者项目', icon: 'briefcase', desc: '开发日志、版本和关联作品', href: '/projects/', routes: ['projects', 'project'] },
       { id: 'changelog', label: '更新日志', icon: 'commit', desc: '站点每个版本改了什么', href: '/changelog/', routes: ['changelog'] },
       { id: 'status', label: '运行状态', icon: 'dashboard', desc: '服务是否正常与近 30 天可用率', href: '/status/', routes: ['status'] },
