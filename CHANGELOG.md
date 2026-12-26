@@ -2,6 +2,14 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.113.1](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.113.1) — 2026-12-26
+
+_L113 · 作品展示：雪見の湯画廊不再放只管一张图的日夜开关_
+
+### 修复 Fixes
+
+- **showcase:** 雪見の湯画廊去掉只管一张图的日夜开关，黄昏和雪夜各放一张 (a9a2bbb)
+
 ## [1.113.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.113.0) — 2026-12-26
 
 _L113 · 作品展示_
