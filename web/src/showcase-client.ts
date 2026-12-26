@@ -141,7 +141,7 @@ function mountWorld(el: HTMLElement): void {
     } catch (err) {
       console.warn('[showcase] 3D 打不开', err);
       close();
-      msg.textContent = err instanceof Error && err.message === 'unsupported' ? '这个浏览器打不开 3D，可以先看下面的渲染图。' : '3D 没加载出来，可以再点一次，或先看下面的渲染图。';
+      msg.textContent = err instanceof Error && err.message === 'unsupported' ? '这台设备打不开 3D，可以先看下面的渲染图。' : '3D 没加载出来，可以再点一次，或先看下面的渲染图。';
     }
   });
   bar.addEventListener('click', (ev) => {

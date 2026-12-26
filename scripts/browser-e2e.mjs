@@ -52,6 +52,7 @@ const ROOT = (arg('--site') ?? `http://127.0.0.1:${srv.address().port}/TheBLOG/`
 const browser = await pw[BROWSER].launch(process.env.PW_EXECUTABLE ? { executablePath: process.env.PW_EXECUTABLE } : {});
 const results = [];
 const ok = (c, m) => { results.push(`${c ? 'PASS' : 'FAIL'} ${m}`); if (!c) console.log('FAIL', m); };
+const clock = Date.now();
 
 for (const [width, scheme] of VIEWPORTS) {
   const ctx = await browser.newContext({ viewport: { width, height: width < 500 ? 844 : 900 }, locale: 'zh-CN', colorScheme: scheme, serviceWorkers: 'block', reducedMotion: 'reduce' });
@@ -232,6 +233,7 @@ if (routes.includes('opensource/')) {
       await p.waitForTimeout(700);
       await shot('7-lab3d', p.locator('.lab__card--3d'));
       ok(errs.length === 0, `${T} no page errors${errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''}`);
+      console.log(`INFO ${T} 用时到 ${Math.round((Date.now() - clock) / 1000)}s`);
       await c.close();
     } catch (e) {
       ok(false, `${T}: ${String(e).split('\n')[0]}`);

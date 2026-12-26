@@ -174,7 +174,13 @@ export function decodeModel(buf: ArrayBuffer): Chunk[] {
 }
 
 /** 能不能看 3D：WebGL2 + 浏览器自带的解压（iOS 16.4 起都有） */
-export const canView = (): boolean => typeof DecompressionStream !== 'undefined' && typeof WebGL2RenderingContext !== 'undefined';
+export function canView(): boolean {
+  if (typeof DecompressionStream === 'undefined' || typeof WebGL2RenderingContext === 'undefined') return false;
+  // 有的机器有这个接口、但显卡用不了：先真的要一次，免得白下载模型
+  const gl = document.createElement('canvas').getContext('webgl2');
+  gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  return !!gl;
+}
 
 async function download(src: string, bytes: number, onProgress: (p: number) => void): Promise<ArrayBuffer> {
   const res = await fetch(src);
@@ -412,6 +418,7 @@ export async function openWorld(stage: HTMLElement, name: keyof typeof WORLDS, s
   const coarse = matchMedia('(pointer: coarse)').matches;
   let ratio = Math.min(devicePixelRatio || 1, coarse ? 1.75 : 2);
   let slow = 0;
+  let calm = false;
   let drag = false;
 
   const resize = () => {
@@ -513,12 +520,16 @@ export async function openWorld(stage: HTMLElement, name: keyof typeof WORLDS, s
     const moving = drag || Math.abs(vy) + Math.abs(vp) > 0.0004 || Math.abs(t - tGoal) > 0.001;
     // 没人动的时候 30 帧就够水波、雪花用了，省电
     if (!still && !moving && last && now - last < 30) return kick();
-    if (last && moving && now - last > 34) {
-      // 连续偏慢就降一档清晰度，转起来先保证跟手
-      if (++slow > 14 && ratio > 1) {
-        ratio = Math.max(1, ratio - 0.35);
+    if (last && now - last > (moving ? 34 : 70)) {
+      // 连续偏慢就降一档清晰度，转起来先保证跟手；很慢的机器降到底，再慢就停掉水波和自转，只在操作时画
+      const bad = now - last > 110;
+      if (++slow > (bad ? 4 : 14)) {
         slow = 0;
-        resize();
+        const low = bad ? 0.6 : 1;
+        if (ratio > low) {
+          ratio = Math.max(low, ratio - (bad ? 0.6 : 0.35));
+          resize();
+        } else if (bad) calm = true;
       }
     } else slow = Math.max(0, slow - 1);
     last = now;
@@ -535,7 +546,7 @@ export async function openWorld(stage: HTMLElement, name: keyof typeof WORLDS, s
     limit();
     t = still || Math.abs(t - tGoal) < 0.002 ? tGoal : t + (tGoal - t) * (1 - Math.exp(-dt * 6));
     draw();
-    if (visible && !document.hidden && (!still || moving)) kick();
+    if (visible && !document.hidden && (moving || !(still || calm))) kick();
     else last = 0;
   };
   const kick = () => {
