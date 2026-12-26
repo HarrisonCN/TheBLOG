@@ -32,6 +32,10 @@ describe('作品展示：页面', () => {
       expect(tag).toMatch(/alt="/);
     }
   });
+  it('日落 / 夜晚开关只给大部分图都有夜晚版的画廊', () => {
+    const lists = html.match(/<ul class="show__shots"[\s\S]*?<\/ul>/g)!;
+    expect(lists.map((l) => (l.match(/data-alt-src/g) ?? []).length)).toEqual([0, 4, 0]);
+  });
   it('首屏只带静态 HTML：交互、合成器和 3D 都按需加载', () => {
     expect(src('showcase-view.ts')).not.toMatch(/from '\.\/(showcase-client|record-|model3d)/);
     expect(src('mo18.ts')).toMatch(/import\('\.\/showcase-client'\)/);
