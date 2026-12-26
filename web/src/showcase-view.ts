@@ -48,7 +48,7 @@ ${shots('悬崖海景庄园的渲染图', [['villa-living', '客厅', 'villa-liv
     `${head('yukimi', 'lantern', 'VRChat 世界 · Blender + Udon', '雪見の湯', '山里的雪夜温泉旅馆：大厅、乒乓室、露天温泉，后山还有一座小神社。天黑以后，院子里的雪灯会亮。')}
 ${world('yukimi', 'yukimi.m3d', 'yukimi-overview', '雪地里的温泉旅馆全景', 640, 360)}
 ${facts(['约 20.8 万三角面', '28 个互动脚本已通过编译', '还没在 Unity 和 VRChat 里跑过'])}
-${shots('雪見の湯的渲染图', [['yukimi-hall-dusk', '大厅', 'yukimi-hall-night'], ['yukimi-onsen', '露天温泉'], ['yukimi-festival', '雪灯祭'], ['yukimi-shrine', '后山神社'], ['yukimi-entry', '正门'], ['yukimi-panorama', '全景']], 640, 360)}<p class="show__src muted small">图片是 Blender 渲染，3D 是同一个模型、材质做了简化。</p>`,
+${shots('雪見の湯的渲染图', [['yukimi-hall-dusk', '大厅，黄昏'], ['yukimi-hall-night', '大厅，雪夜'], ['yukimi-onsen', '露天温泉'], ['yukimi-festival', '雪灯祭'], ['yukimi-shrine', '后山神社'], ['yukimi-entry', '正门'], ['yukimi-panorama', '全景']], 640, 360)}<p class="show__src muted small">图片是 Blender 渲染，3D 是同一个模型、材质做了简化。</p>`,
   )}${work(
     'wendao',
     `${head('wendao', 'gamepad', '仙侠动作游戏 · 虚幻引擎 5.8', '问道残卷', '第三人称的写实仙侠动作游戏，讲宗门、修炼和天道。先做了一段能玩的切片：连招、四门剑诀、敌人、对话和第一章的任务分支都已经接上。')}
