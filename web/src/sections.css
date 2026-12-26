@@ -1469,3 +1469,31 @@ html[data-theme="dark"] .mb-cards--photo { --mb-paper: #1c1e22; --mb-ink: #e8e4d
 .sec-ugc__more { margin: 1rem 0 0; text-align: center; }
 .soc-chip--section { text-decoration: none; display: inline-flex; gap: 0.25rem; align-items: center; }
 .soc-chip--section svg { width: 0.9em; height: 0.9em; }
+
+/* 1.113 作品展示：骨架在首屏样式里（没有 JS 也能看），控制条和唱片箱在 showcase.css */
+.show-wrap { scroll-margin-top: 80px; }
+.show-top h2 { margin: 0 0 0.35rem; font-size: clamp(1.45rem, 1.1rem + 1.6vw, 2.1rem); line-height: 1.15; }
+.show-top > p { margin: 0; }
+.show__nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.show__nav .chip { padding: 0.45rem 0.9rem; border-radius: 99px; font-size: 0.86rem; }
+.show { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1.1rem; scroll-margin-top: 80px; }
+.show__head h3 { margin: 0.2rem 0 0.4rem; font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem); line-height: 1.15; color: var(--heading); }
+.show__head p:last-child { margin: 0; max-width: 60ch; }
+.w3 { display: grid; gap: 0.8rem; }
+.w3__stage { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #1a1d24; }
+.w3__poster { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rc { min-height: 590px; border-radius: 16px; background: radial-gradient(90% 70% at 42% 34%, #2b1f14, #14100c 62%, #0f0c0a); display: grid; }
+.rc__stage { display: grid; place-items: center; min-height: 270px; }
+.rc__sleeve { position: relative; width: clamp(180px, 46%, 290px); }
+.rc__sleeve img { display: block; width: 100%; height: auto; }
+.rc__disc { position: absolute; inset: 0; border-radius: 50%; }
+.rc__cover { position: relative; border-radius: 4px; }
+.show__facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; font-size: 0.88rem; color: var(--muted); }
+.show__shots { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.8rem; overflow-x: auto; scroll-snap-type: x proximity; border-radius: 12px; }
+.show__shots li { flex: none; width: min(78%, 380px); scroll-snap-align: start; }
+.show__shots figure { margin: 0; position: relative; }
+.show__shots img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.show__shots figcaption { margin: 0.4rem 0 0.2rem; font-size: 0.84rem; color: var(--muted); }
+.show__src { margin: -0.5rem 0 0; }
+.show__more { justify-self: start; display: inline-flex; align-items: center; gap: 0.3rem; }
+@media (max-width: 640px) { .w3__stage { aspect-ratio: 1 / 0.92; } .rc { min-height: 700px; } }

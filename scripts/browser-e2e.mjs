@@ -19,7 +19,7 @@ const req = createRequire(process.env.PW_DIR ? join(process.env.PW_DIR, 'x.js') 
 const pw = req('playwright');
 const AXE = readFileSync(req.resolve('axe-core/axe.min.js'), 'utf8');
 
-export const ROUTES = ['', 'posts/', 'archives/', 'works/', 'community/', 'groups/', 'tools/', 'tools/exposure/', 'search/?q=摄影', 'about/', 'join/', 'privacy/', 'sections/', 'guide/', 'members/', 'nope-404/'];
+export const ROUTES = ['', 'posts/', 'archives/', 'works/', 'community/', 'groups/', 'tools/', 'tools/exposure/', 'search/?q=摄影', 'about/', 'join/', 'privacy/', 'sections/', 'guide/', 'members/', 'opensource/', 'nope-404/'];
 export const VIEWPORTS = [[1280, 'light'], [390, 'dark']];
 const routes = arg('--routes', '') ? arg('--routes').split(',') : ROUTES;
 // 第三方 / 沙箱网络噪音：只看本站自己的报错
@@ -52,6 +52,7 @@ const ROOT = (arg('--site') ?? `http://127.0.0.1:${srv.address().port}/TheBLOG/`
 const browser = await pw[BROWSER].launch(process.env.PW_EXECUTABLE ? { executablePath: process.env.PW_EXECUTABLE } : {});
 const results = [];
 const ok = (c, m) => { results.push(`${c ? 'PASS' : 'FAIL'} ${m}`); if (!c) console.log('FAIL', m); };
+const clock = Date.now();
 
 for (const [width, scheme] of VIEWPORTS) {
   const ctx = await browser.newContext({ viewport: { width, height: width < 500 ? 844 : 900 }, locale: 'zh-CN', colorScheme: scheme, serviceWorkers: 'block', reducedMotion: 'reduce' });
@@ -158,6 +159,82 @@ if (routes.includes('members/')) {
       }
       ok(errs.length === 0, `${T} no page errors${errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''}`);
       await mc.close();
+    } catch (e) {
+      ok(false, `${T}: ${String(e).split('\n')[0]}`);
+    }
+  }
+}
+// L113 / v1.113.0 作品展示：唱片箱能放（播放中 axe 0）、两个 3D 世界能打开（没有 WebGL2 的引擎要给出文字提示）、换视角、拨时间、整屏进出。
+if (routes.includes('opensource/')) {
+  const SHOTS = process.env.E2E_SHOTS;
+  for (const [width, scheme] of VIEWPORTS) {
+    const T = `[${BROWSER} ${width} ${scheme}] /opensource/ 作品展示`;
+    try {
+      const c = await browser.newContext({ viewport: { width, height: width < 500 ? 844 : 900 }, deviceScaleFactor: width < 500 ? 2 : 1, locale: 'zh-CN', colorScheme: scheme, serviceWorkers: 'block', reducedMotion: 'no-preference', hasTouch: width < 500 });
+      const p = await c.newPage();
+      const errs = [];
+      p.on('pageerror', (e) => errs.push(String(e)));
+      const shot = (n, target) => (SHOTS ? (target ?? p).screenshot({ path: `${SHOTS}/show-${BROWSER}-${width}-${n}.png` }).catch((e) => console.log('shot', n, String(e).split('\n')[0])) : null);
+      await p.goto(ROOT + 'opensource/', { waitUntil: 'load', timeout: 30000 });
+      ok(await p.waitForSelector('.show-wrap.is-live .rc__rack button', { timeout: 15000 }).then(() => true, () => false), `${T} 交互已加载`);
+      await p.waitForTimeout(600);
+      await shot('0-top');
+      const rc = p.locator('.rc');
+      await rc.scrollIntoViewIfNeeded();
+      const heights = await p.evaluate(() => ({ rc: document.querySelector('.rc').getBoundingClientRect().height, over: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+      console.log(`INFO ${T} 唱片箱高 ${heights.rc}`);
+      ok(heights.over <= 1, `${T} 交互加载后无横向溢出（${heights.over}px）`);
+      await p.locator('.rc__rack button').nth(1).click();
+      await p.waitForTimeout(4200);
+      const play = await p.evaluate(() => ({ on: document.querySelector('.rc').classList.contains('is-on'), out: document.querySelector('.rc').classList.contains('is-out'), t: document.querySelector('.rc__t').textContent, title: document.querySelector('.rc__title').textContent }));
+      // 没有声卡的机器上 AudioContext 的时钟可能不走，所以只要求进入播放状态
+      ok(play.on && play.out && play.title === 'Tangerine Static', `${T} 换一张唱片并播放（${JSON.stringify(play)}）`);
+      await shot('1-record', rc);
+      await p.addScriptTag({ content: AXE });
+      const v = await p.evaluate(async () => (await window.axe.run(document.querySelector('#showcase'), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).violations.filter((x) => x.impact === 'serious' || x.impact === 'critical').map((x) => `${x.id}(${x.nodes.length}) ${x.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`));
+      ok(v.length === 0, `${T} 播放时 axe: ${v.length ? v.join(' ;; ') : '0 issues'}`);
+      await p.locator('.rc__b--play').click();
+      for (const id of ['villa', 'yukimi']) {
+        const w = p.locator(`#show-${id}`);
+        await w.locator('.w3__go').click();
+        const t0 = Date.now();
+        const st = await p.waitForFunction((k) => { const el = document.querySelector(`#show-${k} .w3`); return el.classList.contains('is-3d') ? '3d' : /打不开 3D|没加载出来/.test(el.querySelector('.w3__msg').textContent) ? el.querySelector('.w3__msg').textContent : null; }, id, { timeout: 90000 }).then((h) => h.jsonValue(), () => '超时');
+        const gl2 = await p.evaluate(() => !!document.createElement('canvas').getContext('webgl2'));
+        ok(st === '3d' || (!gl2 && st !== '超时'), `${T} ${id} 3D：${st}（WebGL2 ${gl2}，${Date.now() - t0}ms）`);
+        if (st !== '3d') continue;
+        await p.waitForTimeout(1200);
+        await shot(`2-${id}`, w);
+        // 软件渲染很慢，只在 Chromium 里走完整流程
+        if (BROWSER !== 'chromium') continue;
+        const views = w.locator('.w3__views button');
+        await views.nth(1).click();
+        await w.locator('.w3__time input').evaluate((i) => { i.value = '100'; i.dispatchEvent(new Event('input', { bubbles: true })); });
+        await p.waitForTimeout(2500);
+        ok((await views.nth(1).getAttribute('aria-pressed')) === 'true', `${T} ${id} 换视角`);
+        await shot(`3-${id}-night`, w.locator('.w3'));
+        await w.locator('.w3__full').click();
+        await p.waitForTimeout(1500);
+        const box = await p.locator('dialog.w3-full .w3__gl').boundingBox();
+        ok(!!box && Math.round(box.width) === width, `${T} ${id} 整屏（${box?.width}×${box?.height}）`);
+        await shot(`4-${id}-full`);
+        await p.keyboard.press('Escape');
+        await p.waitForTimeout(400);
+        ok(await p.evaluate((k) => !document.querySelector('dialog.w3-full') && !!document.querySelector(`#show-${k} .w3__gl`), id), `${T} ${id} Esc 退出整屏，画面还在`);
+      }
+      const seg = p.locator('#show-villa .seg button').nth(1);
+      await seg.click();
+      await p.waitForTimeout(1500);
+      await shot('5-villa-shots', p.locator('#show-villa .show__shots'));
+      await p.locator('#show-wendao').scrollIntoViewIfNeeded();
+      await shot('6-wendao');
+      await p.locator('.js-lab3d').scrollIntoViewIfNeeded();
+      const mini = await p.waitForSelector('.js-lab3d canvas', { timeout: 10000 }).then(() => true, () => false);
+      ok(mini, `${T} 3D 小场景已画出`);
+      await p.waitForTimeout(700);
+      await shot('7-lab3d', p.locator('.lab__card--3d'));
+      ok(errs.length === 0, `${T} no page errors${errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''}`);
+      console.log(`INFO ${T} 用时到 ${Math.round((Date.now() - clock) / 1000)}s`);
+      await c.close();
     } catch (e) {
       ok(false, `${T}: ${String(e).split('\n')[0]}`);
     }

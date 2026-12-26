@@ -1766,7 +1766,7 @@ export function footer(site: SiteData): string {
       <p class="footer__copy">© ${first === String(year) ? year : `${first} – ${year}`} ${e(site.settings.siteTitle)} · 动效：<a href="https://github.com/HarrisonCN/Motionary" target="_blank" rel="noopener noreferrer">Motionary</a> · <a href="${url('/admin/')}" rel="nofollow">后台</a></p>
     </div>
     <nav class="footer__cols" aria-label="页脚导航">
-      ${col('内容', [['最新文章', '/archives/'], ['热门标签', '/tags/'], ['专题合集', '/categories/'], ['项目演示', '/opensource/#lab'], ['搜索', '/search/']])}
+      ${col('内容', [['最新文章', '/archives/'], ['热门标签', '/tags/'], ['专题合集', '/categories/'], ['项目演示', '/opensource/#showcase'], ['搜索', '/search/']])}
       ${col('关于', [['关于我', '/about/'], ['此刻', '/now/'], ['时间线', '/timeline/'], ['留言与便签', '/guestbook/'], ['友链', '/links/']])}
       ${col('更多', [['RSS 订阅', '/subscribe/'], ['开源项目', '/opensource/'], ['更新日志', '/changelog/'], ['数据', '/stats/'], ['运行状态', '/status/'], ['隐私说明', '/privacy/']])}
     </nav>

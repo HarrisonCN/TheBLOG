@@ -1030,7 +1030,8 @@ type Mo18 = typeof import('./mo18');
 let mo18: Promise<Mo18> | null = null;
 const loadMo18 = (): Promise<Mo18> => (mo18 ??= import('./mo18'));
 function scheduleMo18(rt: HTMLElement): void {
-  if (document.documentElement.dataset.motion === 'off') return;
+  // 作品展示（.js-show）是访客自己点着玩的，关掉动效也要能用
+  if (document.documentElement.dataset.motion === 'off' && !rt.querySelector('.js-show')) return;
   const run = () => void loadMo18().then((m) => rt.isConnected && m.enhance(rt, site)).catch((err: unknown) => console.warn('[mo18]', err));
   if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 1500 });
   else setTimeout(run, 300);

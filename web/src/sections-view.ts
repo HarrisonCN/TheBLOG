@@ -10,6 +10,7 @@ import type { PostSummary, SiteData } from './types';
 import { SEARCH_KIND_LABEL, SEARCH_KINDS } from '@blog/core/search-core';
 import { shelfYears } from '@blog/core/reading-core';
 import { exploreTile } from './site-map-view';
+import { showcase } from './showcase-view';
 import {
   activityHeatmap, CHANGE_TYPE, GEAR_CATEGORIES, NOW_KIND, REPO_STATUS, SHELF_KIND, SHELF_STATUS, shelfStatusLabel, sortByDateDesc, TIMELINE_KIND,
   type ChangelogEntry, type GearItem, type HeatCell, type NowItem, type Repo, type ShelfItem, type TimelineItem, type Work,
@@ -348,10 +349,10 @@ export function opensourcePage(site: SiteData, repos: Repo[], changelog: Changel
     .join('');
   return shell(site, { name: 'opensource' }, {
     title: '开源项目',
-    description: '我写的开源库和正在做的 App',
+    description: '我写的开源库和正在做的作品：唱片机、两个 VRChat 世界和一款仙侠游戏，能放歌、能走进去看',
     top: pageHead('开源项目', `${repos.length} 个项目 · ${pub.length} 个公开仓库`),
     main: repos.length
-      ? `${labBand()}${bento(
+      ? `${showcase()}${labBand()}${bento(
           `${tile('quarter', `${kicker('star', '星标')}<b class="big-n js-stars-total">${totalStars}</b><p class="muted small js-gh-note">构建时快照</p>`, { cls: 'os-stat' })}${tile('quarter', `${kicker('code', '语言')}<p class="os-langs">${langs.map(langDot).join('')}</p>`, { cls: 'os-stat' })}${tile('half', `${kicker('chart', '最近一年')}${heatmap(site, changelog, 26)}`, { cls: 'heat-tile' })}`,
         )}${bento(cards, 'bento--repos')}`
       : empty('还没有项目。'),

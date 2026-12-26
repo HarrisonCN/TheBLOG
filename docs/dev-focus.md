@@ -9,6 +9,6 @@
 - 「项目」栏目（原「技术」）挪到「文章」后面。
 
 ## 能玩的演示（/opensource/#lab）
-- `labBand()`（sections-view.ts）在开源项目页顶部放试玩区：Motionary 组件、Sigilrail 一次调用的演示动画、3D 小场景。
+- `labBand()`（sections-view.ts）在开源项目页放试玩区（1.113 起在作品展示下面）：Motionary 组件、Sigilrail 一次调用的演示动画、3D 小场景。
 - 3D 小场景在 `web/src/lab3d.ts`：Canvas 2D 手写的小渲染器，不依赖 three.js；mo18.ts 在它快进入视口时才 `import('./lab3d')`，不进首屏。
 - 动效关掉（`data-motion="off"`）时只显示一句说明；「减少动态效果」时 3D 只画静止的一帧。

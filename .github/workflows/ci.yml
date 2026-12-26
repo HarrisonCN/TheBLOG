@@ -75,4 +75,15 @@ jobs:
       - name: Install Playwright + axe-core (not in the lockfile)
         run: npm i --no-save --no-package-lock playwright@1.65.1 axe-core@4.14.1 && npx playwright install --with-deps ${{ matrix.browser }}
       - name: Browser E2E (${{ matrix.browser }})
-        run: node scripts/browser-e2e.mjs --browser ${{ matrix.browser }} --dist web/dist
+        env:
+          E2E_SHOTS: ${{ runner.temp }}/shots
+        run: mkdir -p "$E2E_SHOTS" && node scripts/browser-e2e.mjs --browser ${{ matrix.browser }} --dist web/dist
+      # 1.113：保留几天验收截图（作品展示、粒子卡片），改界面时不用本机装浏览器也能看
+      - name: Keep screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots-${{ matrix.browser }}
+          path: ${{ runner.temp }}/shots
+          retention-days: 5
+          if-no-files-found: ignore

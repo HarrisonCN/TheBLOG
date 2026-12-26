@@ -1,7 +1,8 @@
 {
   "$comment": "SemVer ↔ 里程碑：Lnn = 1.nn.0，修补版本 = 1.nn.x。scripts/changelog.mjs 读这里生成 CHANGELOG.md；已发布版本的段落一旦写入就冻结（squash 合并后提交明细会丢失）。",
   "releases": [
-    { "version": "1.112.1", "milestone": "L112", "from": "2c08ce8", "date": "2026-12-23", "title": "自动开发日志：GitHub 限流时改读订阅源" },
+    { "version": "1.113.0", "milestone": "L113", "from": "8ab38c3", "date": "2026-12-26", "title": "作品展示" },
+    { "version": "1.112.1", "milestone": "L112", "sha": "8ab38c3", "from": "2c08ce8", "date": "2026-12-23", "title": "自动开发日志：GitHub 限流时改读订阅源" },
     { "version": "1.112.0", "milestone": "L112", "sha": "2c08ce8", "from": "f6cd3ae", "date": "2026-12-20", "title": "自动开发日志草稿" },
     { "version": "1.110.0", "milestone": "L110", "sha": "f6cd3ae", "from": "a258c02", "date": "2026-12-18", "title": "为你推荐" },
     { "version": "1.109.0", "milestone": "L109", "sha": "a258c02", "from": "dbe855c", "date": "2026-12-18", "title": "线下约局" },

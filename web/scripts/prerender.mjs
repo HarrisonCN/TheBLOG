@@ -1259,6 +1259,8 @@ writeFileSync(
   X-Frame-Options: DENY
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+/models/*
+  Cache-Control: public, max-age=604800
 /sw.js
   Cache-Control: no-cache
 /build.json
