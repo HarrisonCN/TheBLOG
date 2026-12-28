@@ -2,6 +2,22 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.116.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.116.0) — 2026-12-29
+
+_L116 · 我的开发环境_
+
+### 新功能 Features
+
+- **uses:** L116 我的开发环境 /uses/（懒加载，接会员投稿） (78fa783)
+
+### 测试 Tests
+
+- **uses:** L116 我的开发环境先写失败测试 (517c427)
+
+### 杂项 Chores
+
+- **release:** 1.116.0 — L116 我的开发环境 (9889f2a)
+
 ## [1.115.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.115.0) — 2026-12-28
 
 _L115 · 今日所学_
