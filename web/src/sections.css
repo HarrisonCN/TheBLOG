@@ -1529,3 +1529,4 @@ html[data-theme="dark"] .mb-cards--photo { --mb-paper: #1c1e22; --mb-ink: #e8e4d
 .cx-line { font-weight: 600; margin: 0.2rem 0 0.5rem; }
 .cx-chip { color: var(--text); font-weight: 600; }
 .cx-want[hidden], .cx-chip[hidden], .cx-copy[hidden] { display: none; }
+/* L116 我的开发环境：复用 L114 起的 .cx-* 样式，无新增 */

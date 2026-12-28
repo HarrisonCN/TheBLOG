@@ -43,7 +43,7 @@ describe('为你推荐 core', () => {
     expect(F.markSeen([], 'nope')).toEqual([]);
   });
   it('最近上线按版本从新到旧；日期键是本地 YYYY-MM-DD', () => {
-    expect(F.latestPicks(2).map((p) => p.since)).toEqual(['1.115', '1.114']);
+    expect(F.latestPicks(2).map((p) => p.since)).toEqual(['1.116', '1.115']);
     expect(F.dayKey(new Date(2026, 11, 8))).toBe('2026-12-08');
   });
 });

@@ -256,6 +256,9 @@ export const api = {
   // L115 今日所学
   til: () => request<{ tils: import('@blog/core/til-core').Summary[] }>('/api/til'),
   tilitem: (slug: string) => request<{ til: import('@blog/core/til-core').Item }>(`/api/til/${encodeURIComponent(slug)}`),
+  // L116 我的开发环境
+  uses: () => request<{ setups: import('@blog/core/uses-core').Summary[] }>('/api/uses'),
+  usesitem: (slug: string) => request<{ uses: import('@blog/core/uses-core').Item }>(`/api/uses/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

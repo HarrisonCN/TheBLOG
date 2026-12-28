@@ -188,6 +188,8 @@ export interface DemoDb {
   snippets?: import('./mock-snippets').State;
   /** L115 今日所学 */
   til?: import('./mock-til').State;
+  /** L116 我的开发环境 */
+  uses?: import('./mock-uses').State;
   // @content:db — L36+ 内容栏目挂载点（scaffold）
   /** L30 跨设备同步（阅读进度 + 稍后读） */
   readingSync?: import('./mock-sync').SyncState;
