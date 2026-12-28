@@ -27,7 +27,7 @@ export function detailPage(site: SiteData, route: Extract<Route, { name: 'usesit
 export function listPage(site: SiteData, route: Route, list: Summary[]): Page {
   return ckList(site, route, {
     label: '我的开发环境',
-    desc: '今天学到的一句话：来源、类别、用了多久和小物件；收藏本只存在你的浏览器里',
+    desc: '一份人用什么搭出工作台：硬件、编辑器、终端与插件，附原因；收藏本只存在你的浏览器里',
     base: '/uses/',
     cls: 'cx',
     cards: list.map((s) => ({ slug: s.slug, title: s.title, summary: s.summary, meta: `${e(usesLine(s))} · ${s.lines} 字${s.tags.length ? ` · ${s.tags.map((t) => `#${e(t)}`).join(' ')}` : ''}`, tail: `<span class="ck-card__meta small cx-chip" data-cx-chip="${e(s.slug)}" hidden></span>` })),
