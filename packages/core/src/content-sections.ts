@@ -93,7 +93,7 @@ export const CONTENT_SECTIONS = [
   { key: 'pickup', entry: 'pickup', label: '线下约局', path: '/pickup/', api: 'pickup', list: 'games', item: 'game', kb: 64, since: '1.109', schema: true },
   { key: 'snippets', entry: 'snippets', label: '代码片段', path: '/snippets/', api: 'snippets', list: 'snips', item: 'snip', kb: 64, since: '1.114', schema: true },
   { key: 'til', entry: 'til', label: '今日所学', path: '/til/', api: 'til', list: 'tils', item: 'til', kb: 64, since: '1.115', schema: true },
-  { key: 'uses', entry: 'uses', label: '我的开发环境', path: '/uses/', api: 'uses', list: 'setups', item: 'setup', kb: 64, since: '1.116', schema: true },
+  { key: 'uses', entry: 'uses', label: '我的开发环境', path: '/uses/', api: 'uses', list: 'setups', item: 'uses', kb: 64, since: '1.116', schema: true },
 ] as const satisfies readonly ContentSection[];
 
 export type ContentSectionKey = (typeof CONTENT_SECTIONS)[number]['key'];

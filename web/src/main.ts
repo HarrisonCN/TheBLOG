@@ -992,7 +992,7 @@ async function loadExtra(route: Route): Promise<Extra> {
         case 'usesitem': {
           if (route.name !== 'usesitem') return;
           try {
-            x.usesitem = (await api.usesitem(route.slug)).setup;
+            x.usesitem = (await api.usesitem(route.slug)).uses;
           } catch (e) {
             if (e instanceof ApiError && e.status === 404) return;
             throw e;
