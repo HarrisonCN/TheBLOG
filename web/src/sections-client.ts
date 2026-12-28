@@ -109,6 +109,7 @@ export function bindSections(root: ParentNode, ctx: Ctx): void {
   // 栏目页「会员投稿」（按需加载）
   if (root.querySelector('[data-sec-ugc]')) void import('./section-ugc-client').then((m) => m.bind(root));
   if (root.querySelector('[data-snippets], [data-snippetitem]')) void import('./snippets-client').then((m) => m.bind(root));
+  if (root.querySelector('[data-til], [data-tilitem]')) void import('./til-client').then((m) => m.bind(root));
   // L28：小组（按需加载）
   if (root.querySelector('[data-groups], [data-group]')) void import('./groups-client').then((m) => m.bindGroups(root, ctx));
   // L27：稍后读 / 书摘筛选（按需加载）

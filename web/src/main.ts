@@ -973,6 +973,19 @@ async function loadExtra(route: Route): Promise<Extra> {
           }
           return;
         }
+        case 'til':
+          x.til = (await api.til().catch(() => ({ tils: [] }))).tils;
+          return;
+        case 'tilitem': {
+          if (route.name !== 'tilitem') return;
+          try {
+            x.tilitem = (await api.tilitem(route.slug)).til;
+          } catch (e) {
+            if (e instanceof ApiError && e.status === 404) return;
+            throw e;
+          }
+          return;
+        }
         case 'issueNav': {
           if (route.name !== 'issue') return;
           const [list, { adjacentIssues }] = await Promise.all([api.magazine().then((r) => r.issues, () => []), import('@blog/core/magazine-core')]);
