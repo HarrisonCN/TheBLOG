@@ -122,4 +122,5 @@ export const KEYWORDS: Record<string, string> = {
   'volunteer': 'volunteer charity service community 志愿 公益 义工 志愿者 助人',
   'careers': 'careers internship job interview 实习 求职 面试 校招 经验',
   'pickup': 'pickup meetup games casual 约局 桌游 夜跑 早午餐 线下',
+  'snippets': 'snippets code copy git typescript sql bash 代码片段 代码 复制 命令 速查',
 };

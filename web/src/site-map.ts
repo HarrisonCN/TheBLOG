@@ -116,6 +116,7 @@ export const SITE_SECTIONS: SiteSection[] = [
     entries: [
       { id: 'opensource', label: '开源项目', icon: 'code', desc: '作品展示、GitHub 上的项目和能玩的演示', href: '/opensource/', routes: ['opensource'] },
       { id: 'projects', label: '创作者项目', icon: 'briefcase', desc: '开发日志、版本和关联作品', href: '/projects/', routes: ['projects', 'project'] },
+      { id: 'snippets', label: '代码片段', icon: 'copy', desc: '随手可复制的小段代码：语言、用途、难度和一句话解释；收藏只在本机', href: '/snippets/', routes: ['snippets', 'snippetitem'] },
       { id: 'changelog', label: '更新日志', icon: 'commit', desc: '站点每个版本改了什么', href: '/changelog/', routes: ['changelog'] },
       { id: 'status', label: '运行状态', icon: 'dashboard', desc: '服务是否正常与近 30 天可用率', href: '/status/', routes: ['status'] },
     ],
@@ -377,6 +378,6 @@ export function noindexRoute(route: RouteName): boolean {
   return SITE_SECTIONS.some((s) => s.entries.some((en) => en.index === false && en.routes.includes(route)));
 }
 /** 详情页（带参数的路由）：由各自的数据驱动预渲染 */
-const DETAIL = new Set<RouteName>(['post', 'tag', 'category', 'album', 'user', 'work', 'topic', 'event', 'collection', 'project', 'feature', 'conversation', 'seriesdetail', 'month', 'shelfyear', 'group', 'issue', 'av', 'hall', 'term', 'retouchcase', 'checklist', 'calendarmonth', 'course', 'critiquework', 'walk', 'colorstudy', 'interview', 'challenge', 'filmroll', 'compositionstudy', 'call', 'behindwork', 'portfolioset', 'circle', 'question', 'poll', 'stream', 'relaystory', 'meetup', 'clubbook', 'thread', 'memberprofile', 'weeklyissue', 'bookmark', 'treenote', 'swapitem', 'lifepost', 'guideline', 'habit', 'wikientry', 'localboard', 'dailyprompt', 'reclist', 'capsuleletter', 'exploreroute', 'penletter', 'watchitem', 'squaditem', 'wishitem', 'studyroom', 'quizset', 'debateitem', 'welcomeitem', 'yearitem', 'bookdriftitem', 'shopnoteitem', 'retroitem', 'howtoitem', 'milestoneitem', 'studybuddyitem', 'playlistsitem', 'tripsitem', 'fitnessitem', 'petsitem', 'poemsitem', 'volunteeritem', 'careersitem', 'pickupitem', 'notfound']);
+const DETAIL = new Set<RouteName>(['post', 'tag', 'category', 'album', 'user', 'work', 'topic', 'event', 'collection', 'project', 'feature', 'conversation', 'seriesdetail', 'month', 'shelfyear', 'group', 'issue', 'av', 'hall', 'term', 'retouchcase', 'checklist', 'calendarmonth', 'course', 'critiquework', 'walk', 'colorstudy', 'interview', 'challenge', 'filmroll', 'compositionstudy', 'call', 'behindwork', 'portfolioset', 'circle', 'question', 'poll', 'stream', 'relaystory', 'meetup', 'clubbook', 'thread', 'memberprofile', 'weeklyissue', 'bookmark', 'treenote', 'swapitem', 'lifepost', 'guideline', 'habit', 'wikientry', 'localboard', 'dailyprompt', 'reclist', 'capsuleletter', 'exploreroute', 'penletter', 'watchitem', 'squaditem', 'wishitem', 'studyroom', 'quizset', 'debateitem', 'welcomeitem', 'yearitem', 'bookdriftitem', 'shopnoteitem', 'retroitem', 'howtoitem', 'milestoneitem', 'studybuddyitem', 'playlistsitem', 'tripsitem', 'fitnessitem', 'petsitem', 'poemsitem', 'volunteeritem', 'careersitem', 'pickupitem', 'snippetitem', 'notfound']);
 /** 和条目同属一个 entry 但只属于个人的路由 */
 const NOINDEX = new Set<RouteName>(['msgrequests', 'msgsettings']);

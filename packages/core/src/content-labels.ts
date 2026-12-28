@@ -96,4 +96,6 @@ export const LABELS: Record<string, string> = {
   field: '行业', stage: '阶段', lesson: '收获',
   // 1.109：线下约局（area / bring / felt / fit / intro 沿用已有的名称）
   activity: '玩什么', rhythm: '频率', seats: '席位', play: '玩法', meets: '场次',
+  // 1.114：代码片段（name / tags / intro / pieces / explain 沿用已有的名称）
+  lang: '语言', level: '难度', caveat: '用之前注意', code: '代码',
 };

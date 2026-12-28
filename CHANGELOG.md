@@ -2,6 +2,22 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.114.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.114.0) — 2026-12-28
+
+_L114 · 代码片段_
+
+### 新功能 Features
+
+- **snippets:** L114 代码片段 /snippets/（项目栏目，懒加载；每段复制、本机收藏；ROADMAP 补登 1.96–1.110） (78ef27c)
+
+### 测试 Tests
+
+- **snippets:** L114 代码片段——先写失败测试 (ed90757)
+
+### 杂项 Chores
+
+- **release:** 1.114.0 — L114 代码片段 (0a8f330)
+
 ## [1.113.1](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.113.1) — 2026-12-26
 
 _L113 · 作品展示：雪見の湯画廊不再放只管一张图的日夜开关_

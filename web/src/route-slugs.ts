@@ -75,4 +75,5 @@ export const ROUTE_SLUG = {
   volunteer: ITEM_SLUG_RE,
   careers: ITEM_SLUG_RE,
   pickup: ITEM_SLUG_RE,
+  snippets: ITEM_SLUG_RE,
 } satisfies Record<ViewKey, RegExp>;
