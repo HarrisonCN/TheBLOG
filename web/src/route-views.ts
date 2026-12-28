@@ -74,6 +74,7 @@ export const VIEW_LOADERS = {
   pickup: () => import('./pickup-view'),
   snippets: () => import('./snippets-view'),
   til: () => import('./til-view'),
+  uses: () => import('./uses-view'),
 };
 export type ViewKey = keyof typeof VIEW_LOADERS;
 export type Views = { [K in ViewKey]: Awaited<ReturnType<(typeof VIEW_LOADERS)[K]>> };
@@ -145,6 +146,7 @@ export const ROUTE_VIEW: Partial<Record<Route['name'], ViewKey>> = {
   pickup: 'pickup', pickupitem: 'pickup',
   snippets: 'snippets', snippetitem: 'snippets',
   til: 'til', tilitem: 'til',
+  uses: 'uses', usesitem: 'uses',
 };
 
 const loaded: Partial<Views> = {};

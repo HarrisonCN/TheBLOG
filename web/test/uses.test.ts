@@ -23,9 +23,9 @@ const base = (over: Partial<Item> = {}): Item =>
     date: '2026-12-01',
     status: 'published',
     author: '松子',
-    lang: 'book',
-    category: 'tech',
-    level: 'solid',
+    lang: 'mac',
+    category: 'hardware',
+    level: 'steady',
     tags: ['时间', '习惯'],
     intro: '写下为什么这样搭。',
     caveat: '还没弄清夏令时。',
@@ -80,11 +80,11 @@ describe('uses-core', () => {
   });
   it('摘要有物件数、字数和标签、没有代码；一行文字；语言统计；公开与排序', () => {
     const s = summarize(base());
-    expect(s).toMatchObject({ author: '松子', lang: 'book', category: 'tech', level: 'solid', tags: ['时间', '习惯'], pieces: 2, lines: 23 });
+    expect(s).toMatchObject({ author: '松子', lang: 'mac', category: 'hardware', level: 'steady', tags: ['时间', '习惯'], pieces: 2, lines: 23 });
     expect('intro' in s).toBe(false);
     expect(JSON.stringify(s)).not.toContain('存 UTC');
-    expect(C.usesLine(s)).toBe('书 · 技术 · 有用 · 2 件物件');
-    expect(C.allLangs([{ lang: 'book' }, { lang: 'web' }, { lang: 'web' }])).toEqual(['web', 'book']);
+    expect(C.usesLine(s)).toBe('Mac · 硬件 · 用了一阵 · 2 件物件');
+    expect(C.allLangs([{ lang: 'mac' }, { lang: 'win' }, { lang: 'win' }])).toEqual(['win', 'mac']);
     expect(C.isPublic(base())).toBe(true);
     expect(C.isPublic(base({ status: 'draft' }))).toBe(false);
     expect(sortItems([base({ slug: 'a', date: '2025-01-01' }), base({ slug: 'b', date: '2025-02-01' })]).map((x) => x.slug)).toEqual(['b', 'a']);
@@ -120,7 +120,7 @@ describe('uses-core', () => {
 describe('路由与页面', () => {
   it('路由往返；项目 › 我的开发环境；不挂摄影主题', () => {
     expect(parseRoute('/uses/')).toEqual({ name: 'uses' });
-    expect(parseRoute('/uses/tz-store-utc/')).toEqual({ name: 'usesitem', slug: 'tz-store-utc' });
+    expect(parseRoute('/uses/quiet-corner-desk/')).toEqual({ name: 'usesitem', slug: 'quiet-corner-desk' });
     expect(routePath({ name: 'usesitem', slug: 'x' } as never)).toBe('/uses/x/');
     expect(sectionOf('uses' as never)?.id).toBe('tech');
     const en = findEntry('tech', 'uses' as never);
@@ -138,24 +138,24 @@ describe('路由与页面', () => {
     expect(p.main).toContain('一句&lt;q&gt;话');
     expect(p.main).toContain('if (a &lt; b) {\n  x();\n}');
     expect(p.main).toContain('<pre class="cx-code" tabindex="0"');
-    expect(p.main).toContain('class="language-book"');
+    expect(p.main).toContain('class="language-mac"');
     expect(p.main).toContain('data-usesitem="test-x"');
     expect((p.main.match(/class="cx-piece"/g) ?? []).length).toBe(2);
     expect((p.main.match(/data-cx-copy="\d" hidden/g) ?? []).length).toBe(2);
     expect(p.main).toContain('data-cx-want hidden');
-    expect(p.main).toContain('平台：书');
-    expect(p.main).toContain('用了多久：有用');
+    expect(p.main).toContain('平台：Mac');
+    expect(p.main).toContain('用了多久：用了一阵');
     expect(p.main).toContain('共 2 件物件、');
     expect(p.main).toContain('href="/guidelines/"');
     expect(p.main).toContain('不要贴隐私');
   });
   it('列表页：卡片带语言 / 用途 / 难度 / 段数 / 行数 / 标签；标签默认隐藏；空列表与 404', () => {
     const a = summarize(base({ slug: 'one', title: '<x>' }));
-    const b = summarize(base({ slug: 'two', lang: 'web', category: 'words', tags: [] }));
+    const b = summarize(base({ slug: 'two', lang: 'win', category: 'editor', tags: [] }));
     const l = renderRoute({ name: 'uses' } as never, site, { uses: [a, b] } as never);
     expect((l.main.match(/class="ck-card"/g) ?? []).length).toBe(2);
-    expect(l.main).toContain('书 · 技术 · 有用 · 2 件物件 · 23 字 · #时间 #习惯');
-    expect(l.main).toContain('网上读到 · 语言文字 · 有用 · 2 件物件 · 23 字');
+    expect(l.main).toContain('Mac · 硬件 · 用了一阵 · 2 件物件 · 23 字 · #时间 #习惯');
+    expect(l.main).toContain('Windows · 编辑器 · 用了一阵 · 2 件物件 · 23 字');
     expect(l.main).toContain('&lt;x&gt;');
     expect(l.main).not.toContain('<x>');
     expect(l.main).toContain('data-uses');
@@ -171,20 +171,20 @@ describe('演示 mock /api/uses', () => {
     const b = api();
     const r = await b.handle('GET', '/api/uses');
     const l = r.body as { setups: { slug: string; pieces: number; lines: number; lang: string }[] };
-    expect(l.setups.map((x) => x.slug)).toEqual(['tz-store-utc', 'sourdough-hydration', 'word-petrichor']);
-    expect(l.setups[0]).toMatchObject({ pieces: 3, lines: 48, lang: 'book' });
-    expect(l.setups[1]).toMatchObject({ pieces: 2, lines: 30, lang: 'try' });
-    expect(l.setups[2]).toMatchObject({ pieces: 1, lines: 25, lang: 'web' });
-    expect(JSON.stringify(r.body)).not.toContain('petrichor，意思');
+    expect(l.setups.map((x) => x.slug)).toEqual(['quiet-corner-desk', 'plain-terminal-setup', 'travel-light-kit']);
+    expect(l.setups[0]).toMatchObject({ pieces: 3, lines: 51, lang: 'linux' });
+    expect(l.setups[1]).toMatchObject({ pieces: 3, lines: 61, lang: 'mac' });
+    expect(l.setups[2]).toMatchObject({ pieces: 2, lines: 23, lang: 'win' });
+    expect(JSON.stringify(r.body)).not.toContain('草稿。');
     expect((await b.handle('GET', '/api/uses/draft-uses')).status).toBe(404);
   });
   it('详情通过校验；站长 PUT / DELETE；非站长 401；校验失败 400', async () => {
     const b = api();
     const list = (await b.handle('GET', '/api/uses')).body as { setups: { slug: string }[] };
     for (const s of list.setups) expect(validateItem(((await b.handle('GET', `/api/uses/${s.slug}`)).body as { uses: Item }).uses).issues).toEqual([]);
-    const d = (await b.handle('GET', '/api/uses/sourdough-hydration')).body as { uses: Item };
+    const d = (await b.handle('GET', '/api/uses/plain-terminal-setup')).body as { uses: Item };
     expect(d.uses.fictional).toBe(true);
-    expect(d.uses.pieces[0]!.code).toContain('粉 500 克');
+    expect(d.uses.pieces[0]!.code).toContain('默认 shell');
     expect((await b.handle('PUT', '/api/admin/uses/test-x', base())).status).toBe(401);
     const adm = { 'x-csrf-token': ((await b.handle('POST', '/api/auth/login', { password: DEMO_PASSWORD })).body as any).csrfToken };
     expect((await b.handle('PUT', '/api/admin/uses/test-x', base(), adm)).status).toBe(200);

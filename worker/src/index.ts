@@ -82,6 +82,7 @@ import { routePublic as routePublicCareers } from './careers';
 import { routePublic as routePublicPickup } from './pickup';
 import { routePublic as routePublicSnippets } from './snippets';
 import { routePublic as routePublicTil } from './til';
+import { routePublic as routePublicUses } from './uses';
 import { CONTENT_ADMIN } from './content-registry';
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
@@ -518,6 +519,11 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
   // ---------- L115 今日所学（公开：只有已发布） ----------
   if (path === '/api/til' || path.startsWith('/api/til/')) {
     const r = await routePublicTil(req, env, path);
+    if (r) return r;
+  }
+  // ---------- L116 我的开发环境（公开：只有已发布） ----------
+  if (path === '/api/uses' || path.startsWith('/api/uses/')) {
+    const r = await routePublicUses(req, env, path);
     if (r) return r;
   }
   // @content:wk-public — L36+ 内容栏目挂载点（scaffold）

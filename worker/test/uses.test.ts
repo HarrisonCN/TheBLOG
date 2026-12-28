@@ -24,9 +24,9 @@ const mk = (slug: string, date: string, over: Record<string, unknown> = {}) => (
   date,
   status: 'published',
   author: '松子',
-  lang: 'book',
-  category: 'tech',
-  level: 'solid',
+  lang: 'mac',
+  category: 'hardware',
+  level: 'steady',
   tags: ['时间'],
   intro: '写下为什么这样搭。',
   caveat: '还没弄清夏令时。',
@@ -57,10 +57,10 @@ describe('/api/uses', () => {
   });
   it('公开接口：已发布的摘要有段数 / 行数没有代码、详情有；草稿只有后台', async () => {
     expect((await put('s-one', mk('s-one', '2020-01-01'))).status).toBe(200);
-    expect((await put('s-two', mk('s-two', '2020-02-01', { level: 'small' }))).status).toBe(200);
+    expect((await put('s-two', mk('s-two', '2020-02-01', { level: 'new' }))).status).toBe(200);
     expect((await put('s-draft', mk('s-draft', '2020-03-01', { status: 'draft' }))).status).toBe(200);
     const l = await J(await call(env, '/api/uses'));
-    expect(l.setups.map((x: any) => `${x.slug}:${x.level}:${x.pieces}/${x.lines}`)).toEqual(['s-two:small:2/19', 's-one:solid:2/19']);
+    expect(l.setups.map((x: any) => `${x.slug}:${x.level}:${x.pieces}/${x.lines}`)).toEqual(['s-two:new:2/19', 's-one:steady:2/19']);
     expect(JSON.stringify(l)).not.toContain('夏令时要单独看');
     const one = await J(await call(env, '/api/uses/s-one'));
     expect(one.uses).toMatchObject({ fictional: true, summary: '简介 & <b>' });
