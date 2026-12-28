@@ -250,6 +250,9 @@ export const api = {
   // L109 线下约局
   pickup: () => request<{ games: import('@blog/core/pickup-core').Summary[] }>('/api/pickup'),
   pickupitem: (slug: string) => request<{ game: import('@blog/core/pickup-core').Item }>(`/api/pickup/${encodeURIComponent(slug)}`),
+  // L114 代码片段
+  snippets: () => request<{ snips: import('@blog/core/snippets-core').Summary[] }>('/api/snippets'),
+  snippetitem: (slug: string) => request<{ snip: import('@blog/core/snippets-core').Item }>(`/api/snippets/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

@@ -91,6 +91,7 @@ export const CONTENT_SECTIONS = [
   { key: 'volunteer', entry: 'volunteer', label: '志愿与公益', path: '/volunteer/', api: 'volunteer', list: 'gigs', item: 'gig', kb: 64, since: '1.107', schema: true },
   { key: 'careers', entry: 'careers', label: '实习求职经验', path: '/careers/', api: 'careers', list: 'tales', item: 'tale', kb: 64, since: '1.108', schema: true },
   { key: 'pickup', entry: 'pickup', label: '线下约局', path: '/pickup/', api: 'pickup', list: 'games', item: 'game', kb: 64, since: '1.109', schema: true },
+  { key: 'snippets', entry: 'snippets', label: '代码片段', path: '/snippets/', api: 'snippets', list: 'snips', item: 'snip', kb: 64, since: '1.114', schema: true },
 ] as const satisfies readonly ContentSection[];
 
 export type ContentSectionKey = (typeof CONTENT_SECTIONS)[number]['key'];
