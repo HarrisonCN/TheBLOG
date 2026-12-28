@@ -253,6 +253,9 @@ export const api = {
   // L114 代码片段
   snippets: () => request<{ snips: import('@blog/core/snippets-core').Summary[] }>('/api/snippets'),
   snippetitem: (slug: string) => request<{ snip: import('@blog/core/snippets-core').Item }>(`/api/snippets/${encodeURIComponent(slug)}`),
+  // L115 今日所学
+  til: () => request<{ tils: import('@blog/core/til-core').Summary[] }>('/api/til'),
+  tilitem: (slug: string) => request<{ til: import('@blog/core/til-core').Item }>(`/api/til/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

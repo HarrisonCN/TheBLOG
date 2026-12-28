@@ -94,6 +94,7 @@ const core = {
   careers: () => import('@blog/core/careers-core'),
   pickup: () => import('@blog/core/pickup-core'),
   snippets: () => import('@blog/core/snippets-core'),
+  til: () => import('@blog/core/til-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -188,6 +189,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   careers: { detail: 'careersitem', validator: std(core.careers), schema: withSchema(core.careers) },
   pickup: { detail: 'pickupitem', validator: std(core.pickup), schema: withSchema(core.pickup) },
   snippets: { detail: 'snippetitem', validator: std(core.snippets), schema: withSchema(core.snippets) },
+  til: { detail: 'tilitem', validator: std(core.til), schema: withSchema(core.til) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };

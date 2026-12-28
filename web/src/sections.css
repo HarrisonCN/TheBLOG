@@ -1513,3 +1513,19 @@ html[data-theme="dark"] .mb-cards--photo { --mb-paper: #1c1e22; --mb-ink: #e8e4d
 .cx-line { font-weight: 600; margin: 0.2rem 0 0.5rem; }
 .cx-chip { color: var(--text); font-weight: 600; }
 .cx-want[hidden], .cx-chip[hidden], .cx-copy[hidden] { display: none; }
+/* L115 代码片段 */
+.cx-info, .cx-route, .cx-want, .cx-act { margin: 0 0 1rem; }
+.cx-facts { list-style: none; margin: 0.3rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
+.cx-caveat { padding-left: 0.8rem; border-left: 4px solid var(--accent); }
+.cx-pieces { list-style: none; margin: 0; padding: 0; }
+.cx-piece { border: 1px solid var(--hairline); border-radius: 10px; padding: 0.6rem 0.9rem; margin: 0 0 0.8rem; }
+.cx-piece__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.7rem; }
+.cx-piece__head h3 { font-size: 1rem; margin: 0; }
+.cx-copy { margin-left: auto; }
+.cx-code { margin: 0.5rem 0; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1px solid var(--hairline); background: var(--soft); color: var(--text); overflow-x: auto; font-size: 0.85rem; line-height: 1.5; white-space: pre; tab-size: 2; }
+.cx-code:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cx-piece p { margin: 0.15rem 0; }
+.cx-status:empty { display: none; }
+.cx-line { font-weight: 600; margin: 0.2rem 0 0.5rem; }
+.cx-chip { color: var(--text); font-weight: 600; }
+.cx-want[hidden], .cx-chip[hidden], .cx-copy[hidden] { display: none; }

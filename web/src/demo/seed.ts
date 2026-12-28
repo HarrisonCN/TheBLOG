@@ -186,6 +186,8 @@ export interface DemoDb {
   pickup?: import('./mock-pickup').State;
   /** L114 代码片段 */
   snippets?: import('./mock-snippets').State;
+  /** L115 今日所学 */
+  til?: import('./mock-til').State;
   // @content:db — L36+ 内容栏目挂载点（scaffold）
   /** L30 跨设备同步（阅读进度 + 稍后读） */
   readingSync?: import('./mock-sync').SyncState;

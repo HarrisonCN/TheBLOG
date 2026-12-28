@@ -146,6 +146,8 @@ import { Mock as MockPickup } from './mock-pickup';
 import { seed as pickupSeed } from './seed-pickup';
 import { Mock as MockSnippets } from './mock-snippets';
 import { seed as snippetsSeed } from './seed-snippets';
+import { Mock as MockTil } from './mock-til';
+import { seed as tilSeed } from './seed-til';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -1086,6 +1088,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.til = new MockTil({
+      state: () => this.db().til ?? tilSeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.til ??= tilSeed(this.base);
+        mutate(db.til);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -1220,6 +1231,7 @@ export class DemoBackend {
   private careers: MockCareers;
   private pickup: MockPickup;
   private snippets: MockSnippets;
+  private til: MockTil;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1632,6 +1644,11 @@ export class DemoBackend {
       const r = this.snippets.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L115 今日所学（公开：只有已发布）----
+    if (path === '/api/til' || path.startsWith('/api/til/')) {
+      const r = this.til.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -1961,6 +1978,9 @@ export class DemoBackend {
       // L114 代码片段
       const aL114 = this.snippets.routeAdmin(m, sub, body);
       if (aL114) return aL114;
+      // L115 今日所学
+      const aL115 = this.til.routeAdmin(m, sub, body);
+      if (aL115) return aL115;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;

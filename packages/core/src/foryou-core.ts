@@ -19,7 +19,7 @@ export const SECTION_INTEREST: Readonly<Record<string, Interest>> = {
   profiles: 'social', weekly: 'write', bookmarks: 'learn', treehole: 'write', swap: 'life', life: 'life', guidelines: 'social', habits: 'life', wiki: 'learn', local: 'life',
   prompts: 'write', lists: 'life', capsule: 'write', explore: 'social', penpals: 'write', watchlog: 'play', squads: 'play', wishes: 'life', study: 'learn', quiz: 'play',
   debate: 'write', welcome: 'social', year: 'write', bookdrift: 'learn', shopnotes: 'life', retro: 'write', howto: 'learn', milestones: 'life', studybuddy: 'learn',
-  playlists: 'play', trips: 'life', fitness: 'life', pets: 'life', poems: 'write', volunteer: 'social', careers: 'learn', pickup: 'play', snippets: 'learn',
+  playlists: 'play', trips: 'life', fitness: 'life', pets: 'life', poems: 'write', volunteer: 'social', careers: 'learn', pickup: 'play', snippets: 'learn', til: 'learn',
 };
 
 export interface Pick {
