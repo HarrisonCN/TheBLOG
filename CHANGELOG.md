@@ -2,6 +2,27 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.115.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.115.0) — 2026-12-28
+
+_L115 · 今日所学_
+
+### 新功能 Features
+
+- **til:** L115 今日所学 /til/（impl，未含 README/版本） (89b279b)
+
+### 测试 Tests
+
+- **til:** L115 今日所学——先写失败测试 (aff95db)
+
+### 文档 Docs
+
+- **til:** L115 README / ROADMAP / 说明 (4c0f3f0)
+
+### 杂项 Chores
+
+- **release:** 1.115.0 — L115 今日所学 (1c4be2b)
+- **perf:** 预算 总量 1130→1180、懒加载块 180→185、首屏 CSS 52→54（实测 1130/177/51.2） (ad20366)
+
 ## [1.114.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.114.0) — 2026-12-28
 
 _L114 · 代码片段_
