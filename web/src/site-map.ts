@@ -122,6 +122,7 @@ export const SITE_SECTIONS: SiteSection[] = [
       { id: 'postmortems', label: '事故复盘', icon: 'pulse', desc: '虚构事故复盘：时间线、根因与改进项；收藏只在本机', href: '/postmortems/', routes: ['postmortems', 'postmortemsitem'] },
       { id: 'goodfirst', label: '开源新手任务板', icon: 'flag', desc: '虚构的新手任务：领域、难度与完成标准；收藏只存本机', href: '/good-first/', routes: ['goodfirst', 'goodfirstitem'] },
       { id: 'papers', label: '论文共读', icon: 'book', desc: '虚构的论文共读：分段摘要与批注，领域、类型、难度；共读单只存在你的浏览器里', href: '/papers/', routes: ['papers', 'papersitem'] },
+      { id: 'dev', label: '开发者首页', icon: 'home', desc: '项目、开发日志、代码片段、今日所学、作品展示，一页聚合', href: '/dev/', routes: ['dev'] },
       { id: 'changelog', label: '更新日志', icon: 'commit', desc: '站点每个版本改了什么', href: '/changelog/', routes: ['changelog'] },
       { id: 'status', label: '运行状态', icon: 'dashboard', desc: '服务是否正常与近 30 天可用率', href: '/status/', routes: ['status'] },
     ],

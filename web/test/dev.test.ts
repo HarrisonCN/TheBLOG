@@ -21,10 +21,10 @@ describe('开发者首页 /dev/', () => {
     expect(routePath({ name: 'dev' } as never)).toBe('/dev/');
   });
   it('站点地图登记在项目组，不挂摄影话题', () => {
-    const e = findEntry('dev');
+    const e = findEntry('tech', 'dev' as never);
     expect(e?.href).toBe('/dev/');
-    expect(sectionOf('dev')).toBeTruthy();
-    expect((e as { topic?: string } | undefined)?.topic).not.toBe('photo');
+    expect(sectionOf('dev' as never)?.id).toBe('tech');
+    expect(e?.topic).toBeUndefined();
   });
   it('聚合片段、所学与入口链接，转义，无 JS 也完整', async () => {
     await loadAllRouteViews();
