@@ -999,6 +999,19 @@ async function loadExtra(route: Route): Promise<Extra> {
           }
           return;
         }
+        case 'postmortems':
+          x.postmortems = (await api.postmortems().catch(() => ({ setups: [] }))).setups;
+          return;
+        case 'postmortemsitem': {
+          if (route.name !== 'postmortemsitem') return;
+          try {
+            x.postmortemsitem = (await api.postmortemsitem(route.slug)).postmortems;
+          } catch (e) {
+            if (e instanceof ApiError && e.status === 404) return;
+            throw e;
+          }
+          return;
+        }
         case 'issueNav': {
           if (route.name !== 'issue') return;
           const [list, { adjacentIssues }] = await Promise.all([api.magazine().then((r) => r.issues, () => []), import('@blog/core/magazine-core')]);

@@ -96,6 +96,7 @@ const core = {
   snippets: () => import('@blog/core/snippets-core'),
   til: () => import('@blog/core/til-core'),
   uses: () => import('@blog/core/uses-core'),
+  postmortems: () => import('@blog/core/postmortems-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -192,6 +193,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   snippets: { detail: 'snippetitem', validator: std(core.snippets), schema: withSchema(core.snippets) },
   til: { detail: 'tilitem', validator: std(core.til), schema: withSchema(core.til) },
   uses: { detail: 'usesitem', validator: std(core.uses), schema: withSchema(core.uses) },
+  postmortems: { detail: 'postmortemsitem', validator: std(core.postmortems), schema: withSchema(core.postmortems) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };

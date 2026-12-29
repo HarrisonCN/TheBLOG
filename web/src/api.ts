@@ -259,6 +259,9 @@ export const api = {
   // L116 我的开发环境
   uses: () => request<{ setups: import('@blog/core/uses-core').Summary[] }>('/api/uses'),
   usesitem: (slug: string) => request<{ uses: import('@blog/core/uses-core').Item }>(`/api/uses/${encodeURIComponent(slug)}`),
+  // L117 事故复盘
+  postmortems: () => request<{ setups: import('@blog/core/postmortems-core').Summary[] }>('/api/postmortems'),
+  postmortemsitem: (slug: string) => request<{ postmortems: import('@blog/core/postmortems-core').Item }>(`/api/postmortems/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),
