@@ -210,7 +210,7 @@ const sitemap = [];
 /** L23：栏目注册表给出的固定路由（render）和其中进 sitemap 的（index）；详情页里公开的照旧进 sitemap */
 const SITEMAP = R.sitemapRoutes();
 const INDEX = new Set(SITEMAP.index);
-const DETAIL_INDEX = new Set(['tag', 'category', 'album', 'user', 'work', 'topic', 'event', 'collection', 'project', 'feature', 'seriesdetail', 'month', 'shelfyear', 'group', 'issue', 'av', 'hall', 'term', 'retouchcase', 'checklist', 'calendarmonth', 'course', 'critiquework', 'walk', 'colorstudy', 'interview', 'challenge', 'filmroll', 'compositionstudy', 'call', 'behindwork', 'portfolioset', 'circle', 'question', 'poll', 'stream', 'relaystory', 'meetup', 'clubbook', 'thread', 'memberprofile', 'weeklyissue', 'bookmark', 'treenote', 'swapitem', 'lifepost', 'guideline', 'habit', 'wikientry', 'localboard', 'dailyprompt', 'reclist', 'capsuleletter', 'exploreroute', 'penletter', 'watchitem', 'squaditem', 'wishitem', 'studyroom', 'quizset', 'debateitem', 'welcomeitem', 'yearitem', 'bookdriftitem', 'shopnoteitem', 'retroitem', 'howtoitem', 'milestoneitem', 'studybuddyitem', 'playlistsitem', 'tripsitem', 'fitnessitem', 'petsitem', 'poemsitem', 'volunteeritem', 'careersitem', 'pickupitem', 'snippetitem', 'tilitem', 'usesitem', 'postmortemsitem']);
+const DETAIL_INDEX = new Set(['tag', 'category', 'album', 'user', 'work', 'topic', 'event', 'collection', 'project', 'feature', 'seriesdetail', 'month', 'shelfyear', 'group', 'issue', 'av', 'hall', 'term', 'retouchcase', 'checklist', 'calendarmonth', 'course', 'critiquework', 'walk', 'colorstudy', 'interview', 'challenge', 'filmroll', 'compositionstudy', 'call', 'behindwork', 'portfolioset', 'circle', 'question', 'poll', 'stream', 'relaystory', 'meetup', 'clubbook', 'thread', 'memberprofile', 'weeklyissue', 'bookmark', 'treenote', 'swapitem', 'lifepost', 'guideline', 'habit', 'wikientry', 'localboard', 'dailyprompt', 'reclist', 'capsuleletter', 'exploreroute', 'penletter', 'watchitem', 'squaditem', 'wishitem', 'studyroom', 'quizset', 'debateitem', 'welcomeitem', 'yearitem', 'bookdriftitem', 'shopnoteitem', 'retroitem', 'howtoitem', 'milestoneitem', 'studybuddyitem', 'playlistsitem', 'tripsitem', 'fitnessitem', 'petsitem', 'poemsitem', 'volunteeritem', 'careersitem', 'pickupitem', 'snippetitem', 'tilitem', 'usesitem', 'postmortemsitem', 'goodfirstitem']);
 const shell = template.replace('<!--blog:app-->', '').replace('<!--blog:data-->', '');
 const soft = (p, fallback) => get(p).catch(() => fallback);
 /** L20：演示版有静态订阅源的对象（公开主页 / 话题 / 公开项目） */
@@ -367,6 +367,8 @@ if (API || DEMO) {
     extra.uses = (await soft('/api/uses', { setups: [] })).setups ?? [];
     // L117：事故复盘
     extra.postmortems = (await soft('/api/postmortems', { setups: [] })).setups ?? [];
+    // L118：开源新手任务板
+    extra.goodfirst = (await soft('/api/good-first', { setups: [] })).setups ?? [];
     // @content:pre-extra — L36+ 内容栏目挂载点（scaffold）
     // 每个页面只嵌入它需要的额外数据；单页失败：严格模式记下来最后让构建失败，宽松模式跳过
     const emit = async (route, loadX, loadShare) => {
@@ -1122,8 +1124,8 @@ if (API || DEMO) {
     for (const s of extra.uses) {
       if (!/^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$/.test(s.slug)) continue;
       const d = await soft(`/api/uses/${s.slug}`, null);
-      if (!d?.setup) continue;
-      await emit({ name: 'usesitem', slug: s.slug }, async () => ({ usesitem: d.setup }), async () => ({ title: `${s.title} · 我的开发环境`, description: s.summary || s.title, image: s.cover?.src || '', type: 'article' }));
+      if (!d?.uses) continue;
+      await emit({ name: 'usesitem', slug: s.slug }, async () => ({ usesitem: d.uses }), async () => ({ title: `${s.title} · 我的开发环境`, description: s.summary || s.title, image: s.cover?.src || '', type: 'article' }));
       nL116++;
     }
     console.log(`[prerender] L116：我的开发环境 ${nL116} 条`);
@@ -1132,11 +1134,21 @@ if (API || DEMO) {
     for (const s of extra.postmortems) {
       if (!/^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$/.test(s.slug)) continue;
       const d = await soft(`/api/postmortems/${s.slug}`, null);
-      if (!d?.setup) continue;
-      await emit({ name: 'postmortemsitem', slug: s.slug }, async () => ({ postmortemsitem: d.setup }), async () => ({ title: `${s.title} · 事故复盘`, description: s.summary || s.title, image: s.cover?.src || '', type: 'article' }));
+      if (!d?.postmortems) continue;
+      await emit({ name: 'postmortemsitem', slug: s.slug }, async () => ({ postmortemsitem: d.postmortems }), async () => ({ title: `${s.title} · 事故复盘`, description: s.summary || s.title, image: s.cover?.src || '', type: 'article' }));
       nL117++;
     }
     console.log(`[prerender] L117：事故复盘 ${nL117} 条`);
+    // L118：开源新手任务板（详情页全文都在静态 HTML 里）
+    let nL118 = 0;
+    for (const s of extra.goodfirst) {
+      if (!/^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$/.test(s.slug)) continue;
+      const d = await soft(`/api/good-first/${s.slug}`, null);
+      if (!d?.goodfirst) continue;
+      await emit({ name: 'goodfirstitem', slug: s.slug }, async () => ({ goodfirstitem: d.goodfirst }), async () => ({ title: `${s.title} · 开源新手任务板`, description: s.summary || s.title, image: s.cover?.src || '', type: 'article' }));
+      nL118++;
+    }
+    console.log(`[prerender] L118：开源新手任务板 ${nL118} 条`);
     // @content:pre-emit — L36+ 内容栏目挂载点（scaffold）
     // L16：公开作品 / 作者主页的静态外壳（只有标题和加载占位，内容在浏览器端按权限加载），让 /w/:id/、/u/:name/ 在 Pages 上返回 200。
     // 旧 Worker 没有 /api/social/works 时跳过（不算预渲染失败）。

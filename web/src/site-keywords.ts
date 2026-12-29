@@ -126,4 +126,5 @@ export const KEYWORDS: Record<string, string> = {
   'til': 'til today learned 今日所学 学到 笔记 小发现 摘抄',
   'uses': 'uses setup 开发环境 工作台 硬件 编辑器 终端 插件 书桌',
   'postmortems': 'postmortem incident 事故 复盘 时间线 根因 改进项 故障',
+  'goodfirst': 'good first issue 开源 新手 任务 贡献 入门 contribute',
 };

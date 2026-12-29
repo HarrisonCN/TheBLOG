@@ -2,6 +2,31 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.118.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.118.0) — 2026-12-29
+
+_L118 · 开源新手任务板_
+
+### 新功能 Features
+
+- **goodfirst:** L118 开源新手任务板 /good-first/（含修复 uses/postmortems 详情预渲染取错键） (c692502)
+
+### 修复 Fixes
+
+- **goodfirst:** content-sections 的 item 键与 worker 返回字段一致 (f9b94d4)
+- **goodfirst:** 站点地图说明 ≤40 字 (58f1408)
+
+### 测试 Tests
+
+- **goodfirst:** L118 开源新手任务板，先写失败测试 (768b909)
+
+### 文档 Docs
+
+- **goodfirst:** README 与 ROADMAP 登记 L118 (4259da2)
+
+### 杂项 Chores
+
+- **release:** 1.118.0 — L118 开源新手任务板 (08ff9d7)
+
 ## [1.117.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.117.0) — 2026-12-29
 
 _L117 · 事故复盘_

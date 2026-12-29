@@ -79,4 +79,5 @@ export const ROUTE_SLUG = {
   til: ITEM_SLUG_RE,
   uses: ITEM_SLUG_RE,
   postmortems: ITEM_SLUG_RE,
+  goodfirst: ITEM_SLUG_RE,
 } satisfies Record<ViewKey, RegExp>;

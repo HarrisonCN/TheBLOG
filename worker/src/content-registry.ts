@@ -73,6 +73,7 @@ import { routeAdmin as snippets } from './snippets';
 import { routeAdmin as til } from './til';
 import { routeAdmin as uses } from './uses';
 import { routeAdmin as postmortems } from './postmortems';
+import { routeAdmin as goodfirst } from './goodfirst';
 
 export type AdminRoute = (req: Request, env: Env, sub: string, body: () => Promise<unknown>) => Promise<Response | null>;
 
@@ -144,6 +145,7 @@ const ROUTES: Record<ContentSectionKey, AdminRoute> = {
   til,
   uses,
   postmortems,
+  goodfirst,
 };
 
 /** 按上线顺序（与 CONTENT_SECTIONS 一致）。 */

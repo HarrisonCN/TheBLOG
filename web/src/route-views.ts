@@ -76,6 +76,7 @@ export const VIEW_LOADERS = {
   til: () => import('./til-view'),
   uses: () => import('./uses-view'),
   postmortems: () => import('./postmortems-view'),
+  goodfirst: () => import('./goodfirst-view'),
 };
 export type ViewKey = keyof typeof VIEW_LOADERS;
 export type Views = { [K in ViewKey]: Awaited<ReturnType<(typeof VIEW_LOADERS)[K]>> };
@@ -149,6 +150,7 @@ export const ROUTE_VIEW: Partial<Record<Route['name'], ViewKey>> = {
   til: 'til', tilitem: 'til',
   uses: 'uses', usesitem: 'uses',
   postmortems: 'postmortems', postmortemsitem: 'postmortems',
+  goodfirst: 'goodfirst', goodfirstitem: 'goodfirst',
 };
 
 const loaded: Partial<Views> = {};
