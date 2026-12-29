@@ -1,7 +1,8 @@
 {
   "$comment": "SemVer ↔ 里程碑：Lnn = 1.nn.0，修补版本 = 1.nn.x。scripts/changelog.mjs 读这里生成 CHANGELOG.md；已发布版本的段落一旦写入就冻结（squash 合并后提交明细会丢失）。",
   "releases": [
-    { "version": "1.119.0", "milestone": "L119", "from": "f55a767", "date": "2026-12-29", "title": "论文共读" },
+    { "version": "1.120.0", "milestone": "L120", "from": "243f3c2", "date": "2026-12-30", "title": "开发者首页" },
+    { "version": "1.119.0", "milestone": "L119", "sha": "243f3c2", "from": "f55a767", "date": "2026-12-29", "title": "论文共读" },
     { "version": "1.118.0", "milestone": "L118", "sha": "f55a767", "from": "e1fe35a", "date": "2026-12-29", "title": "开源新手任务板" },
     { "version": "1.117.0", "milestone": "L117", "sha": "e1fe35a", "from": "66ecda4", "date": "2026-12-29", "title": "事故复盘" },
     { "version": "1.116.0", "milestone": "L116", "sha": "66ecda4", "from": "693471c", "date": "2026-12-29", "title": "我的开发环境" },
