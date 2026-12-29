@@ -66,7 +66,7 @@ describe('/api/good-first', () => {
     expect(one.goodfirst).toMatchObject({ fictional: true, summary: '简介 & <b>' });
     expect(one.goodfirst.pieces).toHaveLength(2);
     expect((await call(env, '/api/good-first/s-draft')).status).toBe(404);
-    const a = await J(await call(env, '/api/admin/goodfirst', { cookie: admin.cookie }));
+    const a = await J(await call(env, '/api/admin/good-first', { cookie: admin.cookie }));
     expect(a.setups.map((x: any) => `${x.slug}:${x.status}`)).toEqual(['s-draft:draft', 's-two:published', 's-one:published']);
     expect((await J(await call(env, '/api/admin/good-first/s-draft', { cookie: admin.cookie }))).goodfirst.slug).toBe('s-draft');
   });

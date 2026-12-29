@@ -152,6 +152,8 @@ import { Mock as MockUses } from './mock-uses';
 import { seed as usesSeed } from './seed-uses';
 import { Mock as MockPostmortems } from './mock-postmortems';
 import { seed as postmortemsSeed } from './seed-postmortems';
+import { Mock as MockGoodfirst } from './mock-goodfirst';
+import { seed as goodfirstSeed } from './seed-goodfirst';
 // @content:mock-imports — L36+ 内容栏目挂载点（scaffold）
 import { MockSync } from './mock-sync';
 import { MockStudio, studioSeed } from './mock-studio';
@@ -1119,6 +1121,15 @@ export class DemoBackend {
         this.save(db);
       },
     });
+    this.goodfirst = new MockGoodfirst({
+      state: () => this.db().goodfirst ?? goodfirstSeed(this.base),
+      commit: (mutate) => {
+        const db = structuredClone(this.db());
+        db.goodfirst ??= goodfirstSeed(this.base);
+        mutate(db.goodfirst);
+        this.save(db);
+      },
+    });
     // @content:mock-ctor — L36+ 内容栏目挂载点（scaffold）
     this.aistudio = new MockAiStudio({
       state: () => this.db().aistudio ?? aiStudioSeed(),
@@ -1256,6 +1267,7 @@ export class DemoBackend {
   private til: MockTil;
   private uses: MockUses;
   private postmortems: MockPostmortems;
+  private goodfirst: MockGoodfirst;
   private memberFromOrNull(h: Record<string, string>): Member | null {
     try {
       return this.memberFrom(h);
@@ -1683,6 +1695,11 @@ export class DemoBackend {
       const r = this.postmortems.routePublic(m, path);
       if (r) return r;
     }
+    // ---- L118 开源新手任务板（公开：只有已发布）----
+    if (path === '/api/good-first' || path.startsWith('/api/good-first/')) {
+      const r = this.goodfirst.routePublic(m, path);
+      if (r) return r;
+    }
     // @content:mock-public — L36+ 内容栏目挂载点（scaffold）
     // ---- L20 Webmention / 订阅源 / 开放接口 / MCP ----
     if (path === '/mcp' || path.startsWith('/api/webmention') || path.startsWith('/api/feeds/') || path.startsWith('/api/open/')) {
@@ -2021,6 +2038,9 @@ export class DemoBackend {
       // L117 事故复盘
       const aL117 = this.postmortems.routeAdmin(m, sub, body);
       if (aL117) return aL117;
+      // L118 开源新手任务板
+      const aL118 = this.goodfirst.routeAdmin(m, sub, body);
+      if (aL118) return aL118;
       // @content:mock-admin — L36+ 内容栏目挂载点（scaffold）
       const openAdmin = this.open.routeAdmin(m, sub, q, body);
       if (openAdmin) return openAdmin;

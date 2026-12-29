@@ -138,7 +138,7 @@ describe('路由与页面', () => {
     expect(p.main).toContain('一句&lt;q&gt;话');
     expect(p.main).toContain('if (a &lt; b) {\n  x();\n}');
     expect(p.main).toContain('<pre class="cx-code" tabindex="0"');
-    expect(p.main).toContain('class="language-user"');
+    expect(p.main).toContain('class="language-docs"');
     expect(p.main).toContain('data-goodfirstitem="test-x"');
     expect((p.main.match(/class="cx-piece"/g) ?? []).length).toBe(2);
     expect((p.main.match(/data-cx-copy="\d" hidden/g) ?? []).length).toBe(2);
@@ -174,7 +174,7 @@ describe('演示 mock /api/good-first', () => {
     expect(l.setups.map((x) => x.slug)).toEqual(['fix-readme-typos', 'add-date-format-test', 'label-the-search-box']);
     expect(l.setups[0]).toMatchObject({ pieces: 3, lines: 48, lang: 'docs' });
     expect(l.setups[1]).toMatchObject({ pieces: 2, lines: 31, lang: 'web' });
-    expect(l.setups[2]).toMatchObject({ pieces: 1, lines: 17, lang: 'tooling' });
+    expect(l.setups[2]).toMatchObject({ pieces: 1, lines: 17, lang: 'web' });
     expect(JSON.stringify(r.body)).not.toContain('草稿。');
     expect((await b.handle('GET', '/api/good-first/draft-goodfirst')).status).toBe(404);
   });
@@ -192,7 +192,7 @@ describe('演示 mock /api/good-first', () => {
     expect((await b.handle('PUT', '/api/admin/good-first/test-x', base({ status: 'draft' }), adm)).status).toBe(200);
     expect((await b.handle('GET', '/api/good-first/test-x')).status).toBe(404);
     expect((await b.handle('PUT', '/api/admin/good-first/test-x', base({ pieces: [piece(), piece()] as never }), adm)).status).toBe(400);
-    expect(((await b.handle('GET', '/api/admin/goodfirst', undefined, adm)).body as any).setups.map((x: any) => x.slug)).toContain('draft-goodfirst');
+    expect(((await b.handle('GET', '/api/admin/good-first', undefined, adm)).body as any).setups.map((x: any) => x.slug)).toContain('draft-goodfirst');
     expect((await b.handle('DELETE', '/api/admin/good-first/test-x', undefined, adm)).status).toBe(200);
     expect((await b.handle('GET', '/api/admin/good-first/test-x', undefined, adm)).status).toBe(404);
   });
