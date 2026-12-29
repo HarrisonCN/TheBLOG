@@ -120,7 +120,7 @@ export const SITE_SECTIONS: SiteSection[] = [
       { id: 'til', label: '今日所学', icon: 'sparkles', desc: '今天学到的一句话：来源、领域、分量和小要点；摘抄本只存在你的浏览器里', href: '/til/', routes: ['til', 'tilitem'] },
       { id: 'uses', label: '我的开发环境', icon: 'stack', desc: '一份人用什么搭出工作台：硬件、编辑器、终端与插件，附原因', href: '/uses/', routes: ['uses', 'usesitem'] },
       { id: 'postmortems', label: '事故复盘', icon: 'pulse', desc: '虚构事故复盘：时间线、根因与改进项；收藏只在本机', href: '/postmortems/', routes: ['postmortems', 'postmortemsitem'] },
-      { id: 'goodfirst', label: '开源新手任务板', icon: 'flag', desc: '虚构的开源新手任务：领域、类型、难度、任务说明与完成标准；收藏本只存在你的浏览器里', href: '/good-first/', routes: ['goodfirst', 'goodfirstitem'] },
+      { id: 'goodfirst', label: '开源新手任务板', icon: 'flag', desc: '虚构的新手任务：领域、难度与完成标准；收藏只存本机', href: '/good-first/', routes: ['goodfirst', 'goodfirstitem'] },
       { id: 'changelog', label: '更新日志', icon: 'commit', desc: '站点每个版本改了什么', href: '/changelog/', routes: ['changelog'] },
       { id: 'status', label: '运行状态', icon: 'dashboard', desc: '服务是否正常与近 30 天可用率', href: '/status/', routes: ['status'] },
     ],
