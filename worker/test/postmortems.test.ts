@@ -60,7 +60,7 @@ describe('/api/postmortems', () => {
     expect((await put('s-two', mk('s-two', '2020-02-01', { level: 'minor' }))).status).toBe(200);
     expect((await put('s-draft', mk('s-draft', '2020-03-01', { status: 'draft' }))).status).toBe(200);
     const l = await J(await call(env, '/api/postmortems'));
-    expect(l.setups.map((x: any) => `${x.slug}:${x.level}:${x.pieces}/${x.lines}`)).toEqual(['s-two:new:2/19', 's-one:steady:2/19']);
+    expect(l.setups.map((x: any) => `${x.slug}:${x.level}:${x.pieces}/${x.lines}`)).toEqual(['s-two:minor:2/19', 's-one:major:2/19']);
     expect(JSON.stringify(l)).not.toContain('夏令时要单独看');
     const one = await J(await call(env, '/api/postmortems/s-one'));
     expect(one.postmortems).toMatchObject({ fictional: true, summary: '简介 & <b>' });
