@@ -2,6 +2,22 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.120.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.120.0) — 2026-12-30
+
+_L120 · 开发者首页_
+
+### 新功能 Features
+
+- **dev:** L120 开发者首页 /dev/ — 项目、开发日志、片段、今日所学一页聚合 (f91f4b5)
+
+### 测试 Tests
+
+- **dev:** L120 开发者首页先写失败测试 (36810ee)
+
+### 杂项 Chores
+
+- **release:** 1.120.0 — L120 开发者首页 (5ed4174)
+
 ## [1.119.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.119.0) — 2026-12-29
 
 _L119 · 论文共读_
