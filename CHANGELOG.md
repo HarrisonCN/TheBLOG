@@ -2,6 +2,28 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.117.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.117.0) — 2026-12-29
+
+_L117 · 事故复盘_
+
+### 新功能 Features
+
+- **postmortems:** README / ROADMAP 登记 L117 (c53ea66)
+- **postmortems:** L117 事故复盘 /postmortems/（懒加载，接会员投稿） (49356b7)
+
+### 修复 Fixes
+
+- **postmortems:** 栏目说明缩短到一句话 (b01f529)
+
+### 测试 Tests
+
+- **postmortems:** 修正公开列表断言的级别字段(模板残留) (626ae42)
+- **postmortems:** L117 事故复盘 先写失败测试 (da37ce1)
+
+### 杂项 Chores
+
+- **release:** 1.117.0 — L117 事故复盘 (86f27e5)
+
 ## [1.116.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.116.0) — 2026-12-29
 
 _L116 · 我的开发环境_

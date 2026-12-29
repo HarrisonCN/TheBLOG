@@ -83,6 +83,7 @@ import { routePublic as routePublicPickup } from './pickup';
 import { routePublic as routePublicSnippets } from './snippets';
 import { routePublic as routePublicTil } from './til';
 import { routePublic as routePublicUses } from './uses';
+import { routePublic as routePublicPostmortems } from './postmortems';
 import { CONTENT_ADMIN } from './content-registry';
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
@@ -524,6 +525,11 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
   // ---------- L116 我的开发环境（公开：只有已发布） ----------
   if (path === '/api/uses' || path.startsWith('/api/uses/')) {
     const r = await routePublicUses(req, env, path);
+    if (r) return r;
+  }
+  // ---------- L117 事故复盘（公开：只有已发布） ----------
+  if (path === '/api/postmortems' || path.startsWith('/api/postmortems/')) {
+    const r = await routePublicPostmortems(req, env, path);
     if (r) return r;
   }
   // @content:wk-public — L36+ 内容栏目挂载点（scaffold）
