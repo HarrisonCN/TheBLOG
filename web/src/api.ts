@@ -265,6 +265,9 @@ export const api = {
   // L118 开源新手任务板
   goodfirst: () => request<{ setups: import('@blog/core/goodfirst-core').Summary[] }>('/api/good-first'),
   goodfirstitem: (slug: string) => request<{ goodfirst: import('@blog/core/goodfirst-core').Item }>(`/api/good-first/${encodeURIComponent(slug)}`),
+  // L119 论文共读
+  papers: () => request<{ setups: import('@blog/core/papers-core').Summary[] }>('/api/papers'),
+  papersitem: (slug: string) => request<{ papers: import('@blog/core/papers-core').Item }>(`/api/papers/${encodeURIComponent(slug)}`),
   // @content:api — L36+ 内容栏目挂载点（scaffold）
   issue: (slug: string) => request<{ issue: import('@blog/core/magazine-core').Issue }>(`/api/magazine/${encodeURIComponent(slug)}`),
   content: <K extends ContentKey>(key: K) => request<{ items: ContentMap[K] }>(`/api/content/${key}`),

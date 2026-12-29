@@ -2,6 +2,26 @@
 
 本文件由 `node scripts/changelog.mjs --write` 从 conventional commits 生成（已发布版本的段落冻结）。版本遵循 SemVer，里程碑映射 **Lnn = 1.nn.0**。
 
+## [1.119.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.119.0) — 2026-12-29
+
+_L119 · 论文共读_
+
+### 新功能 Features
+
+- **papers:** L119 论文共读 /papers/ (73551ad)
+
+### 测试 Tests
+
+- **papers:** L119 论文共读先写失败测试 (59a993f)
+
+### 文档 Docs
+
+- **papers:** README 与 ROADMAP 登记 L119 (6c5209a)
+
+### 杂项 Chores
+
+- **release:** 1.119.0 — L119 论文共读 (d93a9c3)
+
 ## [1.118.0](https://github.com/HarrisonCN/TheBLOG/releases/tag/v1.118.0) — 2026-12-29
 
 _L118 · 开源新手任务板_

@@ -77,6 +77,7 @@ import { seed as til } from '../src/demo/seed-til';
 import { seed as uses } from '../src/demo/seed-uses';
 import { seed as postmortems } from '../src/demo/seed-postmortems';
 import { seed as goodfirst } from '../src/demo/seed-goodfirst';
+import { seed as papers } from '../src/demo/seed-papers';
 
 export const SEEDS: Record<ContentSectionKey, () => unknown[]> = {
   magazine: () => magazineSeed('/').issues,
@@ -147,6 +148,7 @@ export const SEEDS: Record<ContentSectionKey, () => unknown[]> = {
   uses: () => uses('/').items,
   postmortems: () => postmortems('/').items,
   goodfirst: () => goodfirst('/').items,
+  papers: () => papers('/').items,
 };
 
 function build(): Record<string, { shape: unknown; optional: string[] }> {
@@ -157,7 +159,7 @@ function build(): Record<string, { shape: unknown; optional: string[] }> {
 }
 
 describe('新建条目的结构模板（1.63）', () => {
-  it('68 个栏目都有种子，且每个种子至少 1 条', () => {
+  it('69 个栏目都有种子，且每个种子至少 1 条', () => {
     for (const k of CONTENT_SECTION_KEYS) expect(SEEDS[k]().length, k).toBeGreaterThan(0);
   });
 

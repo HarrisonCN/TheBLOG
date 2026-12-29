@@ -85,6 +85,7 @@ import { routePublic as routePublicTil } from './til';
 import { routePublic as routePublicUses } from './uses';
 import { routePublic as routePublicPostmortems } from './postmortems';
 import { routePublic as routePublicGoodfirst } from './goodfirst';
+import { routePublic as routePublicPapers } from './papers';
 import { CONTENT_ADMIN } from './content-registry';
 // @content:wk-imports — L36+ 内容栏目挂载点（scaffold）
 import { dispatchEvent, routeAiStudioAdmin, routeAiStudioSocial, routeAp, scheduledWebhooks } from './aistudio';
@@ -536,6 +537,11 @@ async function route(req: Request, env: Env, url: URL, ctx?: Ctx): Promise<Respo
   // ---------- L118 开源新手任务板（公开：只有已发布） ----------
   if (path === '/api/good-first' || path.startsWith('/api/good-first/')) {
     const r = await routePublicGoodfirst(req, env, path);
+    if (r) return r;
+  }
+  // ---------- L119 论文共读（公开：只有已发布） ----------
+  if (path === '/api/papers' || path.startsWith('/api/papers/')) {
+    const r = await routePublicPapers(req, env, path);
     if (r) return r;
   }
   // @content:wk-public — L36+ 内容栏目挂载点（scaffold）

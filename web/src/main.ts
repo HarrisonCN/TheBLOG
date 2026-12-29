@@ -1025,6 +1025,19 @@ async function loadExtra(route: Route): Promise<Extra> {
           }
           return;
         }
+        case 'papers':
+          x.papers = (await api.papers().catch(() => ({ setups: [] }))).setups;
+          return;
+        case 'papersitem': {
+          if (route.name !== 'papersitem') return;
+          try {
+            x.papersitem = (await api.papersitem(route.slug)).papers;
+          } catch (e) {
+            if (e instanceof ApiError && e.status === 404) return;
+            throw e;
+          }
+          return;
+        }
         case 'issueNav': {
           if (route.name !== 'issue') return;
           const [list, { adjacentIssues }] = await Promise.all([api.magazine().then((r) => r.issues, () => []), import('@blog/core/magazine-core')]);

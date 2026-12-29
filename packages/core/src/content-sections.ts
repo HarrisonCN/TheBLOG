@@ -96,6 +96,7 @@ export const CONTENT_SECTIONS = [
   { key: 'uses', entry: 'uses', label: '我的开发环境', path: '/uses/', api: 'uses', list: 'setups', item: 'uses', kb: 64, since: '1.116', schema: true },
   { key: 'postmortems', entry: 'postmortems', label: '事故复盘', path: '/postmortems/', api: 'postmortems', list: 'setups', item: 'postmortems', kb: 64, since: '1.117', schema: true },
   { key: 'goodfirst', entry: 'goodfirst', label: '开源新手任务板', path: '/good-first/', api: 'good-first', list: 'setups', item: 'goodfirst', kb: 64, since: '1.118', schema: true },
+  { key: 'papers', entry: 'papers', label: '论文共读', path: '/papers/', api: 'papers', list: 'setups', item: 'papers', kb: 64, since: '1.119', schema: true },
 ] as const satisfies readonly ContentSection[];
 
 export type ContentSectionKey = (typeof CONTENT_SECTIONS)[number]['key'];

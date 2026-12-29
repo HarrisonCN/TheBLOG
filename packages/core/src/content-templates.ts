@@ -1863,5 +1863,30 @@ export const CONTENT_TEMPLATES: Record<ContentSectionKey, { shape: Record<string
       ]
     },
     "optional": []
+  },
+  "papers": {
+    "shape": {
+      "fictional": false,
+      "status": "",
+      "slug": "",
+      "title": "",
+      "summary": "",
+      "date": "",
+      "author": "",
+      "lang": "",
+      "category": "",
+      "level": "",
+      "tags": [],
+      "intro": "",
+      "caveat": "",
+      "pieces": [
+        {
+          "name": "",
+          "code": "",
+          "explain": ""
+        }
+      ]
+    },
+    "optional": []
   }
 };
