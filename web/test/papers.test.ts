@@ -138,7 +138,7 @@ describe('路由与页面', () => {
     expect(p.main).toContain('一句&lt;q&gt;话');
     expect(p.main).toContain('if (a &lt; b) {\n  x();\n}');
     expect(p.main).toContain('<pre class="cx-code" tabindex="0"');
-    expect(p.main).toContain('class="language-docs"');
+    expect(p.main).toContain('class="language-systems"');
     expect(p.main).toContain('data-papersitem="test-x"');
     expect((p.main.match(/class="cx-piece"/g) ?? []).length).toBe(2);
     expect((p.main.match(/data-cx-copy="\d" hidden/g) ?? []).length).toBe(2);
@@ -155,7 +155,7 @@ describe('路由与页面', () => {
     const l = renderRoute({ name: 'papers' } as never, site, { papers: [a, b] } as never);
     expect((l.main.match(/class="ck-card"/g) ?? []).length).toBe(2);
     expect(l.main).toContain('系统与网络 · 综述导读 · 进阶 · 2 个段落 · 23 字 · #时间 #习惯');
-    expect(l.main).toContain('网页前端 · 补测试 · 进阶 · 2 个段落 · 23 字');
+    expect(l.main).toContain('网页与前端 · 方法精读 · 进阶 · 2 个段落 · 23 字');
     expect(l.main).toContain('&lt;x&gt;');
     expect(l.main).not.toContain('<x>');
     expect(l.main).toContain('data-papers');
@@ -172,9 +172,9 @@ describe('演示 mock /api/papers', () => {
     const r = await b.handle('GET', '/api/papers');
     const l = r.body as { setups: { slug: string; pieces: number; lines: number; lang: string }[] };
     expect(l.setups.map((x) => x.slug)).toEqual(['consensus-in-plain-words', 'two-ways-to-expire-a-cache', 'rerun-a-small-benchmark']);
-    expect(l.setups[0]).toMatchObject({ pieces: 3, lines: 48, lang: 'systems' });
-    expect(l.setups[1]).toMatchObject({ pieces: 2, lines: 31, lang: 'web' });
-    expect(l.setups[2]).toMatchObject({ pieces: 1, lines: 17, lang: 'web' });
+    expect(l.setups[0]).toMatchObject({ pieces: 3, lines: 68, lang: 'systems' });
+    expect(l.setups[1]).toMatchObject({ pieces: 2, lines: 37, lang: 'data' });
+    expect(l.setups[2]).toMatchObject({ pieces: 1, lines: 21, lang: 'web' });
     expect(JSON.stringify(r.body)).not.toContain('草稿。');
     expect((await b.handle('GET', '/api/papers/draft-papers')).status).toBe(404);
   });
@@ -184,7 +184,7 @@ describe('演示 mock /api/papers', () => {
     for (const s of list.setups) expect(validateItem(((await b.handle('GET', `/api/papers/${s.slug}`)).body as { papers: Item }).papers).issues).toEqual([]);
     const d = (await b.handle('GET', '/api/papers/consensus-in-plain-words')).body as { papers: Item };
     expect(d.papers.fictional).toBe(true);
-    expect(d.papers.pieces[0]!.code).toContain('打开仓库根目录');
+    expect(d.papers.pieces[0]!.code).toContain('多台机器各自记账');
     expect((await b.handle('PUT', '/api/admin/papers/test-x', base())).status).toBe(401);
     const adm = { 'x-csrf-token': ((await b.handle('POST', '/api/auth/login', { password: DEMO_PASSWORD })).body as any).csrfToken };
     expect((await b.handle('PUT', '/api/admin/papers/test-x', base(), adm)).status).toBe(200);

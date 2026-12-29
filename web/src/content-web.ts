@@ -98,6 +98,7 @@ const core = {
   uses: () => import('@blog/core/uses-core'),
   postmortems: () => import('@blog/core/postmortems-core'),
   goodfirst: () => import('@blog/core/goodfirst-core'),
+  papers: () => import('@blog/core/papers-core'),
 };
 
 export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
@@ -196,6 +197,7 @@ export const CONTENT_WEB: Record<ContentSectionKey, ContentSectionWeb> = {
   uses: { detail: 'usesitem', validator: std(core.uses), schema: withSchema(core.uses) },
   postmortems: { detail: 'postmortemsitem', validator: std(core.postmortems), schema: withSchema(core.postmortems) },
   goodfirst: { detail: 'goodfirstitem', validator: std(core.goodfirst), schema: withSchema(core.goodfirst) },
+  papers: { detail: 'papersitem', validator: std(core.papers), schema: withSchema(core.papers) },
 };
 
 export { CONTENT_SECTIONS, type ContentSectionKey };

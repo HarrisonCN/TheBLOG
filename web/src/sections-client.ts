@@ -113,6 +113,7 @@ export function bindSections(root: ParentNode, ctx: Ctx): void {
   if (root.querySelector('[data-uses], [data-usesitem]')) void import('./uses-client').then((m) => m.bind(root));
   if (root.querySelector('[data-postmortems], [data-postmortemsitem]')) void import('./postmortems-client').then((m) => m.bind(root));
   if (root.querySelector('[data-goodfirst], [data-goodfirstitem]')) void import('./goodfirst-client').then((m) => m.bind(root));
+  if (root.querySelector('[data-papers], [data-papersitem]')) void import('./papers-client').then((m) => m.bind(root));
   // L28：小组（按需加载）
   if (root.querySelector('[data-groups], [data-group]')) void import('./groups-client').then((m) => m.bindGroups(root, ctx));
   // L27：稍后读 / 书摘筛选（按需加载）
