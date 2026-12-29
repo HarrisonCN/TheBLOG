@@ -119,7 +119,7 @@ export const SITE_SECTIONS: SiteSection[] = [
       { id: 'snippets', label: '代码片段', icon: 'copy', desc: '随手可复制的小段代码：语言、用途、难度和一句话解释；收藏只在本机', href: '/snippets/', routes: ['snippets', 'snippetitem'] },
       { id: 'til', label: '今日所学', icon: 'sparkles', desc: '今天学到的一句话：来源、领域、分量和小要点；摘抄本只存在你的浏览器里', href: '/til/', routes: ['til', 'tilitem'] },
       { id: 'uses', label: '我的开发环境', icon: 'stack', desc: '一份人用什么搭出工作台：硬件、编辑器、终端与插件，附原因', href: '/uses/', routes: ['uses', 'usesitem'] },
-      { id: 'postmortems', label: '事故复盘', icon: 'pulse', desc: '虚构的事故复盘：时间线、根因与改进项，附影响面、原因类别和严重度；收藏本只存在你的浏览器里', href: '/postmortems/', routes: ['postmortems', 'postmortemsitem'] },
+      { id: 'postmortems', label: '事故复盘', icon: 'pulse', desc: '虚构事故复盘：时间线、根因与改进项；收藏只在本机', href: '/postmortems/', routes: ['postmortems', 'postmortemsitem'] },
       { id: 'changelog', label: '更新日志', icon: 'commit', desc: '站点每个版本改了什么', href: '/changelog/', routes: ['changelog'] },
       { id: 'status', label: '运行状态', icon: 'dashboard', desc: '服务是否正常与近 30 天可用率', href: '/status/', routes: ['status'] },
     ],
